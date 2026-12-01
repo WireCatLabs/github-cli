@@ -14,6 +14,37 @@ const apiOptions = (api?.commands ?? []).flatMap((command) =>
     .map((option) => ({ command: `api ${command.name()}`, option, reason: API_OPTION })),
 )
 
+const MODEL =
+  "needs a downloaded meaning model or a configured model provider; cli-core's documents kit tests the shared command " +
+  "with a fake model, and no test here downloads one"
+const SHARED_DOCUMENTS =
+  "cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and " +
+  "documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI"
+const leaves = (command: Node, prefix: string): { command: string; option?: string }[] => {
+  const path = `${prefix} ${command.name()}`.trim()
+  if (command.commands.length) return command.commands.flatMap((one) => leaves(one, path))
+  const options = command.options.map((option) => option.long ?? "").filter((name) => name && name !== "--help")
+  return [{ command: path }, ...options.map((option) => ({ command: path, option }))]
+}
+const SHARED_GROUPS = ["catalog", "relationships", "notes", "memories", "facts", "identities", "changes"]
+const program = createProgram() as unknown as Node
+const shared = program.commands
+  .filter((command) => SHARED_GROUPS.includes(command.name()))
+  .flatMap((group) => leaves(group, ""))
+  .flatMap((one) => (one.command.startsWith("memories extract") ? [] : [{ ...one, reason: SHARED_DOCUMENTS }]))
+const sharedDocuments = ["documents export", "documents history", "documents context"].flatMap((path) => {
+  const [group, name] = path.split(" ")
+  const node = program.commands.find((one) => one.name() === group)?.commands.find((one) => one.name() === name)
+  return node ? leaves(node, group as string).map((one) => ({ ...one, reason: SHARED_DOCUMENTS })) : []
+})
+const pagingOf = [
+  ["documents list", "--limit"],
+  ["documents list", "--page"],
+  ["search", "--limit"],
+  ["search", "--page"],
+  ["search", "--exact"],
+].map(([command, option]) => ({ command: command as string, option, reason: SHARED_DOCUMENTS }))
+
 const SHARED_MCP =
   "cli-core's appMcpCommand; its app-mcp-command and mcp-server-command tests drive it, and src/mcp.test.ts runs " +
   "this CLI's own server, config, revoke and refusals"
@@ -36,6 +67,18 @@ const TRACKER =
   "the lists, show and search over this CLI's source"
 
 export const UNTESTED: { command: string; option?: string; reason: string }[] = [
+  ...shared,
+  ...sharedDocuments,
+  ...pagingOf,
+  {
+    command: "sync",
+    option: "--limit",
+    reason:
+      "hidden, and refused while its arguments are parsed, before a run the trace sees; cli-core's tracker " +
+      "documents-sync tests check the refusal",
+  },
+  { command: "memories extract", reason: MODEL },
+  ...["--scope", "--tab", "--yes"].map((option) => ({ command: "memories extract", option, reason: MODEL })),
   ...apiOptions,
   ...shadowed,
   { command: "sync", option: "--allow-deletions", reason: TRACKER },

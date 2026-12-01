@@ -10,7 +10,40 @@ export interface ChosenRepo {
   /** `owner/name`. */
   name: string
   owner: string
+  /** The owner's clone of it on this computer, which later slices read commit history from. */
+  clone?: string
+  /** What GitHub said of it at `repos add` or the last sync, for `repos show`. */
+  details?: RepoDetails
 }
+
+export interface RepoDetails {
+  description: string | null
+  topics: string[]
+  default_branch: string | null
+  homepage: string | null
+  language: string | null
+  visibility: string | null
+  archived: boolean
+  url: string | null
+  pushed_at: string | null
+  checked_at: string
+}
+
+const text = (value: unknown) => (typeof value === "string" && value ? value : null)
+
+/** The repository's own fields from GitHub's answer, none of them code; its description is someone's text. */
+export const detailsOf = (answer: Record<string, unknown>, now: number): RepoDetails => ({
+  description: text(answer.description),
+  topics: Array.isArray(answer.topics) ? answer.topics.filter((one): one is string => typeof one === "string") : [],
+  default_branch: text(answer.default_branch),
+  homepage: text(answer.homepage),
+  language: text(answer.language),
+  visibility: text(answer.visibility),
+  archived: answer.archived === true,
+  url: text(answer.html_url),
+  pushed_at: text(answer.pushed_at),
+  checked_at: new Date(now).toISOString(),
+})
 
 const fileOf = (profile: string, env: NodeJS.ProcessEnv) =>
   join(resolvePaths({ appName: IDENTITY.appName, prefix: IDENTITY.envPrefix, env }).config, "repos", `${profile}.json`)
@@ -47,6 +80,17 @@ export const ownerOf = (profile: string, env: NodeJS.ProcessEnv): string | undef
 export const saveRepos = (profile: string, env: NodeJS.ProcessEnv, repos: readonly ChosenRepo[]) => {
   const owner = ownerOf(profile, env) ?? repos[0]?.owner
   writeSecurely(fileOf(profile, env), `${JSON.stringify({ ...(owner ? { owner } : {}), repos }, null, 2)}\n`, 0o600)
+}
+
+/** Keeps what the last read of a chosen repository said of it; a repository removed meanwhile stays removed. */
+export const saveRepoDetails = (profile: string, env: NodeJS.ProcessEnv, id: number, details: RepoDetails) => {
+  const repos = chosenRepos(profile, env)
+  if (!repos.some((one) => one.id === id)) return
+  saveRepos(
+    profile,
+    env,
+    repos.map((one) => (one.id === id ? { ...one, details } : one)),
+  )
 }
 
 export const splitName = (name: string) => {

@@ -2392,37 +2392,6 @@ gthb api orgs-copilot-spaces-collaborators-list [options]
 
 **Example:** `gthb personal api orgs-copilot-spaces-collaborators-list --org <value> --space-number <value>`
 
-### `gthb api orgs-copilot-spaces-resources-list`
-
-List resources for an organization Copilot Space — read (GET /orgs/{org}/copilot-spaces/{space_number}/resources)
-
-```sh
-gthb api orgs-copilot-spaces-resources-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--space-number <value>` | The unique identifier of the Copilot Space. |
-
-**Example:** `gthb personal api orgs-copilot-spaces-resources-list --org <value> --space-number <value>`
-
-### `gthb api orgs-copilot-spaces-resources-get`
-
-Get a resource for an organization Copilot Space — read (GET /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id})
-
-```sh
-gthb api orgs-copilot-spaces-resources-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--space-number <value>` | The unique identifier of the Copilot Space. |
-| `--space-resource-id <value>` | The unique identifier of the resource. |
-
-**Example:** `gthb personal api orgs-copilot-spaces-resources-get --org <value> --space-number <value> --space-resource-id <value>`
-
 ### `gthb api orgs-copilot-billing-list`
 
 Get Copilot seat information and settings for an organization — read (GET /orgs/{org}/copilot/billing)
@@ -5693,22 +5662,6 @@ gthb api repos-code-security-configuration-list [options]
 
 **Example:** `gthb personal api repos-code-security-configuration-list --owner <value> --repo <value>`
 
-### `gthb api repos-codeowners-errors-list`
-
-List CODEOWNERS errors — read (GET /repos/{owner}/{repo}/codeowners/errors)
-
-```sh
-gthb api repos-codeowners-errors-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--ref <value>` | A branch, tag or commit name used to determine which version of the CODEOWNERS file to use. Default: the repository's default branch (e.g. `main`). |
-
-**Example:** `gthb personal api repos-codeowners-errors-list --owner <value> --repo <value>`
-
 ### `gthb api repos-codespaces-list`
 
 List codespaces in a repository for the authenticated user — read (GET /repos/{owner}/{repo}/codespaces)
@@ -7781,39 +7734,6 @@ gthb api repos-pulls-reviews-comments-list [options]
 
 **Example:** `gthb personal api repos-pulls-reviews-comments-list --owner <value> --repo <value> --pull-number <value> --review-id <value>`
 
-### `gthb api repos-readme-list`
-
-Get a repository README — read (GET /repos/{owner}/{repo}/readme)
-
-```sh
-gthb api repos-readme-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--ref <value>` | The name of the commit/branch/tag. Default: the repository’s default branch. |
-
-**Example:** `gthb personal api repos-readme-list --owner <value> --repo <value>`
-
-### `gthb api repos-readme-get`
-
-Get a repository README for a directory — read (GET /repos/{owner}/{repo}/readme/{dir})
-
-```sh
-gthb api repos-readme-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--dir <value>` | The alternate path to look for a README file. |
-| `--ref <value>` | The name of the commit/branch/tag. Default: the repository’s default branch. |
-
-**Example:** `gthb personal api repos-readme-get --owner <value> --repo <value> --dir <value>`
-
 ### `gthb api repos-releases-list`
 
 List releases — read (GET /repos/{owner}/{repo}/releases)
@@ -9629,37 +9549,6 @@ gthb api users-copilot-spaces-collaborators-list [options]
 
 **Example:** `gthb personal api users-copilot-spaces-collaborators-list --username <value> --space-number <value>`
 
-### `gthb api users-copilot-spaces-resources-list`
-
-List resources for a Copilot Space for a user — read (GET /users/{username}/copilot-spaces/{space_number}/resources)
-
-```sh
-gthb api users-copilot-spaces-resources-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--username <value>` | The handle for the GitHub user account. |
-| `--space-number <value>` | The unique identifier of the Copilot Space. |
-
-**Example:** `gthb personal api users-copilot-spaces-resources-list --username <value> --space-number <value>`
-
-### `gthb api users-copilot-spaces-resources-get`
-
-Get a resource for a Copilot Space for a user — read (GET /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id})
-
-```sh
-gthb api users-copilot-spaces-resources-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--username <value>` | The handle for the GitHub user account. |
-| `--space-number <value>` | The unique identifier of the Copilot Space. |
-| `--space-resource-id <value>` | The unique identifier of the resource. |
-
-**Example:** `gthb personal api users-copilot-spaces-resources-get --username <value> --space-number <value> --space-resource-id <value>`
-
 ### `gthb api users-docker-conflicts-list`
 
 Get list of conflicting packages during Docker migration for user — read (GET /users/{username}/docker/conflicts)
@@ -10262,14 +10151,18 @@ choose a repository for sync to copy; one profile reads one owner's repositories
 **Changes something on this computer only.**
 
 ```sh
-gthb repos add <repo>
+gthb repos add <repo> [options]
 ```
 
 | Argument | | What it is |
 |---|---|---|
 | `repo` | required | the repository as owner/name, such as octo-org/app. |
 
-**Example:** `gthb work repos add octo-org/app`
+| Option | What it does |
+|---|---|
+| `--clone <dir>` | your clone of it on this computer, for later commit history. |
+
+**Example:** `gthb work repos add octo-org/app`, `gthb work repos add octo-org/app --clone ~/code/app`
 
 ### `gthb repos list`
 
@@ -10280,6 +10173,20 @@ gthb repos list
 ```
 
 **Example:** `gthb work repos list`, `gthb work repos list --json`
+
+### `gthb repos show`
+
+a chosen repository as the last sync saw it, with its topics and README
+
+```sh
+gthb repos show <repo>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as repos list names it, or its id. |
+
+**Example:** `gthb work repos show octo-org/app`, `gthb work repos show octo-org/app --json`
 
 ### `gthb repos remove`
 
@@ -10297,9 +10204,819 @@ gthb repos remove <repo>
 
 **Example:** `gthb work repos remove octo-org/app`
 
+## `gthb folders`
+
+the repositories whose README sync copies; repos add and repos remove choose them
+
+### `gthb folders list`
+
+list the folder ids sync imports
+
+```sh
+gthb folders list [query]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+**Returns:** selected folder — id, name, path; every field: gthb commands info folders list
+
+**Example:** `gthb personal folders list`
+
+## `gthb status`
+
+show the last sync, imported documents and pending work
+
+```sh
+gthb status
+```
+
+**Example:** `gthb personal status`
+
+## `gthb documents`
+
+read the READMEs synced to this computer
+
+### `gthb documents list`
+
+list the synced READMEs with their repositories
+
+```sh
+gthb documents list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | how many documents to return. Default: `50`. |
+| `--page <n>` | which page to return. Default: `1`. |
+
+**Next usually:** `gthb documents show <document>`, `gthb documents history <document>`, `gthb documents context <document>`
+
+**Example:** `gthb personal documents list`, `gthb personal documents list tag:budget`, `gthb personal documents list person:PERSON_UID --limit 10`
+
+### `gthb documents show`
+
+show an imported document's text, tabs and metadata
+
+```sh
+gthb documents show <document>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | a README's id (readme-<repository id>) or a search hit's document: ref. |
+
+**Example:** `gthb personal documents show DOC_ID`, `gthb personal documents show document:42 --offline`
+
+### `gthb documents export`
+
+write an imported document to a new Markdown file
+
+**Changes something on this computer only.**
+
+```sh
+gthb documents export <document> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | a README's id (readme-<repository id>) or a search hit's document: ref. |
+
+| Option | What it does |
+|---|---|
+| `--output <file>` | path of the Markdown file to write; an existing file is refused. |
+
+**Example:** `gthb personal documents export DOC_ID --output notes.md`
+
+### `gthb documents history`
+
+list the versions of a document kept in the local copy, or show one with --revision
+
+```sh
+gthb documents history <document> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | a README's id (readme-<repository id>) or a search hit's document: ref. |
+
+| Option | What it does |
+|---|---|
+| `--revision <n>` | show the text of this version. |
+
+**Example:** `gthb personal documents history DOC_ID`, `gthb personal documents history DOC_ID --revision 3`
+
+### `gthb documents context`
+
+show a document with its tags, relationships, notes, memories and editors
+
+```sh
+gthb documents context <document>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+
+**Example:** `gthb personal documents context DOC_ID`
+
+## `gthb changes`
+
+list the documents the sync added, changed, removed or brought back, newest first
+
+```sh
+gthb changes [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--since <time>` | from this time: an ISO 8601 time, today, yesterday, or 30m, 2h, 1d ago. Default: `1d`. |
+| `--until <time>` | up to this time, in the same forms. |
+| `--event <events>` | only these, comma separated: added, changed, restored, deleted, unavailable, unsynced. |
+| `--limit <n>` | how many changes to return. Default: `50`. |
+| `--page <n>` | which page to return. Default: `1`. |
+
+**Example:** `gthb personal changes`, `gthb personal changes --since 7d --event deleted,unavailable`
+
+## `gthb search`
+
+search imported documents by words, and by meaning when indexed
+
+```sh
+gthb search <query> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | required | words to look for, and fields such as tag: and date: that every hit must match. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | how many results to return. Default: `20`. |
+| `--page <n>` | which page to return. Default: `1`. |
+| `--exact` | match the words exactly: no word forms, no meaning. |
+
+**Example:** `gthb personal search budget`, `gthb personal search "quarterly plan" --exact --limit 5`
+
+## `gthb catalog`
+
+browse stored GitHub files and folders offline
+
+### `gthb catalog import`
+
+put cached file and folder metadata into the shared database
+
+**Changes something on this computer only.**
+
+```sh
+gthb catalog import
+```
+
+**Example:** `gthb personal catalog import --offline`
+
+### `gthb catalog show`
+
+show stored metadata and the stable file or folder reference
+
+```sh
+gthb catalog show <file>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `file` | required | GitHub file or folder id, or its URL. |
+
+**Next usually:** `gthb documents show <document>`, `gthb documents history <document>`, `gthb documents context <document>`
+
+**Example:** `gthb personal catalog show FILE_ID --offline`
+
+### `gthb catalog list`
+
+list cached files and folders using metadata queries
+
+```sh
+gthb catalog list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | metadata query: kind, mime, name, parent, person, tag; AND, OR, NOT. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | how many entries to return (at most 1000). Default: `50`. |
+| `--page <n>` | which page to return. Default: `1`. |
+
+**Next usually:** `gthb documents show <document>`, `gthb documents history <document>`, `gthb documents context <document>`
+
+**Example:** `gthb personal catalog list "parent:FOLDER_ID AND kind:file" --offline`
+
+### `gthb catalog search`
+
+search cached names, descriptions, types and observed people
+
+```sh
+gthb catalog search <query> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | required | metadata query: kind, mime, name, parent, person, tag; AND, OR, NOT. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | how many entries to return (at most 1000). Default: `50`. |
+| `--page <n>` | which page to return. Default: `1`. |
+
+**Next usually:** `gthb documents show <document>`, `gthb documents history <document>`, `gthb documents context <document>`
+
+**Example:** `gthb personal catalog search "budget AND person:Rin*" --offline`
+
+### `gthb catalog tree`
+
+show the cached hierarchy below a folder or all selected roots
+
+```sh
+gthb catalog tree [folder] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `folder` | optional | GitHub folder id or URL; defaults to the explicitly selected profile's roots. |
+
+| Option | What it does |
+|---|---|
+| `--depth <n>` | maximum descendant depth, from 0 to 50. Default: `5`. |
+
+**Example:** `gthb personal catalog tree --offline`, `gthb personal catalog tree FOLDER_ID --depth 3 --offline`
+
+### `gthb catalog tags`
+
+add owner tags to cached files or folders
+
+#### `gthb catalog tags list`
+
+list local tags on a cached file or folder
+
+```sh
+gthb catalog tags list <file> [query]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `file` | required | GitHub file or folder id, or its URL. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+**Returns:** document tag — tag; every field: gthb commands info catalog tags list
+
+**Example:** `gthb personal catalog tags list FOLDER_ID --offline`
+
+#### `gthb catalog tags add`
+
+add local tags on a cached file or folder
+
+**Changes something on this computer only.**
+
+```sh
+gthb catalog tags add <file> <tags>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `file` | required | GitHub file or folder id, or its URL. |
+| `tags` | required | local tag names. |
+
+**Example:** `gthb personal catalog tags add FOLDER_ID project --offline`
+
+#### `gthb catalog tags remove`
+
+remove local tags on a cached file or folder
+
+**Changes something on this computer only.**
+
+```sh
+gthb catalog tags remove <file> <tags>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `file` | required | GitHub file or folder id, or its URL. |
+| `tags` | required | local tag names. |
+
+**Example:** `gthb personal catalog tags remove FOLDER_ID project --offline`
+
+## `gthb tags`
+
+label imported documents; labels survive a sync
+
+### `gthb tags list`
+
+list a document's tags
+
+```sh
+gthb tags list <document> [query]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+**Returns:** document tag — tag; every field: gthb commands info tags list
+
+**Example:** `gthb personal tags list DOC_ID`
+
+### `gthb tags add`
+
+tag a document
+
+**Changes something on this computer only.**
+
+```sh
+gthb tags add <document> <tags>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `tags` | required | one or more tags. |
+
+**Example:** `gthb personal tags add DOC_ID budget q3`
+
+### `gthb tags remove`
+
+untag a document
+
+**Changes something on this computer only.**
+
+```sh
+gthb tags remove <document> <tags>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `tags` | required | one or more tags. |
+
+**Example:** `gthb personal tags remove DOC_ID budget q3`
+
+## `gthb relationships`
+
+connect a document to people, projects, notes and other references
+
+### `gthb relationships list`
+
+list a document's relationships
+
+```sh
+gthb relationships list <document> [query]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+**Returns:** document relationship — id, from, to, kind, role, confirmed, origin; every field: gthb commands info relationships list
+
+**Example:** `gthb personal relationships list DOC_ID`
+
+### `gthb relationships add`
+
+connect a document to another reference
+
+**Changes something on this computer only.**
+
+```sh
+gthb relationships add <document> <reference> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `reference` | required | what it connects to, such as person:<uid>, project:<id> or note:<id>. |
+
+| Option | What it does |
+|---|---|
+| `--kind <kind>` | how the two relate. One of: `links-to`, `about`, `evidence`, `created-from`, `related-to`, `assigned-to`. Default: `related-to`. |
+| `--role <role>` | the part the reference plays, in a word or two. |
+| `--reason <text>` | why the two are connected. |
+
+**Example:** `gthb personal relationships add DOC_ID project:PROJECT_ID --kind about`, `gthb personal relationships add DOC_ID person:PERSON_UID --kind assigned-to --role reviewer`
+
+### `gthb relationships remove`
+
+remove one of a document's relationships
+
+**Changes something on this computer only.**
+
+```sh
+gthb relationships remove <document> <relationship-id>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `relationship-id` | required | id, as relationships list prints it. |
+
+**Example:** `gthb personal relationships remove DOC_ID LINK_ID`
+
+## `gthb notes`
+
+write notes about an imported document
+
+### `gthb notes add`
+
+write a note about a document
+
+**Changes something on this computer only.**
+
+```sh
+gthb notes add <document> <text> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `text` | required | the note's text. |
+
+| Option | What it does |
+|---|---|
+| `--title <title>` | a title for the note. |
+
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: gthb commands info notes add
+
+**Next usually:** `gthb notes show <document> <note>`, `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
+
+**Example:** `gthb personal notes add DOC_ID "Check the numbers" --title Review`
+
+### `gthb notes list`
+
+list a document's notes
+
+```sh
+gthb notes list <document> [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | how many notes to return. Default: `50`. |
+| `--page <n>` | which page to return. Default: `1`. |
+
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: gthb commands info notes list
+
+**Next usually:** `gthb notes show <document> <note>`, `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
+
+**Example:** `gthb personal notes list DOC_ID`, `gthb personal notes list DOC_ID text:review --limit 10`
+
+### `gthb notes show`
+
+show one note
+
+```sh
+gthb notes show <document> <note>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `note` | required | note:<id> reference, as notes list prints it. |
+
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: gthb commands info notes show
+
+**Next usually:** `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
+
+**Example:** `gthb personal notes show DOC_ID note:NOTE_ID`
+
+### `gthb notes edit`
+
+replace a note's text
+
+**Changes something on this computer only.**
+
+```sh
+gthb notes edit <document> <note> <text> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `note` | required | note:<id> reference, as notes list prints it. |
+| `text` | required | the note's new text. |
+
+| Option | What it does |
+|---|---|
+| `--revision <n>` | revision from notes show; a newer note is not overwritten. |
+
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: gthb commands info notes edit
+
+**Next usually:** `gthb notes show <document> <note>`, `gthb notes remove <document> <note>`
+
+**Example:** `gthb personal notes edit DOC_ID note:NOTE_ID "Numbers checked" --revision 2`
+
+### `gthb notes remove`
+
+delete one note
+
+**Changes something on this computer only.**
+
+```sh
+gthb notes remove <document> <note>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `note` | required | note:<id> reference, as notes list prints it. |
+
+**Example:** `gthb personal notes remove DOC_ID note:NOTE_ID`
+
+## `gthb memories`
+
+keep what was learned from a document, with evidence; an agent's stay proposed
+
+### `gthb memories add`
+
+record a memory about a document
+
+**Changes something on this computer only.**
+
+```sh
+gthb memories add <document> <text> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `text` | required | what to remember. |
+
+| Option | What it does |
+|---|---|
+| `--scope <scope>` | whose memory it is: personal or work. One of: `personal`, `work`. |
+| `--kind <kind>` | what kind of memory it is. One of: `summary`, `digest`, `preference`. Default: `summary`. |
+| `--supersedes <ref>` | a memory:<id> about the same document that this one replaces. |
+
+**Example:** `gthb personal memories add DOC_ID "The team prefers async reviews" --scope work --kind preference`
+
+### `gthb memories list`
+
+list a document's memories
+
+```sh
+gthb memories list <document> [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | how many memories to return. Default: `50`. |
+
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: gthb commands info memories list
+
+**Example:** `gthb personal memories list DOC_ID scope:work`, `gthb personal memories list DOC_ID kind:preference status:confirmed`
+
+### `gthb memories show`
+
+show one memory
+
+```sh
+gthb memories show <document> <memory>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `memory` | required | memory:<id> reference, as memories list prints it. |
+
+**Example:** `gthb personal memories show DOC_ID memory:MEMORY_ID`
+
+### `gthb memories confirm`
+
+confirm a proposed memory as true
+
+**Changes something on this computer only.**
+
+```sh
+gthb memories confirm <document> <memory>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `memory` | required | memory:<id> reference, as memories list prints it. |
+
+**Example:** `gthb personal memories confirm DOC_ID memory:MEMORY_ID`
+
+### `gthb memories stale`
+
+mark a memory as out of date
+
+**Changes something on this computer only.**
+
+```sh
+gthb memories stale <document> <memory>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `memory` | required | memory:<id> reference, as memories list prints it. |
+
+**Example:** `gthb personal memories stale DOC_ID memory:MEMORY_ID`
+
+### `gthb memories search`
+
+search a document's memories by words
+
+```sh
+gthb memories search <document> <query>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `query` | required | words to look for, and scope:personal or scope:work — the fields are below. |
+
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: gthb commands info memories search
+
+**Example:** `gthb personal memories search DOC_ID reviews scope:work`, `gthb personal memories search DOC_ID 'reviews OR retros -weekly'`
+
+### `gthb memories extract`
+
+send a document's text to the model and show the memories it proposes
+
+**Changes something in the service.**
+
+```sh
+gthb memories extract <document> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+
+| Option | What it does |
+|---|---|
+| `--scope <scope>` | whose memories they become: personal or work. One of: `personal`, `work`. |
+| `--tab <id>` | send only this tab of the document. |
+| `--yes` | save the proposals, each with its quote and the document's version. |
+
+**Example:** `gthb personal memories extract DOC_ID --scope work`, `gthb personal memories extract DOC_ID --scope work --yes`
+
+## `gthb facts`
+
+what happened, as a document shows it; an agent's stay proposed until confirmed
+
+### `gthb facts add`
+
+record a fact a document shows
+
+**Changes something on this computer only.**
+
+```sh
+gthb facts add <document> <statement> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `statement` | required | the fact, in one sentence. |
+
+| Option | What it does |
+|---|---|
+| `--type <type>` | what kind of fact it is. One of: `fact`, `statement`, `question`, `decision`, `promise`. Default: `fact`. |
+| `--scope <scope>` | whose fact it is: personal or work. One of: `personal`, `work`. |
+| `--supersedes <ref>` | a decision only: the decision this one replaces. |
+| `--occurred-time <time>` | when it happened, as the evidence shows, ISO 8601; a time without a zone is read in this computer's zone, a date alone as its midnight. |
+
+**Example:** `gthb personal facts add DOC_ID "Budget approved" --type decision --scope work`
+
+### `gthb facts list`
+
+list a document's facts
+
+```sh
+gthb facts list <document> [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | how many facts to return. Default: `50`. |
+
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: gthb commands info facts list
+
+**Example:** `gthb personal facts list DOC_ID status:proposed`, `gthb personal facts list DOC_ID kind:decision`
+
+### `gthb facts show`
+
+show one fact
+
+```sh
+gthb facts show <document> <fact>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `fact` | required | fact:<id> reference, as facts list prints it. |
+
+**Example:** `gthb personal facts show DOC_ID fact:FACT_ID`
+
+### `gthb facts confirm`
+
+confirm a proposed fact; a decision it supersedes stops holding
+
+**Changes something on this computer only.**
+
+```sh
+gthb facts confirm <document> <fact>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `fact` | required | fact:<id> reference, as facts list prints it. |
+
+**Example:** `gthb personal facts confirm DOC_ID fact:FACT_ID`
+
+### `gthb facts reverse`
+
+an accepted decision no longer holds, and nothing replaced it
+
+**Changes something on this computer only.**
+
+```sh
+gthb facts reverse <document> <fact>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `fact` | required | fact:<id> reference, as facts list prints it. |
+
+**Example:** `gthb personal facts reverse DOC_ID fact:FACT_ID`
+
+## `gthb identities`
+
+the GitHub accounts seen on a document, and the people they belong to
+
+### `gthb identities list`
+
+list the people GitHub shows for a document
+
+```sh
+gthb identities list <document> [query]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+**Returns:** document identity — remote_id, provider, role, person; every field: gthb commands info identities list
+
+**Example:** `gthb personal identities list DOC_ID`
+
+### `gthb identities link`
+
+record that a GitHub account belongs to a known person
+
+**Changes something on this computer only.**
+
+```sh
+gthb identities link <document> <github-id> <person>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
+| `github-id` | required | GitHub account id, as identities list prints it. |
+| `person` | required | person:<uid> reference of someone already known. |
+
+**Example:** `gthb personal identities link DOC_ID GITHUB_ID person:PERSON_UID`
+
 ## `gthb sync`
 
-bring the tracker's copy in the local store up to date: teams, users, states, labels, projects, sprints, issues and comments that changed since the last sync, or everything with --rescan; once a day it also finds what the tracker deleted, and says when it next will. Open issues assigned to you become your tasks, and close when the issue is done, canceled, a duplicate, deleted or goes to someone else. A run stops before its deadline or --max-pages and the next one goes on from there
+bring the tracker's copy in the local store up to date: teams, users, states, labels, projects, sprints, issues and comments that changed since the last sync, or everything with --rescan; once a day it also finds what the tracker deleted, and says when it next will. Open issues assigned to you become your tasks, and close when the issue is done, canceled, a duplicate, deleted or goes to someone else. It also imports what changed in the chosen document folders, answered under documents; a part that fails leaves the other's answer. A run stops before its deadline or --max-pages and the next one goes on from there
 
 **Changes something on this computer only.**
 
@@ -10309,12 +11026,12 @@ gthb sync [options]
 
 | Option | What it does |
 |---|---|
-| `--rescan` | list everything again, every id too, dropping a round in progress. |
+| `--rescan` | list everything again, issues and documents, dropping a round in progress; a rescan of the documents starts their walk over each time, so run it once and continue with a plain sync. |
 | `--allow-deletions <count>` | let this run mark deleted up to this many of what its full list no longer has, when the guard holds it. |
-| `--max-pages <pages>` | at most this many requests to the tracker in this run. |
-| `--embed` | also index new issues, projects and comments for meaning search, with a model already downloaded. |
+| `--max-pages <pages>` | at most this many requests for the issues in this run, and as many for the documents. |
+| `--embed` | also index new issues, projects and comments and the documents' pending text for meaning search, with a model already downloaded. |
 
-**Returns:** tracker sync — provider, account, state, complete, synced, gaps, progress, deletions, and 3 more; every field: gthb commands info sync
+**Returns:** tracker documents sync — provider, account, state, complete, synced, gaps, progress, deletions, and 5 more; every field: gthb commands info sync
 
 **Example:** `gthb work sync`, `gthb work sync --rescan`
 
@@ -10401,6 +11118,20 @@ gthb issues assign <issue> [options]
 **Returns:** tracker issue task — task_id, issue, created, key; every field: gthb commands info issues assign
 
 **Example:** `gthb work issues assign ENG-12 --due 2026-12-01`
+
+### `gthb issues context`
+
+one issue with its newest comments, relations and what the copy lacks
+
+```sh
+gthb issues context <issue>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (octo-org/app#12) or id. |
+
+**Example:** `gthb work issues context octo-org/app#12`, `gthb work issues context octo-org/app#12 --json`
 
 ## `gthb projects`
 
@@ -10551,16 +11282,6 @@ gthb labels list [query] [options]
 **Returns:** tracker label — kind, external_id, deleted; every field: gthb commands info labels list
 
 **Example:** `gthb work labels list`, `gthb work labels list archived:include`
-
-## `gthb status`
-
-what this profile copies from GitHub and what its last sync could not read
-
-```sh
-gthb status
-```
-
-**Example:** `gthb work status`, `gthb work status --json`
 
 ## `gthb doctor`
 

@@ -27,6 +27,7 @@ export interface FakeRepo {
   milestones: Row[]
   assignees: Row[]
   readme?: Row
+  branch?: string
   /** GitHub's answer for this repository instead of its rows: 404 when it is gone, 403 out of the token's reach. */
   refuses?: 403 | 404 | 410
 }
@@ -145,6 +146,12 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
               created_at: "2026-01-05T09:00:00Z",
               updated_at: "2026-01-05T09:00:00Z",
               html_url: `https://github.com/${repo?.owner}/${repo?.name}`,
+              description: `The ${repo?.name} repository`,
+              topics: ["synthetic", "fixture"],
+              default_branch: repo?.branch ?? "main",
+              homepage: null,
+              language: "TypeScript",
+              visibility: "private",
             }),
           )
         )
@@ -267,6 +274,32 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       ),
     addAssignee: (name: string, id: number, login: string) =>
       repoNamed(name).assignees.push(sample("SimpleUser", { id, login })),
+    /** The README GitHub answers for the repository's default branch; `undefined` takes it away. */
+    setReadme: (name: string, readme?: { text: string; path?: string; branch?: string }) => {
+      const repo = repoNamed(name)
+      if (!readme) {
+        delete repo.readme
+        return
+      }
+      const path = readme.path ?? "README.md"
+      const branch = readme.branch ?? repo.branch ?? "main"
+      repo.branch = branch
+      const sha = createHash("sha1")
+        .update(`blob ${Buffer.byteLength(readme.text)}\0${readme.text}`)
+        .digest("hex")
+      repo.readme = sample("ContentFile", {
+        type: "file",
+        encoding: "base64",
+        size: Buffer.byteLength(readme.text),
+        name: path.slice(path.lastIndexOf("/") + 1),
+        path,
+        content: Buffer.from(readme.text).toString("base64"),
+        sha,
+        url: `https://api.github.com/repos/${name}/contents/${path}?ref=${branch}`,
+        html_url: `https://github.com/${name}/blob/${branch}/${path}`,
+        download_url: `https://raw.githubusercontent.com/${name}/${branch}/${path}?token=FAKETOKEN`,
+      })
+    },
     /** Changes a row on GitHub's side: it gets GitHub's time now as `updated_at`. */
     touch: (row: Row, values: Row = {}) => Object.assign(row, values, { updated_at: iso(clock()) }),
     /** Deletes an issue outright, as a repository admin can. */

@@ -21,7 +21,6 @@ import type { Command } from "commander"
 import { apiCommand } from "./commands/api.js"
 import { reposCommand } from "./commands/repos.js"
 import { sessionCommand } from "./commands/session.js"
-import { statusCommand } from "./commands/status.js"
 import { trackerCommands } from "./commands/tracker.js"
 import { configuration } from "./config.js"
 import { IDENTITY, PACKAGE, SERVICE, SKILL } from "./identity.js"
@@ -43,7 +42,8 @@ const mcpCommand = () =>
     name: SERVICE,
     untrusted: [
       "issue titles and bodies, comments and their authors' names, which anyone who can open an issue wrote",
-      "label, milestone and repository names and descriptions",
+      "label, milestone and repository names, descriptions and topics",
+      "README text, which anyone who can push to a repository wrote",
       "links in that text",
       "what the api group returns from GitHub: pull request and review text, commit messages, release notes, profiles",
     ],
@@ -64,7 +64,6 @@ export const definition = (): ProgramDefinition => ({
     apiCommand(),
     reposCommand(),
     ...trackerCommands(),
-    statusCommand(),
     appDoctorCommand(IDENTITY, configuration, { packageName: PACKAGE }),
     skillCommand(IDENTITY, SKILL),
     mcpCommand(),

@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1822 ✅ · 1138 ⛔ · 0 ❌** — 662 commands, 2298 options.
+**1810 ✅ · 1204 ⛔ · 0 ❌** — 698 commands, 2316 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -582,13 +582,6 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api orgs-copilot-spaces-collaborators-list` |  | ✅ |  |
 | `api orgs-copilot-spaces-collaborators-list` | `--org` | ✅ |  |
 | `api orgs-copilot-spaces-collaborators-list` | `--space-number` | ✅ |  |
-| `api orgs-copilot-spaces-resources-list` |  | ✅ |  |
-| `api orgs-copilot-spaces-resources-list` | `--org` | ✅ |  |
-| `api orgs-copilot-spaces-resources-list` | `--space-number` | ✅ |  |
-| `api orgs-copilot-spaces-resources-get` |  | ✅ |  |
-| `api orgs-copilot-spaces-resources-get` | `--org` | ✅ |  |
-| `api orgs-copilot-spaces-resources-get` | `--space-number` | ✅ |  |
-| `api orgs-copilot-spaces-resources-get` | `--space-resource-id` | ✅ |  |
 | `api orgs-copilot-billing-list` |  | ✅ |  |
 | `api orgs-copilot-billing-list` | `--org` | ✅ |  |
 | `api orgs-copilot-billing-seats-list` |  | ✅ |  |
@@ -1546,10 +1539,6 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api repos-code-security-configuration-list` |  | ✅ |  |
 | `api repos-code-security-configuration-list` | `--owner` | ✅ |  |
 | `api repos-code-security-configuration-list` | `--repo` | ✅ |  |
-| `api repos-codeowners-errors-list` |  | ✅ |  |
-| `api repos-codeowners-errors-list` | `--owner` | ✅ |  |
-| `api repos-codeowners-errors-list` | `--repo` | ✅ |  |
-| `api repos-codeowners-errors-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api repos-codespaces-list` |  | ✅ |  |
 | `api repos-codespaces-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api repos-codespaces-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
@@ -2194,15 +2183,6 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api repos-pulls-reviews-comments-list` | `--review-id` | ✅ |  |
 | `api repos-pulls-reviews-comments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api repos-pulls-reviews-comments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos-readme-list` |  | ✅ |  |
-| `api repos-readme-list` | `--owner` | ✅ |  |
-| `api repos-readme-list` | `--repo` | ✅ |  |
-| `api repos-readme-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos-readme-get` |  | ✅ |  |
-| `api repos-readme-get` | `--owner` | ✅ |  |
-| `api repos-readme-get` | `--repo` | ✅ |  |
-| `api repos-readme-get` | `--dir` | ✅ |  |
-| `api repos-readme-get` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api repos-releases-list` |  | ✅ |  |
 | `api repos-releases-list` | `--owner` | ✅ |  |
 | `api repos-releases-list` | `--repo` | ✅ |  |
@@ -2680,13 +2660,6 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api users-copilot-spaces-collaborators-list` |  | ✅ |  |
 | `api users-copilot-spaces-collaborators-list` | `--username` | ✅ |  |
 | `api users-copilot-spaces-collaborators-list` | `--space-number` | ✅ |  |
-| `api users-copilot-spaces-resources-list` |  | ✅ |  |
-| `api users-copilot-spaces-resources-list` | `--username` | ✅ |  |
-| `api users-copilot-spaces-resources-list` | `--space-number` | ✅ |  |
-| `api users-copilot-spaces-resources-get` |  | ✅ |  |
-| `api users-copilot-spaces-resources-get` | `--username` | ✅ |  |
-| `api users-copilot-spaces-resources-get` | `--space-number` | ✅ |  |
-| `api users-copilot-spaces-resources-get` | `--space-resource-id` | ✅ |  |
 | `api users-docker-conflicts-list` |  | ✅ |  |
 | `api users-docker-conflicts-list` | `--username` | ✅ |  |
 | `api users-events-list` |  | ✅ |  |
@@ -2853,13 +2826,94 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api versions-list` |  | ✅ |  |
 | `api zen-list` |  | ✅ |  |
 | `repos add` |  | ✅ |  |
+| `repos add` | `--clone` | ✅ |  |
 | `repos list` |  | ✅ |  |
+| `repos show` |  | ✅ |  |
 | `repos remove` |  | ✅ |  |
+| `folders list` |  | ✅ |  |
+| `status` |  | ✅ |  |
+| `documents list` |  | ✅ |  |
+| `documents list` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `documents list` | `--page` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `documents show` |  | ✅ |  |
+| `documents export` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `documents export` | `--output` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `documents history` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `documents history` | `--revision` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `documents context` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `changes` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `changes` | `--since` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `changes` | `--until` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `changes` | `--event` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `changes` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `changes` | `--page` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `search` |  | ✅ |  |
+| `search` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `search` | `--page` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `search` | `--exact` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog import` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog show` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog list` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog list` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog list` | `--page` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog search` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog search` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog search` | `--page` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog tree` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog tree` | `--depth` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog tags list` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog tags add` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `catalog tags remove` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `tags list` |  | ✅ |  |
+| `tags add` |  | ✅ |  |
+| `tags remove` |  | ✅ |  |
+| `relationships list` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `relationships add` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `relationships add` | `--kind` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `relationships add` | `--role` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `relationships add` | `--reason` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `relationships remove` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `notes add` |  | ✅ |  |
+| `notes add` | `--title` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `notes list` |  | ✅ |  |
+| `notes list` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `notes list` | `--page` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `notes show` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `notes edit` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `notes edit` | `--revision` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `notes remove` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories add` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories add` | `--scope` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories add` | `--kind` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories add` | `--supersedes` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories list` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories list` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories show` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories confirm` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories stale` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories search` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `memories extract` |  | ⛔ | needs a downloaded meaning model or a configured model provider; cli-core's documents kit tests the shared command with a fake model, and no test here downloads one |
+| `memories extract` | `--scope` | ⛔ | needs a downloaded meaning model or a configured model provider; cli-core's documents kit tests the shared command with a fake model, and no test here downloads one |
+| `memories extract` | `--tab` | ⛔ | needs a downloaded meaning model or a configured model provider; cli-core's documents kit tests the shared command with a fake model, and no test here downloads one |
+| `memories extract` | `--yes` | ⛔ | needs a downloaded meaning model or a configured model provider; cli-core's documents kit tests the shared command with a fake model, and no test here downloads one |
+| `facts add` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts add` | `--type` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts add` | `--scope` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts add` | `--supersedes` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts add` | `--occurred-time` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts list` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts list` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts show` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts confirm` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `facts reverse` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `identities list` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
+| `identities link` |  | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |
 | `sync` |  | ✅ |  |
 | `sync` | `--rescan` | ✅ |  |
 | `sync` | `--allow-deletions` | ⛔ | cli-core's addTrackerCommands; its tracker tests drive it with a fake source, and src/tracker.test.ts runs sync, the lists, show and search over this CLI's source |
 | `sync` | `--max-pages` | ✅ |  |
 | `sync` | `--embed` | ⛔ | needs a downloaded meaning model or a configured model provider; cli-core's addTrackerCommands; its tracker tests drive it with a fake source, and src/tracker.test.ts runs sync, the lists, show and search over this CLI's source |
+| `sync` | `--limit` | ⛔ | hidden, and refused while its arguments are parsed, before a run the trace sees; cli-core's tracker documents-sync tests check the refusal |
 | `issues list` |  | ✅ |  |
 | `issues list` | `--limit` | ✅ |  |
 | `issues list` | `--page` | ✅ |  |
@@ -2869,6 +2923,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues search` | `--page` | ✅ |  |
 | `issues assign` |  | ⛔ | a task on this computer only; cli-core's addTrackerCommands; its tracker tests drive it with a fake source, and src/tracker.test.ts runs sync, the lists, show and search over this CLI's source |
 | `issues assign` | `--due` | ⛔ | a task on this computer only; cli-core's addTrackerCommands; its tracker tests drive it with a fake source, and src/tracker.test.ts runs sync, the lists, show and search over this CLI's source |
+| `issues context` |  | ✅ |  |
 | `projects list` |  | ✅ |  |
 | `projects list` | `--limit` | ✅ |  |
 | `projects list` | `--page` | ✅ |  |
@@ -2887,7 +2942,6 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `labels list` |  | ✅ |  |
 | `labels list` | `--limit` | ✅ |  |
 | `labels list` | `--page` | ✅ |  |
-| `status` |  | ✅ |  |
 | `doctor` |  | ✅ |  |
 | `doctor` | `--online` | ✅ |  |
 | `doctor reports show` |  | ⛔ | cli-core's appDoctorCommand; its app-mcp-command test creates and shows a report |

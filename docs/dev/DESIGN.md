@@ -34,7 +34,8 @@ Languages: en.
 - **Read-only** (owner, 2026-12-01). No command writes to GitHub. `scripts/spec-model.ts` generates GitHub's GET
   operations only. `limits` in `src/config.ts` (cli-core's api group) then leaves out every path that serves code or a
   secret (file contents, git objects and refs, archives, gists, logs, signed downloads, code search, webhooks, Actions
-  variables) and removes `patch`, `diff_hunk`, `secret`, `temp_download_token` and download links from every other
+  variables, the README, CODEOWNERS errors, whose `source` and `message` quote the file's lines, and Copilot Space
+  resources, whose `metadata` holds a file's or a note's text) and removes `patch`, `diff_hunk`, `secret`, `temp_download_token` and download links from every other
   answer, so commits, compares and pull request files are offered without their diffs. `api show` names why an
   operation is left out. Three runner reads whose path parameter is `version` cannot run: the program's `--version`
   answers first (a cli-core gap: it renames `timeout` but not `version`).
@@ -66,16 +67,28 @@ Languages: en.
   owner a fine-grained token covers, and cli-core's token session keeps only what `verify` answers.
 - **`docs/dev/API_COVERAGE.md` lists every generated read**, those `limits` leaves out too: the coverage page is
   written before `limits` applies (`api show` names why each is left out).
-- **No README documents yet.** The plan's READMEs as documents (`documentLibrary` with `sourceFolders`) come next.
-- **Not in slice 1 yet:** `issues context`, `repos show`, and a test of a sync stopped and resumed through the CLI
-  (the source's resume is tested through `trackerSourceContract`). The plan's `--path` (the owner's clone) is left out:
-  `cli-dev lint` knows no role for such a flag (`option-role`), and nothing reads it before the code slice, which
-  needs the flag in cli-base's vocabulary first.
+- **READMEs are documents** through cli-core's `documentLibrary` with `sourceFolders`: `repos add` makes the
+  repository a folder (`repo-<id>`) and `repos remove` drops it, so `folders add|remove` are not mounted. The README
+  keeps one id per repository (`readme-<id>`) across renames and branch changes; its version is the blob sha, the ref
+  and the path, so a rename or a new default branch reads it again. The tracker's `sync` runs the documents sync as
+  its second part. Each read of the README and of the repository goes with the last answer's ETag, kept in a private
+  file under the state folder (sha, path, ref and the repository's fields, never the text or a download link), so an
+  unchanged README costs no rate limit. The api group leaves `readme` out: its text reaches only the store.
+- **`status` is cli-core's documents status**, as in linear-cli: the README sync's last run, documents and pending
+  work. The tracker's gaps are in `sync`'s `meta.issues`, the chosen repositories in `repos list`, the sign-in in
+  `session status`. Tracker state inside `status` needs a cli-core option for it (open question).
+- **`issues context` is built from the copy** (plan 6.3): the card, the newest 20 comments, milestone, labels and
+  assignee, `missing` for what slice 1 does not sync (pull requests, timeline, commits, reactions) and `truncated`
+  for what it cut. No request, no model call. **`repos show`** answers Q15 from what `repos add` and the last sync saved:
+  description, topics, default branch, homepage, language, visibility, the README's path, ref and sha; the latest
+  release is `missing` until releases sync.
+- **`repos add --clone <dir>`** keeps the owner's clone (the plan's `--path`, named by cli-base 3.1.6's vocabulary).
+  Nothing reads it before the code slice.
+- **Not in slice 1 yet:** a test of a sync stopped and resumed through the CLI (the source's resume is tested through
+  `trackerSourceContract`).
 - **Users come from each repository's assignees only.** An author who is not assignable has no user row, so an issue
   shows the author's login, not a name. Collecting authors from issue and comment pages is a later change.
 - **A pull request's comment is told apart by its `html_url` (`/pull/`)**, as GitHub's issue comment answers link to
   the pull request page. Not yet checked against a live answer: the live check (`bin/live`) shows it.
-- **`status` gives no progress shape yet** (WC-LIFE-14): cli-core's tracker sync keeps no checkpoint counts that
-  `progressOf` could read. `sync --json` reports each kind's state.
 
 ## Open questions for the owner

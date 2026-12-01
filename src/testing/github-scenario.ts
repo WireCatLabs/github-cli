@@ -11,7 +11,7 @@ const HOUR = 3_600_000
 /**
  * One synthetic organization with two repositories: in `octo-org/app` two issues (one closed as not planned), a pull
  * request the issues list also returns, comments on both, a label, a milestone and an assignee; `octo-org/docs` has
- * one issue. Every name is made up.
+ * one issue and no README; `octo-org/app` has one. Every name is made up.
  */
 export const octoOrg = (start = Date.parse("2026-11-20T10:00:00Z")) => {
   let now = start
@@ -37,6 +37,7 @@ export const octoOrg = (start = Date.parse("2026-11-20T10:00:00Z")) => {
   github.addComment("octo-org/app", 1, 7001, { body: "Seen on staging too" })
   github.addComment("octo-org/app", 3, 7002, { body: "Looks good to me" })
   github.addIssue("octo-org/docs", 1, { title: "Install guide is out of date" })
+  github.setReadme("octo-org/app", { text: "# App\n\nThe zeppelin dashboard for octo-org." })
   return {
     github,
     /** Moves GitHub's clock on, so what changes next is newer than everything before. */

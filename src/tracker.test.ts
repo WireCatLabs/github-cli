@@ -220,7 +220,7 @@ describe("gthb through its own run()", () => {
     return keyring
   }
 
-  it("repos add, sync, issues list and status: the chosen repositories' issues and no pull request", async () => {
+  it("repos add, sync and issues list: the chosen repositories' issues and no pull request", async () => {
     const { github } = scenario()
     const keyring = await signIn("work", github)
     const added = await runCli(["work", "repos", "add", "octo-org/app", "--json"], { keyring, service: github })
@@ -234,8 +234,6 @@ describe("gthb through its own run()", () => {
     expect(listed.code, listed.err).toBe(0)
     const titles = (listed.json().items as { title: string }[]).map((issue) => issue.title).sort()
     expect(titles).toEqual(["Dark theme", "Login fails after an hour"])
-    const status = await runCli(["work", "status", "--json"], { keyring, service: github })
-    expect(status.json().item).toMatchObject({ signed_in: true, repos: [{ id: "101", name: "octo-org/app" }] })
   })
 
   it("the tracker's lists, show and search read the copy, a page at a time", async () => {
@@ -320,7 +318,7 @@ describe("gthb through its own run()", () => {
       service: github,
     })
     const listed = await runCli(["clones", "repos", "list", "--json"], { keyring })
-    expect(listed.json().items).toEqual([{ id: "102", name: "octo-org/docs", owner: "octo-org" }])
+    expect(listed.json().items).toEqual([{ id: "102", name: "octo-org/docs", owner: "octo-org", clone: null }])
     const removed = await runCli(["clones", "repos", "remove", "octo-org/docs", "--json"], { keyring })
     expect(removed.json().item).toMatchObject({ id: "102", removed: true })
     expect((await runCli(["clones", "repos", "list", "--json"], { keyring })).json().items).toEqual([])

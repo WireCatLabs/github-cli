@@ -1,19 +1,14 @@
-import { CliError } from "@wirecat/cli-base"
-import {
-  addTrackerCommands,
-  type MessageStore,
-  openCrmStore,
-  recalledAccount,
-  serviceApiCall,
-  type TrackerRun,
-} from "@wirecat/cli-core"
+import { addTrackerCommands, type MessageStore, openCrmStore, serviceApiCall, type TrackerRun } from "@wirecat/cli-core"
 import { Command } from "commander"
+import { accountOf } from "../account.js"
 import { API } from "../config.js"
 import { contextOf, tokenOf } from "../context.js"
 import { githubSource, PROVIDER } from "../github/source.js"
 import { IDENTITY } from "../identity.js"
-import { chosenRepos, ownerOf } from "../repos.js"
+import { chosenRepos } from "../repos.js"
 import { API_OPTIONS } from "./api.js"
+import { contextCommand } from "./context.js"
+import { githubDocuments } from "./documents.js"
 
 // cli-core seeds github as a tracker and documents provider in its registry, so the store gets no entry from here.
 const openStore = async (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Promise<MessageStore> => {
@@ -27,29 +22,6 @@ const openStore = async (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Pro
     version: IDENTITY.version,
     ...(readOnly ? { readOnly } : {}),
   })
-}
-
-/**
- * The account is GitHub's user and the owner whose repositories the profile reads (plan, section 4): a work profile
- * on an organization and a personal one on the same login are two accounts, so one's id pass never marks the other's
- * issues deleted.
- */
-const accountOf = (command: Command) => {
-  const { env, profile } = contextOf(command)
-  const signed = recalledAccount(IDENTITY, PROVIDER, profile, env)
-  if (!signed)
-    throw new CliError(
-      "authentication_error",
-      `${profile} is not signed in; run ${IDENTITY.command} ${profile} session start`,
-      { reason: "auth.missing" },
-    )
-  const owner = ownerOf(profile, env)
-  if (!owner)
-    throw new CliError(
-      "configuration_error",
-      `${profile} copies no repository yet; run ${IDENTITY.command} ${profile} repos add <owner/name>`,
-    )
-  return { ...signed, account: `${signed.account}/${owner.toLowerCase()}` }
 }
 
 export const openTracker = async (command: Command, { readOnly }: { readOnly: boolean }): Promise<TrackerRun> => {
@@ -82,9 +54,14 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
   }
 }
 
-/** cli-core's tracker commands over the chosen repositories: `sync`, `issues list|show|search` and the lists. */
+/**
+ * cli-core's tracker commands over the chosen repositories (`sync`, `issues list|show|search`, the lists) and its documents
+ * commands over their READMEs, whose sync runs as the second part of the one `sync`.
+ */
 export const trackerCommands = (): Command[] => {
+  const library = githubDocuments()
   const holder = new Command(IDENTITY.command)
-  addTrackerCommands(holder, { app: IDENTITY, open: openTracker })
-  return [...holder.commands]
+  addTrackerCommands(holder, { app: IDENTITY, open: openTracker, documents: library.sync })
+  holder.commands.find((one) => one.name() === "issues")?.addCommand(contextCommand(openTracker))
+  return [...library.commands, ...holder.commands]
 }

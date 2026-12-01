@@ -1,7 +1,7 @@
 # gthb: your GitHub issues for AI agents
 
-`gthb` copies the issues of the GitHub repositories you choose into a local store, with their comments, labels,
-milestones and assignees, so you and your agent (Claude Code, Codex or any agent that speaks MCP) find them in one
+`gthb` copies the issues and the README of the GitHub repositories you choose into a local store, with the issues'
+comments, labels, milestones and assignees, so you and your agent (Claude Code, Codex or any agent that speaks MCP) find them in one
 command, offline, without spending GitHub's rate limit on every question.
 
 <p align="center">
@@ -12,9 +12,11 @@ command, offline, without spending GitHub's rate limit on every question.
 
 - **Read-only.** It never writes to GitHub, and a fine-grained read-only token is all it asks for.
 - **You choose the repositories.** `gthb work repos add octo-org/app`, then `gthb work sync`.
-- **Search and lists from the copy.** `issues list|show|search`, and `search all` in `wcat` across your other tools.
+- **Search and lists from the copy.** `issues list|show|search|context`, `repos show`, `documents` for the READMEs,
+  and `search all` in `wcat` across your other tools.
 - **No code.** It copies what people write about the work, not the code. The `api` group leaves out every operation
-  that returns file contents, archives, gists, logs, webhooks, Actions variables or code search, and takes diffs
+  that returns file contents, archives, gists, logs, webhooks, Actions variables, code search, CODEOWNERS errors or
+  Copilot Space resources, and takes diffs
   (`patch`, `diff_hunk`), secrets and download links out of every other answer.
 
 Pull requests, reviews, commits and project boards come in later versions.
