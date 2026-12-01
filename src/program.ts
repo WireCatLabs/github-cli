@@ -18,8 +18,8 @@ import {
   upgradeCommand,
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
-import { commentsCommand } from "./commands/comments.js"
 import { apiCommand } from "./commands/api.js"
+import { commentsCommand } from "./commands/comments.js"
 import { sessionCommand } from "./commands/session.js"
 import { configuration } from "./config.js"
 import { IDENTITY, PACKAGE, SERVICE, SKILL } from "./identity.js"

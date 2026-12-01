@@ -1,0 +1,114 @@
+<!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
+
+# GitHub v3 REST API: pulls
+
+## `gthb api repos-pulls-get [options]`
+
+- What: Get a pull request
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+
+## `gthb api repos-pulls-list [options]`
+
+- What: List pull requests
+- Call: `GET /repos/{owner}/{repo}/pulls`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--state <value>` | no | Either \`open\`, \`closed\`, or \`all\` to filter by state. |
+| `--head <value>` | no | Filter pulls by head user or head organization and branch name in the format of \`user:ref-name\` or \`organization:ref-name\`. For example: \`github:new-script-format\` or \`octocat:test-branch\`. |
+| `--base <value>` | no | Filter pulls by base branch name. Example: \`gh-pages\`. |
+| `--sort <value>` | no | What to sort results by. \`popularity\` will sort by the number of comments. \`long-running\` will sort by date created and will limit the results to pull requests that have been open for more than a month and have had activity within the past month. |
+| `--direction <value>` | no | The direction of the sort. Default: \`desc\` when sort is \`created\` or sort is not specified, otherwise \`asc\`. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api repos-pulls-merge-async-get [options]`
+
+- What: Get the result of an asynchronous merge
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/merge-async/{uuid}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+| `--uuid <value>` | yes | The UUID of the asynchronous merge request, as returned when the merge was requested. |
+
+## `gthb api repos-pulls-merge-list [options]`
+
+- What: Check if a pull request has been merged
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/merge`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+
+## `gthb api repos-pulls-requested-reviewers-list [options]`
+
+- What: Get all requested reviewers for a pull request
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+
+## `gthb api repos-pulls-reviews-get [options]`
+
+- What: Get a review for a pull request
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+| `--review-id <value>` | yes | The unique identifier of the review. |
+
+## `gthb api repos-pulls-reviews-list [options]`
+
+- What: List reviews for a pull request
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api repos-stacks-get [options]`
+
+- What: Get a pull request stack
+- Call: `GET /repos/{owner}/{repo}/stacks/{stack_number}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--stack-number <value>` | yes | The number that identifies the pull request stack. |
+
+## `gthb api repos-stacks-list [options]`
+
+- What: List pull request stacks
+- Call: `GET /repos/{owner}/{repo}/stacks`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-request <value>` | no | Filter to the stack containing this repository pull request number. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |

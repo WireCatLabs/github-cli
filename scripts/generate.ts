@@ -33,16 +33,20 @@ const artifacts = generate(
   ],
   {
     banner: ["Source: spec/gthb/, checked against provenance.json", "Run: pnpm generate"],
-    // SAMPLE: operation id → { effect, reason } where the HTTP method misleads, as a POST that deletes.
+    // scripts/spec-model.ts keeps reads only, so no method misleads and no POST is offered.
     overrides: {},
-    // SAMPLE: true when the service's POST …/search and …/query only read.
     readingPosts: false,
-    // SAMPLE: command names from the paths; map an operation whose name comes out wrong in `commands`.
-    names: { fromPath: true },
-    // SAMPLE: the permission group, and the body fields or query parameters that delete when true.
+    // From the paths, a repository-wide list and the one under an issue come out the same (issues/{n}/comments and
+    // issues/comments); the repository-wide one is `-all`. `GET /` would be `list`, which `api list` already is.
+    names: {
+      fromPath: true,
+      commands: {
+        "meta/root": "meta-root",
+        "issues/list-comments-for-repo": "repos-issues-comments-list-all",
+        "issues/list-events-for-repo": "repos-issues-events-list-all",
+      },
+    },
     permissions: { group: "gthb", deletingFlags: [] },
-    // SAMPLE: how each read pages, found from the spec; an override's `pagination` wins. `auth` replaces a wrong or
-    // missing sign-in in the spec: { securitySchemes, security, reason }.
     pagination: true,
   },
 )
