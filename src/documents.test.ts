@@ -1,4 +1,5 @@
 import { memoryKeyring } from "@wirecat/cli-base"
+import { formatReference } from "@wirecat/cli-core"
 import { documentCommandsContract } from "@wirecat/cli-core/testing"
 import { afterEach, describe, expect, it } from "vitest"
 import { WORDS } from "./commands/documents.js"
@@ -164,7 +165,7 @@ describe("repos show and --clone", () => {
 })
 
 describe("issues context", () => {
-  it("packs the card, comments and relations from the copy, and names what slice 1 does not hold", async () => {
+  it("packs the card, comments and relations from the copy, and names what the copy does not link", async () => {
     const { github, run } = await chosen("context")
     expect((await run("sync")).code).toBe(0)
     const sent = github.calls.length
@@ -176,18 +177,46 @@ describe("issues context", () => {
       title: "Login fails after an hour",
       repo: "octo-org/app",
       state_name: "Open",
+      assignee_name: "octo-owner",
       untrusted: expect.arrayContaining(["title", "description"]),
     })
     expect(item.comments).toEqual([
       expect.objectContaining({ body: "Seen on staging too", untrusted: ["body", "author_name"] }),
     ])
-    expect(item.relations).toMatchObject({ milestone: "v1.0", labels: ["bug"], assignee_name: "octo-owner" })
+    expect(item.relations).toMatchObject({ milestone: "v1.0", labels: ["bug"] })
     expect((item.missing as { what: string }[]).map((one) => one.what)).toContain("pull_requests")
     expect(item.truncated).toEqual([])
     expect(github.calls.length).toBe(sent)
   })
 
-  it("keeps the newest comments by creation, an old one edited since included, and says it cut the rest", async () => {
+  it("names the issue's fields as issues show does, and finds it by a tracker: ref to it or to its comment", async () => {
+    const { run } = await chosen("refs")
+    expect((await run("sync")).code).toBe(0)
+    const shown = (await run("issues", "show", "octo-org/app#1")).json().item as Record<string, unknown>
+    const card = (await run("issues", "context", "octo-org/app#1")).json().item.card as Record<string, unknown>
+    const shared = Object.keys(card).filter((key) => key in shown && key !== "untrusted")
+    expect(shared).toEqual(expect.arrayContaining(["external_id", "key", "state", "state_name", "assignee_name"]))
+    for (const key of shared) expect(card[key], key).toEqual(shown[key])
+    const account = "github.com/9001/octo-org"
+    const ref = (kind: "issue" | "comment", id: string) =>
+      formatReference({ type: "tracker", provider: "github", account, kind, id })
+    const comment = (shown.comments as { external_id: string }[])[0]?.external_id ?? ""
+    for (const named of [ref("issue", String(shown.external_id)), ref("comment", comment)]) {
+      const found = await run("issues", "context", named)
+      expect(found.code, found.err).toBe(0)
+      expect(found.json().item.card).toMatchObject({ key: "octo-org/app#1" })
+    }
+    const elsewhere = formatReference({
+      type: "tracker",
+      provider: "github",
+      account: "github.com/9001/someone-else",
+      kind: "issue",
+      id: String(shown.external_id),
+    })
+    expect((await run("issues", "context", elsewhere)).json()).toMatchObject({ error: { code: "not_found" } })
+  })
+
+  it("keeps the newest comments by creation, leaves out an old one edited since, and says it cut the rest", async () => {
     const { github, run, later } = await chosen("bounded")
     const notes = []
     for (let id = 1; id <= 25; id++) {

@@ -1,14 +1,18 @@
+import { mkdtempSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { CliError, isCliError } from "@wirecat/cli-base"
 import { hostsFetch, serviceApiCall } from "@wirecat/cli-core"
-import type { DocumentWarning } from "@wirecat/cli-core/documents"
-import { documentSourceContract } from "@wirecat/cli-core/testing"
+import { type DocumentWarning, documentProfile, syncDocuments } from "@wirecat/cli-core/documents"
+import { type DocumentFaultRun, documentSourceContract } from "@wirecat/cli-core/testing"
 import { afterEach, describe, expect, it } from "vitest"
 import { API } from "../config.js"
-import { DESKTOP } from "../identity.js"
+import { DESKTOP, IDENTITY } from "../identity.js"
 import { FAKE_TOKEN, type FakeGitHub } from "../testing/fake-github.js"
 import { CHOSEN, octoOrg } from "../testing/github-scenario.js"
 import { type EtagCache, etagFetch } from "./etag.js"
 import { GITHUB_HEADERS, githubFailure } from "./http.js"
-import { isFolder, KEPT, readmeSource } from "./readme.js"
+import { type GitHubFile, isFolder, KEPT, readmeSource } from "./readme.js"
 
 const fakes: FakeGitHub[] = []
 
@@ -76,9 +80,53 @@ const scenario = () => {
   return made
 }
 
+/** The sync cli-core runs, over the profile's state files in a folder of its own and an index in memory. */
+const syncer = (github: FakeGitHub) => {
+  const dir = mkdtempSync(join(tmpdir(), "gthb-readmes-"))
+  const env = { GTHB_STATE_DIR: join(dir, "state"), GTHB_CONFIG_DIR: join(dir, "config") }
+  const state = documentProfile<GitHubFile>(IDENTITY, env, "personal").state("github.com/9001/octo-org")
+  const held = new Map<string, string>()
+  const source = sourceOver(github)
+  return async (run: Partial<DocumentFaultRun<GitHubFile>> = {}) => {
+    const result = await syncDocuments<GitHubFile>({
+      source: run.wrap ? run.wrap(source) : source,
+      index: {
+        save: async (_principal, content) => {
+          held.set(content.metadata.id, content.markdown)
+          return `document:${held.size}`
+        },
+        remove: async (_principal, id) => {
+          held.delete(id)
+        },
+        openPictures: async () => {
+          throw new CliError("not_found", "no pictures")
+        },
+      },
+      state,
+      principal: "github.com/9001/octo-org",
+      roots: ["repo-101", "repo-102"],
+      textLimit: 1_000_000,
+      max: 1_000,
+      maxEntries: 1_000,
+      isFolder,
+      skipReason: () => undefined,
+      retryable: () => false,
+      errorOf: (error) => (isCliError(error) ? error : new CliError("provider_error", String(error))),
+      assertHeld: () => undefined,
+      storeVersion: "test",
+      ...(run.budget ? { budget: run.budget } : {}),
+      ...(run.deadline ? { deadline: run.deadline } : {}),
+      ...(run.signal ? { signal: run.signal } : {}),
+    })
+    return { result, saved: [...held.keys()] }
+  }
+}
+
 describe("documentSourceContract over the GitHub fake", () => {
   for (const c of documentSourceContract(() => {
     const { github, later } = scenario()
+    // The fault cases' sync reads both chosen repositories: one folder's single README is too small a tree to cut.
+    github.setReadme("octo-org/docs", { text: "# Docs\n\nHow to install the app." })
     return {
       source: sourceOver(github),
       root: "repo-101",
@@ -88,10 +136,12 @@ describe("documentSourceContract over the GitHub fake", () => {
         github.setReadme("octo-org/app", { text: "# App\n\nThe zeppelin dashboard, now with alerts." })
       },
       remove: async () => {
-        github.setReadme("octo-org/app")
-        return "readme-101"
+        github.setReadme("octo-org/docs")
+        return "readme-102"
       },
       missing: "readme-999",
+      // No `deny`: a repository's folder holds its README alone, and the case needs a second document that answers.
+      faults: { sync: syncer(github), sameToken: () => sourceOver(github) },
     }
   }))
     it(c.name, c.run)
