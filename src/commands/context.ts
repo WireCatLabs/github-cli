@@ -38,13 +38,27 @@ const issueNamed = async (run: TrackerRun, reference: string) => {
   const text = reference.trim()
   if (text.startsWith("tracker:")) {
     const named = parseReference(text)
-    if (named.type !== "tracker" || named.provider !== run.account.provider || named.account !== run.account.account)
-      return undefined
+    if (named.type !== "tracker" || named.provider !== run.account.provider)
+      throw new CliError("validation_error", `${text} is not a GitHub issue's ref`, { reason: "ref.wrong-provider" })
+    if (named.kind !== "issue" && named.kind !== "comment")
+      throw new CliError(
+        "validation_error",
+        `${text} names a tracker ${named.kind}; this takes an issue or a comment`,
+        {
+          reason: "ref.wrong-kind",
+        },
+      )
+    if (named.account !== run.account.account)
+      throw new CliError(
+        "validation_error",
+        `${text} belongs to account ${named.account}; this profile is account ${run.account.account}`,
+        { reason: "ref.wrong-account" },
+      )
     if (named.kind === "comment") {
       const comment = await run.store.tracker.get(run.account, "comment", named.id)
       return comment && run.store.tracker.get(run.account, "issue", comment.record.issue)
     }
-    return named.kind === "issue" ? run.store.tracker.get(run.account, "issue", named.id) : undefined
+    return run.store.tracker.get(run.account, "issue", named.id)
   }
   return (await run.store.tracker.get(run.account, "issue", text)) ?? run.store.tracker.issueByKey(run.account, text)
 }

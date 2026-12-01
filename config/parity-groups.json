@@ -9,6 +9,13 @@
     "name": "tracker",
     "members": ["gthb", "linear"],
     "covers": ["issues", "sync", "search", "store"],
-    "differences": []
+    "differences": [
+      {
+        "rule": "same-entity-schema",
+        "target": "entity tracker_documents_sync",
+        "reason": "gthb's sync adds the code sync's report as documents.code until cli-core has a code step (cli-core#3586)",
+        "review_after": "2027-01-29"
+      }
+    ]
   }
 ]

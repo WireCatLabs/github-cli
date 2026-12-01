@@ -10,6 +10,7 @@ const OWN: [reason: string, code: string, message: string][] = [
   ["session.token-kind", "validation_error", "gthb takes only a fine-grained personal access token"],
   ["readme.none", "not_found", "the repository has no README, or the token cannot read it"],
   ["readme.refused", "permission_error", "GitHub refused the README's repository: gone, moved or out of reach"],
+  ["code.sync", "provider_error", "the code sync failed; the issues and READMEs of the run stand"],
 ]
 
 export const REASONS = defineReasons(

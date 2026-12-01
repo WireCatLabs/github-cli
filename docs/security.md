@@ -11,8 +11,9 @@ keyring, or in a private file where no keyring works; the token goes only into t
 never into an address, an answer, a run record or the send journal (the list of writes a command made, kept
 so that a retry does not repeat one).
 
-`session start` takes only a fine-grained personal access token, one that begins with `github_pat_`. A classic or
-OAuth token can write to every repository you can, so `gthb` refuses it before it asks GitHub anything.
+`gthb` takes only a fine-grained personal access token, one that begins with `github_pat_`, in `session start` and in
+`GTHB_TOKEN` alike. A classic or OAuth token can write to every repository you can, so `gthb` refuses it before it
+asks GitHub anything.
 
 `sync` keeps people's data from the repositories you choose: who wrote each issue, comment, pull request and review,
 and the name and e-mail address in each commit's author and committer lines, as GitHub shows them. It never keeps a

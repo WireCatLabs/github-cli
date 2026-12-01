@@ -43,8 +43,8 @@ Languages: en.
   whatever the sender put there) and a repository's `temp_clone_token`, a Git credential. `api show` names why an
   operation is left out. A path parameter named `version` is `--version-name`.
 - **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. `session
-  start` refuses any other token by its prefix (`github_pat_`, GitHub's token formats): a classic or OAuth token can
-  write to every repository the user can. A GitHub App with device flow comes in a later slice.
+  start` and every request refuse any other token, `GTHB_TOKEN` included, by its prefix (`github_pat_`, GitHub's token
+  formats): a classic or OAuth token can write to every repository the user can. A GitHub App with device flow comes in a later slice.
 - **The account is the host, the GitHub user id and the owner** (plan, section 4). `session start --owner <name>`
   keeps `github.com/<user id>/<owner>` from sign-in on (cli-core's `tokenSessionCommand({ owner })`); `GTHB_TOKEN`
   takes `GTHB_TOKEN_OWNER` beside it. A fine-grained token covers one owner, so a profile reads one owner: `repos add`
@@ -84,16 +84,17 @@ Languages: en.
   its class name (cli-core#3586).
 - **A renamed or moved repository is a refused one.** Repositories are read by name, and GitHub answers a renamed
   one with a 301. cli-core sends GitHub's headers with `redirect: "manual"`, so the redirect is not followed:
-  `githubFailure` reads any 3xx as `not_found` for that repository, which the tracker, the code sync and the
-  READMEs name as a gap ("moved or was renamed; run repos add with its new name") while the other repositories
-  sync. `repos add` of the old name says the same.
+  `githubFailure` reads any 3xx as `not_found` ("it moved"; a moved repository needs `repos add` with its new name),
+  which the tracker, the code sync and the READMEs name as a gap for that repository while the others sync. `repos
+  add` of the old name says the same. GitHub's answer carries no new name, and cli-core's `failure` hook gets no
+  `Location` header, so gthb cannot follow a rename itself.
 - **The tracker source is hand-written** (`src/github/source.ts`), not built from a manifest as linear's is: the
   manifest source has no scoped mode, one container per repository
   ([cli-core#3587](https://github.com/WireCatLabs/cli-core/issues/3587)). The REST helpers it shares with the code
   source and the README source (`Link` paging, round start, page tokens, the ETag fetch) are gthb's own until
   cli-base has them ([cli-base#784](https://github.com/WireCatLabs/cli-base/issues/784)).
-- **The tracker parity group** (`config/parity-groups.json`, as linear-cli declares it) lists no differences yet:
-  cli-base's family audit skips gthb until it joins the family packages, so none is measured.
+- **The tracker parity group** (`config/parity-groups.json`) holds gthb to linear-cli's commands and entities. Its one
+  declared difference is `sync`'s answer, which carries the code report as `documents.code` (cli-core#3586).
 - **`repos list` and `milestones list`** (cli-core's `addTrackerCommands({ words })`): `repos list` is gthb's own, the
   chosen repositories from this computer, so the tracker mounts no list for its teams.
 - **Each repository is a tracker container** (`traits.scoped`, `scopes()`): issues, comments, labels, milestones and

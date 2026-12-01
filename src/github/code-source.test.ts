@@ -167,7 +167,7 @@ describe("the code source", () => {
   it("a failure of the run's budget other than a spent one stops the check, not marks a pull request deleted", async () => {
     const { github } = host()
     const broken = new Error("the run's record cannot be written")
-    const exists = codeSourceOver(github).exists(
+    const exists = codeSourceOver(github).exists?.(
       "changes",
       { repository: "101" },
       "101#99",

@@ -193,7 +193,7 @@ describe("issues context", () => {
     const { run } = await chosen("refs")
     expect((await run("sync")).code).toBe(0)
     const shown = (await run("issues", "show", "octo-org/app#1")).json().item as Record<string, unknown>
-    const card = (await run("issues", "context", "octo-org/app#1")).json().item.card as Record<string, unknown>
+    const { card } = (await run("issues", "context", "octo-org/app#1")).json().item as { card: Record<string, unknown> }
     const shared = Object.keys(card).filter((key) => key in shown && key !== "untrusted")
     expect(shared).toEqual(expect.arrayContaining(["external_id", "key", "state", "state_name", "assignee_name"]))
     for (const key of shared) expect(card[key], key).toEqual(shown[key])
@@ -204,7 +204,7 @@ describe("issues context", () => {
     for (const named of [ref("issue", String(shown.external_id)), ref("comment", comment)]) {
       const found = await run("issues", "context", named)
       expect(found.code, found.err).toBe(0)
-      expect(found.json().item.card).toMatchObject({ key: "octo-org/app#1" })
+      expect((found.json().item as { card: unknown }).card).toMatchObject({ key: "octo-org/app#1" })
     }
     const elsewhere = formatReference({
       type: "tracker",
@@ -213,7 +213,9 @@ describe("issues context", () => {
       kind: "issue",
       id: String(shown.external_id),
     })
-    expect((await run("issues", "context", elsewhere)).json()).toMatchObject({ error: { code: "not_found" } })
+    expect((await run("issues", "context", elsewhere)).json()).toMatchObject({
+      error: { code: "validation_error", reason: "ref.wrong-account" },
+    })
   })
 
   it("keeps the newest comments by creation, leaves out an old one edited since, and says it cut the rest", async () => {
