@@ -1,5 +1,5 @@
 import { retrying } from "@wirecat/cli-base/http"
-import { hostsFetch, Pacer, pacePathFor, serviceApiCommand } from "@wirecat/cli-core"
+import { hostsFetch, Pacer, pacePathFor, serviceApiCall, serviceApiCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
 import { contextOf, PACE, type ServiceEnvironment, tokenOf } from "../context.js"
@@ -30,3 +30,17 @@ export const API_OPTIONS = {
 }
 
 export const apiCommand = (): Command => serviceApiCommand(API_OPTIONS)
+
+/**
+ * GitHub's REST API with the profile's token, for the sync and `repos add`: the same requests, pace and refusals as
+ * the api group, without its `limits`, so the README's text reaches the store. `.withHeaders` gives the answers whole.
+ */
+export const githubCall = (command: Command, fetch = API_OPTIONS.fetch(command)) =>
+  serviceApiCall({
+    manifest: API.manifest,
+    service: API.service,
+    fetch,
+    token: () => tokenOf(command),
+    headers: API_OPTIONS.headers,
+    failure: API_OPTIONS.failure,
+  })

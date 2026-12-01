@@ -1,7 +1,7 @@
 {
   "wcat_manifest": 2,
   "name": "gthb",
-  "description": "your chosen GitHub repositories' issues, comments, labels and milestones, copied for agents to read",
+  "description": "your chosen GitHub repositories' issues, pull requests, reviews, commits, releases and READMEs, copied for agents",
   "docs_url": "https://github.com/WireCatLabs/github-cli#readme",
   "package": "@wirecat/github-cli",
   "bin": "wcat-gthb",
@@ -8465,7 +8465,7 @@
     ]
   },
   "desktop": {
-    "tagline": "GitHub issues in your local WireCat store",
+    "tagline": "GitHub issues and pull requests in your WireCat store",
     "profiles": {
       "args": [
         "session",
@@ -8508,7 +8508,7 @@
       "start"
     ],
     "signIn": {
-      "gives": "Lets your agent read the issues, comments, labels and milestones of the repositories you choose. It never writes.",
+      "gives": "Lets your agent read the repositories you choose: issues and comments, labels, milestones, pull requests with their reviews and comments, commit messages with their authors' names and e-mail addresses, branches, tags, releases and READMEs. Never the code itself, and it never writes.",
       "asks": "A fine-grained personal access token with read-only access to the repositories you choose.",
       "methods": [
         {
@@ -8610,7 +8610,7 @@
         "--json"
       ],
       "lastShape": "runs",
-      "what": "issues and comments of chosen repos",
+      "what": "issues, PRs, commits and READMEs",
       "note": null
     },
     "storeInfo": null,

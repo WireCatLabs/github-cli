@@ -177,7 +177,6 @@ describe("the source", () => {
     })
     expect("items" in issues && issues.items.map((issue) => issue.key)).toEqual(["octo-org/app#1", "octo-org/app#2"])
     expect(gaps).toEqual([expect.objectContaining({ kind: "issue", scope: "octo-org/docs" })])
-    github.refusals.splice(0)
   })
 
   it("names a repository GitHub refuses as a gap and reads the others", async () => {
@@ -193,13 +192,53 @@ describe("the source", () => {
     expect(gaps).toEqual([expect.objectContaining({ kind: "issue", scope: "octo-org/docs" })])
     // The next round reads the refused repository from its first issue, not since this round.
     expect("cursor" in issues && JSON.parse(String(issues.cursor)).repos).toEqual([101])
-    github.refusals.splice(0)
   })
 
   it("stops on a spent rate limit instead of hiding the repository", async () => {
     const { github } = scenario()
     github.setRateLimit(0)
     await expect(sourceOver(github).changes("issue", null)).rejects.toMatchObject({ code: "rate_limited" })
+  })
+
+  it("stops on GitHub's secondary limit (429) instead of hiding the repository", async () => {
+    const { github } = scenario()
+    github.secondaryLimit(1, 30, 429)
+    await expect(sourceOver(github).changes("issue", null)).rejects.toMatchObject({ code: "rate_limited" })
+  })
+
+  it("stops on a revoked token instead of reading the repositories as gaps", async () => {
+    const { github } = scenario()
+    const revoked: FakeGitHub = {
+      ...github,
+      fetch: async () =>
+        new Response(
+          JSON.stringify({ message: "Bad credentials", documentation_url: "https://docs.github.com/rest" }),
+          {
+            status: 401,
+            headers: { "content-type": "application/json" },
+          },
+        ),
+    }
+    const gaps: unknown[] = []
+    await expect(
+      sourceOver(revoked).changes("issue", null, undefined, { spend: () => {}, gap: (gap) => gaps.push(gap) }),
+    ).rejects.toMatchObject({ code: "authentication_error" })
+    expect(gaps).toEqual([])
+  })
+
+  it("keeps an issue and a comment whose author's account is gone (GitHub's ghost) with no author", async () => {
+    const { github } = scenario()
+    github.addIssue("octo-org/app", 4, { title: "Written by a deleted account", user: null })
+    github.addComment("octo-org/app", 4, 7003, { user: null })
+    const source = sourceOver(github)
+    const issues = await source.changes("issue", null)
+    expect("items" in issues && issues.items.find((one) => one.key === "octo-org/app#4")).toMatchObject({
+      creator: null,
+    })
+    const comments = await source.changes("comment", null)
+    expect("items" in comments && comments.items.find((one) => one.externalId === "7003")).toMatchObject({
+      author: null,
+    })
   })
 
   it("asks GitHub for the signed-in user once", async () => {
@@ -282,8 +321,53 @@ describe("gthb through its own run()", () => {
     expect((listed.json().items as { title: string }[]).map((one) => one.title)).toContain(
       "Install guide is out of date",
     )
-    github.refusals.splice(0)
   }, 60_000)
+
+  it("a renamed repository (301) is a gap that says so, and the other repository syncs in full", async () => {
+    const { github } = scenario()
+    const keyring = await signIn("moved", github)
+    for (const repo of ["octo-org/app", "octo-org/docs"])
+      await runCli(["moved", "repos", "add", repo, "--json"], { keyring, service: github })
+    const docs = github.repos[1]
+    if (docs) docs.refuses = 301
+    const synced = await runCli(["moved", "sync", "--json"], { keyring, service: github })
+    expect(synced.code, synced.err).toBe(0)
+    const item = synced.json().item as {
+      synced: { kind: string; scope?: string; saved: number; state: string; error?: string }[]
+      gaps: { message: string; scope?: string }[]
+      scopes: { refused: string[] }
+      documents: {
+        warnings: { reason: string; message: string }[]
+        code: { error?: string; gaps: { scope: { repository: string } }[] }
+      }
+    }
+    expect(item.synced.filter((one) => one.error)).toEqual([])
+    expect(item.scopes.refused).toEqual(["102"])
+    expect(item.gaps).toContainEqual(
+      expect.objectContaining({ scope: "octo-org/docs", message: expect.stringContaining("moved or was renamed") }),
+    )
+    expect(item.documents.code.error).toBeUndefined()
+    expect(item.documents.code.gaps).toContainEqual(expect.objectContaining({ scope: { repository: "102" } }))
+    expect(item.documents.warnings).toContainEqual(
+      expect.objectContaining({
+        reason: "readme.refused",
+        message: expect.stringContaining("docs moved or was renamed"),
+      }),
+    )
+    expect(item.synced).toContainEqual(expect.objectContaining({ kind: "issue", scope: "101", state: "complete" }))
+    expect(item.synced.filter((one) => one.scope === "102" && one.saved > 0)).toEqual([])
+  }, 60_000)
+
+  it("repos add names a renamed repository as moved, and keeps nothing", async () => {
+    const { github } = scenario()
+    const keyring = await signIn("rename", github)
+    const docs = github.repos[1]
+    if (docs) docs.refuses = 301
+    const added = await runCli(["rename", "repos", "add", "octo-org/docs", "--json"], { keyring, service: github })
+    expect(added.json()).toMatchObject({ error: { code: "not_found" } })
+    expect(added.err).toContain("moved or was renamed on GitHub; add it by its new name")
+    expect((await runCli(["rename", "repos", "list", "--json"], { keyring })).json().items).toEqual([])
+  })
 
   it("repos remove takes a repository out of scope: its issues leave lists and search, show still answers them", async () => {
     const { github } = scenario()
@@ -331,7 +415,6 @@ describe("gthb through its own run()", () => {
     expect(missing.json()).toMatchObject({ error: { code: "not_found" } })
     const listed = await runCli(["typo", "repos", "list", "--json"], { keyring })
     expect(listed.json().items).toEqual([])
-    github.refusals.splice(0)
   })
 
   it("repos remove forgets a repository", async () => {
@@ -346,6 +429,21 @@ describe("gthb through its own run()", () => {
     const removed = await runCli(["clones", "repos", "remove", "octo-org/docs", "--json"], { keyring })
     expect(removed.json().item).toMatchObject({ id: "102", removed: true })
     expect((await runCli(["clones", "repos", "list", "--json"], { keyring })).json().items).toEqual([])
+  })
+
+  it("sync on a profile never signed in names the profiles here and how to sign in; --offline sends nothing", async () => {
+    const { github } = scenario()
+    const keyring = memoryKeyring()
+    const unsigned = await runCli(["nobody", "sync", "--json"], { keyring, service: github })
+    expect(unsigned.json()).toMatchObject({ error: { code: "not_found", reason: "profile.unknown" } })
+    expect(unsigned.err).toContain("session start")
+    expect(github.calls).toEqual([])
+    await signIn("nobody", github, keyring)
+    await runCli(["nobody", "repos", "add", "octo-org/app", "--json"], { keyring, service: github })
+    const sent = github.calls.length
+    const offline = await runCli(["nobody", "sync", "--offline", "--json"], { keyring, service: github })
+    expect(offline.json()).toMatchObject({ error: { reason: "offline.refused" } })
+    expect(github.calls.length).toBe(sent)
   })
 
   it("sync before any repository says to add one, and sends nothing", async () => {

@@ -39,9 +39,12 @@ Languages: en.
   `metadata` holds a file's or a note's text). It removes `patch`, `diff_hunk`, a check run's `output.text` (a
   linter's or a test's report; only a check run has an `output` with `text`), `secret`, `temp_download_token` and
   download links from every other answer, so commits, compares and pull request files are offered without their
-  diffs. `api show` names why an operation is left out. A path parameter named `version` is `--version-name`.
-- **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. A GitHub App
-  with device flow comes in a later slice.
+  diffs. It also removes a check run's `output.summary`, any `payload` (a deployment's or an event's, which holds
+  whatever the sender put there) and a repository's `temp_clone_token`, a Git credential. `api show` names why an
+  operation is left out. A path parameter named `version` is `--version-name`.
+- **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. `session
+  start` and every request refuse any other token, `GTHB_TOKEN` included, by its prefix (`github_pat_`, GitHub's token
+  formats): a classic or OAuth token can write to every repository the user can. A GitHub App with device flow comes in a later slice.
 - **The account is the host, the GitHub user id and the owner** (plan, section 4). `session start --owner <name>`
   keeps `github.com/<user id>/<owner>` from sign-in on (cli-core's `tokenSessionCommand({ owner })`); `GTHB_TOKEN`
   takes `GTHB_TOKEN_OWNER` beside it. A fine-grained token covers one owner, so a profile reads one owner: `repos add`
@@ -68,16 +71,30 @@ Languages: en.
   (`src/github/code-source.test.ts`).
 - **`sync` runs the code sync after the READMEs**, in the same budget. cli-core's `addTrackerCommands` has no code
   step yet, so the code report rides on the documents answer as `documents.code`, and a code failure is named in
-  `meta.issues` with `source: "code"` (a cli-core gap: a `code` step beside `documents`). Two limits follow from
-  that: `--allow-deletions` does not reach the code sync (its deletion cap is cli-core's default), and a documents step
-  that throws skips the code sync for the run.
+  `meta.issues` with `source: "code"` (a cli-core gap: a `code` step beside `documents`,
+  [cli-core#3586](https://github.com/WireCatLabs/cli-core/issues/3586)). Two limits follow from that:
+  `--allow-deletions` does not reach the code sync (its deletion cap is cli-core's default), and a documents step that
+  throws skips the code sync for the run.
 - **What the code sync does not do yet.** The first sync reads every pull request a repository ever had (GitHub's list
   has no floor), while commits are walked back 90 days only. A repository `repos remove` drops becomes
   `inaccessible` in the code domain, not out of scope: `store.code` has no out-of-scope mark yet. A refused list read
   holds the whole repository for the run (cli-core's gap has no stream level), and only a 404 marks a pull request or
   release deleted; a 403 keeps it. A pull request's 3,000-file and 250-commit caps are flagged when a read ends at or
-  past the cap, a guess GitHub does not confirm. Repositories are read by name, so a renamed repository answers
-  through GitHub's redirect.
+  past the cap, a guess GitHub does not confirm. cli-core's `BudgetSpent` is not exported, so `lost()` knows it by
+  its class name (cli-core#3586).
+- **A renamed or moved repository is a refused one.** Repositories are read by name, and GitHub answers a renamed
+  one with a 301. cli-core sends GitHub's headers with `redirect: "manual"`, so the redirect is not followed:
+  `githubFailure` reads any 3xx as `not_found` ("it moved"; a moved repository needs `repos add` with its new name),
+  which the tracker, the code sync and the READMEs name as a gap for that repository while the others sync. `repos
+  add` of the old name says the same. GitHub's answer carries no new name, and cli-core's `failure` hook gets no
+  `Location` header, so gthb cannot follow a rename itself.
+- **The tracker source is hand-written** (`src/github/source.ts`), not built from a manifest as linear's is: the
+  manifest source has no scoped mode, one container per repository
+  ([cli-core#3587](https://github.com/WireCatLabs/cli-core/issues/3587)). The REST helpers it shares with the code
+  source and the README source (`Link` paging, round start, page tokens, the ETag fetch) are gthb's own until
+  cli-base has them ([cli-base#784](https://github.com/WireCatLabs/cli-base/issues/784)).
+- **The tracker parity group** (`config/parity-groups.json`) holds gthb to linear-cli's commands and entities. Its one
+  declared difference is `sync`'s answer, which carries the code report as `documents.code` (cli-core#3586).
 - **`repos list` and `milestones list`** (cli-core's `addTrackerCommands({ words })`): `repos list` is gthb's own, the
   chosen repositories from this computer, so the tracker mounts no list for its teams.
 - **Each repository is a tracker container** (`traits.scoped`, `scopes()`): issues, comments, labels, milestones and
@@ -101,9 +118,13 @@ Languages: en.
   work. The tracker's gaps are in `sync`'s `meta.issues`, the chosen repositories in `repos list`, the sign-in in
   `session status`. Tracker sync state inside `status` waits on cli-core: its builder owns the tracker's progress shape.
 - **`issues context` is built from the copy** (plan 6.3): the card, the newest 20 comments, milestone, labels and
-  assignee, `missing` for what slice 1 does not sync (pull requests, timeline, commits, reactions) and `truncated` for
-  what it cut. No request, no model call. **`repos show`** answers Q15 from what `repos add` and the last sync saved:
-  description, topics, default branch, homepage, language, visibility, the README's path, ref and sha; the latest
+  assignee, `missing` for what the copy does not link to the issue (closing pull requests, the timeline, commits
+  that name it, reactions) and `truncated` for what it cut. No request, no model call. The card keeps `issues
+  show`'s field names, and the issue is found by id, key or `tracker:` ref as `issues show` finds it: a local copy of
+  cli-core's `trackerIssueNamed` until a release carries its export
+  ([cli-core#3585](https://github.com/WireCatLabs/cli-core/pull/3585)). The command is gthb's, inside cli-core's
+  `issues` group, until cli-core owns it ([cli-core#3588](https://github.com/WireCatLabs/cli-core/issues/3588)).
+- **`repos show`** answers Q15 from what `repos add` and the last sync saved: description, topics, default branch, homepage, language, visibility, the README's path, ref and sha; the latest
   release is `missing` until releases sync.
 - **READMEs are stored in full** (owner, 2026-12-01: READMEs are required). Text people write is kept, as plan section
   1 says; only code stays out: file contents, diffs (`patch`, `diff_hunk`), a check run's report text and annotations.

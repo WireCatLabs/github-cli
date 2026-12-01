@@ -1,3 +1,4 @@
+import { CliError } from "@wirecat/cli-base"
 import {
   type BaseEnvironment,
   baseContext,
@@ -40,9 +41,23 @@ export const contextOf = (command: Command) => {
   }
 }
 
+// https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#githubs-token-formats
+const FINE_GRAINED = "github_pat_"
+
+/** A classic or OAuth token can write to every repository its user can, so gthb neither keeps nor sends one. */
+export const fineGrained = (token: string): string => {
+  if (token.startsWith(FINE_GRAINED)) return token
+  throw new CliError(
+    "validation_error",
+    "this is not a fine-grained personal access token (they begin with github_pat_); a classic or OAuth token " +
+      "can write to every repository you can, so gthb does not use one. Make a fine-grained, read-only token",
+    { reason: "session.token-kind" },
+  )
+}
+
 /** The profile's saved token, or an authentication error that says how to sign in. Read before any request. */
 export const tokenOf = (command: Command): string => {
   const { profile, tokens } = contextOf(command)
   refuseOffline(command, SERVICE)
-  return tokens.need(profile)
+  return fineGrained(tokens.need(profile))
 }

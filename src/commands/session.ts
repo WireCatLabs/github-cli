@@ -1,7 +1,7 @@
 import { manifestVerify, tokenSessionCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
-import { contextOf } from "../context.js"
+import { contextOf, fineGrained } from "../context.js"
 import { GITHUB_HOST } from "../github/http.js"
 import { IDENTITY } from "../identity.js"
 import { serviceFetch } from "./api.js"
@@ -38,7 +38,7 @@ export const sessionCommand = (): Command =>
     owner: { example: "octo-org" },
     guide: GUIDE,
     verify: async (command, token, events, site) => {
-      const account = await verified(command, token, events, site)
+      const account = await verified(command, fineGrained(token), events, site)
       return { ...account, id: `${GITHUB_HOST}/${account.id}` }
     },
   })

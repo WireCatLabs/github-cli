@@ -1,5 +1,5 @@
-gthb — your chosen GitHub repositories' issues, comments, labels and milestones, copied for agents
-to read
+gthb — your chosen GitHub repositories' issues, pull requests, reviews, commits, releases and
+READMEs, copied for agents
 
 Usage: gthb <profile> <command> [options]
 Account commands start with your profile, a name you choose; none is ever assumed.

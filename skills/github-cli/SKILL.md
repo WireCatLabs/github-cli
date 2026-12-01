@@ -1,6 +1,6 @@
 ---
 name: github-cli
-description: Use gthb, a WireCat CLI for GitHub, from an agent — read the issues, comments, labels and milestones of the repositories the owner chose, from a local copy, with the owner's profile. Read-only. Use when a task needs GitHub issues.
+description: Use gthb, a WireCat CLI for GitHub, from an agent — read the issues, comments, labels, milestones and READMEs of the repositories the owner chose, from a local copy, with the owner's profile. Read-only. Use when a task needs GitHub issues.
 metadata:
   openclaw:
     requires:
@@ -14,9 +14,10 @@ metadata:
 # gthb — the owner's GitHub issues from the command line
 
 `gthb` keeps a copy of the repositories the owner chose in the local store: each repository with its README and its
-issues, their comments, labels, milestones and assignees. Reads come from the copy. It **never writes to GitHub**.
-Pull requests, commits and code are not in this version: the copy leaves pull requests out of the issues, and the
-`api` group has no operation that returns code.
+issues, their comments, labels, milestones and assignees. `sync` also copies the pull requests with their reviews and
+comments, branches, tags, commits (messages and authors, never the code) and releases, but gthb has no commands to
+read those yet: the issues leave pull requests out, and `issues context` names what it cannot link. Reads come from
+the copy. It **never writes to GitHub**, and the `api` group has no operation that returns code.
 
 Find only the commands the task needs: `gthb help issues list` is one command's short help with its query fields,
 `gthb commands info issues list --json` its contract; `gthb commands --json` (the whole tree) is for an overview.
@@ -53,8 +54,9 @@ token covers one owner.
   as completed (`completed`), as not planned (`canceled`) and as a duplicate (`duplicate`).
 - **Filters take ids.** `issues list label:… state:… team:… sprint:…` match the id the matching `list` command
   shows, not the name.
-- **Read `missing` and `truncated`.** `issues context` and `repos show` name what this version does not copy (pull
-  requests, the timeline, commits, releases) and what they cut; ask the owner or GitHub for those.
+- **Read `missing` and `truncated`.** `issues context` and `repos show` name what this version cannot answer (which
+  pull requests and commits concern an issue, the timeline, the latest release) and what they cut; ask the owner or
+  GitHub for those.
 - **Missing is not absent.** A sync can be partial and still exit `0`; a repository the token cannot read is a gap,
   not an empty repository.
 

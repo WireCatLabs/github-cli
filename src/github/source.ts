@@ -1,4 +1,3 @@
-import { CliError } from "@wirecat/cli-base"
 import type {
   ServiceApiCallWithHeaders,
   TrackerCallContext,
@@ -9,11 +8,11 @@ import type {
   TrackerSource,
 } from "@wirecat/cli-core"
 import type { ChosenRepo } from "../repos.js"
+import { hasNext, OVERLAP_MS, PER_PAGE, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
 import {
   commentOf,
   isPull,
   isPullComment,
-  issueId,
   issueOf,
   labelOf,
   milestoneOf,
@@ -27,11 +26,7 @@ import {
 
 export const PROVIDER = "github"
 
-// GitHub's `since` compares with `updated_at`, which it stamps with its own clock; a change written while a page was
-// read may carry a time a little before the round began.
-const OVERLAP_MS = 5 * 60_000
 const SCOPED: readonly TrackerKind[] = ["team", "state", "label", "sprint", "issue", "comment"]
-const PER_PAGE = "100"
 
 interface Page {
   /** The repository's id: a repository removed from the list since then restarts the walk. */
@@ -57,8 +52,6 @@ interface Round {
   repos: number[]
 }
 
-const pageOf = (token: string | undefined): Page | undefined => (token ? (JSON.parse(token) as Page) : undefined)
-
 const roundOf = (cursor: string | null): Round | undefined => {
   if (!cursor) return undefined
   let round: Partial<Round>
@@ -69,14 +62,6 @@ const roundOf = (cursor: string | null): Round | undefined => {
   }
   return typeof round.t === "string" && Array.isArray(round.repos) ? { t: round.t, repos: round.repos } : undefined
 }
-
-const hasNext = (headers: Headers) => /<[^>]*>;\s*rel="next"/.test(headers.get("link") ?? "")
-
-const roundStart = (headers: Headers) => new Date(headers.get("date") ?? Date.now()).toISOString()
-
-/** Whether GitHub refused one repository (gone, or out of the token's reach) rather than the whole sign-in. */
-const refusedRepo = (error: unknown) =>
-  error instanceof CliError && (error.code === "not_found" || error.code === "permission_error")
 
 const listOperation = {
   user: "issues/list-assignees",
@@ -116,13 +101,11 @@ export const githubSource = (options: {
 
   const rowsOf = (kind: Listed, repo: ChosenRepo, body: unknown): unknown[] => {
     const rows = body as unknown[]
-    if (kind === "user") return rows.map((row) => userOf(row as { id: number; login: string }))
-    if (kind === "label") return rows.map((row) => labelOf(repo.id, row as { id: number; name: string }))
+    if (kind === "user") return rows.map((row) => userOf(row as Parameters<typeof userOf>[0]))
+    if (kind === "label") return rows.map((row) => labelOf(repo.id, row as Parameters<typeof labelOf>[1]))
     if (kind === "sprint") return rows.map((row) => milestoneOf(repo.id, row as Parameters<typeof milestoneOf>[1]))
     if (kind === "issue")
-      return (rows as WireIssue[])
-        .filter((issue) => !isPull(issue))
-        .map((issue) => issueOf({ id: repo.id, full_name: repo.name, owner: { id: 0, login: repo.owner } }, issue))
+      return (rows as WireIssue[]).filter((issue) => !isPull(issue)).map((issue) => issueOf(repo.id, repo.name, issue))
     return (rows as WireComment[]).filter((one) => !isPullComment(one)).map((one) => commentOf(repo.id, one))
   }
 
@@ -137,7 +120,7 @@ export const githubSource = (options: {
     token: string | undefined,
     context: TrackerCallContext | undefined,
   ) => {
-    const saved = pageOf(token)
+    const saved = pageOf<Page>(token)
     const from = saved ? repos.findIndex((repo) => repo.id === saved.id) : 0
     let at: Omit<Page, "id"> & { r: number } =
       saved && from >= 0 ? { ...saved, r: from } : { r: 0, p: 1, t: saved?.t ?? "" }
@@ -150,16 +133,15 @@ export const githubSource = (options: {
       try {
         // One second early: GitHub's docs say `since` gives rows updated after it, and rows at `s` itself may be left.
         const since = at.s ? new Date(Date.parse(at.s) - 1000).toISOString() : sinceOf(repo)
-        const { body, headers } = await send(
-          listOperation[kind],
-          { owner: repo.owner, repo: repo.name.slice(repo.owner.length + 1) },
-          { ...queryOf(kind, since), page: String(at.p) },
-        )
+        const { body, headers } = await send(listOperation[kind], repoPath(repo), {
+          ...queryOf(kind, since),
+          page: String(at.p),
+        })
         const t = at.t || roundStart(headers)
         const seen = new Set(at.x ?? [])
         const answered = body as { id: number; updated_at?: string }[]
         const rows = answered.filter((row) => !seen.has(row.id))
-        items.push(...rowsOf(kind, repo, rows))
+        for (const row of rowsOf(kind, repo, rows)) items.push(row)
         if (hasNext(headers)) {
           const last = answered.at(-1)?.updated_at
           const ids = (stamp: string) => answered.filter((row) => row.updated_at === stamp).map((row) => row.id)
@@ -198,7 +180,7 @@ export const githubSource = (options: {
     for (const [index, repo] of repos.entries()) {
       if (index > 0) context?.spend()
       try {
-        items.push(...(await read(repo)))
+        for (const item of await read(repo)) items.push(item)
       } catch (error) {
         if (!refusedRepo(error)) throw error
         context?.gap({ kind: "team", message: `${repo.name}: ${(error as Error).message}`, scope: repo.name })
@@ -209,7 +191,7 @@ export const githubSource = (options: {
 
   const teams = (context: TrackerCallContext | undefined) =>
     everyRepo(reposOf("team", context), context, async (repo) => {
-      const { body } = await send("repos/get", { owner: repo.owner, repo: repo.name.slice(repo.owner.length + 1) })
+      const { body } = await send("repos/get", repoPath(repo))
       return [repoOf(body as WireRepo)]
     })
 
@@ -269,5 +251,3 @@ export const githubSource = (options: {
     },
   }
 }
-
-export { issueId }

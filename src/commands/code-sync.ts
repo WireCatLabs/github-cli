@@ -12,8 +12,8 @@ type Issue = NonNullable<DocumentSyncOutcome["meta"]["issues"]>[number]
 /**
  * The documents step of `sync`, then the code domain's (pull requests, their files, commits, reviews and comments,
  * branches, tags, commits walked from their heads and releases) within the same budget. cli-core's
- * `addTrackerCommands` has no code step yet, so the code report rides on the documents answer as `code`, and a code
- * failure is named in `meta.issues` with `source` `code` while the rest of the answer stands.
+ * `addTrackerCommands` has no code step yet (cli-core#3586), so the code report rides on the documents answer as
+ * `code`, and a code failure is named in `meta.issues` with `source` `code` while the rest of the answer stands.
  */
 export const withCodeSync =
   (

@@ -7,67 +7,67 @@ import type {
   TrackerTeam,
   TrackerUser,
 } from "@wirecat/cli-core"
+import type { FullRepository, Issue, IssueComment, Label, Milestone, SimpleUser } from "../generated/types.js"
 
-// GitHub's answers as https://docs.github.com/en/rest/issues describes them; no wire type leaves this file.
-interface WireUser {
-  id: number
-  login: string
+// GitHub's answers, as much of each as the mappers read; no wire type leaves the github folder.
+type WireUser = Pick<SimpleUser, "id" | "login">
+export type WireRepo = Pick<FullRepository, "id" | "full_name" | "archived" | "created_at" | "updated_at">
+type WireLabel = Pick<Label, "id" | "name">
+type WireMilestone = Pick<
+  Milestone,
+  "id" | "number" | "title" | "description" | "state" | "due_on" | "closed_at" | "created_at" | "updated_at"
+>
+export type WireIssue = Pick<
+  Issue,
+  | "number"
+  | "title"
+  | "body"
+  | "state"
+  | "state_reason"
+  | "labels"
+  | "assignees"
+  | "created_at"
+  | "updated_at"
+  | "closed_at"
+  | "html_url"
+  | "pull_request"
+> & { user: WireUser | null; milestone: WireMilestone | null }
+export type WireComment = Pick<IssueComment, "id" | "body" | "created_at" | "updated_at" | "html_url" | "issue_url"> & {
+  user: WireUser | null
 }
-export interface WireRepo {
-  id: number
-  full_name: string
-  owner: WireUser
-  description?: string | null
-  archived?: boolean
-  created_at?: string | null
-  updated_at?: string | null
-}
-interface WireLabel {
-  id: number
-  name: string
-}
-interface WireMilestone {
-  id: number
-  number: number
-  title: string
-  description?: string | null
-  state: "open" | "closed"
-  due_on?: string | null
-  closed_at?: string | null
-  created_at: string
-  updated_at: string
-}
-export interface WireIssue {
-  number: number
-  title: string
-  body?: string | null
-  state: string
-  state_reason?: string | null
-  user?: WireUser | null
-  labels?: (WireLabel | string)[]
-  assignees?: WireUser[] | null
-  milestone?: WireMilestone | null
-  created_at: string
-  updated_at: string
-  closed_at?: string | null
-  html_url: string
-  /** Present on a pull request: the issues list carries both, and a pull request is not an issue. */
-  pull_request?: unknown
-}
-export interface WireComment {
-  id: number
-  body?: string
-  user?: WireUser | null
-  created_at: string
-  updated_at: string
-  html_url: string
-  issue_url: string
+
+/** What `repos show` keeps of a repository: its own fields, none of them code; its description is someone's text. */
+export interface RepoDetails {
+  description: string | null
+  topics: string[]
+  default_branch: string | null
+  homepage: string | null
+  language: string | null
+  visibility: string | null
+  archived: boolean
+  url: string | null
+  pushed_at: string | null
+  checked_at: string
 }
 
 const time = (value: string | null | undefined) => (value ? Date.parse(value) : null)
+const text = (value: unknown) => (typeof value === "string" && value ? value : null)
+
+export const detailsOf = (answer: Record<string, unknown>, now: number): RepoDetails => ({
+  description: text(answer.description),
+  topics: Array.isArray(answer.topics) ? answer.topics.filter((one): one is string => typeof one === "string") : [],
+  default_branch: text(answer.default_branch),
+  homepage: text(answer.homepage),
+  language: text(answer.language),
+  visibility: text(answer.visibility),
+  archived: answer.archived === true,
+  url: text(answer.html_url),
+  pushed_at: text(answer.pushed_at),
+  checked_at: new Date(now).toISOString(),
+})
 
 /** The repository's own id and the number: what a comment's `issue_url` names, and the same for every account. */
-export const issueId = (repo: number, number: number) => `${repo}#${number}`
+const issueId = (repo: number, number: number) => `${repo}#${number}`
 
 export const repoOf = (repo: WireRepo): TrackerTeam => ({
   externalId: String(repo.id),
@@ -122,23 +122,26 @@ export const milestoneOf = (repo: number, milestone: WireMilestone): TrackerReco
   updatedAt: time(milestone.updated_at),
 })
 
+/** The issues list carries pull requests too, marked by `pull_request`; a pull request is not an issue. */
 export const isPull = (issue: WireIssue) => issue.pull_request !== undefined && issue.pull_request !== null
 
-export const issueOf = (repo: WireRepo, issue: WireIssue): TrackerIssue => {
+export const issueOf = (repo: number, fullName: string, issue: WireIssue): TrackerIssue => {
   const state = stateKeyOf(issue)
   const closed = time(issue.closed_at)
   return {
-    externalId: issueId(repo.id, issue.number),
-    key: `${repo.full_name}#${issue.number}`,
+    externalId: issueId(repo, issue.number),
+    key: `${fullName}#${issue.number}`,
     title: issue.title,
     description: issue.body ?? null,
-    state: `${repo.id}:${state}`,
-    team: String(repo.id),
+    state: `${repo}:${state}`,
+    team: String(repo),
     sprint: issue.milestone ? String(issue.milestone.id) : null,
     // The tracker keeps one assignee; GitHub's first is the one its lists show first.
     assignee: issue.assignees?.[0] ? String(issue.assignees[0].id) : null,
     creator: issue.user ? String(issue.user.id) : null,
-    labels: (issue.labels ?? []).flatMap((label) => (typeof label === "string" ? [] : [String(label.id)])),
+    labels: issue.labels.flatMap((label) =>
+      typeof label === "string" || label.id === undefined ? [] : [String(label.id)],
+    ),
     completedAt: state === "completed" ? closed : null,
     canceledAt: state === "not_planned" || state === "duplicate" ? closed : null,
     createdAt: time(issue.created_at),

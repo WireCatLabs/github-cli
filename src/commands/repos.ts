@@ -1,25 +1,17 @@
 import { resolve } from "node:path"
 import { CliError } from "@wirecat/cli-base"
 import { annotate } from "@wirecat/cli-base/commands"
-import {
-  FETCH,
-  itemOf,
-  LOCAL_READ,
-  LOCAL_WRITE,
-  listOf,
-  outputFor,
-  renderAnswer,
-  serviceApiCall,
-} from "@wirecat/cli-core"
+import { FETCH, itemOf, LOCAL_READ, LOCAL_WRITE, listOf, outputFor, renderAnswer } from "@wirecat/cli-core"
 import { documentProfile } from "@wirecat/cli-core/documents"
 import { Command } from "commander"
 import { ownerOf } from "../account.js"
-import { API } from "../config.js"
 import { contextOf, tokenOf } from "../context.js"
-import { folderId, type GitHubFile, readmeId, repoFolder } from "../github/readme.js"
+import { isMoved } from "../github/http.js"
+import { type GitHubFile, readmeId } from "../github/readme.js"
+import { detailsOf } from "../github/wire.js"
 import { IDENTITY } from "../identity.js"
-import { type ChosenRepo, chosenRepos, detailsOf, saveRepos, splitName } from "../repos.js"
-import { API_OPTIONS } from "./api.js"
+import { type ChosenRepo, chooseRepo, chosenRepos, splitName, unchooseRepo } from "../repos.js"
+import { githubCall } from "./api.js"
 
 const CLI = IDENTITY.command
 
@@ -32,19 +24,19 @@ const rowOf = (repo: ChosenRepo) => ({
 
 /** Asks GitHub for the repository, so a typo or a repository the token cannot read is refused before it is kept. */
 const lookUp = async (command: Command, owner: string, repo: string) => {
-  const token = tokenOf(command)
-  const call = serviceApiCall({
-    manifest: API.manifest,
-    service: API.service,
-    fetch: API_OPTIONS.fetch(command),
-    token: () => token,
-    headers: API_OPTIONS.headers,
-    failure: API_OPTIONS.failure,
-  })
-  const found = (await contextOf(command).run(() =>
-    call("repos/get", { path: { owner, repo }, query: {}, headers: {}, fields: {} }),
-  )) as { id: number; full_name: string; owner: { login: string } } & Record<string, unknown>
-  return found
+  tokenOf(command)
+  const call = githubCall(command)
+  try {
+    return (await contextOf(command).run(() =>
+      call("repos/get", { path: { owner, repo }, query: {}, headers: {}, fields: {} }),
+    )) as { id: number; full_name: string; owner: { login: string } } & Record<string, unknown>
+  } catch (error) {
+    if (error instanceof CliError && isMoved(error))
+      throw new CliError("not_found", `${owner}/${repo} moved or was renamed on GitHub; add it by its new name`, {
+        status: error.details.status,
+      })
+    throw error
+  }
 }
 
 const addCommand = () =>
@@ -84,14 +76,7 @@ const addCommand = () =>
         ...(clone ? { clone: resolve(clone) } : {}),
         details: detailsOf(found, Date.now()),
       }
-      saveRepos(profile, env, [...repos.filter((one) => one.id !== chosen.id), chosen])
-      // The repository is the README's folder: the documents sync reads the folders this keeps (sourceFolders).
-      const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
-      const { roots, files = {} } = documents.folders()
-      const folder = repoFolder(chosen, chosen.details?.url ?? undefined)
-      // Adding a chosen repository again is no new scope: its date stays, so status reports no change to plan.
-      if (roots.includes(folder.id)) documents.saveFolderFile(folder)
-      else documents.saveFolders([...roots, folder.id], { ...files, [folder.id]: folder })
+      chooseRepo(profile, env, chosen)
       renderAnswer(this, outputFor(this), itemOf({ ...rowOf(chosen), added: true }))
     })
 
@@ -120,30 +105,25 @@ const removeCommand = () =>
     .argument("<repo>", "the repository as repos list names it")
     .action(function (this: Command, name: string) {
       const { profile, env } = contextOf(this)
-      const repos = chosenRepos(profile, env)
-      const gone = repoNamed(repos, name)
-      if (!gone)
-        throw new CliError(
-          "not_found",
-          `${profile} does not copy ${name}; ${CLI} ${profile} repos list names what it does`,
-        )
-      saveRepos(
-        profile,
-        env,
-        repos.filter((one) => one !== gone),
-      )
-      const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
-      const { roots, files = {} } = documents.folders()
-      const { [folderId(gone.id)]: _gone, ...kept } = files
-      documents.saveFolders(
-        roots.filter((root) => root !== folderId(gone.id)),
-        kept,
-      )
+      const gone = repoNamed(profile, env, name)
+      unchooseRepo(profile, env, gone)
       renderAnswer(this, outputFor(this), itemOf({ id: String(gone.id), name: gone.name, removed: true }))
     })
 
-const repoNamed = (repos: readonly ChosenRepo[], name: string) =>
-  repos.find((one) => one.name.toLowerCase() === name.toLowerCase() || String(one.id) === name)
+const repoNamed = (profile: string, env: NodeJS.ProcessEnv, name: string) => {
+  const repo = chosenRepos(profile, env).find(
+    (one) => one.name.toLowerCase() === name.toLowerCase() || String(one.id) === name,
+  )
+  if (!repo)
+    throw new CliError(
+      "not_found",
+      `${profile} does not copy ${name}; ${CLI} ${profile} repos list names what it does`,
+      {
+        reason: "folder.not-chosen",
+      },
+    )
+  return repo
+}
 
 const showCommand = () =>
   annotate(new Command("show"), {
@@ -154,12 +134,7 @@ const showCommand = () =>
     .argument("<repo>", "the repository as repos list names it, or its id")
     .action(function (this: Command, name: string) {
       const { profile, env } = contextOf(this)
-      const repo = repoNamed(chosenRepos(profile, env), name)
-      if (!repo)
-        throw new CliError(
-          "not_found",
-          `${profile} does not copy ${name}; ${CLI} ${profile} repos list names what it does`,
-        )
+      const repo = repoNamed(profile, env, name)
       const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
       const held = documents.state("").read()
       const readme = held.documents[readmeId(repo.id)]?.metadata.providerMetadata
@@ -189,7 +164,10 @@ const showCommand = () =>
                     why: skipped?.reason ?? "no sync has read it yet, or the repository has no README",
                   },
                 ]),
-            { what: "latest_release", why: "releases are not synced yet" },
+            {
+              what: "latest_release",
+              why: "sync copies releases into the code store; repos show does not read them yet",
+            },
           ],
           untrusted: ["name", "description", "topics", "homepage", "default_branch"],
         }),

@@ -11096,7 +11096,7 @@ gthb issues context <issue>
 
 | Argument | | What it is |
 |---|---|---|
-| `issue` | required | the issue's key (octo-org/app#12) or id. |
+| `issue` | required | the issue's key (octo-org/app#12), id or tracker: ref. |
 
 **Example:** `gthb work issues context octo-org/app#12`, `gthb work issues context octo-org/app#12 --json`
 

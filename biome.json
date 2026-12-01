@@ -39,6 +39,30 @@
           }
         }
       }
+    },
+    {
+      "includes": ["src/github/**", "!**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@modelcontextprotocol/**"],
+                    "message": "cli-core's appMcpCommand serves MCP; commands and services do not know the protocol"
+                  },
+                  {
+                    "group": ["../commands/**", "../context.js", "../account.js", "commander"],
+                    "message": "src/github talks to GitHub and maps its answers; commands, settings and the profile stay above it"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

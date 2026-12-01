@@ -20,9 +20,11 @@ import { IDENTITY, SERVICE } from "./identity.js"
  * README, which the documents sync reads through its own call, and no LICENSE file's text; no CODEOWNERS errors,
  * whose `source` and `message` quote the file's line; no Copilot Space resources, whose `metadata` holds a file's or
  * a note's text; no check-run annotations, whose `raw_details` quote what a linter read. No answer keeps a diff
- * (`patch`, `diff_hunk`), a check run's `output.text` (a linter's or a test's report, which can quote code), a
- * `secret`, a runner download's `temp_download_token`, or a link that may carry a token (`download_url`,
- * `artifact_url`, `bundle_url`). The sync keeps only the fields src/github/wire.ts maps, which hold none of them.
+ * (`patch`, `diff_hunk`), a check run's `output.text` or `output.summary` (a linter's or a test's report, which can
+ * quote code), a deployment's or an event's `payload` (whatever the deployer sent, keys included), a `secret`, a
+ * runner download's `temp_download_token`, a repository's `temp_clone_token` (a Git credential for a private
+ * repository), or a link that may carry a token (`download_url`, `artifact_url`, `bundle_url`). The sync keeps only
+ * the fields the wire files map, which hold none of them.
  */
 export const API = {
   manifest: { ...manifest, operations: serviceApiOperations(manifest).offered },
@@ -54,11 +56,14 @@ export const API = {
       "patch",
       "diff_hunk",
       "output.text",
+      "output.summary",
+      "payload",
       "secret",
       "download_url",
       "artifact_url",
       "bundle_url",
       "temp_download_token",
+      "temp_clone_token",
     ],
   },
 } satisfies ServiceApiPermissionsInput & { service: string }
