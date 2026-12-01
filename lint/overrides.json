@@ -1,12 +1,5 @@
 [
   {
-    "rule": "unknown-resource",
-    "target": "repos",
-    "reason": "GitHub's own word for the chosen repositories (plan 6.1); cli-base's vocabulary has no repositories resource yet",
-    "owner": "@leemour",
-    "review_after": "2027-01-15"
-  },
-  {
     "rule": "list-without-query",
     "target": "repos list",
     "reason": "lists the few repositories this profile chose, from a local file; the copied ones are teams list, which takes a query",
