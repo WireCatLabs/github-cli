@@ -19,8 +19,10 @@ import {
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { apiCommand } from "./commands/api.js"
-import { commentsCommand } from "./commands/comments.js"
+import { reposCommand } from "./commands/repos.js"
 import { sessionCommand } from "./commands/session.js"
+import { statusCommand } from "./commands/status.js"
+import { trackerCommands } from "./commands/tracker.js"
 import { configuration } from "./config.js"
 import { IDENTITY, PACKAGE, SERVICE, SKILL } from "./identity.js"
 
@@ -39,9 +41,12 @@ const update = appUpdate({
 const mcpCommand = () =>
   appMcpCommand(IDENTITY, configuration, {
     name: SERVICE,
-    // SAMPLE: name the kinds of text other people wrote that your answers carry (WC-MCP-11).
-    untrusted: ["comment text", "author names"],
-    permissionExample: "comments.create=deny",
+    untrusted: [
+      "issue titles and bodies, comments and their authors' names, which anyone who can open an issue wrote",
+      "label, milestone and repository names and descriptions",
+      "links in that text",
+    ],
+    permissionExample: "api.list=deny",
     skill: SKILL,
     signedIn: (profile, env, keyring) => new ProfileTokenStore({ app: IDENTITY, env, keyring }).signedIn(profile),
   })
@@ -56,7 +61,9 @@ export const definition = (): ProgramDefinition => ({
     commandsCommand(IDENTITY),
     sessionCommand(),
     apiCommand(),
-    commentsCommand(),
+    reposCommand(),
+    ...trackerCommands(),
+    statusCommand(),
     appDoctorCommand(IDENTITY, configuration, { packageName: PACKAGE }),
     skillCommand(IDENTITY, SKILL),
     mcpCommand(),
