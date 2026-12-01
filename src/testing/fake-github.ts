@@ -1,0 +1,277 @@
+import { createHash } from "node:crypto"
+import { type FakeAnswer, type FakeCall, fakeApi, sampleOf } from "@wirecat/cli-base/codegen"
+import { manifestBaseUrl } from "@wirecat/cli-core"
+import { API } from "../config.js"
+import { definitions } from "../generated/definitions.js"
+
+/** The token the fake takes; never a real one (WC-TEST-2). */
+export const FAKE_TOKEN = "github_pat_fake0token"
+
+type Row = Record<string, unknown>
+
+/** A record as GitHub's description shapes the answer, every field present, with the test's values on top. */
+const sample = (schema: string, values: Row): Row => {
+  const body = sampleOf({ type: "ref", ref: schema }, definitions)
+  return { ...((Array.isArray(body) ? body[0] : body) as Row), ...values }
+}
+
+const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z")
+
+export interface FakeRepo {
+  id: number
+  owner: string
+  name: string
+  issues: Row[]
+  comments: Row[]
+  labels: Row[]
+  milestones: Row[]
+  assignees: Row[]
+  readme?: Row
+  /** GitHub's answer for this repository instead of its rows: 404 when it is gone, 403 out of the token's reach. */
+  refuses?: 403 | 404
+}
+
+/**
+ * A synthetic GitHub with one user, built from the answers GitHub's REST description gives: every row is the
+ * description's sample of its schema with a few fields set. It answers as https://docs.github.com/en/rest describes:
+ * `Link` paging, `since` on `updated_at`, an `ETag` that a matching `If-None-Match` turns into a 304, the rate-limit
+ * headers, and 403/404 for a repository out of reach. Its clock is the test's.
+ */
+export const fakeGitHub = (options: { token?: string; now?: () => number; rateLimit?: number } = {}) => {
+  let clock = options.now ?? (() => Date.parse("2026-11-20T10:00:00Z"))
+  let remaining = options.rateLimit ?? 5000
+  const user = sample("UsersGetAuthenticatedResponse", { id: 9001, login: "octo-owner", name: "Octo Owner" })
+  const repos: FakeRepo[] = []
+
+  const headers = (body: unknown): Record<string, string> => ({
+    date: new Date(clock()).toUTCString(),
+    etag: `"${createHash("sha256").update(JSON.stringify(body)).digest("hex").slice(0, 32)}"`,
+    "x-ratelimit-limit": "5000",
+    "x-ratelimit-remaining": String(remaining),
+    "x-ratelimit-used": String(5000 - remaining),
+    "x-ratelimit-reset": String(Math.floor(clock() / 1000) + 3600),
+    "x-ratelimit-resource": "core",
+  })
+
+  const answer = (call: FakeCall, body: unknown, extra: Record<string, string> = {}): FakeAnswer => {
+    if (remaining <= 0)
+      return {
+        status: 403,
+        body: {
+          message: `API rate limit exceeded for user ID ${user.id}.`,
+          documentation_url: "https://docs.github.com",
+        },
+        headers: headers(null),
+      }
+    const fresh = headers(body)
+    if (call.headers.get("if-none-match") === fresh.etag) return { status: 304, headers: { ...fresh, ...extra } }
+    remaining--
+    return { body, headers: { ...headers(body), ...extra } }
+  }
+
+  const repoOf = (call: FakeCall) =>
+    repos.find(
+      (repo) => `${repo.owner}/${repo.name}`.toLowerCase() === `${call.path.owner}/${call.path.repo}`.toLowerCase(),
+    )
+
+  const refused = (repo: FakeRepo | undefined): FakeAnswer | undefined =>
+    !repo || repo.refuses === 404
+      ? { status: 404, body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" } }
+      : repo.refuses === 403
+        ? {
+            status: 403,
+            body: { message: "Resource not accessible by personal access token" },
+            headers: { ...headers(null), "x-accepted-github-permissions": "issues=read" },
+          }
+        : undefined
+
+  /** One page of `rows`, by `per_page` (30 when absent, 100 at most) and `page`, with GitHub's `Link` header. */
+  const paged = (call: FakeCall, rows: Row[]) => {
+    const perPage = Math.min(Number(call.query.per_page ?? 30), 100)
+    const page = Number(call.query.page ?? 1)
+    const items = rows.slice((page - 1) * perPage, page * perPage)
+    const link = new URL(call.url)
+    const links: string[] = []
+    if (page * perPage < rows.length) {
+      link.searchParams.set("page", String(page + 1))
+      links.push(`<${link}>; rel="next"`)
+      link.searchParams.set("page", String(Math.ceil(rows.length / perPage)))
+      links.push(`<${link}>; rel="last"`)
+    }
+    return answer(call, items, links.length ? { link: links.join(", ") } : {})
+  }
+
+  const since = (call: FakeCall, rows: Row[]) => {
+    const from = call.query.since ? Date.parse(String(call.query.since)) : Number.NEGATIVE_INFINITY
+    const kept = rows.filter((row) => Date.parse(String(row.updated_at)) >= from)
+    const byUpdate = call.query.sort === "updated"
+    const sorted = byUpdate
+      ? [...kept].sort((a, b) => Date.parse(String(a.updated_at)) - Date.parse(String(b.updated_at)))
+      : [...kept].sort((a, b) => Date.parse(String(b.created_at)) - Date.parse(String(a.created_at)))
+    return call.query.direction === "desc" && byUpdate ? sorted.reverse() : sorted
+  }
+
+  const listing =
+    (rows: (repo: FakeRepo) => Row[], filter = (call: FakeCall, all: Row[]) => all) =>
+    (call: FakeCall) => {
+      const repo = repoOf(call)
+      return refused(repo) ?? paged(call, filter(call, rows(repo as FakeRepo)))
+    }
+
+  const fake = fakeApi({
+    operations: API.manifest.operations,
+    definitions,
+    baseUrl: manifestBaseUrl(API.manifest),
+    security: API.manifest.security,
+    securitySchemes: API.manifest.securitySchemes,
+    token: options.token ?? FAKE_TOKEN,
+    answers: {
+      "users/get-authenticated": (call) => answer(call, user),
+      "repos/get": (call) => {
+        const repo = repoOf(call)
+        return (
+          refused(repo) ??
+          answer(
+            call,
+            sample("FullRepository", {
+              id: repo?.id,
+              name: repo?.name,
+              full_name: `${repo?.owner}/${repo?.name}`,
+              owner: sample("SimpleUser", { login: repo?.owner }),
+              archived: false,
+              created_at: "2026-01-05T09:00:00Z",
+              updated_at: "2026-01-05T09:00:00Z",
+              html_url: `https://github.com/${repo?.owner}/${repo?.name}`,
+            }),
+          )
+        )
+      },
+      "repos/get-readme": (call) => {
+        const repo = repoOf(call)
+        return refused(repo) ?? (repo?.readme ? answer(call, repo.readme) : (refused(undefined) as FakeAnswer))
+      },
+      "issues/list-for-repo": listing(
+        (repo) => repo.issues,
+        (call, rows) => {
+          const state = call.query.state ?? "open"
+          return since(
+            call,
+            rows.filter((row) => state === "all" || row.state === state),
+          )
+        },
+      ),
+      "issues/list-comments-for-repo": listing((repo) => repo.comments, since),
+      "issues/list-labels-for-repo": listing((repo) => repo.labels),
+      "issues/list-milestones": listing(
+        (repo) => repo.milestones,
+        (call, rows) => rows.filter((row) => (call.query.state ?? "open") === "all" || row.state === call.query.state),
+      ),
+      "issues/list-assignees": listing((repo) => repo.assignees),
+    },
+  })
+
+  const repoNamed = (name: string) => {
+    const repo = repos.find((one) => `${one.owner}/${one.name}` === name)
+    if (!repo) throw new Error(`the fake has no repository ${name}`)
+    return repo
+  }
+
+  return {
+    ...fake,
+    user,
+    repos,
+    setClock: (next: () => number) => {
+      clock = next
+    },
+    setRateLimit: (left: number) => {
+      remaining = left
+    },
+    addRepo: (owner: string, name: string, id: number): FakeRepo => {
+      const repo: FakeRepo = { id, owner, name, issues: [], comments: [], labels: [], milestones: [], assignees: [] }
+      repos.push(repo)
+      return repo
+    },
+    /** An issue, or with `pull` a pull request as the issues list returns it. */
+    addIssue: (name: string, number: number, values: Row = {}, pull = false) => {
+      const repo = repoNamed(name)
+      const at = iso(clock())
+      const people = ((values.assignees ?? []) as Row[]).map((one) => sample("SimpleUser", one))
+      const milestone = values.milestone ? sample("Milestone", values.milestone as Row) : null
+      const row = sample("Issue", {
+        id: repo.id * 1000 + number,
+        number,
+        title: `Issue ${number}`,
+        body: `Text of issue ${number}`,
+        state: "open",
+        state_reason: null,
+        user: sample("SimpleUser", { id: 9001, login: "octo-owner" }),
+        labels: [],
+        created_at: at,
+        updated_at: at,
+        closed_at: null,
+        html_url: `https://github.com/${name}/${pull ? "pull" : "issues"}/${number}`,
+        ...values,
+        assignees: people,
+        assignee: people[0] ?? null,
+        milestone,
+      })
+      if (!pull) delete row.pull_request
+      else {
+        const page = `https://github.com/${name}/pull/${number}`
+        row.pull_request = {
+          url: `https://api.github.com/repos/${name}/pulls/${number}`,
+          html_url: page,
+          diff_url: `${page}.diff`,
+          patch_url: `${page}.patch`,
+          merged_at: null,
+        }
+      }
+      repo.issues.push(row)
+      return row
+    },
+    addComment: (name: string, number: number, id: number, values: Row = {}) => {
+      const repo = repoNamed(name)
+      const pull = repo.issues.some((issue) => issue.number === number && issue.pull_request)
+      const at = iso(clock())
+      const row = sample("IssueComment", {
+        id,
+        body: `Comment ${id}`,
+        user: sample("SimpleUser", { id: 9002, login: "octo-friend" }),
+        created_at: at,
+        updated_at: at,
+        html_url: `https://github.com/${name}/${pull ? "pull" : "issues"}/${number}#issuecomment-${id}`,
+        issue_url: `https://api.github.com/repos/${name}/issues/${number}`,
+        ...values,
+      })
+      repo.comments.push(row)
+      return row
+    },
+    addLabel: (name: string, id: number, label: string) =>
+      repoNamed(name).labels.push(sample("Label", { id, name: label })),
+    addMilestone: (name: string, id: number, number: number, values: Row = {}) =>
+      repoNamed(name).milestones.push(
+        sample("Milestone", {
+          id,
+          number,
+          title: `Milestone ${number}`,
+          state: "open",
+          due_on: null,
+          closed_at: null,
+          created_at: iso(clock()),
+          updated_at: iso(clock()),
+          ...values,
+        }),
+      ),
+    addAssignee: (name: string, id: number, login: string) =>
+      repoNamed(name).assignees.push(sample("SimpleUser", { id, login })),
+    /** Changes a row on GitHub's side: it gets GitHub's time now as `updated_at`. */
+    touch: (row: Row, values: Row = {}) => Object.assign(row, values, { updated_at: iso(clock()) }),
+    /** Deletes an issue outright, as a repository admin can. */
+    removeIssue: (name: string, number: number) => {
+      const repo = repoNamed(name)
+      repo.issues = repo.issues.filter((issue) => issue.number !== number)
+    },
+  }
+}
+
+export type FakeGitHub = ReturnType<typeof fakeGitHub>

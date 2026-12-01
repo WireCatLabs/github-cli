@@ -3,7 +3,7 @@ import { type KeyringStore, memoryKeyring } from "@wirecat/cli-base"
 import type { RunOptions } from "@wirecat/cli-core"
 import type { ServiceEnvironment } from "../context.js"
 import { run } from "../program.js"
-import { FAKE_TOKEN, fakeComments } from "./fake-comments.js"
+import { FAKE_TOKEN, fakeGitHub } from "./fake-github.js"
 
 /** A keyring where profile `personal` is already signed in to the fake service; never the real one (WC-TEST-2). */
 export const signedIn = (): KeyringStore => memoryKeyring({ "github-cli:token:personal": FAKE_TOKEN })
@@ -20,7 +20,7 @@ export interface Ran {
 export const runCli = async (
   argv: string[],
   {
-    service = fakeComments(),
+    service = fakeGitHub(),
     keyring = signedIn(),
     stdin,
     env,
