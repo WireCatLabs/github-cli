@@ -132,6 +132,14 @@ it("an answer keeps no diff: patch is taken out of a commit and named under miss
   expect(JSON.stringify(ran.json().missing)).toContain("patch")
 })
 
+it("api list names the offered operations, without calling the service", async () => {
+  const service = fake()
+  const listed = await runCli(["personal", "api", "list", "--json"], { service })
+  expect(listed.code, listed.err).toBe(0)
+  expect(JSON.stringify(listed.json())).toContain("repos-issues-list")
+  expect(service.calls).toEqual([])
+})
+
 it("api show describes an operation from the generated files, without calling the service", async () => {
   const [operation] = offered
   const service = fake()

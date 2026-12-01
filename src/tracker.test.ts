@@ -217,6 +217,34 @@ describe("gthb through its own run()", () => {
     expect(status.json().item).toMatchObject({ signed_in: true, repos: [{ id: "101", name: "octo-org/app" }] })
   })
 
+  it("the tracker's lists, show and search read the copy, a page at a time", async () => {
+    const { github } = scenario()
+    const keyring = await signIn("lists", github)
+    await runCli(["lists", "repos", "add", "octo-org/app", "--json"], { keyring, service: github })
+    expect((await runCli(["lists", "sync", "--max-pages", "50", "--json"], { keyring, service: github })).code).toBe(0)
+    const sent = github.calls.length
+    const read = async (...words: string[]) => {
+      const ran = await runCli(["lists", ...words, "--json"], { keyring })
+      expect(ran.code, `${words.join(" ")}: ${ran.err}`).toBe(0)
+      return ran.json()
+    }
+    expect((await read("teams", "list", "--limit", "1", "--page", "1")).items).toEqual([
+      expect.objectContaining({ name: "octo-org/app" }),
+    ])
+    expect((await read("labels", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
+    expect((await read("sprints", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
+    expect((await read("users", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
+    expect((await read("states", "list", "--limit", "5", "--page", "1")).items).toHaveLength(4)
+    expect((await read("projects", "list", "--limit", "5", "--page", "1")).items).toEqual([])
+    const page = await read("issues", "list", "--limit", "1", "--page", "2")
+    expect(page.items).toHaveLength(1)
+    const found = await read("issues", "search", "login", "--limit", "5", "--page", "1")
+    expect((found.items as { title: string }[]).map((one) => one.title)).toEqual(["Login fails after an hour"])
+    const shown = await read("issues", "show", "octo-org/app#1")
+    expect(shown.item).toMatchObject({ title: "Login fails after an hour" })
+    expect(github.calls.length).toBe(sent)
+  })
+
   it("a repository GitHub stops showing marks none of its issues deleted: the id pass is held", async () => {
     const { github } = scenario()
     const keyring = await signIn("held", github)
