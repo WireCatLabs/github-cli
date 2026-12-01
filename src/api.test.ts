@@ -77,6 +77,9 @@ const LEFT_OUT = {
   hook: "apps/get-webhook-config-for-app",
   variables: "actions/list-repo-variables",
   "organization-variables": "actions/list-repo-organization-variables",
+  readme: "repos/get-readme",
+  codeowners: "repos/codeowners-errors",
+  "copilot-spaces/{space_number}/resources": "copilot-spaces/get-resource-for-user",
 }
 
 it("the api group offers reads, and none that serves code, a secret or a signed download", () => {

@@ -27,7 +27,7 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 | codes-of-conduct | `gthb skill show api-codes-of-conduct` | 2 | 2 | 0 | 0 |
 | codespaces | `gthb skill show api-codespaces` | 22 | 22 | 0 | 0 |
 | copilot | `gthb skill show api-copilot` | 25 | 25 | 0 | 0 |
-| copilot-spaces | `gthb skill show api-copilot-spaces` | 10 | 10 | 0 | 0 |
+| copilot-spaces | `gthb skill show api-copilot-spaces` | 6 | 6 | 0 | 0 |
 | dependabot | `gthb skill show api-dependabot` | 14 | 14 | 0 | 0 |
 | dependency-graph | `gthb skill show api-dependency-graph` | 3 | 3 | 0 | 0 |
 | emojis | `gthb skill show api-emojis` | 1 | 1 | 0 | 0 |
@@ -46,7 +46,7 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 | pulls | `gthb skill show api-pulls` | 15 | 15 | 0 | 0 |
 | rate-limit | `gthb skill show api-rate-limit` | 1 | 1 | 0 | 0 |
 | reactions | `gthb skill show api-reactions` | 5 | 5 | 0 | 0 |
-| repos | `gthb skill show api-repos` | 99 | 99 | 0 | 0 |
+| repos | `gthb skill show api-repos` | 96 | 96 | 0 | 0 |
 | search | `gthb skill show api-search` | 6 | 6 | 0 | 0 |
 | secret-scanning | `gthb skill show api-secret-scanning` | 8 | 8 | 0 | 0 |
 | security-advisories | `gthb skill show api-security-advisories` | 7 | 7 | 0 | 0 |

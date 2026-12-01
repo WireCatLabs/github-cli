@@ -264,17 +264,6 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--branch <value>` | yes | The name of the branch. Cannot contain wildcard characters. To use wildcard characters in branch names, use \[the GraphQL API\](https://docs.github.com/graphql). |
 
-## `gthb api repos-codeowners-errors-list [options]`
-
-- What: List CODEOWNERS errors
-- Call: `GET /repos/{owner}/{repo}/codeowners/errors`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--ref <value>` | no | A branch, tag or commit name used to determine which version of the CODEOWNERS file to use. Default: the repository's default branch (e.g. \`main\`) |
-
 ## `gthb api repos-collaborators-get [options]`
 
 - What: Check if a user is a repository collaborator
@@ -797,29 +786,6 @@
 |---|---|---|
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-
-## `gthb api repos-readme-get [options]`
-
-- What: Get a repository README for a directory
-- Call: `GET /repos/{owner}/{repo}/readme/{dir}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--dir <value>` | yes | The alternate path to look for a README file |
-| `--ref <value>` | no | The name of the commit/branch/tag. Default: the repository’s default branch. |
-
-## `gthb api repos-readme-list [options]`
-
-- What: Get a repository README
-- Call: `GET /repos/{owner}/{repo}/readme`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--ref <value>` | no | The name of the commit/branch/tag. Default: the repository’s default branch. |
 
 ## `gthb api repos-releases-assets-get [options]`
 

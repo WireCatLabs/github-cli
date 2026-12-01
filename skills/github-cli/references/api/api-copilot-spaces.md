@@ -34,27 +34,6 @@
 | `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. |
 
-## `gthb api orgs-copilot-spaces-resources-get [options]`
-
-- What: Get a resource for an organization Copilot Space
-- Call: `GET /orgs/{org}/copilot-spaces/{space_number}/resources/{space_resource_id}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--space-number <value>` | yes | The unique identifier of the Copilot Space. |
-| `--space-resource-id <value>` | yes | The unique identifier of the resource. |
-
-## `gthb api orgs-copilot-spaces-resources-list [options]`
-
-- What: List resources for an organization Copilot Space
-- Call: `GET /orgs/{org}/copilot-spaces/{space_number}/resources`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--space-number <value>` | yes | The unique identifier of the Copilot Space. |
-
 ## `gthb api users-copilot-spaces-collaborators-list [options]`
 
 - What: List collaborators for a Copilot Space for a user
@@ -86,24 +65,3 @@
 | `--per-page <value>` | no | The number of results per page (max 100). |
 | `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. |
-
-## `gthb api users-copilot-spaces-resources-get [options]`
-
-- What: Get a resource for a Copilot Space for a user
-- Call: `GET /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--username <value>` | yes | The handle for the GitHub user account. |
-| `--space-number <value>` | yes | The unique identifier of the Copilot Space. |
-| `--space-resource-id <value>` | yes | The unique identifier of the resource. |
-
-## `gthb api users-copilot-spaces-resources-list [options]`
-
-- What: List resources for a Copilot Space for a user
-- Call: `GET /users/{username}/copilot-spaces/{space_number}/resources`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--username <value>` | yes | The handle for the GitHub user account. |
-| `--space-number <value>` | yes | The unique identifier of the Copilot Space. |
