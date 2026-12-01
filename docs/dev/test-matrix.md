@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1810 ✅ · 1204 ⛔ · 0 ❌** — 698 commands, 2316 options.
+**1807 ✅ · 1203 ⛔ · 0 ❌** — 697 commands, 2313 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2035,10 +2035,6 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api repos-languages-list` |  | ✅ |  |
 | `api repos-languages-list` | `--owner` | ✅ |  |
 | `api repos-languages-list` | `--repo` | ✅ |  |
-| `api repos-license-list` |  | ✅ |  |
-| `api repos-license-list` | `--owner` | ✅ |  |
-| `api repos-license-list` | `--repo` | ✅ |  |
-| `api repos-license-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api repos-milestones-list` |  | ✅ |  |
 | `api repos-milestones-list` | `--owner` | ✅ |  |
 | `api repos-milestones-list` | `--repo` | ✅ |  |

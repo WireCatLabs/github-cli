@@ -31,9 +31,9 @@ token covers one owner.
 
 ## Answer a question from GitHub issues
 
-- **Check what is copied.** `gthb work repos list --json` lists the chosen repositories; `gthb work repos show
-  octo-org/app --json` says what one is (description, topics, default branch, README). `gthb work status --json` is
-  the README sync's state.
+- **Check what is copied.** `gthb work repos list --json` lists the chosen repositories.
+  `gthb work repos show octo-org/app --json` says what one is: description, topics, default branch, README.
+  `gthb work status --json` is the README sync's state.
 - **Sync first when the copy is old.** `gthb work sync --json` brings what changed since the last run; read
   `complete` and `gaps`. A first sync of a big repository takes several runs: run it again until `complete` is true.
 - **The usual path** (made-up names; use the ones from the previous answer):
