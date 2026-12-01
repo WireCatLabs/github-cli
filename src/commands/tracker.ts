@@ -55,8 +55,8 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
 }
 
 /**
- * cli-core's tracker commands over the chosen repositories (`sync`, `issues list|show|search`, the lists) and its documents
- * commands over their READMEs, whose sync runs as the second part of the one `sync`.
+ * cli-core's tracker commands over the chosen repositories (`sync`, `issues list|show|search`, the lists) and its
+ * documents commands over their READMEs, whose sync runs as the second part of the one `sync`.
  */
 export const trackerCommands = (): Command[] => {
   const library = githubDocuments()

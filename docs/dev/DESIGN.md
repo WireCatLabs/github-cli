@@ -34,11 +34,13 @@ Languages: en.
 - **Read-only** (owner, 2026-12-01). No command writes to GitHub. `scripts/spec-model.ts` generates GitHub's GET
   operations only. `limits` in `src/config.ts` (cli-core's api group) then leaves out every path that serves code or a
   secret (file contents, git objects and refs, archives, gists, logs, signed downloads, code search, webhooks, Actions
-  variables, the README, CODEOWNERS errors, whose `source` and `message` quote the file's lines, and Copilot Space
-  resources, whose `metadata` holds a file's or a note's text) and removes `patch`, `diff_hunk`, `secret`, `temp_download_token` and download links from every other
-  answer, so commits, compares and pull request files are offered without their diffs. `api show` names why an
-  operation is left out. Three runner reads whose path parameter is `version` cannot run: the program's `--version`
-  answers first (a cli-core gap: it renames `timeout` but not `version`).
+  variables, the README and LICENSE text, CODEOWNERS errors, whose `source` and `message` quote the file's lines, and
+  Copilot Space resources, whose `metadata` holds a file's or a note's text) and removes `patch`, `diff_hunk`,
+  `secret`, `temp_download_token` and download links from every other answer, so commits, compares and pull request
+  files are offered without their diffs. `api show` names why an operation is left out. Three runner reads whose path
+  parameter is `version` cannot run: the program's `--version` answers first (a cli-core gap: it renames `timeout` but
+  not `version`). Check runs' `output.text` and annotations' `raw_details` stay: they are a linter's or a test's
+  report, which can quote a line of code.
 - **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. A GitHub App
   with device flow comes in a later slice.
 - **The account is the host, the GitHub user id and the owner** (plan, section 4). `session start` keeps
@@ -78,10 +80,16 @@ Languages: en.
   work. The tracker's gaps are in `sync`'s `meta.issues`, the chosen repositories in `repos list`, the sign-in in
   `session status`. Tracker state inside `status` needs a cli-core option for it (open question).
 - **`issues context` is built from the copy** (plan 6.3): the card, the newest 20 comments, milestone, labels and
-  assignee, `missing` for what slice 1 does not sync (pull requests, timeline, commits, reactions) and `truncated`
-  for what it cut. No request, no model call. **`repos show`** answers Q15 from what `repos add` and the last sync saved:
+  assignee, `missing` for what slice 1 does not sync (pull requests, timeline, commits, reactions) and `truncated` for
+  what it cut. No request, no model call. **`repos show`** answers Q15 from what `repos add` and the last sync saved:
   description, topics, default branch, homepage, language, visibility, the README's path, ref and sha; the latest
   release is `missing` until releases sync.
+- **The README's whole text is in the store**, though the design answers say "keep only metadata": the plan (section
+  4) stores READMEs as documents, so search finds them. The owner confirms or narrows this (open question).
+- **The account file holds the whole account after a sync.** cli-core's documents claim writes
+  `github.com/<user id>/<owner>` where `session start` wrote `github.com/<user id>`; `accountOf` reads only the host
+  and the id back. Between a new `session start` and the next sync, `documents` reads look under the user alone and
+  find nothing.
 - **`repos add --clone <dir>`** keeps the owner's clone (the plan's `--path`, named by cli-base 3.1.6's vocabulary).
   Nothing reads it before the code slice.
 - **Not in slice 1 yet:** a test of a sync stopped and resumed through the CLI (the source's resume is tested through

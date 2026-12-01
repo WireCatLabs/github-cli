@@ -88,10 +88,9 @@ const addCommand = () =>
       const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
       const { roots, files = {} } = documents.folders()
       const folder = repoFolder(chosen, chosen.details?.url ?? undefined)
-      documents.saveFolders(roots.includes(folder.id) ? roots : [...roots, folder.id], {
-        ...files,
-        [folder.id]: folder,
-      })
+      // Adding a chosen repository again is no new scope: its date stays, so status reports no change to plan.
+      if (roots.includes(folder.id)) documents.saveFolderFile(folder)
+      else documents.saveFolders([...roots, folder.id], { ...files, [folder.id]: folder })
       renderAnswer(this, outputFor(this), itemOf({ ...rowOf(chosen), added: true }))
     })
 
@@ -172,7 +171,13 @@ const showCommand = () =>
           ...(repo.details ?? {}),
           readme:
             readme?.kind === "readme"
-              ? { id: readmeId(repo.id), path: readme.path, ref: readme.ref, sha: readme.sha }
+              ? {
+                  id: readmeId(repo.id),
+                  path: readme.path,
+                  ref: readme.ref,
+                  sha: readme.sha,
+                  untrusted: ["path", "ref"],
+                }
               : null,
           missing: [
             ...(readme?.kind === "readme"
@@ -185,7 +190,7 @@ const showCommand = () =>
                 ]),
             { what: "latest_release", why: "releases are not synced yet" },
           ],
-          untrusted: ["name", "description", "topics", "homepage"],
+          untrusted: ["name", "description", "topics", "homepage", "default_branch"],
         }),
       )
     })

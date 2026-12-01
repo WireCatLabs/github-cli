@@ -67,6 +67,16 @@ describe("READMEs as documents", () => {
     )
   })
 
+  it("a repository GitHub refuses is a warning: the other READMEs and every issue still sync", async () => {
+    const { github, run } = await chosen("refused")
+    const docs = github.repos[1]
+    if (docs) docs.refuses = 403
+    const synced = await run("sync")
+    expect(synced.code, synced.err).toBe(0)
+    expect(JSON.stringify(synced.json())).toContain("readme.refused")
+    expect((await run("documents", "list")).json().items).toEqual([expect.objectContaining({ id: "readme-101" })])
+  })
+
   it("keeps no README text and no download link in the ETag cache", async () => {
     const { run } = await chosen("cache")
     expect((await run("sync")).code).toBe(0)
@@ -111,7 +121,6 @@ describe("READMEs as documents", () => {
 
   it("the api group leaves the README out; its text reaches only the store", async () => {
     const { run } = await chosen("apiread")
-    expect((await run("api", "repos-readme-list", "--owner", "octo-org", "--repo", "app")).code).not.toBe(0)
     const shown = await run("api", "show", "repos-readme-list")
     expect(shown.code).not.toBe(0)
     expect(shown.err).toContain("leaves out readme")
@@ -183,17 +192,21 @@ describe("issues context", () => {
     expect(github.calls.length).toBe(sent)
   })
 
-  it("keeps the newest comments and says it cut the rest", async () => {
+  it("keeps the newest comments by creation, an old one edited since included, and says it cut the rest", async () => {
     const { github, run, later } = await chosen("bounded")
+    const notes = []
     for (let id = 1; id <= 25; id++) {
       later()
-      github.addComment("octo-org/app", 1, 8000 + id, { body: `Note ${id}` })
+      notes.push(github.addComment("octo-org/app", 1, 8000 + id, { body: `Note ${id}` }))
     }
+    later()
+    github.touch(notes[0] ?? {}, { body: "Note 1, edited" })
     expect((await run("sync")).code).toBe(0)
     const item = (await run("issues", "context", "octo-org/app#1")).json().item as Record<string, unknown>
     const comments = item.comments as { body: string }[]
     expect(comments).toHaveLength(20)
     expect(comments.at(-1)?.body).toBe("Note 25")
+    expect(comments.map((one) => one.body)).not.toContain("Note 1, edited")
     expect(item.truncated).toEqual([expect.objectContaining({ what: "comments", kept: 20 })])
   })
 

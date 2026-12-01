@@ -14,9 +14,9 @@ metadata:
 # gthb — the owner's GitHub issues from the command line
 
 `gthb` keeps a copy of the repositories the owner chose in the local store: each repository with its README and its
-issues, their comments, labels, milestones and assignees. Reads come from the copy. It **never writes to GitHub**. Pull requests,
-commits and code are not in this version: the copy leaves pull requests out of the issues, and the `api` group has no
-operation that returns code.
+issues, their comments, labels, milestones and assignees. Reads come from the copy. It **never writes to GitHub**.
+Pull requests, commits and code are not in this version: the copy leaves pull requests out of the issues, and the
+`api` group has no operation that returns code.
 
 Find only the commands the task needs: `gthb help issues list` is one command's short help with its query fields,
 `gthb commands info issues list --json` its contract; `gthb commands --json` (the whole tree) is for an overview.

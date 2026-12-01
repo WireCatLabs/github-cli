@@ -78,6 +78,7 @@ const LEFT_OUT = {
   variables: "actions/list-repo-variables",
   "organization-variables": "actions/list-repo-organization-variables",
   readme: "repos/get-readme",
+  license: "licenses/get-for-repo",
   codeowners: "repos/codeowners-errors",
   "copilot-spaces/{space_number}/resources": "copilot-spaces/get-resource-for-user",
 }

@@ -5223,18 +5223,6 @@
     {
       "path": [
         "api",
-        "repos-license-list"
-      ],
-      "summary": "Get the license for a repository — read (GET /repos/{owner}/{repo}/license)",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-license-list"
-    },
-    {
-      "path": [
-        "api",
         "repos-milestones-list"
       ],
       "summary": "List milestones — read (GET /repos/{owner}/{repo}/milestones)",

@@ -35,7 +35,7 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 | hosted-compute | `gthb skill show api-hosted-compute` | 3 | 3 | 0 | 0 |
 | interactions | `gthb skill show api-interactions` | 6 | 6 | 0 | 0 |
 | issues | `gthb skill show api-issues` | 30 | 30 | 0 | 0 |
-| licenses | `gthb skill show api-licenses` | 3 | 3 | 0 | 0 |
+| licenses | `gthb skill show api-licenses` | 2 | 2 | 0 | 0 |
 | meta | `gthb skill show api-meta` | 5 | 5 | 0 | 0 |
 | migrations | `gthb skill show api-migrations` | 9 | 9 | 0 | 0 |
 | oidc | `gthb skill show api-oidc` | 3 | 3 | 0 | 0 |

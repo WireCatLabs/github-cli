@@ -15,8 +15,8 @@ const apiOptions = (api?.commands ?? []).flatMap((command) =>
 )
 
 const MODEL =
-  "needs a downloaded meaning model or a configured model provider; cli-core's documents kit tests the shared command " +
-  "with a fake model, and no test here downloads one"
+  "needs a downloaded meaning model or a configured model provider; cli-core's documents kit tests the shared " +
+  "command with a fake model, and no test here downloads one"
 const SHARED_DOCUMENTS =
   "cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and " +
   "documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI"

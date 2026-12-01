@@ -7250,22 +7250,6 @@ gthb api repos-languages-list [options]
 
 **Example:** `gthb personal api repos-languages-list --owner <value> --repo <value>`
 
-### `gthb api repos-license-list`
-
-Get the license for a repository — read (GET /repos/{owner}/{repo}/license)
-
-```sh
-gthb api repos-license-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--ref <value>` | The Git reference for the results you want to list. The `ref` for a branch can be formatted either as `refs/heads/<branch name>` or simply `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`. |
-
-**Example:** `gthb personal api repos-license-list --owner <value> --repo <value>`
-
 ### `gthb api repos-milestones-list`
 
 List milestones — read (GET /repos/{owner}/{repo}/milestones)

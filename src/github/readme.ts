@@ -107,6 +107,14 @@ const decoded = (repo: ChosenRepo, answer: Answer) => {
 
 const missing = (error: unknown) => isCliError(error) && error.code === "not_found"
 
+// GitHub's answer about one repository (403, 404, a 301 for a renamed one, 410, 451): the sync reads the others, as
+// the tracker does. A spent limit, a refused token or a failed connection stops the whole run.
+const refusedRepo = (error: unknown) => {
+  if (!isCliError(error) || error.code === "rate_limited" || error.code === "authentication_error") return undefined
+  const status = (error.details as { status?: unknown }).status
+  return typeof status === "number" && status >= 300 && status < 500 ? status : undefined
+}
+
 /**
  * Each chosen repository as a folder that holds its README, the one document this slice syncs (plan, section 7). A
  * README keeps its id across renames and branch changes. `listing` is the call with the ETag cache, so a sync whose
@@ -159,7 +167,14 @@ export const readmeSource = (options: {
     identity: async () => options.account,
     metadata: async (id) => {
       const inFolder = repoIdOf(id, FOLDER)
-      if (inFolder) return folder(repoNamed(inFolder))
+      if (inFolder) {
+        const repo = repoNamed(inFolder)
+        // A refused repository stays a chosen folder as repos add saved it; its children name the refusal.
+        return folder(repo).catch((error: unknown) => {
+          if (refusedRepo(error) === undefined) throw error
+          return repoFolder(repo, repo.details?.url ?? undefined)
+        })
+      }
       const ofReadme = repoIdOf(id, README)
       if (ofReadme) return readme(repoNamed(ofReadme))
       throw new CliError("not_found", `${id} is not a repository or a README this profile copies`, {
@@ -170,17 +185,24 @@ export const readmeSource = (options: {
       const inFolder = repoIdOf(id, FOLDER)
       if (!inFolder) return []
       const repo = repoNamed(inFolder)
-      await folder(repo)
       try {
+        await folder(repo)
         return [await readme(repo)]
       } catch (error) {
-        if (!missing(error)) throw error
-        // An empty repository or one without a README answers 404; the issues of it still sync.
+        const status = refusedRepo(error)
+        if (status === undefined) throw error
+        // An empty repository or one without a README answers 404 to the README alone; the issues of it still sync.
+        const none = missing(error) && status === 404
         options.warn({
           id: readmeId(repo.id),
-          code: "not_found",
-          reason: "readme.none",
-          message: `${repo.name} has no README`,
+          code: isCliError(error) ? error.code : "provider_error",
+          reason: none ? "readme.none" : "readme.refused",
+          message:
+            status >= 300 && status < 400
+              ? `${repo.name} moved; run repos add with its new name`
+              : none
+                ? `${repo.name} has no README, or this token cannot read it`
+                : `GitHub refused the README of ${repo.name} (HTTP ${status})`,
         })
         return []
       }

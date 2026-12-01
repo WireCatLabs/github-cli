@@ -16,11 +16,12 @@ import { IDENTITY, SERVICE } from "./identity.js"
  * The group shows no code and no secret (plan 6.1, SEC-209): no path that serves files, git objects, archives, gists
  * or logs, or redirects to a signed download (`archive`, `fetch-report`, an artifact's zip); no code search, which
  * would tell whether a string is in private code; no webhooks, whose URL is itself a secret (a Slack or Teams hook),
- * and whose deliveries hold whole payloads; no Actions variables, which teams fill with endpoints and keys; no README,
- * which the documents sync reads through its own call; no CODEOWNERS errors, whose `source` and `message` quote the
- * file's line; no Copilot Space resources, whose `metadata` holds a file's or a note's text. No answer
- * keeps a diff (`patch`, `diff_hunk`), a `secret`, a runner download's `temp_download_token`, or a link that may carry
- * a token (`download_url`, `artifact_url`, `bundle_url`). The sync keeps only the fields src/github/wire.ts maps, which hold none of them.
+ * and whose deliveries hold whole payloads; no Actions variables, which teams fill with endpoints and keys; no
+ * README, which the documents sync reads through its own call, and no LICENSE file's text; no CODEOWNERS errors,
+ * whose `source` and `message` quote the file's line; no Copilot Space resources, whose `metadata` holds a file's or
+ * a note's text. No answer keeps a diff (`patch`, `diff_hunk`), a `secret`, a runner download's
+ * `temp_download_token`, or a link that may carry a token (`download_url`, `artifact_url`, `bundle_url`). The sync
+ * keeps only the fields src/github/wire.ts maps, which hold none of them.
  */
 export const API = {
   manifest: { ...manifest, operations: serviceApiOperations(manifest).offered },
@@ -43,6 +44,7 @@ export const API = {
       "variables",
       "organization-variables",
       "readme",
+      "license",
       "codeowners",
       "copilot-spaces/{space_number}/resources",
     ],

@@ -1,8 +1,8 @@
 # gthb: your GitHub issues for AI agents
 
 `gthb` copies the issues and the README of the GitHub repositories you choose into a local store, with the issues'
-comments, labels, milestones and assignees, so you and your agent (Claude Code, Codex or any agent that speaks MCP) find them in one
-command, offline, without spending GitHub's rate limit on every question.
+comments, labels, milestones and assignees, so you and your agent (Claude Code, Codex or any agent that speaks MCP)
+find them in one command, offline, without spending GitHub's rate limit on every question.
 
 <p align="center">
   <a href="https://github.com/WireCatLabs/github-cli/blob/main/docs/index.md">Docs</a> ·

@@ -7,7 +7,7 @@ import { IDENTITY } from "../identity.js"
 const CLI = IDENTITY.command
 
 /** The pack stays small enough for an agent's context: the newest comments, each and the description cut. */
-export const BOUNDS = { comments: 20, commentChars: 4_000, descriptionChars: 20_000 }
+export const BOUNDS = { comments: 20, read: 1_000, commentChars: 4_000, descriptionChars: 20_000 }
 
 // What slice 1 does not copy, so an agent asks GitHub or the user instead of reading silence as "none".
 const MISSING = [
@@ -54,10 +54,16 @@ export const contextCommand = (open: (command: Command, access: { readOnly: bool
             },
           )
         const issue = found.record
+        // The store lists by the last change, so an old comment edited today would push out a newer one: the pack keeps
+        // the newest by creation among all the issue's comments.
         const comments = await run.store.tracker.list(run.account, "comment", {
           parent: issue.externalId,
-          limit: BOUNDS.comments,
+          limit: BOUNDS.read,
         })
+        const newest = [...comments.items]
+          .sort((a, b) => (a.record.createdAt ?? 0) - (b.record.createdAt ?? 0))
+          .slice(-BOUNDS.comments)
+        const cutComments = comments.items.length > newest.length || comments.hasMore
         const description = cut(issue.description, BOUNDS.descriptionChars)
         const [state, repo, milestone, author, assignee] = await Promise.all([
           nameOf(run, "state", issue.state),
@@ -68,23 +74,21 @@ export const contextCommand = (open: (command: Command, access: { readOnly: bool
         ])
         const labels = await Promise.all((issue.labels ?? []).map((id) => nameOf(run, "label", id)))
         const threads = await Promise.all(
-          [...comments.items]
-            .sort((a, b) => (a.record.createdAt ?? 0) - (b.record.createdAt ?? 0))
-            .map(async (one) => {
-              const body = cut(one.record.body, BOUNDS.commentChars)
-              return {
-                id: one.record.externalId,
-                author_name: (await nameOf(run, "user", one.record.author))?.name ?? null,
-                created_at: iso(one.record.createdAt),
-                url: one.record.url ?? null,
-                body: body.text,
-                ...(body.cut ? { cut: true } : {}),
-                untrusted: ["body", "author_name"],
-              }
-            }),
+          newest.map(async (one) => {
+            const body = cut(one.record.body, BOUNDS.commentChars)
+            return {
+              id: one.record.externalId,
+              author_name: (await nameOf(run, "user", one.record.author))?.name ?? null,
+              created_at: iso(one.record.createdAt),
+              url: one.record.url ?? null,
+              body: body.text,
+              ...(body.cut ? { cut: true } : {}),
+              untrusted: ["body", "author_name"],
+            }
+          }),
         )
         const truncated = [
-          ...(comments.hasMore ? [{ what: "comments", kept: BOUNDS.comments, which: "the newest" }] : []),
+          ...(cutComments ? [{ what: "comments", kept: BOUNDS.comments, which: "the newest" }] : []),
           ...(description.cut ? [{ what: "description", kept: BOUNDS.descriptionChars, which: "characters" }] : []),
           ...threads.filter((one) => one.cut).map((one) => ({ what: `comment ${one.id}`, kept: BOUNDS.commentChars })),
         ]

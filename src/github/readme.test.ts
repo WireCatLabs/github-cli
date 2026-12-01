@@ -83,8 +83,14 @@ describe("the README source", () => {
     expect(second.map((one) => one.version)).toEqual(first.map((one) => one.version))
     const asked = github.calls.slice(sent)
     expect(asked.every((call) => call.headers.has("if-none-match"))).toBe(true)
-    const readme = await sourceOver(github, [], cache).content("readme-101")
-    expect(readme.markdown).toContain("zeppelin dashboard")
+    // The 304 brought no text, so the text is one plain read more.
+    const reading = sourceOver(github, [], cache)
+    await reading.children("repo-101")
+    const before = github.calls.length
+    expect((await reading.content("readme-101")).markdown).toContain("zeppelin dashboard")
+    expect(github.calls.slice(before).map((call) => [call.operation, call.headers.has("if-none-match")])).toEqual([
+      ["repos/get-readme", false],
+    ])
   })
 
   it("a repository without a README has no document and a warning, not a failure", async () => {
@@ -92,5 +98,22 @@ describe("the README source", () => {
     const warnings: DocumentWarning[] = []
     expect(await sourceOver(github, warnings).children("repo-102")).toEqual([])
     expect(warnings).toEqual([expect.objectContaining({ id: "readme-102", reason: "readme.none" })])
+  })
+
+  it("a repository GitHub refuses stays a chosen folder, and its README is a warning", async () => {
+    const { github } = scenario()
+    const docs = github.repos[1]
+    if (docs) docs.refuses = 403
+    const warnings: DocumentWarning[] = []
+    const source = sourceOver(github, warnings)
+    expect(await source.metadata("repo-102")).toMatchObject({ id: "repo-102", name: "octo-org/docs" })
+    expect(await source.children("repo-102")).toEqual([])
+    expect(warnings).toEqual([expect.objectContaining({ reason: "readme.refused" })])
+  })
+
+  it("a spent rate limit stops the run instead of hiding a README", async () => {
+    const { github } = scenario()
+    github.setRateLimit(0)
+    await expect(sourceOver(github).children("repo-101")).rejects.toMatchObject({ code: "rate_limited" })
   })
 })
