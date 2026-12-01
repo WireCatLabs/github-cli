@@ -764,7 +764,7 @@ Run: pnpm generate
 
 ## Sign-in
 
-Not from the source: GitHub's description names no sign-in; every call takes Authorization: Bearer <token>: https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api
+Not from the source: GitHub's description names no sign-in; every call sends the token as a bearer Authorization header (<https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api>)
 
 ## Spec corrections
 

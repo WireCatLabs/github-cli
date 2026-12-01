@@ -10,7 +10,7 @@ import { DESKTOP, IDENTITY } from "../identity.js"
 export const serviceFetch = (environment: ServiceEnvironment) => hostsFetch(DESKTOP.hosts, environment.fetch)
 
 /**
- * GitHub's REST API from its description, read operations only and none that serves code (scripts/spec-model.ts):
+ * GitHub's REST API from its description, read operations only and none that serves code (`limits` in src/config.ts):
  * `api list`, `api show` and one command per operation, through cli-core's shared group. The requests keep the
  * profile's pace, carry the profile's token and the REST version, and a spent rate limit reads as one.
  */

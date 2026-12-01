@@ -54,7 +54,7 @@ const artifacts = generate(
       securitySchemes: { token: { type: "http", scheme: "bearer" } },
       security: [{ token: [] }],
       reason:
-        "GitHub's description names no sign-in; every call takes Authorization: Bearer <token>: https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api",
+        "GitHub's description names no sign-in; every call sends the token as a bearer Authorization header (<https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api>)",
     },
   },
 )

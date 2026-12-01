@@ -2,31 +2,6 @@
 
 # GitHub API: apps
 
-## `gthb api app-hook-config-list`
-
-- What: Get a webhook configuration for an app
-- Call: `GET /app/hook/config`, effect: read
-
-## `gthb api app-hook-deliveries-get [options]`
-
-- What: Get a delivery for an app webhook
-- Call: `GET /app/hook/deliveries/{delivery_id}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--delivery-id <value>` | yes | delivery\_id |
-
-## `gthb api app-hook-deliveries-list [options]`
-
-- What: List deliveries for an app webhook
-- Call: `GET /app/hook/deliveries`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--cursor <value>` | no | Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to the \`link\` header for the next and previous page cursors. |
-| `--status <value>` | no | Returns webhook deliveries filtered by delivery outcome classification based on \`status\_code\` range. A \`status\` of \`success\` returns deliveries with a \`status\_code\` in the 200-399 range (inclusive). A \`status\` of \`failure\` returns deliveries with a \`status\_code\` in the 400-599 range (inclusive). |
-
 ## `gthb api app-installation-requests-list [options]`
 
 - What: List installation requests for the authenticated app

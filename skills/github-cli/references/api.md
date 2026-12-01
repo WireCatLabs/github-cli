@@ -10,13 +10,13 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 
 | Group | Read with | Commands | read | write | destructive |
 |---|---|---|---|---|---|
-| actions | `gthb skill show api-actions` | 95 | 95 | 0 | 0 |
+| actions | `gthb skill show api-actions` | 88 | 88 | 0 | 0 |
 | activity | `gthb skill show api-activity` | 24 | 24 | 0 | 0 |
 | agent-automations | `gthb skill show api-agent-automations` | 8 | 8 | 0 | 0 |
 | agent-merge | `gthb skill show api-agent-merge` | 1 | 1 | 0 | 0 |
 | agent-tasks | `gthb skill show api-agent-tasks` | 4 | 4 | 0 | 0 |
-| agents | `gthb skill show api-agents` | 14 | 14 | 0 | 0 |
-| apps | `gthb skill show api-apps` | 22 | 22 | 0 | 0 |
+| agents | `gthb skill show api-agents` | 9 | 9 | 0 | 0 |
+| apps | `gthb skill show api-apps` | 19 | 19 | 0 | 0 |
 | billing | `gthb skill show api-billing` | 10 | 10 | 0 | 0 |
 | campaigns | `gthb skill show api-campaigns` | 2 | 2 | 0 | 0 |
 | checks | `gthb skill show api-checks` | 6 | 6 | 0 | 0 |
@@ -39,15 +39,15 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 | meta | `gthb skill show api-meta` | 5 | 5 | 0 | 0 |
 | migrations | `gthb skill show api-migrations` | 9 | 9 | 0 | 0 |
 | oidc | `gthb skill show api-oidc` | 3 | 3 | 0 | 0 |
-| orgs | `gthb skill show api-orgs` | 57 | 57 | 0 | 0 |
+| orgs | `gthb skill show api-orgs` | 52 | 52 | 0 | 0 |
 | packages | `gthb skill show api-packages` | 15 | 15 | 0 | 0 |
 | private-registries | `gthb skill show api-private-registries` | 3 | 3 | 0 | 0 |
 | projects | `gthb skill show api-projects` | 14 | 14 | 0 | 0 |
 | pulls | `gthb skill show api-pulls` | 15 | 15 | 0 | 0 |
 | rate-limit | `gthb skill show api-rate-limit` | 1 | 1 | 0 | 0 |
 | reactions | `gthb skill show api-reactions` | 5 | 5 | 0 | 0 |
-| repos | `gthb skill show api-repos` | 104 | 104 | 0 | 0 |
-| search | `gthb skill show api-search` | 7 | 7 | 0 | 0 |
+| repos | `gthb skill show api-repos` | 99 | 99 | 0 | 0 |
+| search | `gthb skill show api-search` | 6 | 6 | 0 | 0 |
 | secret-scanning | `gthb skill show api-secret-scanning` | 8 | 8 | 0 | 0 |
 | security-advisories | `gthb skill show api-security-advisories` | 7 | 7 | 0 | 0 |
 | teams | `gthb skill show api-teams` | 17 | 17 | 0 | 0 |

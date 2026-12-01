@@ -61,19 +61,40 @@ const argsOf = (operation: Operation) => [
   ...(operation.effect === "destructive" ? ["--yes"] : []),
 ]
 
-it("the api group offers reads, and none that serves code or redirects to a download", () => {
+// One operation each part of `limits` must leave out, so dropping a part from src/config.ts fails here.
+const LEFT_OUT = {
+  contents: "repos/get-content",
+  git: "git/get-blob",
+  tarball: "repos/download-tarball-archive",
+  zipball: "repos/download-zipball-archive",
+  gists: "gists/get",
+  logs: "actions/download-job-logs-for-workflow-run",
+  archive: "migrations/download-archive-for-org",
+  "fetch-report": "dependency-graph/fetch-sbom-report",
+  "artifacts/{artifact_id}/{archive_format}": "actions/download-artifact",
+  "search/code": "search/code",
+  hooks: "repos/get-webhook-config-for-repo",
+  hook: "apps/get-webhook-config-for-app",
+  variables: "actions/list-repo-variables",
+}
+
+it("the api group offers reads, and none that serves code, a secret or a signed download", () => {
   expect(offered.length).toBeGreaterThan(500)
   expect(offered.every((operation) => operation.effect === "read")).toBe(true)
   const ids = new Set(offered.map((operation) => operation.id))
-  for (const id of ["repos/get-content", "git/get-blob", "git/get-tree", "repos/download-tarball-archive", "gists/get"])
-    expect(ids.has(id), id).toBe(false)
+  const all = new Set(API.manifest.operations.map((operation) => operation.id))
+  for (const [part, id] of Object.entries(LEFT_OUT)) {
+    expect(all.has(id), `${id} is in the spec`).toBe(true)
+    expect(ids.has(id), `${part} leaves out ${id}`).toBe(false)
+  }
+  expect(Object.keys(LEFT_OUT).sort()).toEqual([...(API.limits.leftOutPaths ?? [])].sort())
   expect(ids.has("issues/list-for-repo")).toBe(true)
 })
 
 it("api show names why an operation that serves code is not offered", async () => {
   const shown = await runCli(["personal", "api", "show", "repos-contents-get", "--json"])
   expect(shown.code).not.toBe(0)
-  expect(shown.err).toContain("contents")
+  expect(shown.err).toContain("this CLI leaves out contents")
 })
 
 it("an answer keeps no diff: patch is taken out of a commit and named under missing", async () => {

@@ -10,15 +10,15 @@ import * as manifest from "./generated/manifest.js"
 import { IDENTITY, SERVICE } from "./identity.js"
 
 /**
- * GitHub's REST API as the `api` group and the sync read it: reads only (scripts/spec-model.ts), less an operation that
- * answers with a credential. Each command is checked against its own path (`repos.add`).
+ * GitHub's REST API as the `api` group and the sync read it: the GET operations (scripts/spec-model.ts), less what
+ * `limits` leaves out. Each command is checked against its own path (`repos.add`).
  *
  * The group shows no code and no secret (plan 6.1, SEC-209): no path that serves files, git objects, archives, gists
- * or logs, or redirects to a signed download (`archive`, `fetch-report`, an artifact's zip); and no diff or secret in
- * any answer (`patch` in commits, compare and pull request files, `diff_hunk` in review comments, events and
- * timelines, `secret` in hook configs and secret scanning alerts), and no `download_url`, which for a private
- * repository's file may carry a temporary token: a secret link. The sync keeps only the fields src/github/wire.ts maps,
- * which hold none of them.
+ * or logs, or redirects to a signed download (`archive`, `fetch-report`, an artifact's zip); no code search, which
+ * would tell whether a string is in private code; no webhooks, whose URL is itself a secret (a Slack or Teams hook),
+ * and whose deliveries hold whole payloads; no Actions variables, which teams fill with endpoints and keys. No answer
+ * keeps a diff (`patch`, `diff_hunk`), a `secret`, a runner download's `temp_download_token`, or a link that may carry
+ * a token (`download_url`, `artifact_url`, `bundle_url`). The sync keeps only the fields src/github/wire.ts maps, which hold none of them.
  */
 export const API = {
   manifest: { ...manifest, operations: serviceApiOperations(manifest).offered },
@@ -35,8 +35,20 @@ export const API = {
       "archive",
       "fetch-report",
       "artifacts/{artifact_id}/{archive_format}",
+      "search/code",
+      "hooks",
+      "hook",
+      "variables",
     ],
-    removedFields: ["patch", "diff_hunk", "secret", "download_url"],
+    removedFields: [
+      "patch",
+      "diff_hunk",
+      "secret",
+      "download_url",
+      "artifact_url",
+      "bundle_url",
+      "temp_download_token",
+    ],
   },
 } satisfies ServiceApiPermissionsInput & { service: string }
 

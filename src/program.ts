@@ -45,6 +45,7 @@ const mcpCommand = () =>
       "issue titles and bodies, comments and their authors' names, which anyone who can open an issue wrote",
       "label, milestone and repository names and descriptions",
       "links in that text",
+      "what the api group returns from GitHub: pull request and review text, commit messages, release notes, profiles",
     ],
     permissionExample: "api.list=deny",
     skill: SKILL,
