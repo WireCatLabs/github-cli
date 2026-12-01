@@ -10432,8 +10432,12 @@ the instructions an agent is given for this tool
 print SKILL.md — `gthb skill install` puts it where Claude Code, Codex, Gemini CLI and OpenClaw look for it, and where Hermes does on request; --for prints the copy already there
 
 ```sh
-gthb skill show [options]
+gthb skill show [name] [options]
 ```
+
+| Argument | | What it is |
+|---|---|---|
+| `name` | optional | a part of this skill, or a skill shipped for a task: api-users, api-teams, api-security-advisories, api-secret-scanning, api-search, api-repos, api-reactions, api-rate-limit, api-pulls, api-projects, api-private-registries, api-packages, api-orgs, api-oidc, api-migrations, api-meta, api-licenses, api-issues, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot, api-copilot, api-copilot-spaces, api-codespaces, api-codes-of-conduct, api-code-security, api-code-scanning, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity, api-actions, api. |
 
 | Option | What it does |
 |---|---|
