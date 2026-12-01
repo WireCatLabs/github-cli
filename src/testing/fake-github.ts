@@ -3,6 +3,7 @@ import { type FakeAnswer, type FakeCall, fakeApi, sampleOf } from "@wirecat/cli-
 import { manifestBaseUrl } from "@wirecat/cli-core"
 import { API } from "../config.js"
 import { definitions } from "../generated/definitions.js"
+import { codeFake } from "./fake-github-code.js"
 
 /** The token the fake takes; never a real one (WC-TEST-2). */
 export const FAKE_TOKEN = "github_pat_fake0token"
@@ -10,9 +11,15 @@ export const FAKE_TOKEN = "github_pat_fake0token"
 type Row = Record<string, unknown>
 
 /** A record as GitHub's description shapes the answer, every field present, with the test's values on top. */
+const samples = new Map<string, Row>()
 const sample = (schema: string, values: Row): Row => {
-  const body = sampleOf({ type: "ref", ref: schema }, definitions)
-  return { ...((Array.isArray(body) ? body[0] : body) as Row), ...values }
+  let base = samples.get(schema)
+  if (!base) {
+    const body = sampleOf({ type: "ref", ref: schema }, definitions)
+    base = (Array.isArray(body) ? body[0] : body) as Row
+    samples.set(schema, base)
+  }
+  return { ...structuredClone(base), ...values }
 }
 
 const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z")
@@ -89,20 +96,21 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
             ? { status: 410, body: { message: "Issues are disabled for this repo" } }
             : undefined
 
-  /** One page of `rows`, by `per_page` (30 when absent, 100 at most) and `page`, with GitHub's `Link` header. */
+  /** GitHub's `Link` header for one page of `total` rows: `next` and `last` while more follow. */
+  const links = (call: FakeCall, total: number, perPage: number, page: number): Record<string, string> => {
+    if (page * perPage >= total) return {}
+    const link = new URL(call.url)
+    link.searchParams.set("page", String(page + 1))
+    const next = `<${link}>; rel="next"`
+    link.searchParams.set("page", String(Math.ceil(total / perPage)))
+    return { link: `${next}, <${link}>; rel="last"` }
+  }
+
+  /** One page of `rows`, by `per_page` (30 when absent; GitHub takes more than 100 as 100) and `page`. */
   const paged = (call: FakeCall, rows: Row[]) => {
     const perPage = Math.min(Number(call.query.per_page ?? 30), 100)
     const page = Number(call.query.page ?? 1)
-    const items = rows.slice((page - 1) * perPage, page * perPage)
-    const link = new URL(call.url)
-    const links: string[] = []
-    if (page * perPage < rows.length) {
-      link.searchParams.set("page", String(page + 1))
-      links.push(`<${link}>; rel="next"`)
-      link.searchParams.set("page", String(Math.ceil(rows.length / perPage)))
-      links.push(`<${link}>; rel="last"`)
-    }
-    return answer(call, items, links.length ? { link: links.join(", ") } : {})
+    return answer(call, rows.slice((page - 1) * perPage, page * perPage), links(call, rows.length, perPage, page))
   }
 
   const since = (call: FakeCall, rows: Row[]) => {
@@ -122,14 +130,79 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       return refused(repo) ?? paged(call, filter(call, rows(repo as FakeRepo)))
     }
 
+  const repoNamed = (name: string) => {
+    const repo = repos.find((one) => `${one.owner}/${one.name}` === name)
+    if (!repo) throw new Error(`the fake has no repository ${name}`)
+    return repo
+  }
+
+  /** An issue, or with `pull` a pull request as the issues list returns it. */
+  const addIssue = (name: string, number: number, values: Row = {}, pull = false) => {
+    const repo = repoNamed(name)
+    const at = iso(clock())
+    const people = ((values.assignees ?? []) as Row[]).map((one) => sample("SimpleUser", one))
+    const milestone = values.milestone ? sample("Milestone", values.milestone as Row) : null
+    const row = sample("Issue", {
+      id: repo.id * 1000 + number,
+      number,
+      title: `Issue ${number}`,
+      body: `Text of issue ${number}`,
+      state: "open",
+      state_reason: null,
+      user: sample("SimpleUser", { id: 9001, login: "octo-owner" }),
+      labels: [],
+      created_at: at,
+      updated_at: at,
+      closed_at: null,
+      html_url: `https://github.com/${name}/${pull ? "pull" : "issues"}/${number}`,
+      ...values,
+      assignees: people,
+      assignee: people[0] ?? null,
+      milestone,
+    })
+    if (!pull) delete row.pull_request
+    else {
+      const page = `https://github.com/${name}/pull/${number}`
+      row.pull_request = {
+        url: `https://api.github.com/repos/${name}/pulls/${number}`,
+        html_url: page,
+        diff_url: `${page}.diff`,
+        patch_url: `${page}.patch`,
+        merged_at: null,
+      }
+    }
+    repo.issues.push(row)
+    return row
+  }
+
+  const token = options.token ?? FAKE_TOKEN
+  const code = codeFake({
+    now: () => clock(),
+    iso,
+    sample,
+    answer,
+    paged,
+    links,
+    refused,
+    repoOf,
+    repoNamed,
+    addIssue,
+    token,
+    record: (call, refusal) => {
+      fake.calls.push(call)
+      if (refusal) fake.refusals.push(refusal)
+    },
+  })
+
   const fake = fakeApi({
     operations: API.manifest.operations,
     definitions,
     baseUrl: manifestBaseUrl(API.manifest),
     security: API.manifest.security,
     securitySchemes: API.manifest.securitySchemes,
-    token: options.token ?? FAKE_TOKEN,
+    token,
     answers: {
+      ...code.answers,
       "users/get-authenticated": (call) => answer(call, user),
       "repos/get": (call) => {
         const repo = repoOf(call)
@@ -180,14 +253,42 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     },
   })
 
-  const repoNamed = (name: string) => {
-    const repo = repos.find((one) => `${one.owner}/${one.name}` === name)
-    if (!repo) throw new Error(`the fake has no repository ${name}`)
-    return repo
+  let secondary = { calls: 0, retryAfter: 60, status: 403 }
+
+  /**
+   * GitHub's REST fake with GraphQL and the secondary rate limit in front of it: a limit GitHub applies to a burst of
+   * calls, answered with 403 or 429, `retry-after` and this message:
+   * https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits
+   */
+  const fetch = async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
+    const request = new Request(input, init)
+    const url = new URL(request.url)
+    if (secondary.calls > 0 && url.origin === "https://api.github.com") {
+      secondary.calls--
+      fake.calls.push({ method: request.method, url, path: {}, query: {}, headers: request.headers })
+      const body = {
+        message:
+          "You have exceeded a secondary rate limit. Please wait a few minutes before you try again. If you reach out " +
+          "to GitHub Support for help, please include the request ID.",
+        documentation_url:
+          "https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits",
+      }
+      return new Response(JSON.stringify(body), {
+        status: secondary.status,
+        headers: { "content-type": "application/json", ...headers(null), "retry-after": String(secondary.retryAfter) },
+      })
+    }
+    return (await code.graphql(request.clone())) ?? fake.fetch(request)
   }
 
   return {
     ...fake,
+    fetch,
+    ...code.builders,
+    /** The next `calls` calls meet GitHub's secondary rate limit. */
+    secondaryLimit: (calls: number, retryAfter = 60, status: 403 | 429 = 403) => {
+      secondary = { calls, retryAfter, status }
+    },
     user,
     repos,
     setClock: (next: () => number) => {
@@ -201,44 +302,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       repos.push(repo)
       return repo
     },
-    /** An issue, or with `pull` a pull request as the issues list returns it. */
-    addIssue: (name: string, number: number, values: Row = {}, pull = false) => {
-      const repo = repoNamed(name)
-      const at = iso(clock())
-      const people = ((values.assignees ?? []) as Row[]).map((one) => sample("SimpleUser", one))
-      const milestone = values.milestone ? sample("Milestone", values.milestone as Row) : null
-      const row = sample("Issue", {
-        id: repo.id * 1000 + number,
-        number,
-        title: `Issue ${number}`,
-        body: `Text of issue ${number}`,
-        state: "open",
-        state_reason: null,
-        user: sample("SimpleUser", { id: 9001, login: "octo-owner" }),
-        labels: [],
-        created_at: at,
-        updated_at: at,
-        closed_at: null,
-        html_url: `https://github.com/${name}/${pull ? "pull" : "issues"}/${number}`,
-        ...values,
-        assignees: people,
-        assignee: people[0] ?? null,
-        milestone,
-      })
-      if (!pull) delete row.pull_request
-      else {
-        const page = `https://github.com/${name}/pull/${number}`
-        row.pull_request = {
-          url: `https://api.github.com/repos/${name}/pulls/${number}`,
-          html_url: page,
-          diff_url: `${page}.diff`,
-          patch_url: `${page}.patch`,
-          merged_at: null,
-        }
-      }
-      repo.issues.push(row)
-      return row
-    },
+    addIssue,
     addComment: (name: string, number: number, id: number, values: Row = {}) => {
       const repo = repoNamed(name)
       const pull = repo.issues.some((issue) => issue.number === number && issue.pull_request)
