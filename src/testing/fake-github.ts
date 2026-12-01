@@ -112,7 +112,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
   }
 
   const listing =
-    (rows: (repo: FakeRepo) => Row[], filter = (call: FakeCall, all: Row[]) => all) =>
+    (rows: (repo: FakeRepo) => Row[], filter = (_call: FakeCall, all: Row[]) => all) =>
     (call: FakeCall) => {
       const repo = repoOf(call)
       return refused(repo) ?? paged(call, filter(call, rows(repo as FakeRepo)))
