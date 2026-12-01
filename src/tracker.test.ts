@@ -145,6 +145,27 @@ describe("the source", () => {
     expect(second.items.map((issue) => issue.title)).toContain("Moved to the end")
   })
 
+  it("a page that ends before the stamp it began at reads on, and the walk ends", async () => {
+    const { github } = scenario()
+    const at = Date.parse("2026-06-01T10:00:00Z")
+    github.setClock(() => at)
+    for (let number = 10; number < 130; number++) github.addIssue("octo-org/docs", number)
+    github.setClock(() => at + 1000)
+    for (let number = 130; number < 210; number++) github.addIssue("octo-org/docs", number)
+    const source = sourceOver(github, CHOSEN.slice(1))
+    const keys = new Set<string>()
+    let page: string | undefined
+    for (let call = 0; call < 10; call++) {
+      const read = await source.changes("issue", null, page)
+      if (!("items" in read)) throw new Error("a reset")
+      for (const issue of read.items) keys.add(String(issue.key))
+      page = read.nextCursor ?? undefined
+      if (!read.hasMore) break
+    }
+    expect(page).toBeUndefined()
+    for (let number = 10; number < 210; number++) expect(keys.has(`octo-org/docs#${number}`), `#${number}`).toBe(true)
+  })
+
   it("a repository whose issues are turned off (410) is a gap, not a failed sync", async () => {
     const { github } = scenario()
     const docs = github.repos[1]

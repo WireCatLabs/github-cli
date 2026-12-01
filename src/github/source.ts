@@ -159,8 +159,9 @@ export const githubSource = (options: {
           const next =
             !feed || !last
               ? { p: at.p + 1 }
-              : last === at.s
-                ? { p: at.p + 1, s: last, x: [...seen, ...ids(last)] }
+              : at.s && Date.parse(last) <= Date.parse(at.s)
+                ? // Never back: a page that ends at or before `s` (100 rows in the second before it) reads on by number.
+                  { p: at.p + 1, s: at.s, x: [...seen, ...ids(at.s)] }
                 : { p: 1, s: last, x: ids(last) }
           // A page of rows already read (all at one `updated_at`) gives nothing to save: read on in this call.
           if (rows.length === 0) {
