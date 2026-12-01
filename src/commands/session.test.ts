@@ -71,11 +71,28 @@ it("session start refuses a storage it does not know, before asking for the toke
   expect(err).toContain("--credential-storage takes keyring or file")
 })
 
+it("session start refuses a classic or OAuth token before asking GitHub, and keeps nothing", async () => {
+  const keyring = memoryKeyring()
+  const service = fakeGitHub()
+  for (const token of ["ghp_fake0classic0token", "gho_fake0oauth0token"]) {
+    const refused = await runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], {
+      keyring,
+      service,
+      stdin: token,
+    })
+    expect(refused.json()).toMatchObject({ error: { code: "validation_error", reason: "session.token-kind" } })
+    expect(refused.err).not.toContain(token)
+  }
+  expect(service.calls).toEqual([])
+  const status = await runCli(["personal", "session", "status", "--json"], { keyring })
+  expect(status.json().item).toMatchObject({ state: "missing" })
+})
+
 it("session start keeps nothing when the service refuses the token", async () => {
   const keyring = memoryKeyring()
   const refused = await runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], {
     keyring,
-    stdin: "wrong0token",
+    stdin: "github_pat_wrong0token",
   })
   expect(refused.json()).toMatchObject({ error: { code: "authentication_error" } })
   const status = await runCli(["personal", "session", "status", "--json"], { keyring })

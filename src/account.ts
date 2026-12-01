@@ -22,7 +22,7 @@ export const accountOf = (command: Command) => {
     throw new CliError(
       "authentication_error",
       `${profile} is not signed in; run ${IDENTITY.command} ${profile} session start --owner <name>`,
-      { reason: "auth.missing" },
+      { reason: "session.missing" },
     )
   return signed
 }

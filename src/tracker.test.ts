@@ -285,6 +285,55 @@ describe("gthb through its own run()", () => {
     github.refusals.splice(0)
   }, 60_000)
 
+  it("a renamed repository (301) is a gap that says so, and the other repository syncs in full", async () => {
+    const { github } = scenario()
+    const keyring = await signIn("moved", github)
+    for (const repo of ["octo-org/app", "octo-org/docs"])
+      await runCli(["moved", "repos", "add", repo, "--json"], { keyring, service: github })
+    const docs = github.repos[1]
+    if (docs) docs.refuses = 301
+    const synced = await runCli(["moved", "sync", "--json"], { keyring, service: github })
+    expect(synced.code, synced.err).toBe(0)
+    const item = synced.json().item as {
+      synced: { error?: string }[]
+      gaps: { message: string; scope?: string }[]
+      scopes: { refused: string[] }
+      documents: {
+        warnings: { reason: string; message: string }[]
+        code: { error?: string; gaps: { scope: { repository: string } }[] }
+      }
+    }
+    expect(item.synced.filter((one) => one.error)).toEqual([])
+    expect(item.scopes.refused).toEqual(["102"])
+    expect(item.gaps).toContainEqual(
+      expect.objectContaining({ scope: "octo-org/docs", message: expect.stringContaining("moved or was renamed") }),
+    )
+    expect(item.documents.code.error).toBeUndefined()
+    expect(item.documents.code.gaps).toContainEqual(expect.objectContaining({ scope: { repository: "102" } }))
+    expect(item.documents.warnings).toContainEqual(
+      expect.objectContaining({
+        reason: "readme.refused",
+        message: expect.stringContaining("docs moved or was renamed"),
+      }),
+    )
+    const listed = await runCli(["moved", "issues", "list", "--json"], { keyring })
+    expect((listed.json().items as { title: string }[]).map((one) => one.title).sort()).toEqual([
+      "Dark theme",
+      "Login fails after an hour",
+    ])
+  }, 60_000)
+
+  it("repos add names a renamed repository as moved, and keeps nothing", async () => {
+    const { github } = scenario()
+    const keyring = await signIn("rename", github)
+    const docs = github.repos[1]
+    if (docs) docs.refuses = 301
+    const added = await runCli(["rename", "repos", "add", "octo-org/docs", "--json"], { keyring, service: github })
+    expect(added.json()).toMatchObject({ error: { code: "not_found" } })
+    expect(added.err).toContain("moved or was renamed on GitHub; add it by its new name")
+    expect((await runCli(["rename", "repos", "list", "--json"], { keyring })).json().items).toEqual([])
+  })
+
   it("repos remove takes a repository out of scope: its issues leave lists and search, show still answers them", async () => {
     const { github } = scenario()
     const keyring = await signIn("scope", github)
@@ -346,6 +395,21 @@ describe("gthb through its own run()", () => {
     const removed = await runCli(["clones", "repos", "remove", "octo-org/docs", "--json"], { keyring })
     expect(removed.json().item).toMatchObject({ id: "102", removed: true })
     expect((await runCli(["clones", "repos", "list", "--json"], { keyring })).json().items).toEqual([])
+  })
+
+  it("sync on a profile never signed in names the profiles here and how to sign in; --offline sends nothing", async () => {
+    const { github } = scenario()
+    const keyring = memoryKeyring()
+    const unsigned = await runCli(["nobody", "sync", "--json"], { keyring, service: github })
+    expect(unsigned.json()).toMatchObject({ error: { code: "not_found", reason: "profile.unknown" } })
+    expect(unsigned.err).toContain("session start")
+    expect(github.calls).toEqual([])
+    await signIn("nobody", github, keyring)
+    await runCli(["nobody", "repos", "add", "octo-org/app", "--json"], { keyring, service: github })
+    const sent = github.calls.length
+    const offline = await runCli(["nobody", "sync", "--offline", "--json"], { keyring, service: github })
+    expect(offline.json()).toMatchObject({ error: { reason: "offline.refused" } })
+    expect(github.calls.length).toBe(sent)
   })
 
   it("sync before any repository says to add one, and sends nothing", async () => {

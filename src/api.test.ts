@@ -137,7 +137,29 @@ it("an answer keeps no diff: patch is taken out of a commit and named under miss
   expect(JSON.stringify(ran.json().missing)).toContain("patch")
 })
 
-it("a check run keeps its title and summary, not its report's text, which can quote code", async () => {
+it("a repository keeps no temp_clone_token, a Git credential for a private repository", async () => {
+  withPermissions({ api: "allow" })
+  const repo = sampleOf({ type: "ref", ref: "FullRepository" }, definitions) as Record<string, unknown>
+  const service = fakeApi({
+    operations: API.manifest.operations,
+    definitions,
+    baseUrl: manifestBaseUrl(API.manifest),
+    ...(security ? { security } : {}),
+    ...(securitySchemes ? { securitySchemes } : {}),
+    token: FAKE_TOKEN,
+    answers: {
+      "repos/get": () => ({ body: { ...repo, full_name: "octo-org/app", temp_clone_token: "fake0clone0token" } }),
+    },
+  })
+  const ran = await runCli(["personal", "api", "repos-get", "--owner", "octo-org", "--repo", "app", "--json"], {
+    service,
+  })
+  expect(ran.code, ran.err).toBe(0)
+  expect(ran.out).toContain("octo-org/app")
+  expect(ran.out).not.toContain("fake0clone0token")
+})
+
+it("a check run keeps its title, not its report's summary or text, which can quote code", async () => {
   withPermissions({ api: "allow" })
   const run = sampleOf({ type: "ref", ref: "CheckRun" }, definitions) as Record<string, unknown>
   const service = fakeApi({
@@ -154,7 +176,7 @@ it("a check run keeps its title and summary, not its report's text, which can qu
           output: {
             ...(run.output as Record<string, unknown>),
             title: "2 lint errors",
-            summary: "eslint failed",
+            summary: "eslint failed at src/auth.ts:3 `const key = readSummaryKey()`",
             text: "src/auth.ts:3 const key = readKey()",
           },
         },
@@ -165,6 +187,7 @@ it("a check run keeps its title and summary, not its report's text, which can qu
   const json = await runCli(["personal", ...argv, "--json"], { service })
   expect(json.code, json.err).toBe(0)
   expect(json.out).not.toContain("readKey")
+  expect(json.out).not.toContain("readSummaryKey")
   expect(json.out).toContain("2 lint errors")
 })
 

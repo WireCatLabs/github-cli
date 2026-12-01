@@ -35,8 +35,11 @@ export interface FakeRepo {
   assignees: Row[]
   readme?: Row
   branch?: string
-  /** GitHub's answer for this repository instead of its rows: 404 when it is gone, 403 out of the token's reach. */
-  refuses?: 403 | 404 | 410
+  /**
+   * GitHub's answer for this repository instead of its rows: 404 when it is gone, 403 out of the token's reach, 301
+   * renamed or moved, 410 its issues turned off (the issues list alone).
+   */
+  refuses?: 301 | 403 | 404 | 410
 }
 
 /**
@@ -81,20 +84,28 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     )
 
   // A spent limit answers first, as GitHub counts it before it looks at the repository.
-  const refused = (repo: FakeRepo | undefined): FakeAnswer | undefined =>
-    remaining <= 0
-      ? spent()
-      : !repo || repo.refuses === 404
-        ? { status: 404, body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" } }
-        : repo.refuses === 403
-          ? {
-              status: 403,
-              body: { message: "Resource not accessible by personal access token" },
-              headers: { ...headers(null), "x-accepted-github-permissions": "issues=read" },
-            }
-          : repo.refuses === 410
-            ? { status: 410, body: { message: "Issues are disabled for this repo" } }
-            : undefined
+  const refused = (repo: FakeRepo | undefined, issues = false): FakeAnswer | undefined => {
+    if (remaining <= 0) return spent()
+    if (!repo || repo.refuses === 404)
+      return { status: 404, body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" } }
+    if (repo.refuses === 403)
+      return {
+        status: 403,
+        body: { message: "Resource not accessible by personal access token" },
+        headers: { ...headers(null), "x-accepted-github-permissions": "issues=read" },
+      }
+    // https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#follow-redirects
+    if (repo.refuses === 301) {
+      const moved = `https://api.github.com/repositories/${repo.id}`
+      return {
+        status: 301,
+        body: { message: "Moved Permanently", url: moved, documentation_url: "https://docs.github.com/rest" },
+        headers: { location: moved },
+      }
+    }
+    if (repo.refuses === 410 && issues) return { status: 410, body: { message: "Issues are disabled for this repo" } }
+    return undefined
+  }
 
   /** GitHub's `Link` header for one page of `total` rows: `next` and `last` while more follow. */
   const links = (call: FakeCall, total: number, perPage: number, page: number): Record<string, string> => {
@@ -124,10 +135,10 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
   }
 
   const listing =
-    (rows: (repo: FakeRepo) => Row[], filter = (_call: FakeCall, all: Row[]) => all) =>
+    (rows: (repo: FakeRepo) => Row[], filter = (_call: FakeCall, all: Row[]) => all, issues = false) =>
     (call: FakeCall) => {
       const repo = repoOf(call)
-      return refused(repo) ?? paged(call, filter(call, rows(repo as FakeRepo)))
+      return refused(repo, issues) ?? paged(call, filter(call, rows(repo as FakeRepo)))
     }
 
   const repoNamed = (name: string) => {
@@ -263,6 +274,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
             rows.filter((row) => state === "all" || row.state === state),
           )
         },
+        true,
       ),
       "issues/list-comments-for-repo": listing((repo) => repo.comments, since),
       "issues/list-labels-for-repo": listing((repo) => repo.labels),

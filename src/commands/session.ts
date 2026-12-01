@@ -1,3 +1,4 @@
+import { CliError } from "@wirecat/cli-base"
 import { manifestVerify, tokenSessionCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
@@ -15,6 +16,9 @@ const GUIDE = `## Make a read-only GitHub token
 4. **Repository permissions**, all **Read-only**: Metadata, Issues, Pull requests and Contents. Nothing else, and no
    write access: gthb only reads.
 5. Generate the token and paste it here.`
+
+// https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#githubs-token-formats
+const FINE_GRAINED = "github_pat_"
 
 const verified = manifestVerify({
   manifest: API.manifest,
@@ -38,6 +42,13 @@ export const sessionCommand = (): Command =>
     owner: { example: "octo-org" },
     guide: GUIDE,
     verify: async (command, token, events, site) => {
+      if (!token.startsWith(FINE_GRAINED))
+        throw new CliError(
+          "validation_error",
+          "this is not a fine-grained personal access token (they begin with github_pat_); a classic or OAuth token " +
+            "can write to every repository you can, so gthb does not keep one. Make a fine-grained, read-only token",
+          { reason: "session.token-kind" },
+        )
       const account = await verified(command, token, events, site)
       return { ...account, id: `${GITHUB_HOST}/${account.id}` }
     },
