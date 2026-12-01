@@ -1,21 +1,67 @@
 import {
   type Configuration,
   commandPermissions,
+  type ServiceApiPermissionsInput,
   serviceApiOperations,
   serviceApiPermissions,
   settingsFor,
 } from "@wirecat/cli-core"
 import * as manifest from "./generated/manifest.js"
-import { IDENTITY } from "./identity.js"
+import { IDENTITY, SERVICE } from "./identity.js"
 
-/** Each command is checked against its own path (`notes.list`); add the keys a command checks inside itself. */
-// SAMPLE: your service's name. The keys a delete or a share checks come from `permissions` in
-// scripts/generate.ts. The operations the api group cannot offer are left out: one that answers with a
-// credential (the CLI signs in through `session`) and a body it cannot send, such as a multipart form.
+/**
+ * GitHub's REST API as the `api` group and the sync read it: the GET operations (scripts/spec-model.ts), less what
+ * `limits` leaves out. Each command is checked against its own path (`repos.add`).
+ *
+ * The group shows no code and no secret (plan 6.1, SEC-209): no path that serves files, git objects, archives, gists
+ * or logs, or redirects to a signed download (`archive`, `fetch-report`, an artifact's zip); no code search, which
+ * would tell whether a string is in private code; no webhooks, whose URL is itself a secret (a Slack or Teams hook),
+ * and whose deliveries hold whole payloads; no Actions variables, which teams fill with endpoints and keys; no
+ * README, which the documents sync reads through its own call, and no LICENSE file's text; no CODEOWNERS errors,
+ * whose `source` and `message` quote the file's line; no Copilot Space resources, whose `metadata` holds a file's or
+ * a note's text; no check-run annotations, whose `raw_details` quote what a linter read. No answer keeps a diff
+ * (`patch`, `diff_hunk`), a check run's `output.text` (a linter's or a test's report, which can quote code), a
+ * `secret`, a runner download's `temp_download_token`, or a link that may carry a token (`download_url`,
+ * `artifact_url`, `bundle_url`). The sync keeps only the fields src/github/wire.ts maps, which hold none of them.
+ */
 export const API = {
   manifest: { ...manifest, operations: serviceApiOperations(manifest).offered },
-  service: "GitHub v3 REST",
-}
+  service: SERVICE,
+  limits: {
+    effects: ["read"],
+    leftOutPaths: [
+      "contents",
+      "git",
+      "tarball",
+      "zipball",
+      "gists",
+      "logs",
+      "archive",
+      "fetch-report",
+      "artifacts/{artifact_id}/{archive_format}",
+      "search/code",
+      "hooks",
+      "hook",
+      "variables",
+      "organization-variables",
+      "readme",
+      "license",
+      "codeowners",
+      "copilot-spaces/{space_number}/resources",
+      "annotations",
+    ],
+    removedFields: [
+      "patch",
+      "diff_hunk",
+      "output.text",
+      "secret",
+      "download_url",
+      "artifact_url",
+      "bundle_url",
+      "temp_download_token",
+    ],
+  },
+} satisfies ServiceApiPermissionsInput & { service: string }
 
 export const permissions = commandPermissions(serviceApiPermissions(API))
 

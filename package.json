@@ -15,6 +15,7 @@
   "packageManager": "pnpm@11.28.8",
   "bin": {
     "gthb": "dist/bin/gthb.js",
+    "wcat-github": "dist/bin/gthb.js",
     "wcat-gthb": "dist/bin/gthb.js"
   },
   "files": [
@@ -60,8 +61,8 @@
     "spec:sync": "node --experimental-strip-types scripts/sync-spec.ts"
   },
   "dependencies": {
-    "@wirecat/cli-base": "3.1.5",
-    "@wirecat/cli-core": "3.6.3",
+    "@wirecat/cli-base": "3.1.6",
+    "@wirecat/cli-core": "3.8.7",
     "commander": "15.0.0",
     "valibot": "1.5.0"
   },

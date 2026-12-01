@@ -1,9 +1,15 @@
 import { readFileSync } from "node:fs"
 import { dirname, relative, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import { apiSkillFiles, writeArtifacts } from "@wirecat/cli-base/codegen"
+import { apiCommandPath, apiSkillFiles, writeArtifacts } from "@wirecat/cli-base/codegen"
+import {
+  COMMANDS_PAGE_LABELS,
+  commandsPage,
+  describeOptions,
+  describeProgram,
+  flatten,
+} from "@wirecat/cli-base/commands"
 import { skillFiles } from "@wirecat/cli-base/skill"
-import { COMMANDS_PAGE_LABELS, commandsPage, describeOptions, describeProgram } from "@wirecat/cli-base/commands"
 import { commandHelpMarkdown } from "@wirecat/cli-core"
 import { API } from "../dist/config.js"
 import { IDENTITY, SKILL } from "../dist/identity.js"
@@ -37,6 +43,11 @@ lists the profiles on this computer.`,
 })
 const check = process.argv.includes("--check")
 const artifacts = [{ path: "docs/commands.md", content: page.replace(/\n{3,}/g, "\n\n") }]
+// The api group offers only what `limits` in src/config.ts keeps, so the skill's pages name only commands that exist.
+const mounted = new Set(flatten(describeProgram(program)).map((command) => command.path.join(" ")))
+const offered = API.manifest.operations.filter((operation) =>
+  mounted.has(["api", ...apiCommandPath(operation)].join(" ")),
+)
 const skillFolder = relative(root, dirname(fileURLToPath(SKILL)))
 artifacts.push(
   ...apiSkillFiles({
@@ -44,7 +55,7 @@ artifacts.push(
     folder: skillFolder,
     files: skillFiles(SKILL),
     service: API.service,
-    operations: API.manifest.operations,
+    operations: offered,
     skill: readFileSync(SKILL, "utf8"),
     commands: describeProgram(program),
     banner: "Generated from the API manifest and the command tree by pnpm generate. Do not edit.",

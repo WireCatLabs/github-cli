@@ -10,7 +10,10 @@ describe("WCAT", () => {
     const manifest = buildManifest({
       identity: WCAT,
       commands: describeProgram(createProgram()),
-      pkg: { name: "@wirecat/github-cli", bin: { "wcat-gthb": "dist/bin/gthb.js" } },
+      pkg: {
+        name: "@wirecat/github-cli",
+        bin: { gthb: "dist/bin/gthb.js", "wcat-github": "dist/bin/gthb.js", "wcat-gthb": "dist/bin/gthb.js" },
+      },
       skills: true,
     })
 

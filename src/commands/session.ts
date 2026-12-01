@@ -1,18 +1,42 @@
-import { tokenSessionCommand } from "@wirecat/cli-core"
+import { manifestVerify, tokenSessionCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
-import { configuration } from "../config.js"
-import { serviceFor } from "../context.js"
-import { IDENTITY, SERVICE } from "../identity.js"
+import { API, configuration } from "../config.js"
+import { contextOf } from "../context.js"
+import { GITHUB_HOST } from "../github/http.js"
+import { IDENTITY } from "../identity.js"
+import { serviceFetch } from "./api.js"
 
-/** A service signed in in the browser uses cli-core's `oauthSessionCommand` instead (WC-SECR-22). */
+const GUIDE = `## Make a read-only GitHub token
+
+1. Open [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens/new).
+2. **Resource owner**: the user or organization whose repositories this profile reads. One profile reads one owner;
+   make another profile for another owner.
+3. **Repository access**: only the repositories you will add with \`repos add\`.
+4. **Repository permissions**, all **Read-only**: Metadata, Issues, Pull requests and Contents. Nothing else, and no
+   write access: gthb only reads.
+5. Generate the token and paste it here.`
+
+const verified = manifestVerify({
+  manifest: API.manifest,
+  service: API.service,
+  verify: { operation: "users/get-authenticated", id: "id", name: "login" },
+  fetch: (command) => serviceFetch(contextOf(command).environment),
+})
+
+/**
+ * `session start | status | end | list` (WC-ACCT-12): GitHub's `GET /user` says whose the token is. The account is
+ * the host and that user's id, so the same login on another GitHub host is another account.
+ */
 export const sessionCommand = (): Command =>
   tokenSessionCommand({
     app: IDENTITY,
-    service: SERVICE,
+    service: API.service,
     resolveSettings: configuration.resolveSettings,
-    // SAMPLE: ask your service whose the token is. Add `guide`: the steps and links that make a token.
-    verify: async (command, token, events) => {
-      const user = await serviceFor(command, token, events).me()
-      return { id: user.id, account: user }
+    token: "fine-grained personal access token",
+    about: "A fine-grained token, read-only, for one owner's chosen repositories.",
+    guide: GUIDE,
+    verify: async (command, token, events, site) => {
+      const account = await verified(command, token, events, site)
+      return { ...account, id: `${GITHUB_HOST}/${account.id}` }
     },
   })

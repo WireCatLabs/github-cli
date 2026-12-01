@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "rule": "list-without-query",
+    "target": "repos list",
+    "reason": "lists the few repositories this profile chose, from a local file; the copied ones are teams list, which takes a query",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
+  }
+]

@@ -2,14 +2,16 @@ import { brokenKeyring, memoryKeyring } from "@wirecat/cli-base"
 import { ProfileTokenStore } from "@wirecat/cli-core"
 import { expect, it } from "vitest"
 import { IDENTITY } from "../identity.js"
-import { FAKE_TOKEN, fakeComments } from "../testing/fake-comments.js"
+import { FAKE_TOKEN, fakeGitHub } from "../testing/fake-github.js"
 import { runCli } from "../testing/harness.js"
 
 it("session start reads the token from stdin and checks it before keeping it; status, list and end", async () => {
   const keyring = memoryKeyring()
-  const service = fakeComments()
+  const service = fakeGitHub()
   const started = await runCli(["personal", "session", "start", "--json"], { keyring, service, stdin: FAKE_TOKEN })
-  expect(started.json().item).toMatchObject({ verified: true, id: "u1" })
+  expect(started.json().item).toMatchObject({ verified: true, id: "9001", name: "octo-owner" })
+  expect(service.calls.map((call) => call.operation)).toEqual(["users/get-authenticated"])
+  expect(service.refusals).toEqual([])
   const status = await runCli(["personal", "session", "status", "--check", "--json"], { keyring, service })
   expect(status.json().item).toMatchObject({ state: "saved", token_from: "keyring", verified: true })
   expect((await runCli(["session", "list", "--json"], { keyring })).json().items).toContainEqual(

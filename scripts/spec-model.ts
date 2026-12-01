@@ -24,8 +24,25 @@ export const parseSpec = (text: string): unknown => {
   }
 }
 
-// SAMPLE: corrections to the service's document, each with the reason from its documentation or a captured answer.
 const PATCHES: SpecPatch[] = []
+
+// The CLI only reads (plan, section 4), so only GitHub's GET operations are generated: the 614 writes would double
+// src/generated/, and one of them, POST /markdown/raw, takes a text/plain body the generator cannot adapt. What the
+// reads may not show, code and secrets, is `limits` in src/config.ts.
+type Node = Record<string, unknown>
+
+export const readsOnly = (document: Node): { document: Node; dropped: string[] } => {
+  let writes = 0
+  const paths = Object.entries(document.paths as Record<string, Node>).flatMap(([path, item]) => {
+    const { get, parameters } = item as { get?: Node; parameters?: unknown }
+    writes += Object.keys(item).filter((key) => key !== "parameters" && key !== "get").length
+    return get ? [[path, { ...(parameters ? { parameters } : {}), get }]] : []
+  })
+  return {
+    document: { ...document, paths: Object.fromEntries(paths) },
+    dropped: [`left out ${writes} operations that write: the CLI is read-only`],
+  }
+}
 
 /**
  * The documents as committed, checked against provenance.json, a Swagger one upgraded to OpenAPI 3, joined when there
@@ -55,10 +72,18 @@ export const specModel = async (root: string): Promise<{ model: ApiModel; notes:
           const { document, report } = mergeOpenApi(sources, { title: "gthb", version: "1" })
           return { document, notes: [...report.merged, ...report.renamed].map((line) => `merged: ${line}`) }
         })()
-  const { document, applied } = patchSpec(merged.document, { patches: PATCHES })
+  const reads = readsOnly(merged.document as Node)
+  const { document, applied } = patchSpec(reads.document, { patches: PATCHES })
   const model = adaptOpenApi(document, {
     sourceUrl: provenance.sources.map((source) => source.url).join(" "),
     sourceRevision: provenance.sources.map((source) => source.sha256).join(" "),
   })
-  return { model, notes: [...merged.notes, ...applied.map(({ pointer, reason }) => `patched ${pointer}: ${reason}`)] }
+  return {
+    model,
+    notes: [
+      ...merged.notes,
+      ...reads.dropped,
+      ...applied.map(({ pointer, reason }) => `patched ${pointer}: ${reason}`),
+    ],
+  }
 }
