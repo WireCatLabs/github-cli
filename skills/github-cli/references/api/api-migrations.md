@@ -1,16 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: migrations
-
-## `gthb api orgs-migrations-archive-list [options]`
-
-- What: Download an organization migration archive
-- Call: `GET /orgs/{org}/migrations/{migration_id}/archive`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--migration-id <value>` | yes | The unique identifier of the migration. |
+# GitHub API: migrations
 
 ## `gthb api orgs-migrations-get [options]`
 
@@ -77,15 +67,6 @@
 |---|---|---|
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-
-## `gthb api user-migrations-archive-list [options]`
-
-- What: Download a user migration archive
-- Call: `GET /user/migrations/{migration_id}/archive`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--migration-id <value>` | yes | The unique identifier of the migration. |
 
 ## `gthb api user-migrations-get [options]`
 

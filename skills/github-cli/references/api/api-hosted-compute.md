@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: hosted-compute
+# GitHub API: hosted-compute
 
 ## `gthb api orgs-settings-network-configurations-get [options]`
 

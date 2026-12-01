@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: meta
+# GitHub API: meta
 
 ## `gthb api meta-list`
 

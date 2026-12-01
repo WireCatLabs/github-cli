@@ -37,17 +37,25 @@ const artifacts = generate(
     overrides: {},
     readingPosts: false,
     // From the paths, a repository-wide list and the one under an issue come out the same (issues/{n}/comments and
-    // issues/comments); the repository-wide one is `-all`. `GET /` would be `list`, which `api list` already is.
+    // issues/comments, pulls/{n}/comments and pulls/comments); the repository-wide one is `-all`. `GET /` would be
+    // `list`, which `api list` already is.
     names: {
       fromPath: true,
       commands: {
         "meta/root": "meta-root",
         "issues/list-comments-for-repo": "repos-issues-comments-list-all",
         "issues/list-events-for-repo": "repos-issues-events-list-all",
+        "pulls/list-review-comments-for-repo": "repos-pulls-comments-list-all",
       },
     },
     permissions: { group: "gthb", deletingFlags: [] },
     pagination: true,
+    auth: {
+      securitySchemes: { token: { type: "http", scheme: "bearer" } },
+      security: [{ token: [] }],
+      reason:
+        "GitHub's description names no sign-in; every call takes Authorization: Bearer <token>: https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api",
+    },
   },
 )
 const coverage = artifacts.find((artifact) => artifact.path === "docs/dev/API_COVERAGE.md")

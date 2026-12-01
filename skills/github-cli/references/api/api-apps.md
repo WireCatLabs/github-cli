@@ -1,6 +1,11 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: apps
+# GitHub API: apps
+
+## `gthb api app-hook-config-list`
+
+- What: Get a webhook configuration for an app
+- Call: `GET /app/hook/config`, effect: read
 
 ## `gthb api app-hook-deliveries-get [options]`
 

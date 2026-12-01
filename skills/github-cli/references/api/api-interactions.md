@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: interactions
+# GitHub API: interactions
 
 ## `gthb api orgs-interaction-limits-list [options]`
 

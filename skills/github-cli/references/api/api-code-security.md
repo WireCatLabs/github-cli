@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: code-security
+# GitHub API: code-security
 
 ## `gthb api enterprises-code-security-configurations-defaults-list [options]`
 

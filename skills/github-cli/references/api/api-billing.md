@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: billing
+# GitHub API: billing
 
 ## `gthb api organizations-settings-billing-ai-credit-usage-list [options]`
 

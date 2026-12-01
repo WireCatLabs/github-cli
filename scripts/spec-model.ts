@@ -26,59 +26,21 @@ export const parseSpec = (text: string): unknown => {
 
 const PATCHES: SpecPatch[] = []
 
-// The api group only reads, and never hands out code or a secret: the plan's "code stays out" (6.1). A path that
-// serves files, git objects or archives goes, and so does every read whose answer schema carries a diff (`patch`,
-// `diff_hunk`) or a secret (`secret`), since the group cannot yet drop one field of an answer.
-const CODE_PATHS =
-  /^\/(gists|users\/\{username\}\/gists)(\/|$)|^\/repos\/\{owner\}\/\{repo\}\/(contents|git|tarball|zipball)\//
-const CODE_FIELDS = new Set(["patch", "diff_hunk", "secret"])
-
+// The CLI only reads (plan, section 4), so only GitHub's GET operations are generated: the 614 writes would double
+// src/generated/, and one of them, POST /markdown/raw, takes a text/plain body the generator cannot adapt. What the
+// reads may not show, code and secrets, is `limits` in src/config.ts.
 type Node = Record<string, unknown>
 
-const carries = (document: Node, node: unknown, seen = new Set<string>()): boolean => {
-  if (!node || typeof node !== "object") return false
-  const { $ref } = node as { $ref?: string }
-  if ($ref) {
-    if (seen.has($ref)) return false
-    seen.add($ref)
-    const target = $ref
-      .slice(2)
-      .split("/")
-      .reduce<unknown>((at, key) => (at as Node)?.[key.replaceAll("~1", "/").replaceAll("~0", "~")], document)
-    return carries(document, target, seen)
-  }
-  const { properties } = node as { properties?: Node }
-  if (properties && Object.keys(properties).some((key) => CODE_FIELDS.has(key))) return true
-  return Object.entries(node).some(
-    ([key, value]) => key !== "example" && key !== "examples" && carries(document, value, seen),
-  )
-}
-
-export const readsWithoutCode = (document: Node): { document: Node; dropped: string[] } => {
-  const dropped: string[] = []
+export const readsOnly = (document: Node): { document: Node; dropped: string[] } => {
   let writes = 0
   const paths = Object.entries(document.paths as Record<string, Node>).flatMap(([path, item]) => {
-    const { get } = item as { get?: Node }
-    const methods = Object.keys(item).filter((key) => key !== "parameters" && key !== "get")
-    writes += methods.length
-    if (!get) return []
-    const why = CODE_PATHS.test(path)
-      ? "serves code"
-      : carries(document, get.responses)
-        ? "its answer carries a diff or a secret"
-        : undefined
-    if (why) {
-      dropped.push(`get ${path}: ${why}`)
-      return []
-    }
-    return [[path, { ...(item.parameters ? { parameters: item.parameters } : {}), get }]]
+    const { get, parameters } = item as { get?: Node; parameters?: unknown }
+    writes += Object.keys(item).filter((key) => key !== "parameters" && key !== "get").length
+    return get ? [[path, { ...(parameters ? { parameters } : {}), get }]] : []
   })
   return {
     document: { ...document, paths: Object.fromEntries(paths) },
-    dropped: [
-      `left out ${writes} operations that write: the CLI is read-only`,
-      ...dropped.map((line) => `left out ${line}`),
-    ],
+    dropped: [`left out ${writes} operations that write: the CLI is read-only`],
   }
 }
 
@@ -110,7 +72,7 @@ export const specModel = async (root: string): Promise<{ model: ApiModel; notes:
           const { document, report } = mergeOpenApi(sources, { title: "gthb", version: "1" })
           return { document, notes: [...report.merged, ...report.renamed].map((line) => `merged: ${line}`) }
         })()
-  const reads = readsWithoutCode(merged.document as Node)
+  const reads = readsOnly(merged.document as Node)
   const { document, applied } = patchSpec(reads.document, { patches: PATCHES })
   const model = adaptOpenApi(document, {
     sourceUrl: provenance.sources.map((source) => source.url).join(" "),

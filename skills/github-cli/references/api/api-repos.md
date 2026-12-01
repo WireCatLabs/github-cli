@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: repos
+# GitHub API: repos
 
 ## `gthb api orgs-repos-list [options]`
 
@@ -129,6 +129,17 @@
 |---|---|---|
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+
+## `gthb api repos-branches-get [options]`
+
+- What: Get a branch
+- Call: `GET /repos/{owner}/{repo}/branches/{branch}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--branch <value>` | yes | The name of the branch. Cannot contain wildcard characters. To use wildcard characters in branch names, use \[the GraphQL API\](https://docs.github.com/graphql). |
 
 ## `gthb api repos-branches-list [options]`
 
@@ -347,6 +358,37 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
+## `gthb api repos-commits-get [options]`
+
+- What: Get a commit
+- Call: `GET /repos/{owner}/{repo}/commits/{ref}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--ref <value>` | yes | The commit reference. Can be a commit SHA, branch name (\`heads/BRANCH\_NAME\`), or tag name (\`tags/TAG\_NAME\`). For more information, see "\[Git References\](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation. |
+
+## `gthb api repos-commits-list [options]`
+
+- What: List commits
+- Call: `GET /repos/{owner}/{repo}/commits`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--sha <value>` | no | SHA or branch to start listing commits from. Default: the repository’s default branch (usually \`main\`). |
+| `--path <value>` | no | Only commits containing this file path will be returned. |
+| `--author <value>` | no | GitHub username or email address to use to filter by commit author. |
+| `--committer <value>` | no | GitHub username or email address to use to filter by commit committer. |
+| `--since <value>` | no | Only show results that were last updated after the given time. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. Due to limitations of Git, timestamps must be between 1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be returned. |
+| `--until <value>` | no | Only commits before this date will be returned. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. Due to limitations of Git, timestamps must be between 1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be returned. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
 ## `gthb api repos-commits-pulls-list [options]`
 
 - What: List pull requests associated with a commit
@@ -395,6 +437,19 @@
 |---|---|---|
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+
+## `gthb api repos-compare-get [options]`
+
+- What: Compare two commits
+- Call: `GET /repos/{owner}/{repo}/compare/{basehead}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--basehead <value>` | yes | The base branch and head branch to compare. This parameter expects the format \`BASE...HEAD\`. Both must be branch names in \`repo\`. To compare with a branch that exists in a different repository in the same network as \`repo\`, the \`basehead\` parameter expects the format \`USERNAME:BASE...USERNAME:HEAD\`. |
 
 ## `gthb api repos-contributors-list [options]`
 
@@ -584,6 +639,17 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
+## `gthb api repos-hooks-config-list [options]`
+
+- What: Get a webhook configuration for a repository
+- Call: `GET /repos/{owner}/{repo}/hooks/{hook_id}/config`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--hook-id <value>` | yes | The unique identifier of the hook. You can find this value in the \`X-GitHub-Hook-ID\` header of a webhook delivery. |
+
 ## `gthb api repos-hooks-deliveries-get [options]`
 
 - What: Get a delivery for a repository webhook
@@ -609,6 +675,29 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--cursor <value>` | no | Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to the \`link\` header for the next and previous page cursors. |
 | `--status <value>` | no | Returns webhook deliveries filtered by delivery outcome classification based on \`status\_code\` range. A \`status\` of \`success\` returns deliveries with a \`status\_code\` in the 200-399 range (inclusive). A \`status\` of \`failure\` returns deliveries with a \`status\_code\` in the 400-599 range (inclusive). |
+
+## `gthb api repos-hooks-get [options]`
+
+- What: Get a repository webhook
+- Call: `GET /repos/{owner}/{repo}/hooks/{hook_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--hook-id <value>` | yes | The unique identifier of the hook. You can find this value in the \`X-GitHub-Hook-ID\` header of a webhook delivery. |
+
+## `gthb api repos-hooks-list [options]`
+
+- What: List repository webhooks
+- Call: `GET /repos/{owner}/{repo}/hooks`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
 ## `gthb api repos-immutable-releases-list [options]`
 

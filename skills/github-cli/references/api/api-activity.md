@@ -1,11 +1,33 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: activity
+# GitHub API: activity
+
+## `gthb api events-list [options]`
+
+- What: List public events
+- Call: `GET /events`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
 ## `gthb api feeds-list`
 
 - What: Get feeds
 - Call: `GET /feeds`, effect: read
+
+## `gthb api networks-events-list [options]`
+
+- What: List public events for a network of repositories
+- Call: `GET /networks/{owner}/{repo}/events`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
 ## `gthb api notifications-list [options]`
 
@@ -39,6 +61,29 @@
 | Flag | Required | What |
 |---|---|---|
 | `--thread-id <value>` | yes | The unique identifier of the notification thread. This corresponds to the value returned in the \`id\` field when you retrieve notifications (for example with the \[\`GET /notifications\` operation\](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)). |
+
+## `gthb api orgs-events-list [options]`
+
+- What: List public organization events
+- Call: `GET /orgs/{org}/events`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api repos-events-list [options]`
+
+- What: List repository events
+- Call: `GET /repos/{owner}/{repo}/events`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
 ## `gthb api repos-notifications-list [options]`
 
@@ -142,6 +187,62 @@
 
 | Flag | Required | What |
 |---|---|---|
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api users-events-list [options]`
+
+- What: List events for the authenticated user
+- Call: `GET /users/{username}/events`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--username <value>` | yes | The handle for the GitHub user account. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api users-events-orgs-get [options]`
+
+- What: List organization events for the authenticated user
+- Call: `GET /users/{username}/events/orgs/{org}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--username <value>` | yes | The handle for the GitHub user account. |
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api users-events-public-list [options]`
+
+- What: List public events for a user
+- Call: `GET /users/{username}/events/public`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--username <value>` | yes | The handle for the GitHub user account. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api users-received-events-list [options]`
+
+- What: List events received by the authenticated user
+- Call: `GET /users/{username}/received_events`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--username <value>` | yes | The handle for the GitHub user account. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api users-received-events-public-list [options]`
+
+- What: List public events received by a user
+- Call: `GET /users/{username}/received_events/public`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--username <value>` | yes | The handle for the GitHub user account. |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 

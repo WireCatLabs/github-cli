@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: actions
+# GitHub API: actions
 
 ## `gthb api enterprises-actions-cache-retention-limit-list [options]`
 
@@ -483,18 +483,6 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-artifacts-get [options]`
-
-- What: Download an artifact
-- Call: `GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--artifact-id <value>` | yes | The unique identifier of the artifact. |
-| `--archive-format <value>` | yes | archive\_format |
-
 ## `gthb api repos-actions-artifacts-list [options]`
 
 - What: List artifacts for a repository
@@ -604,29 +592,6 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--job-id <value>` | yes | The unique identifier of the job. |
-
-## `gthb api repos-actions-jobs-logs-list [options]`
-
-- What: Download job logs for a workflow run
-- Call: `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--job-id <value>` | yes | The unique identifier of the job. |
-
-## `gthb api repos-actions-jobs-steps-logs-list [options]`
-
-- What: Download step logs for a workflow run job
-- Call: `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--job-id <value>` | yes | The unique identifier of the job. |
-| `--step-number <value>` | yes | The number assigned to the step, as shown in the \`number\` field of the workflow job's \`steps\` array. |
 
 ## `gthb api repos-actions-oidc-customization-sub-list [options]`
 
@@ -877,18 +842,6 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-runs-attempts-logs-list [options]`
-
-- What: Download workflow run attempt logs
-- Call: `GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/logs`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--run-id <value>` | yes | The unique identifier of the workflow run. |
-| `--attempt-number <value>` | yes | The attempt number of the workflow run. |
-
 ## `gthb api repos-actions-runs-concurrency-groups-list [options]`
 
 - What: List concurrency groups for a workflow run
@@ -952,17 +905,6 @@
 | `--check-suite-id <value>` | no | Returns workflow runs with the \`check\_suite\_id\` that you specify. |
 | `--head-sha <value>` | no | Only returns workflow runs that are associated with the specified \`head\_sha\`. |
 | `--all` | no | read every page, as the API pages it |
-
-## `gthb api repos-actions-runs-logs-list [options]`
-
-- What: Download workflow run logs
-- Call: `GET /repos/{owner}/{repo}/actions/runs/{run_id}/logs`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--run-id <value>` | yes | The unique identifier of the workflow run. |
 
 ## `gthb api repos-actions-runs-pending-deployments-list [options]`
 

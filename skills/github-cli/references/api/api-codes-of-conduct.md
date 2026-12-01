@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: codes-of-conduct
+# GitHub API: codes-of-conduct
 
 ## `gthb api codes-of-conduct-get [options]`
 

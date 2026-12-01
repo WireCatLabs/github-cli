@@ -6,7 +6,7 @@ Run: pnpm generate
 
 # API coverage
 
-617 operations from openapi 1.1.4.
+667 operations from openapi 1.1.4.
 
 | Operation | Call | Command | Effect | Request source | Status | Summary |
 |---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@ Run: pnpm generate
 | `agent-tasks/list-tasks` | `GET /agents/tasks` | `gthb <profile> api agents-tasks-list` | read | — | generated | List tasks |
 | `agent-tasks/get-task-by-id` | `GET /agents/tasks/{task_id}` | `gthb <profile> api agents-tasks-get` | read | — | generated | Get a task by ID |
 | `apps/get-authenticated` | `GET /app` | `gthb <profile> api app-list` | read | — | generated | Get the authenticated app |
+| `apps/get-webhook-config-for-app` | `GET /app/hook/config` | `gthb <profile> api app-hook-config-list` | read | — | generated | Get a webhook configuration for an app |
 | `apps/list-webhook-deliveries` | `GET /app/hook/deliveries` | `gthb <profile> api app-hook-deliveries-list` | read | — | generated | List deliveries for an app webhook |
 | `apps/get-webhook-delivery` | `GET /app/hook/deliveries/{delivery_id}` | `gthb <profile> api app-hook-deliveries-get` | read | — | generated | Get a delivery for an app webhook |
 | `apps/list-installation-requests-for-authenticated-app` | `GET /app/installation-requests` | `gthb <profile> api app-installation-requests-list` | read | — | generated | List installation requests for the authenticated app |
@@ -58,7 +59,18 @@ Run: pnpm generate
 | `copilot/get-enterprise-code-review-policy` | `GET /enterprises/{enterprise}/copilot/policies/code-review` | `gthb <profile> api enterprises-copilot-policies-code-review-list` | read | — | generated | Get the Copilot code review policy for an enterprise |
 | `dependabot/list-alerts-for-enterprise` | `GET /enterprises/{enterprise}/dependabot/alerts` | `gthb <profile> api enterprises-dependabot-alerts-list` | read | — | generated | List Dependabot alerts for an enterprise |
 | `dependabot/repository-access-for-enterprise` | `GET /enterprises/{enterprise}/dependabot/repository-access` | `gthb <profile> api enterprises-dependabot-repository-access-list` | read | — | generated | Lists the repositories Dependabot can access in an enterprise |
+| `activity/list-public-events` | `GET /events` | `gthb <profile> api events-list` | read | — | generated | List public events |
 | `activity/get-feeds` | `GET /feeds` | `gthb <profile> api feeds-list` | read | — | generated | Get feeds |
+| `gists/list` | `GET /gists` | `gthb <profile> api gists-list` | read | — | generated | List gists for the authenticated user |
+| `gists/list-public` | `GET /gists/public` | `gthb <profile> api gists-public-list` | read | — | generated | List public gists |
+| `gists/list-starred` | `GET /gists/starred` | `gthb <profile> api gists-starred-list` | read | — | generated | List starred gists |
+| `gists/get` | `GET /gists/{gist_id}` | `gthb <profile> api gists-list-gist-id` | read | — | generated | Get a gist |
+| `gists/list-comments` | `GET /gists/{gist_id}/comments` | `gthb <profile> api gists-comments-list` | read | — | generated | List gist comments |
+| `gists/get-comment` | `GET /gists/{gist_id}/comments/{comment_id}` | `gthb <profile> api gists-comments-get` | read | — | generated | Get a gist comment |
+| `gists/list-commits` | `GET /gists/{gist_id}/commits` | `gthb <profile> api gists-commits-list` | read | — | generated | List gist commits |
+| `gists/list-forks` | `GET /gists/{gist_id}/forks` | `gthb <profile> api gists-forks-list` | read | — | generated | List gist forks |
+| `gists/check-is-starred` | `GET /gists/{gist_id}/star` | `gthb <profile> api gists-star-list` | read | — | generated | Check if a gist is starred |
+| `gists/get-revision` | `GET /gists/{gist_id}/{sha}` | `gthb <profile> api gists-get` | read | — | generated | Get a gist revision |
 | `gitignore/get-all-templates` | `GET /gitignore/templates` | `gthb <profile> api gitignore-templates-list` | read | — | generated | Get all gitignore templates |
 | `gitignore/get-template` | `GET /gitignore/templates/{name}` | `gthb <profile> api gitignore-templates-get` | read | — | generated | Get a gitignore template |
 | `apps/list-repos-accessible-to-installation` | `GET /installation/repositories` | `gthb <profile> api installation-repositories-list` | read | — | generated | List repositories accessible to the app installation |
@@ -72,6 +84,7 @@ Run: pnpm generate
 | `apps/list-plans-stubbed` | `GET /marketplace_listing/stubbed/plans` | `gthb <profile> api marketplace-listing-stubbed-plans-list` | read | — | generated | List plans (stubbed) |
 | `apps/list-accounts-for-plan-stubbed` | `GET /marketplace_listing/stubbed/plans/{plan_id}/accounts` | `gthb <profile> api marketplace-listing-stubbed-plans-accounts-list` | read | — | generated | List accounts for a plan (stubbed) |
 | `meta/get` | `GET /meta` | `gthb <profile> api meta-list` | read | — | generated | Get GitHub meta information |
+| `activity/list-public-events-for-repo-network` | `GET /networks/{owner}/{repo}/events` | `gthb <profile> api networks-events-list` | read | — | generated | List public events for a network of repositories |
 | `activity/list-notifications-for-authenticated-user` | `GET /notifications` | `gthb <profile> api notifications-list` | read | — | generated | List notifications for the authenticated user |
 | `activity/get-thread` | `GET /notifications/threads/{thread_id}` | `gthb <profile> api notifications-threads-get` | read | — | generated | Get a thread |
 | `activity/get-thread-subscription-for-authenticated-user` | `GET /notifications/threads/{thread_id}/subscription` | `gthb <profile> api notifications-threads-subscription-list` | read | — | generated | Get a thread subscription for the authenticated user |
@@ -182,7 +195,11 @@ Run: pnpm generate
 | `dependabot/get-org-secret` | `GET /orgs/{org}/dependabot/secrets/{secret_name}` | `gthb <profile> api orgs-dependabot-secrets-get` | read | — | generated | Get an organization secret |
 | `dependabot/list-selected-repos-for-org-secret` | `GET /orgs/{org}/dependabot/secrets/{secret_name}/repositories` | `gthb <profile> api orgs-dependabot-secrets-repositories-list` | read | — | generated | List selected repositories for an organization secret |
 | `packages/list-docker-migration-conflicting-packages-for-organization` | `GET /orgs/{org}/docker/conflicts` | `gthb <profile> api orgs-docker-conflicts-list` | read | — | generated | Get list of conflicting packages during Docker migration for organization |
+| `activity/list-public-org-events` | `GET /orgs/{org}/events` | `gthb <profile> api orgs-events-list` | read | — | generated | List public organization events |
 | `orgs/list-failed-invitations` | `GET /orgs/{org}/failed_invitations` | `gthb <profile> api orgs-failed-invitations-list` | read | — | generated | List failed organization invitations |
+| `orgs/list-webhooks` | `GET /orgs/{org}/hooks` | `gthb <profile> api orgs-hooks-list` | read | — | generated | List organization webhooks |
+| `orgs/get-webhook` | `GET /orgs/{org}/hooks/{hook_id}` | `gthb <profile> api orgs-hooks-get` | read | — | generated | Get an organization webhook |
+| `orgs/get-webhook-config-for-org` | `GET /orgs/{org}/hooks/{hook_id}/config` | `gthb <profile> api orgs-hooks-config-list` | read | — | generated | Get a webhook configuration for an organization |
 | `orgs/list-webhook-deliveries` | `GET /orgs/{org}/hooks/{hook_id}/deliveries` | `gthb <profile> api orgs-hooks-deliveries-list` | read | — | generated | List deliveries for an organization webhook |
 | `orgs/get-webhook-delivery` | `GET /orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}` | `gthb <profile> api orgs-hooks-deliveries-get` | read | — | generated | Get a webhook delivery for an organization webhook |
 | `api-insights/get-route-stats-by-actor` | `GET /orgs/{org}/insights/api/route-stats/{actor_type}/{actor_id}` | `gthb <profile> api orgs-insights-api-route-stats-get` | read | — | generated | Get route stats by actor |
@@ -249,6 +266,7 @@ Run: pnpm generate
 | `repos/get-org-ruleset` | `GET /orgs/{org}/rulesets/{ruleset_id}` | `gthb <profile> api orgs-rulesets-get` | read | — | generated | Get an organization repository ruleset |
 | `orgs/get-org-ruleset-history` | `GET /orgs/{org}/rulesets/{ruleset_id}/history` | `gthb <profile> api orgs-rulesets-history-list` | read | — | generated | Get organization ruleset history |
 | `orgs/get-org-ruleset-version` | `GET /orgs/{org}/rulesets/{ruleset_id}/history/{version_id}` | `gthb <profile> api orgs-rulesets-history-get` | read | — | generated | Get organization ruleset version |
+| `secret-scanning/list-alerts-for-org` | `GET /orgs/{org}/secret-scanning/alerts` | `gthb <profile> api orgs-secret-scanning-alerts-list` | read | — | generated | List secret scanning alerts for an organization |
 | `secret-scanning/list-org-custom-patterns` | `GET /orgs/{org}/secret-scanning/custom-patterns` | `gthb <profile> api orgs-secret-scanning-custom-patterns-list` | read | — | generated | List organization custom patterns |
 | `secret-scanning/list-org-pattern-configs` | `GET /orgs/{org}/secret-scanning/pattern-configurations` | `gthb <profile> api orgs-secret-scanning-pattern-configurations-list` | read | — | generated | List organization pattern configurations |
 | `security-advisories/list-org-repository-advisories` | `GET /orgs/{org}/security-advisories` | `gthb <profile> api orgs-security-advisories-list` | read | — | generated | List repository security advisories for an organization |
@@ -334,6 +352,7 @@ Run: pnpm generate
 | `repos/get-autolink` | `GET /repos/{owner}/{repo}/autolinks/{autolink_id}` | `gthb <profile> api repos-autolinks-get` | read | — | generated | Get an autolink reference of a repository |
 | `repos/check-automated-security-fixes` | `GET /repos/{owner}/{repo}/automated-security-fixes` | `gthb <profile> api repos-automated-security-fixes-list` | read | — | generated | Check if Dependabot security updates are enabled for a repository |
 | `repos/list-branches` | `GET /repos/{owner}/{repo}/branches` | `gthb <profile> api repos-branches-list` | read | — | generated | List branches |
+| `repos/get-branch` | `GET /repos/{owner}/{repo}/branches/{branch}` | `gthb <profile> api repos-branches-get` | read | — | generated | Get a branch |
 | `repos/get-branch-protection` | `GET /repos/{owner}/{repo}/branches/{branch}/protection` | `gthb <profile> api repos-branches-protection-list` | read | — | generated | Get branch protection |
 | `repos/get-admin-branch-protection` | `GET /repos/{owner}/{repo}/branches/{branch}/protection/enforce_admins` | `gthb <profile> api repos-branches-protection-enforce-admins-list` | read | — | generated | Get admin branch protection |
 | `repos/get-pull-request-review-protection` | `GET /repos/{owner}/{repo}/branches/{branch}/protection/required_pull_request_reviews` | `gthb <profile> api repos-branches-protection-required-pull-request-reviews-list` | read | — | generated | Get pull request review protection |
@@ -380,14 +399,18 @@ Run: pnpm generate
 | `repos/list-commit-comments-for-repo` | `GET /repos/{owner}/{repo}/comments` | `gthb <profile> api repos-comments-list` | read | — | generated | List commit comments for a repository |
 | `repos/get-commit-comment` | `GET /repos/{owner}/{repo}/comments/{comment_id}` | `gthb <profile> api repos-comments-get` | read | — | generated | Get a commit comment |
 | `reactions/list-for-commit-comment` | `GET /repos/{owner}/{repo}/comments/{comment_id}/reactions` | `gthb <profile> api repos-comments-reactions-list` | read | — | generated | List reactions for a commit comment |
+| `repos/list-commits` | `GET /repos/{owner}/{repo}/commits` | `gthb <profile> api repos-commits-list` | read | — | generated | List commits |
 | `repos/list-branches-for-head-commit` | `GET /repos/{owner}/{repo}/commits/{commit_sha}/branches-where-head` | `gthb <profile> api repos-commits-branches-where-head-list` | read | — | generated | List branches for HEAD commit |
 | `repos/list-comments-for-commit` | `GET /repos/{owner}/{repo}/commits/{commit_sha}/comments` | `gthb <profile> api repos-commits-comments-list` | read | — | generated | List commit comments |
 | `repos/list-pull-requests-associated-with-commit` | `GET /repos/{owner}/{repo}/commits/{commit_sha}/pulls` | `gthb <profile> api repos-commits-pulls-list` | read | — | generated | List pull requests associated with a commit |
+| `repos/get-commit` | `GET /repos/{owner}/{repo}/commits/{ref}` | `gthb <profile> api repos-commits-get` | read | — | generated | Get a commit |
 | `checks/list-for-ref` | `GET /repos/{owner}/{repo}/commits/{ref}/check-runs` | `gthb <profile> api repos-commits-check-runs-list` | read | — | generated | List check runs for a Git reference |
 | `checks/list-suites-for-ref` | `GET /repos/{owner}/{repo}/commits/{ref}/check-suites` | `gthb <profile> api repos-commits-check-suites-list` | read | — | generated | List check suites for a Git reference |
 | `repos/get-combined-status-for-ref` | `GET /repos/{owner}/{repo}/commits/{ref}/status` | `gthb <profile> api repos-commits-status-list` | read | — | generated | Get the combined status for a specific reference |
 | `repos/list-commit-statuses-for-ref` | `GET /repos/{owner}/{repo}/commits/{ref}/statuses` | `gthb <profile> api repos-commits-statuses-list` | read | — | generated | List commit statuses for a reference |
 | `repos/get-community-profile-metrics` | `GET /repos/{owner}/{repo}/community/profile` | `gthb <profile> api repos-community-profile-list` | read | — | generated | Get community profile metrics |
+| `repos/compare-commits` | `GET /repos/{owner}/{repo}/compare/{basehead}` | `gthb <profile> api repos-compare-get` | read | — | generated | Compare two commits |
+| `repos/get-content` | `GET /repos/{owner}/{repo}/contents/{path}` | `gthb <profile> api repos-contents-get` | read | contract | generated | Get repository content |
 | `repos/list-contributors` | `GET /repos/{owner}/{repo}/contributors` | `gthb <profile> api repos-contributors-list` | read | — | generated | List repository contributors |
 | `copilot/get-copilot-cloud-agent-configuration` | `GET /repos/{owner}/{repo}/copilot/cloud-agent/configuration` | `gthb <profile> api repos-copilot-cloud-agent-configuration-list` | read | — | generated | Get Copilot cloud agent configuration for a repository |
 | `copilot/get-repository-code-review-settings` | `GET /repos/{owner}/{repo}/copilot/code-review/settings` | `gthb <profile> api repos-copilot-code-review-settings-list` | read | — | generated | Get Copilot code review settings for a repository |
@@ -417,8 +440,18 @@ Run: pnpm generate
 | `actions/get-environment-secret` | `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` | `gthb <profile> api repos-environments-secrets-get` | read | — | generated | Get an environment secret |
 | `actions/list-environment-variables` | `GET /repos/{owner}/{repo}/environments/{environment_name}/variables` | `gthb <profile> api repos-environments-variables-list` | read | — | generated | List environment variables |
 | `actions/get-environment-variable` | `GET /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}` | `gthb <profile> api repos-environments-variables-get` | read | — | generated | Get an environment variable |
+| `activity/list-repo-events` | `GET /repos/{owner}/{repo}/events` | `gthb <profile> api repos-events-list` | read | — | generated | List repository events |
 | `repos/list-forks` | `GET /repos/{owner}/{repo}/forks` | `gthb <profile> api repos-forks-list` | read | — | generated | List forks |
+| `git/get-blob` | `GET /repos/{owner}/{repo}/git/blobs/{file_sha}` | `gthb <profile> api repos-git-blobs-get` | read | — | generated | Get a blob |
+| `git/get-commit` | `GET /repos/{owner}/{repo}/git/commits/{commit_sha}` | `gthb <profile> api repos-git-commits-get` | read | — | generated | Get a commit object |
+| `git/list-matching-refs` | `GET /repos/{owner}/{repo}/git/matching-refs/{ref}` | `gthb <profile> api repos-git-matching-refs-get` | read | — | generated | List matching references |
+| `git/get-ref` | `GET /repos/{owner}/{repo}/git/ref/{ref}` | `gthb <profile> api repos-git-ref-get` | read | — | generated | Get a reference |
+| `git/get-tag` | `GET /repos/{owner}/{repo}/git/tags/{tag_sha}` | `gthb <profile> api repos-git-tags-get` | read | — | generated | Get a tag |
+| `git/get-tree` | `GET /repos/{owner}/{repo}/git/trees/{tree_sha}` | `gthb <profile> api repos-git-trees-get` | read | — | generated | Get a tree |
 | `repos/get-hash-algorithm` | `GET /repos/{owner}/{repo}/hash-algorithm` | `gthb <profile> api repos-hash-algorithm-list` | read | — | generated | Get the hash algorithm for a repository |
+| `repos/list-webhooks` | `GET /repos/{owner}/{repo}/hooks` | `gthb <profile> api repos-hooks-list` | read | — | generated | List repository webhooks |
+| `repos/get-webhook` | `GET /repos/{owner}/{repo}/hooks/{hook_id}` | `gthb <profile> api repos-hooks-get` | read | — | generated | Get a repository webhook |
+| `repos/get-webhook-config-for-repo` | `GET /repos/{owner}/{repo}/hooks/{hook_id}/config` | `gthb <profile> api repos-hooks-config-list` | read | — | generated | Get a webhook configuration for a repository |
 | `repos/list-webhook-deliveries` | `GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries` | `gthb <profile> api repos-hooks-deliveries-list` | read | — | generated | List deliveries for a repository webhook |
 | `repos/get-webhook-delivery` | `GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}` | `gthb <profile> api repos-hooks-deliveries-get` | read | — | generated | Get a delivery for a repository webhook |
 | `repos/check-immutable-releases` | `GET /repos/{owner}/{repo}/immutable-releases` | `gthb <profile> api repos-immutable-releases-list` | read | — | generated | Check if immutable releases are enabled for a repository |
@@ -452,6 +485,7 @@ Run: pnpm generate
 | `issues/list-relates-to` | `GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to` | `gthb <profile> api repos-issues-relates-to-list` | read | — | generated | List issues related to an issue |
 | `issues/list-sub-issues` | `GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues` | `gthb <profile> api repos-issues-sub-issues-list` | read | — | generated | List sub-issues |
 | `issues/list-suggestions` | `GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions` | `gthb <profile> api repos-issues-suggestions-list` | read | — | generated | List issue suggestions |
+| `issues/list-events-for-timeline` | `GET /repos/{owner}/{repo}/issues/{issue_number}/timeline` | `gthb <profile> api repos-issues-timeline-list` | read | — | generated | List timeline events for an issue |
 | `repos/list-deploy-keys` | `GET /repos/{owner}/{repo}/keys` | `gthb <profile> api repos-keys-list` | read | — | generated | List deploy keys |
 | `repos/get-deploy-key` | `GET /repos/{owner}/{repo}/keys/{key_id}` | `gthb <profile> api repos-keys-get` | read | — | generated | Get a deploy key |
 | `issues/list-labels-for-repo` | `GET /repos/{owner}/{repo}/labels` | `gthb <profile> api repos-labels-list` | read | — | generated | List labels for a repository |
@@ -472,13 +506,19 @@ Run: pnpm generate
 | `repos/check-private-vulnerability-reporting` | `GET /repos/{owner}/{repo}/private-vulnerability-reporting` | `gthb <profile> api repos-private-vulnerability-reporting-list` | read | — | generated | Check if private vulnerability reporting is enabled for a repository |
 | `repos/custom-properties-for-repos-get-repository-values` | `GET /repos/{owner}/{repo}/properties/values` | `gthb <profile> api repos-properties-values-list` | read | — | generated | Get all custom property values for a repository |
 | `pulls/list` | `GET /repos/{owner}/{repo}/pulls` | `gthb <profile> api repos-pulls-list` | read | — | generated | List pull requests |
+| `pulls/list-review-comments-for-repo` | `GET /repos/{owner}/{repo}/pulls/comments` | `gthb <profile> api repos-pulls-comments-list-all` | read | — | generated | List review comments in a repository |
+| `pulls/get-review-comment` | `GET /repos/{owner}/{repo}/pulls/comments/{comment_id}` | `gthb <profile> api repos-pulls-comments-get` | read | — | generated | Get a review comment for a pull request |
 | `reactions/list-for-pull-request-review-comment` | `GET /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions` | `gthb <profile> api repos-pulls-comments-reactions-list` | read | — | generated | List reactions for a pull request review comment |
 | `pulls/get` | `GET /repos/{owner}/{repo}/pulls/{pull_number}` | `gthb <profile> api repos-pulls-get` | read | — | generated | Get a pull request |
+| `pulls/list-review-comments` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/comments` | `gthb <profile> api repos-pulls-comments-list` | read | — | generated | List review comments on a pull request |
+| `pulls/list-commits` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/commits` | `gthb <profile> api repos-pulls-commits-list` | read | — | generated | List commits on a pull request |
+| `pulls/list-files` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/files` | `gthb <profile> api repos-pulls-files-list` | read | — | generated | List pull requests files |
 | `pulls/check-if-merged` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/merge` | `gthb <profile> api repos-pulls-merge-list` | read | — | generated | Check if a pull request has been merged |
 | `pulls/get-merge-async-result` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/merge-async/{uuid}` | `gthb <profile> api repos-pulls-merge-async-get` | read | — | generated | Get the result of an asynchronous merge |
 | `pulls/list-requested-reviewers` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers` | `gthb <profile> api repos-pulls-requested-reviewers-list` | read | — | generated | Get all requested reviewers for a pull request |
 | `pulls/list-reviews` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews` | `gthb <profile> api repos-pulls-reviews-list` | read | — | generated | List reviews for a pull request |
 | `pulls/get-review` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}` | `gthb <profile> api repos-pulls-reviews-get` | read | — | generated | Get a review for a pull request |
+| `pulls/list-comments-for-review` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments` | `gthb <profile> api repos-pulls-reviews-comments-list` | read | — | generated | List comments for a pull request review |
 | `repos/get-readme` | `GET /repos/{owner}/{repo}/readme` | `gthb <profile> api repos-readme-list` | read | — | generated | Get a repository README |
 | `repos/get-readme-in-directory` | `GET /repos/{owner}/{repo}/readme/{dir}` | `gthb <profile> api repos-readme-get` | read | — | generated | Get a repository README for a directory |
 | `repos/list-releases` | `GET /repos/{owner}/{repo}/releases` | `gthb <profile> api repos-releases-list` | read | — | generated | List releases |
@@ -495,6 +535,8 @@ Run: pnpm generate
 | `repos/get-repo-ruleset` | `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}` | `gthb <profile> api repos-rulesets-get` | read | — | generated | Get a repository ruleset |
 | `repos/get-repo-ruleset-history` | `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history` | `gthb <profile> api repos-rulesets-history-list` | read | — | generated | Get repository ruleset history |
 | `repos/get-repo-ruleset-version` | `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}` | `gthb <profile> api repos-rulesets-history-get` | read | — | generated | Get repository ruleset version |
+| `secret-scanning/list-alerts-for-repo` | `GET /repos/{owner}/{repo}/secret-scanning/alerts` | `gthb <profile> api repos-secret-scanning-alerts-list` | read | — | generated | List secret scanning alerts for a repository |
+| `secret-scanning/get-alert` | `GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}` | `gthb <profile> api repos-secret-scanning-alerts-get` | read | — | generated | Get a secret scanning alert |
 | `secret-scanning/list-locations-for-alert` | `GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations` | `gthb <profile> api repos-secret-scanning-alerts-locations-list` | read | — | generated | List locations for a secret scanning alert |
 | `secret-scanning/list-repo-custom-patterns` | `GET /repos/{owner}/{repo}/secret-scanning/custom-patterns` | `gthb <profile> api repos-secret-scanning-custom-patterns-list` | read | — | generated | List repository custom patterns |
 | `secret-scanning/get-scan-history` | `GET /repos/{owner}/{repo}/secret-scanning/scan-history` | `gthb <profile> api repos-secret-scanning-scan-history-list` | read | — | generated | Get secret scanning scan history for a repository |
@@ -515,6 +557,7 @@ Run: pnpm generate
 | `activity/list-watchers-for-repo` | `GET /repos/{owner}/{repo}/subscribers` | `gthb <profile> api repos-subscribers-list` | read | — | generated | List watchers |
 | `activity/get-repo-subscription` | `GET /repos/{owner}/{repo}/subscription` | `gthb <profile> api repos-subscription-list` | read | — | generated | Get a repository subscription |
 | `repos/list-tags` | `GET /repos/{owner}/{repo}/tags` | `gthb <profile> api repos-tags-list` | read | — | generated | List repository tags |
+| `repos/download-tarball-archive` | `GET /repos/{owner}/{repo}/tarball/{ref}` | `gthb <profile> api repos-tarball-get` | read | — | generated | Download a repository archive (tar) |
 | `repos/list-teams` | `GET /repos/{owner}/{repo}/teams` | `gthb <profile> api repos-teams-list` | read | — | generated | List repository teams |
 | `repos/get-all-topics` | `GET /repos/{owner}/{repo}/topics` | `gthb <profile> api repos-topics-list` | read | — | generated | Get all repository topics |
 | `repos/get-clones` | `GET /repos/{owner}/{repo}/traffic/clones` | `gthb <profile> api repos-traffic-clones-list` | read | — | generated | Get repository clones |
@@ -522,6 +565,7 @@ Run: pnpm generate
 | `repos/get-top-referrers` | `GET /repos/{owner}/{repo}/traffic/popular/referrers` | `gthb <profile> api repos-traffic-popular-referrers-list` | read | — | generated | Get top referral sources |
 | `repos/get-views` | `GET /repos/{owner}/{repo}/traffic/views` | `gthb <profile> api repos-traffic-views-list` | read | — | generated | Get page views |
 | `repos/check-vulnerability-alerts` | `GET /repos/{owner}/{repo}/vulnerability-alerts` | `gthb <profile> api repos-vulnerability-alerts-list` | read | — | generated | Check if vulnerability alerts are enabled for a repository |
+| `repos/download-zipball-archive` | `GET /repos/{owner}/{repo}/zipball/{ref}` | `gthb <profile> api repos-zipball-get` | read | — | generated | Download a repository archive (zip) |
 | `repos/list-public` | `GET /repositories` | `gthb <profile> api repositories-list` | read | — | generated | List public repositories |
 | `search/code` | `GET /search/code` | `gthb <profile> api search-code-list` | read | — | generated | Search code |
 | `search/commits` | `GET /search/commits` | `gthb <profile> api search-commits-list` | read | — | generated | Search commits |
@@ -597,9 +641,13 @@ Run: pnpm generate
 | `copilot-spaces/list-resources-for-user` | `GET /users/{username}/copilot-spaces/{space_number}/resources` | `gthb <profile> api users-copilot-spaces-resources-list` | read | — | generated | List resources for a Copilot Space for a user |
 | `copilot-spaces/get-resource-for-user` | `GET /users/{username}/copilot-spaces/{space_number}/resources/{space_resource_id}` | `gthb <profile> api users-copilot-spaces-resources-get` | read | — | generated | Get a resource for a Copilot Space for a user |
 | `packages/list-docker-migration-conflicting-packages-for-user` | `GET /users/{username}/docker/conflicts` | `gthb <profile> api users-docker-conflicts-list` | read | — | generated | Get list of conflicting packages during Docker migration for user |
+| `activity/list-events-for-authenticated-user` | `GET /users/{username}/events` | `gthb <profile> api users-events-list` | read | — | generated | List events for the authenticated user |
+| `activity/list-org-events-for-authenticated-user` | `GET /users/{username}/events/orgs/{org}` | `gthb <profile> api users-events-orgs-get` | read | — | generated | List organization events for the authenticated user |
+| `activity/list-public-events-for-user` | `GET /users/{username}/events/public` | `gthb <profile> api users-events-public-list` | read | — | generated | List public events for a user |
 | `users/list-followers-for-user` | `GET /users/{username}/followers` | `gthb <profile> api users-followers-list` | read | — | generated | List followers of a user |
 | `users/list-following-for-user` | `GET /users/{username}/following` | `gthb <profile> api users-following-list` | read | — | generated | List the people a user follows |
 | `users/check-following-for-user` | `GET /users/{username}/following/{target_user}` | `gthb <profile> api users-following-get` | read | — | generated | Check if a user follows another user |
+| `gists/list-for-user` | `GET /users/{username}/gists` | `gthb <profile> api users-gists-list` | read | — | generated | List gists for a user |
 | `users/list-gpg-keys-for-user` | `GET /users/{username}/gpg_keys` | `gthb <profile> api users-gpg-keys-list` | read | — | generated | List GPG keys for a user |
 | `users/get-context-for-user` | `GET /users/{username}/hovercard` | `gthb <profile> api users-hovercard-list` | read | — | generated | Get contextual information for a user |
 | `apps/get-user-installation` | `GET /users/{username}/installation` | `gthb <profile> api users-installation-list` | read | — | generated | Get a user installation for the authenticated app |
@@ -616,6 +664,8 @@ Run: pnpm generate
 | `projects/list-items-for-user` | `GET /users/{username}/projectsV2/{project_number}/items` | `gthb <profile> api users-projects-v2-items-list` | read | — | generated | List items for a user owned project |
 | `projects/get-user-item` | `GET /users/{username}/projectsV2/{project_number}/items/{item_id}` | `gthb <profile> api users-projects-v2-items-get` | read | — | generated | Get an item for a user owned project |
 | `projects/list-view-items-for-user` | `GET /users/{username}/projectsV2/{project_number}/views/{view_number}/items` | `gthb <profile> api users-projects-v2-views-items-list` | read | — | generated | List items for a user project view |
+| `activity/list-received-events-for-user` | `GET /users/{username}/received_events` | `gthb <profile> api users-received-events-list` | read | — | generated | List events received by the authenticated user |
+| `activity/list-received-public-events-for-user` | `GET /users/{username}/received_events/public` | `gthb <profile> api users-received-events-public-list` | read | — | generated | List public events received by a user |
 | `repos/list-for-user` | `GET /users/{username}/repos` | `gthb <profile> api users-repos-list` | read | — | generated | List repositories for a user |
 | `billing/get-github-billing-ai-credit-usage-report-user` | `GET /users/{username}/settings/billing/ai_credit/usage` | `gthb <profile> api users-settings-billing-ai-credit-usage-list` | read | — | generated | Get billing AI credit usage report for a user |
 | `billing/get-github-billing-premium-request-usage-report-user` | `GET /users/{username}/settings/billing/premium_request/usage` | `gthb <profile> api users-settings-billing-premium-request-usage-list` | read | — | generated | Get billing premium request usage report for a user |
@@ -712,56 +762,10 @@ Run: pnpm generate
 | `apps/list-installations-for-authenticated-user` | page | query `page`, query `per_page` | items `installations`, total `total_count` | detected |
 | `apps/list-installation-repos-for-authenticated-user` | page | query `page`, query `per_page` | items `repositories`, total `total_count` | detected |
 
+## Sign-in
+
+Not from the source: GitHub's description names no sign-in; every call takes Authorization: Bearer <token>: https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api
+
 ## Spec corrections
 
 - left out 614 operations that write: the CLI is read-only
-- left out get /app/hook/config: its answer carries a diff or a secret
-- left out get /events: its answer carries a diff or a secret
-- left out get /gists: serves code
-- left out get /gists/public: serves code
-- left out get /gists/starred: serves code
-- left out get /gists/{gist_id}: serves code
-- left out get /gists/{gist_id}/comments: serves code
-- left out get /gists/{gist_id}/comments/{comment_id}: serves code
-- left out get /gists/{gist_id}/commits: serves code
-- left out get /gists/{gist_id}/forks: serves code
-- left out get /gists/{gist_id}/star: serves code
-- left out get /gists/{gist_id}/{sha}: serves code
-- left out get /networks/{owner}/{repo}/events: its answer carries a diff or a secret
-- left out get /orgs/{org}/events: its answer carries a diff or a secret
-- left out get /orgs/{org}/hooks: its answer carries a diff or a secret
-- left out get /orgs/{org}/hooks/{hook_id}: its answer carries a diff or a secret
-- left out get /orgs/{org}/hooks/{hook_id}/config: its answer carries a diff or a secret
-- left out get /orgs/{org}/secret-scanning/alerts: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/branches/{branch}: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/commits: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/commits/{ref}: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/compare/{basehead}: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/contents/{path}: serves code
-- left out get /repos/{owner}/{repo}/events: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/git/blobs/{file_sha}: serves code
-- left out get /repos/{owner}/{repo}/git/commits/{commit_sha}: serves code
-- left out get /repos/{owner}/{repo}/git/matching-refs/{ref}: serves code
-- left out get /repos/{owner}/{repo}/git/ref/{ref}: serves code
-- left out get /repos/{owner}/{repo}/git/tags/{tag_sha}: serves code
-- left out get /repos/{owner}/{repo}/git/trees/{tree_sha}: serves code
-- left out get /repos/{owner}/{repo}/hooks: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/hooks/{hook_id}: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/hooks/{hook_id}/config: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/issues/{issue_number}/timeline: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/pulls/comments: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/pulls/comments/{comment_id}: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/pulls/{pull_number}/comments: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/pulls/{pull_number}/commits: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/pulls/{pull_number}/files: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/secret-scanning/alerts: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}: its answer carries a diff or a secret
-- left out get /repos/{owner}/{repo}/tarball/{ref}: serves code
-- left out get /repos/{owner}/{repo}/zipball/{ref}: serves code
-- left out get /users/{username}/events: its answer carries a diff or a secret
-- left out get /users/{username}/events/orgs/{org}: its answer carries a diff or a secret
-- left out get /users/{username}/events/public: its answer carries a diff or a secret
-- left out get /users/{username}/gists: serves code
-- left out get /users/{username}/received_events: its answer carries a diff or a secret
-- left out get /users/{username}/received_events/public: its answer carries a diff or a secret

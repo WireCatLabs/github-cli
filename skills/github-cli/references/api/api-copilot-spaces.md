@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: copilot-spaces
+# GitHub API: copilot-spaces
 
 ## `gthb api orgs-copilot-spaces-collaborators-list [options]`
 

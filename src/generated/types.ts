@@ -52522,6 +52522,20 @@ export type CodeSecurityGetRepositoriesForEnterpriseConfigurationResponse = Arra
 
 export type DependabotListAlertsForEnterpriseResponse = Array<DependabotAlertWithRepository>
 
+export type ActivityListPublicEventsResponse = Array<Event>
+
+export type GistsListResponse = Array<BaseGist>
+
+export type GistsListPublicResponse = Array<BaseGist>
+
+export type GistsListStarredResponse = Array<BaseGist>
+
+export type GistsListCommentsResponse = Array<GistComment>
+
+export type GistsListCommitsResponse = Array<GistCommit>
+
+export type GistsListForksResponse = Array<GistSimple>
+
 export type GitignoreGetAllTemplatesResponse = Array<string>
 
 export type AppsListReposAccessibleToInstallationResponse = {
@@ -52683,6 +52697,8 @@ export type AppsListAccountsForPlanResponse = Array<MarketplacePurchase>
 export type AppsListPlansStubbedResponse = Array<MarketplaceListingPlan>
 
 export type AppsListAccountsForPlanStubbedResponse = Array<MarketplacePurchase>
+
+export type ActivityListPublicEventsForRepoNetworkResponse = Array<Event>
 
 export type ActivityListNotificationsForAuthenticatedUserResponse = Array<Thread>
 
@@ -52949,7 +52965,11 @@ export type DependabotListSelectedReposForOrgSecretResponse = {
 
 export type PackagesListDockerMigrationConflictingPackagesForOrganizationResponse = Array<Package>
 
+export type ActivityListPublicOrgEventsResponse = Array<Event>
+
 export type OrgsListFailedInvitationsResponse = Array<OrganizationInvitation>
+
+export type OrgsListWebhooksResponse = Array<OrgHook>
 
 export type OrgsListWebhookDeliveriesResponse = Array<HookDeliveryItem>
 
@@ -53053,6 +53073,8 @@ export type ReposListForOrgResponse = Array<MinimalRepository>
 export type ReposGetOrgRulesetsResponse = Array<RepositoryRuleset>
 
 export type OrgsGetOrgRulesetHistoryResponse = Array<RulesetVersion>
+
+export type SecretScanningListAlertsForOrgResponse = Array<OrganizationSecretScanningAlert>
 
 export type SecretScanningListOrgCustomPatternsResponse = Array<SecretScanningCustomPatternWithDryRun>
 
@@ -53280,6 +53302,8 @@ export type ReposListCommitCommentsForRepoResponse = Array<CommitComment>
 
 export type ReactionsListForCommitCommentResponse = Array<Reaction>
 
+export type ReposListCommitsResponse = Array<Commit>
+
 export type ReposListBranchesForHeadCommitResponse = Array<BranchShort>
 
 export type ReposListCommentsForCommitResponse = Array<CommitComment>
@@ -53297,6 +53321,8 @@ export type ChecksListSuitesForRefResponse = {
 }
 
 export type ReposListCommitStatusesForRefResponse = Array<Status>
+
+export type ReposGetContentResponse = ContentDirectory | ContentFile | ContentSymlink | ContentSubmodule
 
 export type ReposListContributorsResponse = Array<Contributor>
 
@@ -53378,7 +53404,13 @@ export type ActionsListEnvironmentVariablesResponse = {
   variables: Array<ActionsVariable>
 }
 
+export type ActivityListRepoEventsResponse = Array<Event>
+
 export type ReposListForksResponse = Array<MinimalRepository>
+
+export type GitListMatchingRefsResponse = Array<GitRef>
+
+export type ReposListWebhooksResponse = Array<Hook>
 
 export type ReposListWebhookDeliveriesResponse = Array<HookDeliveryItem>
 
@@ -53461,6 +53493,8 @@ export type IssuesListSubIssuesResponse = Array<Issue>
 
 export type IssuesListSuggestionsResponse = Array<IssueSuggestion>
 
+export type IssuesListEventsForTimelineResponse = Array<TimelineIssueEvents>
+
 export type ReposListDeployKeysResponse = Array<DeployKey>
 
 export type IssuesListLabelsForRepoResponse = Array<Label>
@@ -53484,9 +53518,19 @@ export type ReposCustomPropertiesForReposGetRepositoryValuesResponse = Array<Cus
 
 export type PullsListResponse = Array<PullRequestSimple>
 
+export type PullsListReviewCommentsForRepoResponse = Array<PullRequestReviewComment>
+
 export type ReactionsListForPullRequestReviewCommentResponse = Array<Reaction>
 
+export type PullsListReviewCommentsResponse = Array<PullRequestReviewComment>
+
+export type PullsListCommitsResponse = Array<Commit>
+
+export type PullsListFilesResponse = Array<DiffEntry>
+
 export type PullsListReviewsResponse = Array<PullRequestReview>
+
+export type PullsListCommentsForReviewResponse = Array<ReviewComment>
 
 export type ReposListReleasesResponse = Array<Release>
 
@@ -53499,6 +53543,8 @@ export type ReposGetBranchRulesResponse = Array<RepositoryRuleDetailed>
 export type ReposGetRepoRulesetsResponse = Array<RepositoryRuleset>
 
 export type ReposGetRepoRulesetHistoryResponse = Array<RulesetVersion>
+
+export type SecretScanningListAlertsForRepoResponse = Array<SecretScanningAlert>
 
 /** List of locations where the secret was detected */
 export type SecretScanningListLocationsForAlertResponse = Array<SecretScanningLocation>
@@ -53882,9 +53928,17 @@ export type CopilotSpacesListResourcesForUserResponse = {
 
 export type PackagesListDockerMigrationConflictingPackagesForUserResponse = Array<Package>
 
+export type ActivityListEventsForAuthenticatedUserResponse = Array<Event>
+
+export type ActivityListOrgEventsForAuthenticatedUserResponse = Array<Event>
+
+export type ActivityListPublicEventsForUserResponse = Array<Event>
+
 export type UsersListFollowersForUserResponse = Array<SimpleUser>
 
 export type UsersListFollowingForUserResponse = Array<SimpleUser>
+
+export type GistsListForUserResponse = Array<BaseGist>
 
 export type UsersListGpgKeysForUserResponse = Array<GpgKey>
 
@@ -53903,6 +53957,10 @@ export type ProjectsListFieldsForUserResponse = Array<ProjectsV2Field>
 export type ProjectsListItemsForUserResponse = Array<ProjectsV2ItemWithContent>
 
 export type ProjectsListViewItemsForUserResponse = Array<ProjectsV2ItemWithContent>
+
+export type ActivityListReceivedEventsForUserResponse = Array<Event>
+
+export type ActivityListReceivedPublicEventsForUserResponse = Array<Event>
 
 export type ReposListForUserResponse = Array<MinimalRepository>
 
@@ -53935,6 +53993,7 @@ export interface Responses {
   "agent-tasks/list-tasks": AgentTasksListTasksResponse
   "agent-tasks/get-task-by-id": AgentTasksGetTaskByIdResponse
   "apps/get-authenticated": Integration
+  "apps/get-webhook-config-for-app": WebhookConfig
   "apps/list-webhook-deliveries": AppsListWebhookDeliveriesResponse
   "apps/get-webhook-delivery": HookDelivery
   "apps/list-installation-requests-for-authenticated-app": AppsListInstallationRequestsForAuthenticatedAppResponse
@@ -53966,7 +54025,18 @@ export interface Responses {
   "copilot/get-enterprise-code-review-policy": EnterpriseCopilotCodeReviewPolicy
   "dependabot/list-alerts-for-enterprise": DependabotListAlertsForEnterpriseResponse
   "dependabot/repository-access-for-enterprise": DependabotRepositoryAccessDetails
+  "activity/list-public-events": ActivityListPublicEventsResponse
   "activity/get-feeds": Feed
+  "gists/list": GistsListResponse
+  "gists/list-public": GistsListPublicResponse
+  "gists/list-starred": GistsListStarredResponse
+  "gists/get": GistSimple
+  "gists/list-comments": GistsListCommentsResponse
+  "gists/get-comment": GistComment
+  "gists/list-commits": GistsListCommitsResponse
+  "gists/list-forks": GistsListForksResponse
+  "gists/check-is-starred": unknown
+  "gists/get-revision": GistSimple
   "gitignore/get-all-templates": GitignoreGetAllTemplatesResponse
   "gitignore/get-template": GitignoreTemplate
   "apps/list-repos-accessible-to-installation": AppsListReposAccessibleToInstallationResponse
@@ -53980,6 +54050,7 @@ export interface Responses {
   "apps/list-plans-stubbed": AppsListPlansStubbedResponse
   "apps/list-accounts-for-plan-stubbed": AppsListAccountsForPlanStubbedResponse
   "meta/get": ApiOverview
+  "activity/list-public-events-for-repo-network": ActivityListPublicEventsForRepoNetworkResponse
   "activity/list-notifications-for-authenticated-user": ActivityListNotificationsForAuthenticatedUserResponse
   "activity/get-thread": Thread
   "activity/get-thread-subscription-for-authenticated-user": ThreadSubscription
@@ -54090,7 +54161,11 @@ export interface Responses {
   "dependabot/get-org-secret": OrganizationDependabotSecret
   "dependabot/list-selected-repos-for-org-secret": DependabotListSelectedReposForOrgSecretResponse
   "packages/list-docker-migration-conflicting-packages-for-organization": PackagesListDockerMigrationConflictingPackagesForOrganizationResponse
+  "activity/list-public-org-events": ActivityListPublicOrgEventsResponse
   "orgs/list-failed-invitations": OrgsListFailedInvitationsResponse
+  "orgs/list-webhooks": OrgsListWebhooksResponse
+  "orgs/get-webhook": OrgHook
+  "orgs/get-webhook-config-for-org": WebhookConfig
   "orgs/list-webhook-deliveries": OrgsListWebhookDeliveriesResponse
   "orgs/get-webhook-delivery": HookDelivery
   "api-insights/get-route-stats-by-actor": ApiInsightsRouteStats
@@ -54157,6 +54232,7 @@ export interface Responses {
   "repos/get-org-ruleset": RepositoryRuleset
   "orgs/get-org-ruleset-history": OrgsGetOrgRulesetHistoryResponse
   "orgs/get-org-ruleset-version": RulesetVersionWithState
+  "secret-scanning/list-alerts-for-org": SecretScanningListAlertsForOrgResponse
   "secret-scanning/list-org-custom-patterns": SecretScanningListOrgCustomPatternsResponse
   "secret-scanning/list-org-pattern-configs": SecretScanningPatternConfiguration
   "security-advisories/list-org-repository-advisories": SecurityAdvisoriesListOrgRepositoryAdvisoriesResponse
@@ -54242,6 +54318,7 @@ export interface Responses {
   "repos/get-autolink": Autolink
   "repos/check-automated-security-fixes": CheckAutomatedSecurityFixes
   "repos/list-branches": ReposListBranchesResponse
+  "repos/get-branch": BranchWithProtection
   "repos/get-branch-protection": BranchProtection
   "repos/get-admin-branch-protection": ProtectedBranchAdminEnforced
   "repos/get-pull-request-review-protection": ProtectedBranchPullRequestReview
@@ -54288,14 +54365,18 @@ export interface Responses {
   "repos/list-commit-comments-for-repo": ReposListCommitCommentsForRepoResponse
   "repos/get-commit-comment": CommitComment
   "reactions/list-for-commit-comment": ReactionsListForCommitCommentResponse
+  "repos/list-commits": ReposListCommitsResponse
   "repos/list-branches-for-head-commit": ReposListBranchesForHeadCommitResponse
   "repos/list-comments-for-commit": ReposListCommentsForCommitResponse
   "repos/list-pull-requests-associated-with-commit": ReposListPullRequestsAssociatedWithCommitResponse
+  "repos/get-commit": Commit
   "checks/list-for-ref": ChecksListForRefResponse
   "checks/list-suites-for-ref": ChecksListSuitesForRefResponse
   "repos/get-combined-status-for-ref": CombinedCommitStatus
   "repos/list-commit-statuses-for-ref": ReposListCommitStatusesForRefResponse
   "repos/get-community-profile-metrics": CommunityProfile
+  "repos/compare-commits": CommitComparison
+  "repos/get-content": ReposGetContentResponse
   "repos/list-contributors": ReposListContributorsResponse
   "copilot/get-copilot-cloud-agent-configuration": CopilotGetCopilotCloudAgentConfigurationResponse
   "copilot/get-repository-code-review-settings": RepositoryCopilotCodeReviewSettings
@@ -54325,8 +54406,18 @@ export interface Responses {
   "actions/get-environment-secret": ActionsSecret
   "actions/list-environment-variables": ActionsListEnvironmentVariablesResponse
   "actions/get-environment-variable": ActionsVariable
+  "activity/list-repo-events": ActivityListRepoEventsResponse
   "repos/list-forks": ReposListForksResponse
+  "git/get-blob": Blob
+  "git/get-commit": GitCommit
+  "git/list-matching-refs": GitListMatchingRefsResponse
+  "git/get-ref": GitRef
+  "git/get-tag": GitTag
+  "git/get-tree": GitTree
   "repos/get-hash-algorithm": RepositoryHashAlgorithm
+  "repos/list-webhooks": ReposListWebhooksResponse
+  "repos/get-webhook": Hook
+  "repos/get-webhook-config-for-repo": WebhookConfig
   "repos/list-webhook-deliveries": ReposListWebhookDeliveriesResponse
   "repos/get-webhook-delivery": HookDelivery
   "repos/check-immutable-releases": CheckImmutableReleases
@@ -54360,6 +54451,7 @@ export interface Responses {
   "issues/list-relates-to": IssuesListRelatesToResponse
   "issues/list-sub-issues": IssuesListSubIssuesResponse
   "issues/list-suggestions": IssuesListSuggestionsResponse
+  "issues/list-events-for-timeline": IssuesListEventsForTimelineResponse
   "repos/list-deploy-keys": ReposListDeployKeysResponse
   "repos/get-deploy-key": DeployKey
   "issues/list-labels-for-repo": IssuesListLabelsForRepoResponse
@@ -54380,13 +54472,19 @@ export interface Responses {
   "repos/check-private-vulnerability-reporting": ReposCheckPrivateVulnerabilityReportingResponse
   "repos/custom-properties-for-repos-get-repository-values": ReposCustomPropertiesForReposGetRepositoryValuesResponse
   "pulls/list": PullsListResponse
+  "pulls/list-review-comments-for-repo": PullsListReviewCommentsForRepoResponse
+  "pulls/get-review-comment": PullRequestReviewComment
   "reactions/list-for-pull-request-review-comment": ReactionsListForPullRequestReviewCommentResponse
   "pulls/get": PullRequest
+  "pulls/list-review-comments": PullsListReviewCommentsResponse
+  "pulls/list-commits": PullsListCommitsResponse
+  "pulls/list-files": PullsListFilesResponse
   "pulls/check-if-merged": unknown
   "pulls/get-merge-async-result": PullRequestMergeAsyncResult
   "pulls/list-requested-reviewers": PullRequestReviewRequest
   "pulls/list-reviews": PullsListReviewsResponse
   "pulls/get-review": PullRequestReview
+  "pulls/list-comments-for-review": PullsListCommentsForReviewResponse
   "repos/get-readme": ContentFile
   "repos/get-readme-in-directory": ContentFile
   "repos/list-releases": ReposListReleasesResponse
@@ -54403,6 +54501,8 @@ export interface Responses {
   "repos/get-repo-ruleset": RepositoryRuleset
   "repos/get-repo-ruleset-history": ReposGetRepoRulesetHistoryResponse
   "repos/get-repo-ruleset-version": RulesetVersionWithState
+  "secret-scanning/list-alerts-for-repo": SecretScanningListAlertsForRepoResponse
+  "secret-scanning/get-alert": SecretScanningAlertWithMetadata
   "secret-scanning/list-locations-for-alert": SecretScanningListLocationsForAlertResponse
   "secret-scanning/list-repo-custom-patterns": SecretScanningListRepoCustomPatternsResponse
   "secret-scanning/get-scan-history": SecretScanningScanHistory
@@ -54423,6 +54523,7 @@ export interface Responses {
   "activity/list-watchers-for-repo": ActivityListWatchersForRepoResponse
   "activity/get-repo-subscription": RepositorySubscription
   "repos/list-tags": ReposListTagsResponse
+  "repos/download-tarball-archive": unknown
   "repos/list-teams": ReposListTeamsResponse
   "repos/get-all-topics": Topic
   "repos/get-clones": CloneTraffic
@@ -54430,6 +54531,7 @@ export interface Responses {
   "repos/get-top-referrers": ReposGetTopReferrersResponse
   "repos/get-views": ViewTraffic
   "repos/check-vulnerability-alerts": unknown
+  "repos/download-zipball-archive": unknown
   "repos/list-public": ReposListPublicResponse
   "search/code": SearchCodeResponse
   "search/commits": SearchCommitsResponse
@@ -54505,9 +54607,13 @@ export interface Responses {
   "copilot-spaces/list-resources-for-user": CopilotSpacesListResourcesForUserResponse
   "copilot-spaces/get-resource-for-user": CopilotSpaceResource
   "packages/list-docker-migration-conflicting-packages-for-user": PackagesListDockerMigrationConflictingPackagesForUserResponse
+  "activity/list-events-for-authenticated-user": ActivityListEventsForAuthenticatedUserResponse
+  "activity/list-org-events-for-authenticated-user": ActivityListOrgEventsForAuthenticatedUserResponse
+  "activity/list-public-events-for-user": ActivityListPublicEventsForUserResponse
   "users/list-followers-for-user": UsersListFollowersForUserResponse
   "users/list-following-for-user": UsersListFollowingForUserResponse
   "users/check-following-for-user": unknown
+  "gists/list-for-user": GistsListForUserResponse
   "users/list-gpg-keys-for-user": UsersListGpgKeysForUserResponse
   "users/get-context-for-user": Hovercard
   "apps/get-user-installation": Installation
@@ -54524,6 +54630,8 @@ export interface Responses {
   "projects/list-items-for-user": ProjectsListItemsForUserResponse
   "projects/get-user-item": ProjectsV2ItemWithContent
   "projects/list-view-items-for-user": ProjectsListViewItemsForUserResponse
+  "activity/list-received-events-for-user": ActivityListReceivedEventsForUserResponse
+  "activity/list-received-public-events-for-user": ActivityListReceivedPublicEventsForUserResponse
   "repos/list-for-user": ReposListForUserResponse
   "billing/get-github-billing-ai-credit-usage-report-user": unknown
   "billing/get-github-billing-premium-request-usage-report-user": unknown

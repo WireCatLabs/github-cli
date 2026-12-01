@@ -2,7 +2,12 @@
 // Source: spec/gthb/, checked against provenance.json
 // Run: pnpm generate
 
-import type { ApiServer, ManifestOperation } from "@wirecat/cli-base/codegen/runtime"
+import type {
+  ApiServer,
+  ManifestOperation,
+  SecurityRequirement,
+  SecurityScheme,
+} from "@wirecat/cli-base/codegen/runtime"
 
 export const operations: readonly ManifestOperation[] = [
   {
@@ -1178,6 +1183,25 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "Integration",
+    },
+  },
+  {
+    id: "apps/get-webhook-config-for-app",
+    command: "app-hook-config-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/app/hook/config",
+    },
+    effect: "read",
+    summary: "Get a webhook configuration for an app",
+    description:
+      'Returns the webhook configuration for a GitHub App. For more information about configuring a webhook for your app, see "[Creating a GitHub App](/developers/apps/creating-a-github-app)."\n\nYou must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.',
+    tags: ["apps"],
+    parameters: [],
+    response: {
+      confidence: "contract",
+      schema: "WebhookConfig",
     },
   },
   {
@@ -2421,6 +2445,48 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "activity/list-public-events",
+    command: "events-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/events",
+    },
+    effect: "read",
+    summary: "List public events",
+    description:
+      "> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.",
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 15,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListPublicEventsResponse",
+    },
+  },
+  {
     id: "activity/get-feeds",
     command: "feeds-list",
     binding: {
@@ -2437,6 +2503,441 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "Feed",
+    },
+  },
+  {
+    id: "gists/list",
+    command: "gists-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists",
+    },
+    effect: "read",
+    summary: "List gists for the authenticated user",
+    description:
+      "Lists the authenticated user's gists or if called anonymously, this endpoint returns all public gists:",
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "since",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistsListResponse",
+    },
+  },
+  {
+    id: "gists/list-public",
+    command: "gists-public-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/public",
+    },
+    effect: "read",
+    summary: "List public gists",
+    description:
+      "List public gists sorted by most recently updated to least recently updated.\n\nNote: With [pagination](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api), you can fetch up to 3000 gists. For example, you can fetch 100 pages with 30 gists per page or 30 pages with 100 gists per page.",
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "since",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistsListPublicResponse",
+    },
+  },
+  {
+    id: "gists/list-starred",
+    command: "gists-starred-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/starred",
+    },
+    effect: "read",
+    summary: "List starred gists",
+    description: "List the authenticated user's starred gists:",
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "since",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistsListStarredResponse",
+    },
+  },
+  {
+    id: "gists/get",
+    command: "gists-list-gist-id",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/{gist_id}",
+    },
+    effect: "read",
+    summary: "Get a gist",
+    description:
+      'Gets a specified gist.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific media type.',
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "gist_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The unique identifier of the gist.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistSimple",
+    },
+  },
+  {
+    id: "gists/list-comments",
+    command: "gists-comments-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/{gist_id}/comments",
+    },
+    effect: "read",
+    summary: "List gist comments",
+    description:
+      'Lists the comments on a gist.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific media type.',
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "gist_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The unique identifier of the gist.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistsListCommentsResponse",
+    },
+  },
+  {
+    id: "gists/get-comment",
+    command: "gists-comments-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/{gist_id}/comments/{comment_id}",
+    },
+    effect: "read",
+    summary: "Get a gist comment",
+    description:
+      'Gets a comment on a gist.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific media type.',
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "gist_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The unique identifier of the gist.",
+      },
+      {
+        name: "comment_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+          format: "int64",
+        },
+        description: "The unique identifier of the comment.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistComment",
+    },
+  },
+  {
+    id: "gists/list-commits",
+    command: "gists-commits-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/{gist_id}/commits",
+    },
+    effect: "read",
+    summary: "List gist commits",
+    description: "",
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "gist_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The unique identifier of the gist.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistsListCommitsResponse",
+    },
+  },
+  {
+    id: "gists/list-forks",
+    command: "gists-forks-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/{gist_id}/forks",
+    },
+    effect: "read",
+    summary: "List gist forks",
+    description: "",
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "gist_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The unique identifier of the gist.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistsListForksResponse",
+    },
+  },
+  {
+    id: "gists/check-is-starred",
+    command: "gists-star-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/{gist_id}/star",
+    },
+    effect: "read",
+    summary: "Check if a gist is starred",
+    description: "",
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "gist_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The unique identifier of the gist.",
+      },
+    ],
+  },
+  {
+    id: "gists/get-revision",
+    command: "gists-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/gists/{gist_id}/{sha}",
+    },
+    effect: "read",
+    summary: "Get a gist revision",
+    description:
+      'Gets a specified gist revision.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.raw+json`**: Returns the raw markdown. This is the default if you do not pass any specific media type.',
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "gist_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The unique identifier of the gist.",
+      },
+      {
+        name: "sha",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistSimple",
     },
   },
   {
@@ -3059,6 +3560,66 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "ApiOverview",
+    },
+  },
+  {
+    id: "activity/list-public-events-for-repo-network",
+    command: "networks-events-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/networks/{owner}/{repo}/events",
+    },
+    effect: "read",
+    summary: "List public events for a network of repositories",
+    description:
+      "> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.",
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListPublicEventsForRepoNetworkResponse",
     },
   },
   {
@@ -8451,6 +9012,57 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "activity/list-public-org-events",
+    command: "orgs-events-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/orgs/{org}/events",
+    },
+    effect: "read",
+    summary: "List public organization events",
+    description:
+      "> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.",
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListPublicOrgEventsResponse",
+    },
+  },
+  {
     id: "orgs/list-failed-invitations",
     command: "orgs-failed-invitations-list",
     binding: {
@@ -8499,6 +9111,135 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "OrgsListFailedInvitationsResponse",
+    },
+  },
+  {
+    id: "orgs/list-webhooks",
+    command: "orgs-hooks-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/orgs/{org}/hooks",
+    },
+    effect: "read",
+    summary: "List organization webhooks",
+    description:
+      "List webhooks for an organization.\n\nThe authenticated user must be an organization owner to use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit\nwebhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.",
+    tags: ["orgs"],
+    parameters: [
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "OrgsListWebhooksResponse",
+    },
+  },
+  {
+    id: "orgs/get-webhook",
+    command: "orgs-hooks-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/orgs/{org}/hooks/{hook_id}",
+    },
+    effect: "read",
+    summary: "Get an organization webhook",
+    description:
+      'Returns a webhook configured in an organization. To get only the webhook\n`config` properties, see "[Get a webhook configuration for an organization](/rest/orgs/webhooks#get-a-webhook-configuration-for-an-organization).\n\nYou must be an organization owner to use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit\nwebhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.',
+    tags: ["orgs"],
+    parameters: [
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "hook_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description:
+          "The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "OrgHook",
+    },
+  },
+  {
+    id: "orgs/get-webhook-config-for-org",
+    command: "orgs-hooks-config-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/orgs/{org}/hooks/{hook_id}/config",
+    },
+    effect: "read",
+    summary: "Get a webhook configuration for an organization",
+    description:
+      'Returns the webhook configuration for an organization. To get more information about the webhook, including the `active` state and `events`, use "[Get an organization webhook ](/rest/orgs/webhooks#get-an-organization-webhook)."\n\nYou must be an organization owner to use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need `admin:org_hook` scope. OAuth apps cannot list, view, or edit\nwebhooks that they did not create and users cannot list, view, or edit webhooks that were created by OAuth apps.',
+    tags: ["orgs"],
+    parameters: [
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "hook_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description:
+          "The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "WebhookConfig",
     },
   },
   {
@@ -12534,6 +13275,242 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "RulesetVersionWithState",
+    },
+  },
+  {
+    id: "secret-scanning/list-alerts-for-org",
+    command: "orgs-secret-scanning-alerts-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/orgs/{org}/secret-scanning/alerts",
+    },
+    effect: "read",
+    summary: "List secret scanning alerts for an organization",
+    description:
+      "Lists secret scanning alerts for eligible repositories in an organization, from newest to oldest.\n\nThe authenticated user must be an administrator or security manager for the organization to use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.",
+    tags: ["secret-scanning"],
+    parameters: [
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "state",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+          enum: ["open", "resolved"],
+        },
+        description: "Set to `open` or `resolved` to only list secret scanning alerts in a specific state.",
+      },
+      {
+        name: "secret_type",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter. See "[Supported secret scanning patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)" for a complete list of secret types.',
+      },
+      {
+        name: "exclude_secret_types",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'A comma-separated list of secret types to exclude from the results. All default secret patterns are returned except those matching the specified types. Cannot be combined with the `secret_type` parameter. See "[Supported secret scanning patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)" for a complete list of secret types.',
+      },
+      {
+        name: "exclude_providers",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of provider slugs to exclude from the results.\nProvider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`).\nYou can find the provider slug in the `provider_slug` field of each alert.\nCannot be combined with the `providers` parameter.",
+      },
+      {
+        name: "providers",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of provider slugs to filter by.\nProvider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`).\nYou can find the provider slug in the `provider_slug` field of each alert.\nCannot be combined with the `exclude_providers` parameter.",
+      },
+      {
+        name: "resolution",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`.",
+      },
+      {
+        name: "assignee",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get all unassigned alerts, or a GitHub username to get alerts assigned to a specific user.",
+      },
+      {
+        name: "sort",
+        in: "query",
+        required: false,
+        schema: {
+          default: "created",
+          type: "string",
+          enum: ["created", "updated"],
+        },
+        description:
+          "The property to sort the results by. `created` means when the alert was created. `updated` means when the alert was updated or resolved.",
+      },
+      {
+        name: "direction",
+        in: "query",
+        required: false,
+        schema: {
+          default: "desc",
+          type: "string",
+          enum: ["asc", "desc"],
+        },
+        description: "The direction to sort the results by.",
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "before",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'A cursor, as given in the [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events before this cursor. To receive an initial cursor on your first request, include an empty "before" query string.',
+      },
+      {
+        name: "after",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'A cursor, as given in the [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events after this cursor.  To receive an initial cursor on your first request, include an empty "after" query string.',
+      },
+      {
+        name: "validity",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of validities that, when present, will return alerts that match the validities in this list. Valid options are `active`, `inactive`, and `unknown`.",
+      },
+      {
+        name: "is_publicly_leaked",
+        in: "query",
+        required: false,
+        schema: {
+          default: false,
+          type: "boolean",
+        },
+        description:
+          "A boolean value representing whether or not to filter alerts by the publicly-leaked tag being present.",
+      },
+      {
+        name: "is_multi_repo",
+        in: "query",
+        required: false,
+        schema: {
+          default: false,
+          type: "boolean",
+        },
+        description:
+          "A boolean value representing whether or not to filter alerts by the multi-repo tag being present.",
+      },
+      {
+        name: "hide_secret",
+        in: "query",
+        required: false,
+        schema: {
+          default: false,
+          type: "boolean",
+        },
+        description: "A boolean value representing whether or not to hide literal secrets in the results.",
+      },
+      {
+        name: "is_bypassed",
+        in: "query",
+        required: false,
+        schema: {
+          type: "boolean",
+        },
+        description:
+          "A boolean value (`true` or `false`) indicating whether to filter alerts by their push protection bypass status. When set to `true`, only alerts that were created because a push protection rule was bypassed will be returned. When set to `false`, only alerts that were not caused by a push protection bypass will be returned.",
+      },
+      {
+        name: "included_metadata",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of metadata fields to filter alerts by. Only alerts that have all of the\nspecified metadata fields attached will be returned. Possible values are: `owner-email`, `owner-id`,\n`owner-name`, `secret-id`, `secret-name`, `secret-issued-date`, `secret-expiration-date`, `organization-name`,\n`organization-id`, `last-used-date`, and `has-organization-access`.",
+      },
+      {
+        name: "owner_email_hash",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Filters alerts to only those whose attached `owner_email` metadata field matches the\nprovided value. The value must be the lowercase hex-encoded SHA-256 hash of the email\naddress to match (for example, the SHA-256 of `user@example.com`). Only alerts that\nhave an `owner_email` metadata value whose SHA-256 hash equals this parameter are\nreturned.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "SecretScanningListAlertsForOrgResponse",
     },
   },
   {
@@ -17548,6 +18525,53 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "repos/get-branch",
+    command: "repos-branches-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/branches/{branch}",
+    },
+    effect: "read",
+    summary: "Get a branch",
+    description: "",
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "branch",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description:
+          "The name of the branch. Cannot contain wildcard characters. To use wildcard characters in branch names, use [the GraphQL API](https://docs.github.com/graphql).",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "BranchWithProtection",
+    },
+  },
+  {
     id: "repos/get-branch-protection",
     command: "repos-branches-protection-list",
     binding: {
@@ -20277,6 +21301,123 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "repos/list-commits",
+    command: "repos-commits-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/commits",
+    },
+    effect: "read",
+    summary: "List commits",
+    description:
+      "**Signature verification object**\n\nThe response will include a `verification` object that describes the result of verifying the commit's signature. The following fields are included in the `verification` object:\n\n| Name | Type | Description |\n| ---- | ---- | ----------- |\n| `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. |\n| `reason` | `string` | The reason for verified value. Possible values and their meanings are enumerated in table below. |\n| `signature` | `string` | The signature that was extracted from the commit. |\n| `payload` | `string` | The value that was signed. |\n| `verified_at` | `string` | The date the signature was verified by GitHub. |\n\nThese are the possible values for `reason` in the `verification` object:\n\n| Value | Description |\n| ----- | ----------- |\n| `expired_key` | The key that made the signature is expired. |\n| `not_signing_key` | The \"signing\" flag is not among the usage flags in the GPG key that made the signature. |\n| `gpgverify_error` | There was an error communicating with the signature verification service. |\n| `gpgverify_unavailable` | The signature verification service is currently unavailable. |\n| `unsigned` | The object does not include a signature. |\n| `unknown_signature_type` | A non-PGP signature was found in the commit. |\n| `no_user` | No user was associated with the `committer` email address in the commit. |\n| `unverified_email` | The `committer` email address in the commit was associated with a user, but the email address is not verified on their account. |\n| `bad_email` | The `committer` email address in the commit is not included in the identities of the PGP key that made the signature. |\n| `unknown_key` | The key that made the signature has not been registered with any user's account. |\n| `malformed_signature` | There was an error parsing the signature. |\n| `invalid` | The signature could not be cryptographically verified using the key whose key-id was found in the signature. |\n| `valid` | None of the above errors applied, so the signature is considered to be verified. |",
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "sha",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "SHA or branch to start listing commits from. Default: the repository’s default branch (usually `main`).",
+      },
+      {
+        name: "path",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description: "Only commits containing this file path will be returned.",
+      },
+      {
+        name: "author",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description: "GitHub username or email address to use to filter by commit author.",
+      },
+      {
+        name: "committer",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description: "GitHub username or email address to use to filter by commit committer.",
+      },
+      {
+        name: "since",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`. Due to limitations of Git, timestamps must be between 1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be returned.",
+      },
+      {
+        name: "until",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Only commits before this date will be returned. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`. Due to limitations of Git, timestamps must be between 1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be returned.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ReposListCommitsResponse",
+    },
+  },
+  {
     id: "repos/list-branches-for-head-commit",
     command: "repos-commits-branches-where-head-list",
     binding: {
@@ -20459,6 +21600,76 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "ReposListPullRequestsAssociatedWithCommitResponse",
+    },
+  },
+  {
+    id: "repos/get-commit",
+    command: "repos-commits-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/commits/{ref}",
+    },
+    effect: "read",
+    summary: "Get a commit",
+    description:
+      "Returns the contents of a single commit reference. You must have `read` access for the repository to use this endpoint.\n\n> [!NOTE]\n> If there are more than 300 files in the commit diff and the default JSON media type is requested, the response will include pagination link headers for the remaining files, up to a limit of 3000 files. Each page contains the static commit information, and the only changes are to the file listing.\n\nThis endpoint supports the following custom media types. For more information, see \"[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types).\" Pagination query parameters are not supported for these media types.\n\n- **`application/vnd.github.diff`**: Returns the diff of the commit. Larger diffs may time out and return a 5xx status code.\n- **`application/vnd.github.patch`**: Returns the patch of the commit. Diffs with binary data will have no `patch` property. Larger diffs may time out and return a 5xx status code.\n- **`application/vnd.github.sha`**: Returns the commit's SHA-1 hash. You can use this endpoint to check if a remote reference's SHA-1 hash is the same as your local reference's SHA-1 hash by providing the local SHA-1 reference as the ETag.\n\n**Signature verification object**\n\nThe response will include a `verification` object that describes the result of verifying the commit's signature. The following fields are included in the `verification` object:\n\n| Name | Type | Description |\n| ---- | ---- | ----------- |\n| `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. |\n| `reason` | `string` | The reason for verified value. Possible values and their meanings are enumerated in table below. |\n| `signature` | `string` | The signature that was extracted from the commit. |\n| `payload` | `string` | The value that was signed. |\n| `verified_at` | `string` | The date the signature was verified by GitHub. |\n\nThese are the possible values for `reason` in the `verification` object:\n\n| Value | Description |\n| ----- | ----------- |\n| `expired_key` | The key that made the signature is expired. |\n| `not_signing_key` | The \"signing\" flag is not among the usage flags in the GPG key that made the signature. |\n| `gpgverify_error` | There was an error communicating with the signature verification service. |\n| `gpgverify_unavailable` | The signature verification service is currently unavailable. |\n| `unsigned` | The object does not include a signature. |\n| `unknown_signature_type` | A non-PGP signature was found in the commit. |\n| `no_user` | No user was associated with the `committer` email address in the commit. |\n| `unverified_email` | The `committer` email address in the commit was associated with a user, but the email address is not verified on their account. |\n| `bad_email` | The `committer` email address in the commit is not included in the identities of the PGP key that made the signature. |\n| `unknown_key` | The key that made the signature has not been registered with any user's account. |\n| `malformed_signature` | There was an error parsing the signature. |\n| `invalid` | The signature could not be cryptographically verified using the key whose key-id was found in the signature. |\n| `valid` | None of the above errors applied, so the signature is considered to be verified. |",
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "ref",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description:
+          'The commit reference. Can be a commit SHA, branch name (`heads/BRANCH_NAME`), or tag name (`tags/TAG_NAME`). For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "Commit",
     },
   },
   {
@@ -20860,6 +22071,136 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "CommunityProfile",
+    },
+  },
+  {
+    id: "repos/compare-commits",
+    command: "repos-compare-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/compare/{basehead}",
+    },
+    effect: "read",
+    summary: "Compare two commits",
+    description:
+      'Compares two commits against one another. You can compare refs (branches or tags) and commit SHAs in the same repository, or you can compare refs and commit SHAs that exist in different repositories within the same repository network, including fork branches. For more information about how to view a repository\'s network, see "[Understanding connections between repositories](https://docs.github.com/repositories/viewing-activity-and-data-for-your-repository/understanding-connections-between-repositories)."\n\nThis endpoint is equivalent to running the `git log BASE..HEAD` command, but it returns commits in a different order. The `git log BASE..HEAD` command returns commits in reverse chronological order, whereas the API returns commits in chronological order.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.diff`**: Returns the diff of the commit.\n- **`application/vnd.github.patch`**: Returns the patch of the commit. Diffs with binary data will have no `patch` property.\n\nThe API response includes details about the files that were changed between the two commits. This includes the status of the change (if a file was added, removed, modified, or renamed), and details of the change itself. For example, files with a `renamed` status have a `previous_filename` field showing the previous filename of the file, and files with a `modified` status have a `patch` field showing the changes made to the file.\n\nWhen calling this endpoint without any paging parameter (`per_page` or `page`), the returned list is limited to 250 commits, and the last commit in the list is the most recent of the entire comparison.\n\n**Working with large comparisons**\n\nTo process a response with a large number of commits, use a query parameter (`per_page` or `page`) to paginate the results. When using pagination:\n\n- The list of changed files is only shown on the first page of results, and it includes up to 300 changed files for the entire comparison.\n- The results are returned in chronological order, but the last commit in the returned list may not be the most recent one in the entire set if there are more pages of results.\n\nFor more information on working with pagination, see "[Using pagination in the REST API](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api)."\n\n**Signature verification object**\n\nThe response will include a `verification` object that describes the result of verifying the commit\'s signature. The `verification` object includes the following fields:\n\n| Name | Type | Description |\n| ---- | ---- | ----------- |\n| `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. |\n| `reason` | `string` | The reason for verified value. Possible values and their meanings are enumerated in table below. |\n| `signature` | `string` | The signature that was extracted from the commit. |\n| `payload` | `string` | The value that was signed. |\n| `verified_at` | `string` | The date the signature was verified by GitHub. |\n\nThese are the possible values for `reason` in the `verification` object:\n\n| Value | Description |\n| ----- | ----------- |\n| `expired_key` | The key that made the signature is expired. |\n| `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key that made the signature. |\n| `gpgverify_error` | There was an error communicating with the signature verification service. |\n| `gpgverify_unavailable` | The signature verification service is currently unavailable. |\n| `unsigned` | The object does not include a signature. |\n| `unknown_signature_type` | A non-PGP signature was found in the commit. |\n| `no_user` | No user was associated with the `committer` email address in the commit. |\n| `unverified_email` | The `committer` email address in the commit was associated with a user, but the email address is not verified on their account. |\n| `bad_email` | The `committer` email address in the commit is not included in the identities of the PGP key that made the signature. |\n| `unknown_key` | The key that made the signature has not been registered with any user\'s account. |\n| `malformed_signature` | There was an error parsing the signature. |\n| `invalid` | The signature could not be cryptographically verified using the key whose key-id was found in the signature. |\n| `valid` | None of the above errors applied, so the signature is considered to be verified. |',
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "basehead",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description:
+          "The base branch and head branch to compare. This parameter expects the format `BASE...HEAD`. Both must be branch names in `repo`. To compare with a branch that exists in a different repository in the same network as `repo`, the `basehead` parameter expects the format `USERNAME:BASE...USERNAME:HEAD`.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "CommitComparison",
+    },
+  },
+  {
+    id: "repos/get-content",
+    command: "repos-contents-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/contents/{path}",
+    },
+    effect: "read",
+    summary: "Get repository content",
+    description:
+      'Gets the contents of a file or directory in a repository. Specify the file path or directory with the `path` parameter. If you omit the `path` parameter, you will receive the contents of the repository\'s root directory.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.raw+json`**: Returns the raw file contents for files and symlinks.\n- **`application/vnd.github.html+json`**: Returns the file contents in HTML. Markup languages are rendered to HTML using GitHub\'s open-source [Markup library](https://github.com/github/markup).\n- **`application/vnd.github.object+json`**: Returns the contents in a consistent object format regardless of the content type. For example, instead of an array of objects for a directory, the response will be an object with an `entries` attribute containing the array of objects.\n\nIf the content is a directory, the response will be an array of objects, one object for each item in the directory. When listing the contents of a directory, submodules have their "type" specified as "file". Logically, the value _should_ be "submodule". This behavior exists [for backwards compatibility purposes](https://git.io/v1YCW). In the next major version of the API, the type will be returned as "submodule".\n\nIf the content is a symlink and the symlink\'s target is a normal file in the repository, then the API responds with the content of the file. Otherwise, the API responds with an object describing the symlink itself.\n\nIf the content is a submodule, the `submodule_git_url` field identifies the location of the submodule repository, and the `sha` identifies a specific commit within the submodule repository. Git uses the given URL when cloning the submodule repository, and checks out the submodule at that specific commit. If the submodule repository is not hosted on github.com, the Git URLs (`git_url` and `_links["git"]`) and the github.com URLs (`html_url` and `_links["html"]`) will have null values.\n\n**Notes**:\n\n- To get a repository\'s contents recursively, you can [recursively get the tree](https://docs.github.com/rest/git/trees#get-a-tree).\n- This API has an upper limit of 1,000 files for a directory. If you need to retrieve\nmore files, use the [Git Trees API](https://docs.github.com/rest/git/trees#get-a-tree).\n- Download URLs expire and are meant to be used just once. To ensure the download URL does not expire, please use the contents API to obtain a fresh download URL for each download.\n- If the requested file\'s size is:\n  - 1 MB or smaller: All features of this endpoint are supported.\n  - Between 1-100 MB: Only the `raw` or `object` custom media types are supported. Both will work as normal, except that when using the `object` media type, the `content` field will be an empty\nstring and the `encoding` field will be `"none"`. To get the contents of these larger files, use the `raw` media type.\n  - Greater than 100 MB: This endpoint is not supported.',
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "path",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "path parameter",
+      },
+      {
+        name: "ref",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the commit/branch/tag. Default: the repository’s default branch.",
+      },
+    ],
+    request: {
+      required: false,
+      confidence: "contract",
+    },
+    response: {
+      confidence: "contract",
+      schema: "ReposGetContentResponse",
     },
   },
   {
@@ -22689,6 +24030,66 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "activity/list-repo-events",
+    command: "repos-events-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/events",
+    },
+    effect: "read",
+    summary: "List repository events",
+    description:
+      "> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.",
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListRepoEventsResponse",
+    },
+  },
+  {
     id: "repos/list-forks",
     command: "repos-forks-list",
     binding: {
@@ -22759,6 +24160,298 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "git/get-blob",
+    command: "repos-git-blobs-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/git/blobs/{file_sha}",
+    },
+    effect: "read",
+    summary: "Get a blob",
+    description:
+      'The `content` in the response will always be Base64 encoded.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.raw+json`**: Returns the raw blob data.\n- **`application/vnd.github+json`**: Returns a JSON representation of the blob with `content` as a base64 encoded string. This is the default if no media type is specified.\n\n**Note** This endpoint supports blobs up to 100 megabytes in size.',
+    tags: ["git"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "file_sha",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "Blob",
+    },
+  },
+  {
+    id: "git/get-commit",
+    command: "repos-git-commits-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/git/commits/{commit_sha}",
+    },
+    effect: "read",
+    summary: "Get a commit object",
+    description:
+      'Gets a Git [commit object](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects).\n\nTo get the contents of a commit, see "[Get a commit](/rest/commits/commits#get-a-commit)."\n\n**Signature verification object**\n\nThe response will include a `verification` object that describes the result of verifying the commit\'s signature. The following fields are included in the `verification` object:\n\n| Name | Type | Description |\n| ---- | ---- | ----------- |\n| `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. |\n| `reason` | `string` | The reason for verified value. Possible values and their meanings are enumerated in the table below. |\n| `signature` | `string` | The signature that was extracted from the commit. |\n| `payload` | `string` | The value that was signed. |\n| `verified_at` | `string` | The date the signature was verified by GitHub. |\n\nThese are the possible values for `reason` in the `verification` object:\n\n| Value | Description |\n| ----- | ----------- |\n| `expired_key` | The key that made the signature is expired. |\n| `not_signing_key` | The "signing" flag is not among the usage flags in the GPG key that made the signature. |\n| `gpgverify_error` | There was an error communicating with the signature verification service. |\n| `gpgverify_unavailable` | The signature verification service is currently unavailable. |\n| `unsigned` | The object does not include a signature. |\n| `unknown_signature_type` | A non-PGP signature was found in the commit. |\n| `no_user` | No user was associated with the `committer` email address in the commit. |\n| `unverified_email` | The `committer` email address in the commit was associated with a user, but the email address is not verified on their account. |\n| `bad_email` | The `committer` email address in the commit is not included in the identities of the PGP key that made the signature. |\n| `unknown_key` | The key that made the signature has not been registered with any user\'s account. |\n| `malformed_signature` | There was an error parsing the signature. |\n| `invalid` | The signature could not be cryptographically verified using the key whose key-id was found in the signature. |\n| `valid` | None of the above errors applied, so the signature is considered to be verified. |',
+    tags: ["git"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "commit_sha",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The SHA of the commit.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GitCommit",
+    },
+  },
+  {
+    id: "git/list-matching-refs",
+    command: "repos-git-matching-refs-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/git/matching-refs/{ref}",
+    },
+    effect: "read",
+    summary: "List matching references",
+    description:
+      "Returns an array of references from your Git database that match the supplied name. The `:ref` in the URL must be formatted as `heads/<branch name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn't exist in the repository, but existing refs start with `:ref`, they will be returned as an array.\n\nWhen you use this endpoint without providing a `:ref`, it will return an array of all the references from your Git database, including notes and stashes if they exist on the server. Anything in the namespace is returned, not just `heads` and `tags`.\n\n> [!NOTE]\n> You need to explicitly [request a pull request](https://docs.github.com/rest/pulls/pulls#get-a-pull-request) to trigger a test merge commit, which checks the mergeability of pull requests. For more information, see \"[Checking mergeability of pull requests](https://docs.github.com/rest/guides/getting-started-with-the-git-database-api#checking-mergeability-of-pull-requests)\".\n\nIf you request matching references for a branch named `feature` but the branch `feature` doesn't exist, the response can still include other matching head refs that start with the word `feature`, such as `featureA` and `featureB`.",
+    tags: ["git"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "ref",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description:
+          'The Git reference. For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GitListMatchingRefsResponse",
+    },
+  },
+  {
+    id: "git/get-ref",
+    command: "repos-git-ref-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/git/ref/{ref}",
+    },
+    effect: "read",
+    summary: "Get a reference",
+    description:
+      'Returns a single reference from your Git database. The `:ref` in the URL must be formatted as `heads/<branch name>` for branches and `tags/<tag name>` for tags. If the `:ref` doesn\'t match an existing ref, a `404` is returned.\n\n> [!NOTE]\n> You need to explicitly [request a pull request](https://docs.github.com/rest/pulls/pulls#get-a-pull-request) to trigger a test merge commit, which checks the mergeability of pull requests. For more information, see "[Checking mergeability of pull requests](https://docs.github.com/rest/guides/getting-started-with-the-git-database-api#checking-mergeability-of-pull-requests)".',
+    tags: ["git"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "ref",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description:
+          'The Git reference. For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation.',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GitRef",
+    },
+  },
+  {
+    id: "git/get-tag",
+    command: "repos-git-tags-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/git/tags/{tag_sha}",
+    },
+    effect: "read",
+    summary: "Get a tag",
+    description:
+      "**Signature verification object**\n\nThe response will include a `verification` object that describes the result of verifying the commit's signature. The following fields are included in the `verification` object:\n\n| Name | Type | Description |\n| ---- | ---- | ----------- |\n| `verified` | `boolean` | Indicates whether GitHub considers the signature in this commit to be verified. |\n| `reason` | `string` | The reason for verified value. Possible values and their meanings are enumerated in table below. |\n| `signature` | `string` | The signature that was extracted from the commit. |\n| `payload` | `string` | The value that was signed. |\n| `verified_at` | `string` | The date the signature was verified by GitHub. |\n\nThese are the possible values for `reason` in the `verification` object:\n\n| Value | Description |\n| ----- | ----------- |\n| `expired_key` | The key that made the signature is expired. |\n| `not_signing_key` | The \"signing\" flag is not among the usage flags in the GPG key that made the signature. |\n| `gpgverify_error` | There was an error communicating with the signature verification service. |\n| `gpgverify_unavailable` | The signature verification service is currently unavailable. |\n| `unsigned` | The object does not include a signature. |\n| `unknown_signature_type` | A non-PGP signature was found in the commit. |\n| `no_user` | No user was associated with the `committer` email address in the commit. |\n| `unverified_email` | The `committer` email address in the commit was associated with a user, but the email address is not verified on their account. |\n| `bad_email` | The `committer` email address in the commit is not included in the identities of the PGP key that made the signature. |\n| `unknown_key` | The key that made the signature has not been registered with any user's account. |\n| `malformed_signature` | There was an error parsing the signature. |\n| `invalid` | The signature could not be cryptographically verified using the key whose key-id was found in the signature. |\n| `valid` | None of the above errors applied, so the signature is considered to be verified. |",
+    tags: ["git"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "tag_sha",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GitTag",
+    },
+  },
+  {
+    id: "git/get-tree",
+    command: "repos-git-trees-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/git/trees/{tree_sha}",
+    },
+    effect: "read",
+    summary: "Get a tree",
+    description:
+      "Returns a single tree using the SHA1 value or ref name for that tree.\n\nIf `truncated` is `true` in the response then the number of items in the `tree` array exceeded our maximum limit. If you need to fetch more items, use the non-recursive method of fetching trees, and fetch one sub-tree at a time.\n\n> [!NOTE]\n> The limit for the `tree` array is 100,000 entries with a maximum size of 7 MB when using the `recursive` parameter.",
+    tags: ["git"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "tree_sha",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The SHA1 value or ref (branch or tag) name of the tree.",
+      },
+      {
+        name: "recursive",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'Setting this parameter to any value returns the objects or subtrees referenced by the tree specified in `:tree_sha`. For example, setting `recursive` to any of the following will enable returning objects or subtrees: `0`, `1`, `"true"`, and `"false"`. Omit this parameter to prevent recursively returning objects or subtrees.',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GitTree",
+    },
+  },
+  {
     id: "repos/get-hash-algorithm",
     command: "repos-hash-algorithm-list",
     binding: {
@@ -22793,6 +24486,162 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "RepositoryHashAlgorithm",
+    },
+  },
+  {
+    id: "repos/list-webhooks",
+    command: "repos-hooks-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/hooks",
+    },
+    effect: "read",
+    summary: "List repository webhooks",
+    description:
+      "Lists webhooks for a repository. `last response` may return null if there have not been any deliveries within 30 days.",
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ReposListWebhooksResponse",
+    },
+  },
+  {
+    id: "repos/get-webhook",
+    command: "repos-hooks-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/hooks/{hook_id}",
+    },
+    effect: "read",
+    summary: "Get a repository webhook",
+    description:
+      'Returns a webhook configured in a repository. To get only the webhook `config` properties, see "[Get a webhook configuration for a repository](/rest/webhooks/repo-config#get-a-webhook-configuration-for-a-repository)."',
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "hook_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description:
+          "The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "Hook",
+    },
+  },
+  {
+    id: "repos/get-webhook-config-for-repo",
+    command: "repos-hooks-config-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/hooks/{hook_id}/config",
+    },
+    effect: "read",
+    summary: "Get a webhook configuration for a repository",
+    description:
+      'Returns the webhook configuration for a repository. To get more information about the webhook, including the `active` state and `events`, use "[Get a repository webhook](/rest/webhooks/repos#get-a-repository-webhook)."\n\nOAuth app tokens and personal access tokens (classic) need the `read:repo_hook` or `repo` scope to use this endpoint.',
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "hook_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description:
+          "The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "WebhookConfig",
     },
   },
   {
@@ -24868,6 +26717,83 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "issues/list-events-for-timeline",
+    command: "repos-issues-timeline-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/issues/{issue_number}/timeline",
+    },
+    effect: "read",
+    summary: "List timeline events for an issue",
+    description: "List all timeline events for an issue.",
+    tags: ["issues"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "issue_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The number that identifies the issue.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "exclude",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description: "A comma-separated list of timeline event names to exclude from the response.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "IssuesListEventsForTimelineResponse",
+    },
+  },
+  {
     id: "repos/list-deploy-keys",
     command: "repos-keys-list",
     binding: {
@@ -25981,6 +27907,143 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "pulls/list-review-comments-for-repo",
+    command: "repos-pulls-comments-list-all",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/pulls/comments",
+    },
+    effect: "read",
+    summary: "List review comments in a repository",
+    description:
+      'Lists review comments for all pull requests in a repository. By default,\nreview comments are in ascending order by ID.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.\n- **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.\n- **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body\'s markdown. Response will include `body_html`.\n- **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.',
+    tags: ["pulls"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "sort",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+          enum: ["created", "updated", "created_at"],
+        },
+      },
+      {
+        name: "direction",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+          enum: ["asc", "desc"],
+        },
+        description: "The direction to sort results. Ignored without `sort` parameter.",
+      },
+      {
+        name: "since",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "PullsListReviewCommentsForRepoResponse",
+    },
+  },
+  {
+    id: "pulls/get-review-comment",
+    command: "repos-pulls-comments-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/pulls/comments/{comment_id}",
+    },
+    effect: "read",
+    summary: "Get a review comment for a pull request",
+    description:
+      'Provides details for a specified review comment.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.\n- **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.\n- **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body\'s markdown. Response will include `body_html`.\n- **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.',
+    tags: ["pulls"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "comment_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+          format: "int64",
+        },
+        description: "The unique identifier of the comment.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "PullRequestReviewComment",
+    },
+  },
+  {
     id: "reactions/list-for-pull-request-review-comment",
     command: "repos-pulls-comments-reactions-list",
     binding: {
@@ -26106,6 +28169,244 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "PullRequest",
+    },
+  },
+  {
+    id: "pulls/list-review-comments",
+    command: "repos-pulls-comments-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/pulls/{pull_number}/comments",
+    },
+    effect: "read",
+    summary: "List review comments on a pull request",
+    description:
+      'Lists all review comments for a specified pull request. By default, review comments\nare in ascending order by ID.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.\n- **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.\n- **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body\'s markdown. Response will include `body_html`.\n- **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.',
+    tags: ["pulls"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "pull_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The number that identifies the pull request.",
+      },
+      {
+        name: "sort",
+        in: "query",
+        required: false,
+        schema: {
+          default: "created",
+          type: "string",
+          enum: ["created", "updated"],
+        },
+        description: "The property to sort the results by.",
+      },
+      {
+        name: "direction",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+          enum: ["asc", "desc"],
+        },
+        description: "The direction to sort results. Ignored without `sort` parameter.",
+      },
+      {
+        name: "since",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "PullsListReviewCommentsResponse",
+    },
+  },
+  {
+    id: "pulls/list-commits",
+    command: "repos-pulls-commits-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/pulls/{pull_number}/commits",
+    },
+    effect: "read",
+    summary: "List commits on a pull request",
+    description:
+      'Lists a maximum of 250 commits for a pull request. To receive a complete\ncommit list for pull requests with more than 250 commits, use the [List commits](https://docs.github.com/rest/commits/commits#list-commits)\nendpoint.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.\n- **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.\n- **`application/vnd.github.html+json`**: Returns HTML rendered from the body\'s markdown. Response will include `body_html`.\n- **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.',
+    tags: ["pulls"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "pull_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The number that identifies the pull request.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "PullsListCommitsResponse",
+    },
+  },
+  {
+    id: "pulls/list-files",
+    command: "repos-pulls-files-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/pulls/{pull_number}/files",
+    },
+    effect: "read",
+    summary: "List pull requests files",
+    description:
+      'Lists the files in a specified pull request.\n\n> [!NOTE]\n> Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.\n- **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.\n- **`application/vnd.github.html+json`**: Returns HTML rendered from the body\'s markdown. Response will include `body_html`.\n- **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.',
+    tags: ["pulls"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "pull_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The number that identifies the pull request.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "PullsListFilesResponse",
     },
   },
   {
@@ -26377,6 +28678,84 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "PullRequestReview",
+    },
+  },
+  {
+    id: "pulls/list-comments-for-review",
+    command: "repos-pulls-reviews-comments-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments",
+    },
+    effect: "read",
+    summary: "List comments for a pull request review",
+    description:
+      'Lists comments for a specific pull request review.\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.\n- **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.\n- **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body\'s markdown. Response will include `body_html`.\n- **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.',
+    tags: ["pulls"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "pull_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The number that identifies the pull request.",
+      },
+      {
+        name: "review_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The unique identifier of the review.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "PullsListCommentsForReviewResponse",
     },
   },
   {
@@ -27369,6 +29748,310 @@ export const operations: readonly ManifestOperation[] = [
     response: {
       confidence: "contract",
       schema: "RulesetVersionWithState",
+    },
+  },
+  {
+    id: "secret-scanning/list-alerts-for-repo",
+    command: "repos-secret-scanning-alerts-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/secret-scanning/alerts",
+    },
+    effect: "read",
+    summary: "List secret scanning alerts for a repository",
+    description:
+      "Lists secret scanning alerts for an eligible repository, from newest to oldest.\n\nThe authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.",
+    tags: ["secret-scanning"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "state",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+          enum: ["open", "resolved"],
+        },
+        description: "Set to `open` or `resolved` to only list secret scanning alerts in a specific state.",
+      },
+      {
+        name: "secret_type",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter. See "[Supported secret scanning patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)" for a complete list of secret types.',
+      },
+      {
+        name: "exclude_secret_types",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'A comma-separated list of secret types to exclude from the results. All default secret patterns are returned except those matching the specified types. Cannot be combined with the `secret_type` parameter. See "[Supported secret scanning patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)" for a complete list of secret types.',
+      },
+      {
+        name: "exclude_providers",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of provider slugs to exclude from the results.\nProvider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`).\nYou can find the provider slug in the `provider_slug` field of each alert.\nCannot be combined with the `providers` parameter.",
+      },
+      {
+        name: "providers",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of provider slugs to filter by.\nProvider slugs use lowercase with underscores (e.g., `github_secret_scanning`, `clojars`).\nYou can find the provider slug in the `provider_slug` field of each alert.\nCannot be combined with the `exclude_providers` parameter.",
+      },
+      {
+        name: "resolution",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`.",
+      },
+      {
+        name: "assignee",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get all unassigned alerts, or a GitHub username to get alerts assigned to a specific user.",
+      },
+      {
+        name: "sort",
+        in: "query",
+        required: false,
+        schema: {
+          default: "created",
+          type: "string",
+          enum: ["created", "updated"],
+        },
+        description:
+          "The property to sort the results by. `created` means when the alert was created. `updated` means when the alert was updated or resolved.",
+      },
+      {
+        name: "direction",
+        in: "query",
+        required: false,
+        schema: {
+          default: "desc",
+          type: "string",
+          enum: ["asc", "desc"],
+        },
+        description: "The direction to sort the results by.",
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "before",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'A cursor, as given in the [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events before this cursor. To receive an initial cursor on your first request, include an empty "before" query string.',
+      },
+      {
+        name: "after",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          'A cursor, as given in the [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events after this cursor.  To receive an initial cursor on your first request, include an empty "after" query string.',
+      },
+      {
+        name: "validity",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of validities that, when present, will return alerts that match the validities in this list. Valid options are `active`, `inactive`, and `unknown`.",
+      },
+      {
+        name: "is_publicly_leaked",
+        in: "query",
+        required: false,
+        schema: {
+          default: false,
+          type: "boolean",
+        },
+        description:
+          "A boolean value representing whether or not to filter alerts by the publicly-leaked tag being present.",
+      },
+      {
+        name: "is_multi_repo",
+        in: "query",
+        required: false,
+        schema: {
+          default: false,
+          type: "boolean",
+        },
+        description:
+          "A boolean value representing whether or not to filter alerts by the multi-repo tag being present.",
+      },
+      {
+        name: "hide_secret",
+        in: "query",
+        required: false,
+        schema: {
+          default: false,
+          type: "boolean",
+        },
+        description: "A boolean value representing whether or not to hide literal secrets in the results.",
+      },
+      {
+        name: "is_bypassed",
+        in: "query",
+        required: false,
+        schema: {
+          type: "boolean",
+        },
+        description:
+          "A boolean value (`true` or `false`) indicating whether to filter alerts by their push protection bypass status. When set to `true`, only alerts that were created because a push protection rule was bypassed will be returned. When set to `false`, only alerts that were not caused by a push protection bypass will be returned.",
+      },
+      {
+        name: "included_metadata",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "A comma-separated list of metadata fields to filter alerts by. Only alerts that have all of the\nspecified metadata fields attached will be returned. Possible values are: `owner-email`, `owner-id`,\n`owner-name`, `secret-id`, `secret-name`, `secret-issued-date`, `secret-expiration-date`, `organization-name`,\n`organization-id`, `last-used-date`, and `has-organization-access`.",
+      },
+      {
+        name: "owner_email_hash",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Filters alerts to only those whose attached `owner_email` metadata field matches the\nprovided value. The value must be the lowercase hex-encoded SHA-256 hash of the email\naddress to match (for example, the SHA-256 of `user@example.com`). Only alerts that\nhave an `owner_email` metadata value whose SHA-256 hash equals this parameter are\nreturned.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "SecretScanningListAlertsForRepoResponse",
+    },
+  },
+  {
+    id: "secret-scanning/get-alert",
+    command: "repos-secret-scanning-alerts-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}",
+    },
+    effect: "read",
+    summary: "Get a secret scanning alert",
+    description:
+      "Gets a single secret scanning alert detected in an eligible repository.\n\nThe authenticated user must be an administrator for the repository or for the organization that owns the repository to use this endpoint.\n\nOAuth app tokens and personal access tokens (classic) need the `repo` or `security_events` scope to use this endpoint. If this endpoint is only used with public repositories, the token can use the `public_repo` scope instead.",
+    tags: ["secret-scanning"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "alert_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "ref",
+          ref: "alert-number",
+        },
+        description:
+          "The number that identifies an alert. You can find this at the end of the URL for a code scanning alert within GitHub, and in the `number` field in the response from the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation.",
+      },
+      {
+        name: "hide_secret",
+        in: "query",
+        required: false,
+        schema: {
+          default: false,
+          type: "boolean",
+        },
+        description: "A boolean value representing whether or not to hide literal secrets in the results.",
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "SecretScanningAlertWithMetadata",
     },
   },
   {
@@ -28489,6 +31172,48 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "repos/download-tarball-archive",
+    command: "repos-tarball-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/tarball/{ref}",
+    },
+    effect: "read",
+    summary: "Download a repository archive (tar)",
+    description:
+      "Gets a redirect URL to download a tar archive for a repository. If you omit `:ref`, the repository’s default branch (usually\n`main`) will be used. Please make sure your HTTP framework is configured to follow redirects or you will need to use\nthe `Location` header to make a second `GET` request.\n\n> [!NOTE]\n> For private repositories, these links are temporary and expire after five minutes.",
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "ref",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+      },
+    ],
+  },
+  {
     id: "repos/list-teams",
     command: "repos-teams-list",
     binding: {
@@ -28822,6 +31547,48 @@ export const operations: readonly ManifestOperation[] = [
           type: "string",
         },
         description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+    ],
+  },
+  {
+    id: "repos/download-zipball-archive",
+    command: "repos-zipball-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/repos/{owner}/{repo}/zipball/{ref}",
+    },
+    effect: "read",
+    summary: "Download a repository archive (zip)",
+    description:
+      "Gets a redirect URL to download a zip archive for a repository. If you omit `:ref`, the repository’s default branch (usually\n`main`) will be used. Please make sure your HTTP framework is configured to follow redirects or you will need to use\nthe `Location` header to make a second `GET` request.\n\n> [!NOTE]\n> For private repositories, these links are temporary and expire after five minutes. If the repository is empty, you will receive a 404 when you follow the redirect.",
+    tags: ["repos"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "ref",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
       },
     ],
   },
@@ -32338,6 +35105,168 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "activity/list-events-for-authenticated-user",
+    command: "users-events-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/users/{username}/events",
+    },
+    effect: "read",
+    summary: "List events for the authenticated user",
+    description:
+      'If you are authenticated as the given user, you will see your private events. Otherwise, you\'ll only see public events. _Optional_: use the fine-grained token with following permission set to view private events: "Events" user permissions (read).\n\n> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.',
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "username",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The handle for the GitHub user account.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListEventsForAuthenticatedUserResponse",
+    },
+  },
+  {
+    id: "activity/list-org-events-for-authenticated-user",
+    command: "users-events-orgs-get",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/users/{username}/events/orgs/{org}",
+    },
+    effect: "read",
+    summary: "List organization events for the authenticated user",
+    description:
+      "This is the user's organization dashboard. You must be authenticated as the user to view this.\n\n> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.",
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "username",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The handle for the GitHub user account.",
+      },
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListOrgEventsForAuthenticatedUserResponse",
+    },
+  },
+  {
+    id: "activity/list-public-events-for-user",
+    command: "users-events-public-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/users/{username}/events/public",
+    },
+    effect: "read",
+    summary: "List public events for a user",
+    description:
+      "> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.",
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "username",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The handle for the GitHub user account.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListPublicEventsForUserResponse",
+    },
+  },
+  {
     id: "users/list-followers-for-user",
     command: "users-followers-list",
     binding: {
@@ -32470,6 +35399,66 @@ export const operations: readonly ManifestOperation[] = [
         },
       },
     ],
+  },
+  {
+    id: "gists/list-for-user",
+    command: "users-gists-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/users/{username}/gists",
+    },
+    effect: "read",
+    summary: "List gists for a user",
+    description: "Lists public gists for the specified user:",
+    tags: ["gists"],
+    parameters: [
+      {
+        name: "username",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The handle for the GitHub user account.",
+      },
+      {
+        name: "since",
+        in: "query",
+        required: false,
+        schema: {
+          type: "string",
+        },
+        description:
+          "Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "GistsListForUserResponse",
+    },
   },
   {
     id: "users/list-gpg-keys-for-user",
@@ -33416,6 +36405,108 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "activity/list-received-events-for-user",
+    command: "users-received-events-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/users/{username}/received_events",
+    },
+    effect: "read",
+    summary: "List events received by the authenticated user",
+    description:
+      "These are events that you've received by watching repositories and following users. If you are authenticated as the\ngiven user, you will see private events. Otherwise, you'll only see public events.\n\n> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.",
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "username",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The handle for the GitHub user account.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListReceivedEventsForUserResponse",
+    },
+  },
+  {
+    id: "activity/list-received-public-events-for-user",
+    command: "users-received-events-public-list",
+    binding: {
+      kind: "http",
+      method: "GET",
+      path: "/users/{username}/received_events/public",
+    },
+    effect: "read",
+    summary: "List public events received by a user",
+    description:
+      "> [!NOTE]\n> This API is not built to serve real-time use cases. Depending on the time of day, event latency can be anywhere from 30s to 6h.",
+    tags: ["activity"],
+    parameters: [
+      {
+        name: "username",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The handle for the GitHub user account.",
+      },
+      {
+        name: "per_page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 30,
+          type: "integer",
+        },
+        description:
+          'The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+      {
+        name: "page",
+        in: "query",
+        required: false,
+        schema: {
+          default: 1,
+          type: "integer",
+        },
+        description:
+          'The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."',
+      },
+    ],
+    response: {
+      confidence: "contract",
+      schema: "ActivityListReceivedPublicEventsForUserResponse",
+    },
+  },
+  {
     id: "repos/list-for-user",
     command: "users-repos-list",
     binding: {
@@ -34041,5 +37132,18 @@ export const operations: readonly ManifestOperation[] = [
 export const servers: readonly ApiServer[] = [
   {
     url: "https://api.github.com",
+  },
+]
+
+export const securitySchemes: Readonly<Record<string, SecurityScheme>> = {
+  token: {
+    type: "http",
+    scheme: "bearer",
+  },
+}
+
+export const security: readonly SecurityRequirement[] = [
+  {
+    token: [],
   },
 ]

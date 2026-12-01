@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: code-scanning
+# GitHub API: code-scanning
 
 ## `gthb api orgs-code-scanning-ai-scan-list [options]`
 

@@ -50028,6 +50028,32 @@ export const DependabotListAlertsForEnterpriseResponse: v.GenericSchema<
   T.DependabotListAlertsForEnterpriseResponse
 > = v.array(v.lazy(() => DependabotAlertWithRepository))
 
+export const ActivityListPublicEventsResponse: v.GenericSchema<unknown, T.ActivityListPublicEventsResponse> = v.array(
+  v.lazy(() => Event),
+)
+
+export const GistsListResponse: v.GenericSchema<unknown, T.GistsListResponse> = v.array(v.lazy(() => BaseGist))
+
+export const GistsListPublicResponse: v.GenericSchema<unknown, T.GistsListPublicResponse> = v.array(
+  v.lazy(() => BaseGist),
+)
+
+export const GistsListStarredResponse: v.GenericSchema<unknown, T.GistsListStarredResponse> = v.array(
+  v.lazy(() => BaseGist),
+)
+
+export const GistsListCommentsResponse: v.GenericSchema<unknown, T.GistsListCommentsResponse> = v.array(
+  v.lazy(() => GistComment),
+)
+
+export const GistsListCommitsResponse: v.GenericSchema<unknown, T.GistsListCommitsResponse> = v.array(
+  v.lazy(() => GistCommit),
+)
+
+export const GistsListForksResponse: v.GenericSchema<unknown, T.GistsListForksResponse> = v.array(
+  v.lazy(() => GistSimple),
+)
+
 export const GitignoreGetAllTemplatesResponse: v.GenericSchema<unknown, T.GitignoreGetAllTemplatesResponse> = v.array(
   v.string(),
 )
@@ -50177,6 +50203,11 @@ export const AppsListAccountsForPlanStubbedResponse: v.GenericSchema<
   unknown,
   T.AppsListAccountsForPlanStubbedResponse
 > = v.array(v.lazy(() => MarketplacePurchase))
+
+export const ActivityListPublicEventsForRepoNetworkResponse: v.GenericSchema<
+  unknown,
+  T.ActivityListPublicEventsForRepoNetworkResponse
+> = v.array(v.lazy(() => Event))
 
 export const ActivityListNotificationsForAuthenticatedUserResponse: v.GenericSchema<
   unknown,
@@ -50559,8 +50590,15 @@ export const PackagesListDockerMigrationConflictingPackagesForOrganizationRespon
   T.PackagesListDockerMigrationConflictingPackagesForOrganizationResponse
 > = v.array(v.lazy(() => Package))
 
+export const ActivityListPublicOrgEventsResponse: v.GenericSchema<unknown, T.ActivityListPublicOrgEventsResponse> =
+  v.array(v.lazy(() => Event))
+
 export const OrgsListFailedInvitationsResponse: v.GenericSchema<unknown, T.OrgsListFailedInvitationsResponse> = v.array(
   v.lazy(() => OrganizationInvitation),
+)
+
+export const OrgsListWebhooksResponse: v.GenericSchema<unknown, T.OrgsListWebhooksResponse> = v.array(
+  v.lazy(() => OrgHook),
 )
 
 export const OrgsListWebhookDeliveriesResponse: v.GenericSchema<unknown, T.OrgsListWebhookDeliveriesResponse> = v.array(
@@ -50734,6 +50772,11 @@ export const ReposGetOrgRulesetsResponse: v.GenericSchema<unknown, T.ReposGetOrg
 export const OrgsGetOrgRulesetHistoryResponse: v.GenericSchema<unknown, T.OrgsGetOrgRulesetHistoryResponse> = v.array(
   v.lazy(() => RulesetVersion),
 )
+
+export const SecretScanningListAlertsForOrgResponse: v.GenericSchema<
+  unknown,
+  T.SecretScanningListAlertsForOrgResponse
+> = v.array(v.lazy(() => OrganizationSecretScanningAlert))
 
 export const SecretScanningListOrgCustomPatternsResponse: v.GenericSchema<
   unknown,
@@ -51090,6 +51133,10 @@ export const ReposListCommitCommentsForRepoResponse: v.GenericSchema<
 export const ReactionsListForCommitCommentResponse: v.GenericSchema<unknown, T.ReactionsListForCommitCommentResponse> =
   v.array(v.lazy(() => Reaction))
 
+export const ReposListCommitsResponse: v.GenericSchema<unknown, T.ReposListCommitsResponse> = v.array(
+  v.lazy(() => Commit),
+)
+
 export const ReposListBranchesForHeadCommitResponse: v.GenericSchema<
   unknown,
   T.ReposListBranchesForHeadCommitResponse
@@ -51117,6 +51164,13 @@ export const ChecksListSuitesForRefResponse: v.GenericSchema<unknown, T.ChecksLi
 
 export const ReposListCommitStatusesForRefResponse: v.GenericSchema<unknown, T.ReposListCommitStatusesForRefResponse> =
   v.array(v.lazy(() => Status))
+
+export const ReposGetContentResponse: v.GenericSchema<unknown, T.ReposGetContentResponse> = v.union([
+  v.lazy(() => ContentDirectory),
+  v.lazy(() => ContentFile),
+  v.lazy(() => ContentSymlink),
+  v.lazy(() => ContentSubmodule),
+])
 
 export const ReposListContributorsResponse: v.GenericSchema<unknown, T.ReposListContributorsResponse> = v.array(
   v.lazy(() => Contributor),
@@ -51208,8 +51262,20 @@ export const ActionsListEnvironmentVariablesResponse: v.GenericSchema<
   variables: v.array(v.lazy(() => ActionsVariable)),
 })
 
+export const ActivityListRepoEventsResponse: v.GenericSchema<unknown, T.ActivityListRepoEventsResponse> = v.array(
+  v.lazy(() => Event),
+)
+
 export const ReposListForksResponse: v.GenericSchema<unknown, T.ReposListForksResponse> = v.array(
   v.lazy(() => MinimalRepository),
+)
+
+export const GitListMatchingRefsResponse: v.GenericSchema<unknown, T.GitListMatchingRefsResponse> = v.array(
+  v.lazy(() => GitRef),
+)
+
+export const ReposListWebhooksResponse: v.GenericSchema<unknown, T.ReposListWebhooksResponse> = v.array(
+  v.lazy(() => Hook),
 )
 
 export const ReposListWebhookDeliveriesResponse: v.GenericSchema<unknown, T.ReposListWebhookDeliveriesResponse> =
@@ -51335,6 +51401,9 @@ export const IssuesListSuggestionsResponse: v.GenericSchema<unknown, T.IssuesLis
   v.lazy(() => IssueSuggestion),
 )
 
+export const IssuesListEventsForTimelineResponse: v.GenericSchema<unknown, T.IssuesListEventsForTimelineResponse> =
+  v.array(v.lazy(() => TimelineIssueEvents))
+
 export const ReposListDeployKeysResponse: v.GenericSchema<unknown, T.ReposListDeployKeysResponse> = v.array(
   v.lazy(() => DeployKey),
 )
@@ -51377,14 +51446,34 @@ export const ReposCustomPropertiesForReposGetRepositoryValuesResponse: v.Generic
 
 export const PullsListResponse: v.GenericSchema<unknown, T.PullsListResponse> = v.array(v.lazy(() => PullRequestSimple))
 
+export const PullsListReviewCommentsForRepoResponse: v.GenericSchema<
+  unknown,
+  T.PullsListReviewCommentsForRepoResponse
+> = v.array(v.lazy(() => PullRequestReviewComment))
+
 export const ReactionsListForPullRequestReviewCommentResponse: v.GenericSchema<
   unknown,
   T.ReactionsListForPullRequestReviewCommentResponse
 > = v.array(v.lazy(() => Reaction))
 
+export const PullsListReviewCommentsResponse: v.GenericSchema<unknown, T.PullsListReviewCommentsResponse> = v.array(
+  v.lazy(() => PullRequestReviewComment),
+)
+
+export const PullsListCommitsResponse: v.GenericSchema<unknown, T.PullsListCommitsResponse> = v.array(
+  v.lazy(() => Commit),
+)
+
+export const PullsListFilesResponse: v.GenericSchema<unknown, T.PullsListFilesResponse> = v.array(
+  v.lazy(() => DiffEntry),
+)
+
 export const PullsListReviewsResponse: v.GenericSchema<unknown, T.PullsListReviewsResponse> = v.array(
   v.lazy(() => PullRequestReview),
 )
+
+export const PullsListCommentsForReviewResponse: v.GenericSchema<unknown, T.PullsListCommentsForReviewResponse> =
+  v.array(v.lazy(() => ReviewComment))
 
 export const ReposListReleasesResponse: v.GenericSchema<unknown, T.ReposListReleasesResponse> = v.array(
   v.lazy(() => Release),
@@ -51408,6 +51497,11 @@ export const ReposGetRepoRulesetsResponse: v.GenericSchema<unknown, T.ReposGetRe
 
 export const ReposGetRepoRulesetHistoryResponse: v.GenericSchema<unknown, T.ReposGetRepoRulesetHistoryResponse> =
   v.array(v.lazy(() => RulesetVersion))
+
+export const SecretScanningListAlertsForRepoResponse: v.GenericSchema<
+  unknown,
+  T.SecretScanningListAlertsForRepoResponse
+> = v.array(v.lazy(() => SecretScanningAlert))
 
 export const SecretScanningListLocationsForAlertResponse: v.GenericSchema<
   unknown,
@@ -51922,12 +52016,31 @@ export const PackagesListDockerMigrationConflictingPackagesForUserResponse: v.Ge
   T.PackagesListDockerMigrationConflictingPackagesForUserResponse
 > = v.array(v.lazy(() => Package))
 
+export const ActivityListEventsForAuthenticatedUserResponse: v.GenericSchema<
+  unknown,
+  T.ActivityListEventsForAuthenticatedUserResponse
+> = v.array(v.lazy(() => Event))
+
+export const ActivityListOrgEventsForAuthenticatedUserResponse: v.GenericSchema<
+  unknown,
+  T.ActivityListOrgEventsForAuthenticatedUserResponse
+> = v.array(v.lazy(() => Event))
+
+export const ActivityListPublicEventsForUserResponse: v.GenericSchema<
+  unknown,
+  T.ActivityListPublicEventsForUserResponse
+> = v.array(v.lazy(() => Event))
+
 export const UsersListFollowersForUserResponse: v.GenericSchema<unknown, T.UsersListFollowersForUserResponse> = v.array(
   v.lazy(() => SimpleUser),
 )
 
 export const UsersListFollowingForUserResponse: v.GenericSchema<unknown, T.UsersListFollowingForUserResponse> = v.array(
   v.lazy(() => SimpleUser),
+)
+
+export const GistsListForUserResponse: v.GenericSchema<unknown, T.GistsListForUserResponse> = v.array(
+  v.lazy(() => BaseGist),
 )
 
 export const UsersListGpgKeysForUserResponse: v.GenericSchema<unknown, T.UsersListGpgKeysForUserResponse> = v.array(
@@ -51963,6 +52076,16 @@ export const ProjectsListItemsForUserResponse: v.GenericSchema<unknown, T.Projec
 
 export const ProjectsListViewItemsForUserResponse: v.GenericSchema<unknown, T.ProjectsListViewItemsForUserResponse> =
   v.array(v.lazy(() => ProjectsV2ItemWithContent))
+
+export const ActivityListReceivedEventsForUserResponse: v.GenericSchema<
+  unknown,
+  T.ActivityListReceivedEventsForUserResponse
+> = v.array(v.lazy(() => Event))
+
+export const ActivityListReceivedPublicEventsForUserResponse: v.GenericSchema<
+  unknown,
+  T.ActivityListReceivedPublicEventsForUserResponse
+> = v.array(v.lazy(() => Event))
 
 export const ReposListForUserResponse: v.GenericSchema<unknown, T.ReposListForUserResponse> = v.array(
   v.lazy(() => MinimalRepository),
@@ -53030,6 +53153,13 @@ export const schemas = {
   CodeSecurityGetConfigurationsForEnterpriseResponse,
   CodeSecurityGetRepositoriesForEnterpriseConfigurationResponse,
   DependabotListAlertsForEnterpriseResponse,
+  ActivityListPublicEventsResponse,
+  GistsListResponse,
+  GistsListPublicResponse,
+  GistsListStarredResponse,
+  GistsListCommentsResponse,
+  GistsListCommitsResponse,
+  GistsListForksResponse,
   GitignoreGetAllTemplatesResponse,
   AppsListReposAccessibleToInstallationResponse,
   IssuesListResponse,
@@ -53038,6 +53168,7 @@ export const schemas = {
   AppsListAccountsForPlanResponse,
   AppsListPlansStubbedResponse,
   AppsListAccountsForPlanStubbedResponse,
+  ActivityListPublicEventsForRepoNetworkResponse,
   ActivityListNotificationsForAuthenticatedUserResponse,
   OrgsListResponse,
   ActionsGetActionsCacheUsageByRepoForOrgResponse,
@@ -53090,7 +53221,9 @@ export const schemas = {
   DependabotListOrgSecretsResponse,
   DependabotListSelectedReposForOrgSecretResponse,
   PackagesListDockerMigrationConflictingPackagesForOrganizationResponse,
+  ActivityListPublicOrgEventsResponse,
   OrgsListFailedInvitationsResponse,
+  OrgsListWebhooksResponse,
   OrgsListWebhookDeliveriesResponse,
   OrgsListAppInstallationsResponse,
   InteractionsGetRestrictionsForOrgResponse,
@@ -53128,6 +53261,7 @@ export const schemas = {
   ReposListForOrgResponse,
   ReposGetOrgRulesetsResponse,
   OrgsGetOrgRulesetHistoryResponse,
+  SecretScanningListAlertsForOrgResponse,
   SecretScanningListOrgCustomPatternsResponse,
   SecurityAdvisoriesListOrgRepositoryAdvisoriesResponse,
   OrgsListSecurityManagerTeamsResponse,
@@ -53184,12 +53318,14 @@ export const schemas = {
   ReposListCollaboratorsResponse,
   ReposListCommitCommentsForRepoResponse,
   ReactionsListForCommitCommentResponse,
+  ReposListCommitsResponse,
   ReposListBranchesForHeadCommitResponse,
   ReposListCommentsForCommitResponse,
   ReposListPullRequestsAssociatedWithCommitResponse,
   ChecksListForRefResponse,
   ChecksListSuitesForRefResponse,
   ReposListCommitStatusesForRefResponse,
+  ReposGetContentResponse,
   ReposListContributorsResponse,
   CopilotGetCopilotCloudAgentConfigurationResponse,
   DependabotListAlertsForRepoResponse,
@@ -53203,7 +53339,10 @@ export const schemas = {
   ReposListCustomDeploymentRuleIntegrationsResponse,
   ActionsListEnvironmentSecretsResponse,
   ActionsListEnvironmentVariablesResponse,
+  ActivityListRepoEventsResponse,
   ReposListForksResponse,
+  GitListMatchingRefsResponse,
+  ReposListWebhooksResponse,
   ReposListWebhookDeliveriesResponse,
   MigrationsGetCommitAuthorsResponse,
   MigrationsGetLargeFilesResponse,
@@ -53228,6 +53367,7 @@ export const schemas = {
   IssuesListRelatesToResponse,
   IssuesListSubIssuesResponse,
   IssuesListSuggestionsResponse,
+  IssuesListEventsForTimelineResponse,
   ReposListDeployKeysResponse,
   IssuesListLabelsForRepoResponse,
   IssuesListMilestonesResponse,
@@ -53238,14 +53378,20 @@ export const schemas = {
   ReposCheckPrivateVulnerabilityReportingResponse,
   ReposCustomPropertiesForReposGetRepositoryValuesResponse,
   PullsListResponse,
+  PullsListReviewCommentsForRepoResponse,
   ReactionsListForPullRequestReviewCommentResponse,
+  PullsListReviewCommentsResponse,
+  PullsListCommitsResponse,
+  PullsListFilesResponse,
   PullsListReviewsResponse,
+  PullsListCommentsForReviewResponse,
   ReposListReleasesResponse,
   ReposListReleaseAssetsResponse,
   ReactionsListForReleaseResponse,
   ReposGetBranchRulesResponse,
   ReposGetRepoRulesetsResponse,
   ReposGetRepoRulesetHistoryResponse,
+  SecretScanningListAlertsForRepoResponse,
   SecretScanningListLocationsForAlertResponse,
   SecretScanningListRepoCustomPatternsResponse,
   SecurityAdvisoriesListRepositoryAdvisoriesResponse,
@@ -53318,8 +53464,12 @@ export const schemas = {
   CopilotSpacesListCollaboratorsForUserResponse,
   CopilotSpacesListResourcesForUserResponse,
   PackagesListDockerMigrationConflictingPackagesForUserResponse,
+  ActivityListEventsForAuthenticatedUserResponse,
+  ActivityListOrgEventsForAuthenticatedUserResponse,
+  ActivityListPublicEventsForUserResponse,
   UsersListFollowersForUserResponse,
   UsersListFollowingForUserResponse,
+  GistsListForUserResponse,
   UsersListGpgKeysForUserResponse,
   UsersListPublicKeysForUserResponse,
   OrgsListForUserResponse,
@@ -53329,6 +53479,8 @@ export const schemas = {
   ProjectsListFieldsForUserResponse,
   ProjectsListItemsForUserResponse,
   ProjectsListViewItemsForUserResponse,
+  ActivityListReceivedEventsForUserResponse,
+  ActivityListReceivedPublicEventsForUserResponse,
   ReposListForUserResponse,
   UsersListSocialAccountsForUserResponse,
   UsersListSshSigningKeysForUserResponse,

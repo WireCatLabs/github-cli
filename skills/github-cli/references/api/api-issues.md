@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: issues
+# GitHub API: issues
 
 ## `gthb api issues-list [options]`
 
@@ -316,6 +316,20 @@
 | `--action <value>` | no | Filter suggestions by the change they propose. |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api repos-issues-timeline-list [options]`
+
+- What: List timeline events for an issue
+- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/timeline`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--issue-number <value>` | yes | The number that identifies the issue. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--exclude <value>` | no | A comma-separated list of timeline event names to exclude from the response. |
 
 ## `gthb api repos-labels-get [options]`
 

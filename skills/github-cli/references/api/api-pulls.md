@@ -1,6 +1,74 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: pulls
+# GitHub API: pulls
+
+## `gthb api repos-pulls-comments-get [options]`
+
+- What: Get a review comment for a pull request
+- Call: `GET /repos/{owner}/{repo}/pulls/comments/{comment_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--comment-id <value>` | yes | The unique identifier of the comment. |
+
+## `gthb api repos-pulls-comments-list [options]`
+
+- What: List review comments on a pull request
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/comments`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+| `--sort <value>` | no | The property to sort the results by. |
+| `--direction <value>` | no | The direction to sort results. Ignored without \`sort\` parameter. |
+| `--since <value>` | no | Only show results that were last updated after the given time. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api repos-pulls-comments-list-all [options]`
+
+- What: List review comments in a repository
+- Call: `GET /repos/{owner}/{repo}/pulls/comments`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--sort <value>` | no | sort |
+| `--direction <value>` | no | The direction to sort results. Ignored without \`sort\` parameter. |
+| `--since <value>` | no | Only show results that were last updated after the given time. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api repos-pulls-commits-list [options]`
+
+- What: List commits on a pull request
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/commits`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api repos-pulls-files-list [options]`
+
+- What: List pull requests files
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/files`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
 ## `gthb api repos-pulls-get [options]`
 
@@ -63,6 +131,20 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--pull-number <value>` | yes | The number that identifies the pull request. |
+
+## `gthb api repos-pulls-reviews-comments-list [options]`
+
+- What: List comments for a pull request review
+- Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-number <value>` | yes | The number that identifies the pull request. |
+| `--review-id <value>` | yes | The unique identifier of the review. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
 ## `gthb api repos-pulls-reviews-get [options]`
 

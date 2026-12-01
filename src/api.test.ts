@@ -6,8 +6,9 @@ import { afterEach, expect, it } from "vitest"
 import { API } from "./config.js"
 import { definitions } from "./generated/definitions.js"
 import { IDENTITY } from "./identity.js"
-import { FAKE_TOKEN } from "./testing/fake-comments.js"
+import { FAKE_TOKEN } from "./testing/fake-github.js"
 import { runCli } from "./testing/harness.js"
+import { offeredOperations } from "./testing/offered.js"
 
 const configFile = join(process.env.GTHB_CONFIG_DIR ?? "", "config.json")
 const upload = join(process.env.GTHB_CONFIG_DIR ?? "", "..", "upload.bin")
@@ -23,6 +24,8 @@ afterEach(() => {
 })
 
 type Operation = (typeof API.manifest.operations)[number]
+
+const offered = offeredOperations
 
 // A spec without sign-in, such as PokeAPI's, gives the manifest no securitySchemes.
 const { security, securitySchemes }: ServiceApiManifest = API.manifest
@@ -58,12 +61,57 @@ const argsOf = (operation: Operation) => [
   ...(operation.effect === "destructive" ? ["--yes"] : []),
 ]
 
-it("the spec offers operations", () => {
-  expect(API.manifest.operations.length).toBeGreaterThan(0)
+it("the api group offers reads, and none that serves code or redirects to a download", () => {
+  expect(offered.length).toBeGreaterThan(500)
+  expect(offered.every((operation) => operation.effect === "read")).toBe(true)
+  const ids = new Set(offered.map((operation) => operation.id))
+  for (const id of ["repos/get-content", "git/get-blob", "git/get-tree", "repos/download-tarball-archive", "gists/get"])
+    expect(ids.has(id), id).toBe(false)
+  expect(ids.has("issues/list-for-repo")).toBe(true)
+})
+
+it("api show names why an operation that serves code is not offered", async () => {
+  const shown = await runCli(["personal", "api", "show", "repos-contents-get", "--json"])
+  expect(shown.code).not.toBe(0)
+  expect(shown.err).toContain("contents")
+})
+
+it("an answer keeps no diff: patch is taken out of a commit and named under missing", async () => {
+  withPermissions({ api: "allow" })
+  const service = fakeApi({
+    operations: API.manifest.operations,
+    definitions,
+    baseUrl: manifestBaseUrl(API.manifest),
+    ...(security ? { security } : {}),
+    ...(securitySchemes ? { securitySchemes } : {}),
+    token: FAKE_TOKEN,
+    answers: {
+      "repos/get-commit": () => ({
+        body: {
+          ...(sampleOf({ type: "ref", ref: "Commit" }, definitions) as Record<string, unknown>),
+          files: [
+            {
+              ...(sampleOf({ type: "ref", ref: "DiffEntry" }, definitions) as Record<string, unknown>),
+              filename: "src/auth.ts",
+              patch: "@@ -1 +1 @@",
+            },
+          ],
+        },
+      }),
+    },
+  })
+  const ran = await runCli(
+    ["personal", "api", "repos-commits-get", "--owner", "octo-org", "--repo", "app", "--ref", "abc", "--json"],
+    { service },
+  )
+  expect(ran.code, ran.err).toBe(0)
+  expect(ran.out).not.toContain("@@ -1 +1 @@")
+  expect(ran.out).toContain("src/auth.ts")
+  expect(JSON.stringify(ran.json().missing)).toContain("patch")
 })
 
 it("api show describes an operation from the generated files, without calling the service", async () => {
-  const [operation] = API.manifest.operations
+  const [operation] = offered
   const service = fake()
   const shown = await runCli(["personal", "api", "show", String(operation?.command), "--json"], { service })
   expect(shown.code, shown.err).toBe(0)
@@ -71,21 +119,34 @@ it("api show describes an operation from the generated files, without calling th
   expect(service.calls).toEqual([])
 })
 
-// One test each, so a large API stays inside the per-test timeout and a failure names its operation.
-it.each(API.manifest.operations.map((operation) => [operation.command, operation] as const))(
-  "sends %s as the spec describes it",
-  async (_, operation) => {
-    writeFileSync(upload, new Uint8Array([0x89, 0x50, 0x4e, 0x47]))
-    withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])) })
-    const service = fake()
-    const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
-    expect(ran.code, ran.err).toBe(0)
-    expect(service.refusals).toEqual([])
-    expect(service.calls).toHaveLength(1)
-  },
-)
+// A path parameter named `version` becomes `--version`, which the program answers with its own version before the
+// command runs, so these three never reach GitHub. cli-core renames `timeout` the same way it should rename `version`.
+const shadowed = offered.filter((operation) => argsOf(operation).includes("--version"))
 
-const destructive = API.manifest.operations.filter((operation) => operation.effect === "destructive")
+it("a parameter named version is shadowed by the program's --version: only these runner reads", () => {
+  expect(shadowed.map((operation) => operation.id).sort()).toEqual([
+    "actions/get-custom-image-version-for-org",
+    "actions/get-runner-version-deprecation-for-org",
+    "actions/get-runner-version-deprecation-for-repo",
+  ])
+})
+
+// One test each, so a large API stays inside the per-test timeout and a failure names its operation.
+it.each(
+  offered
+    .filter((operation) => !shadowed.includes(operation))
+    .map((operation) => [operation.command, operation] as const),
+)("sends %s as the spec describes it", async (_, operation) => {
+  writeFileSync(upload, new Uint8Array([0x89, 0x50, 0x4e, 0x47]))
+  withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])) })
+  const service = fake()
+  const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
+  expect(ran.code, ran.err).toBe(0)
+  expect(service.refusals).toEqual([])
+  expect(service.calls).toHaveLength(1)
+})
+
+const destructive = offered.filter((operation) => operation.effect === "destructive")
 
 // A service whose API only reads has no delete to check.
 it.runIf(destructive.length > 0)(

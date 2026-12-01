@@ -169208,6 +169208,55 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "dependabot-alert-with-repository",
     },
   },
+  ActivityListPublicEventsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
+    },
+  },
+  GistsListResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "base-gist",
+    },
+  },
+  GistsListPublicResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "base-gist",
+    },
+  },
+  GistsListStarredResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "base-gist",
+    },
+  },
+  GistsListCommentsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "gist-comment",
+    },
+  },
+  GistsListCommitsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "gist-commit",
+    },
+  },
+  GistsListForksResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "gist-simple",
+    },
+  },
   GitignoreGetAllTemplatesResponse: {
     type: "array",
     items: {
@@ -169294,6 +169343,13 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
     items: {
       type: "ref",
       ref: "marketplace-purchase",
+    },
+  },
+  ActivityListPublicEventsForRepoNetworkResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
     },
   },
   ActivityListNotificationsForAuthenticatedUserResponse: {
@@ -170114,11 +170170,25 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "package",
     },
   },
+  ActivityListPublicOrgEventsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
+    },
+  },
   OrgsListFailedInvitationsResponse: {
     type: "array",
     items: {
       type: "ref",
       ref: "organization-invitation",
+    },
+  },
+  OrgsListWebhooksResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "org-hook",
     },
   },
   OrgsListWebhookDeliveriesResponse: {
@@ -170445,6 +170515,13 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
     items: {
       type: "ref",
       ref: "ruleset-version",
+    },
+  },
+  SecretScanningListAlertsForOrgResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "organization-secret-scanning-alert",
     },
   },
   SecretScanningListOrgCustomPatternsResponse: {
@@ -171174,6 +171251,13 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "reaction",
     },
   },
+  ReposListCommitsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "commit",
+    },
+  },
   ReposListBranchesForHeadCommitResponse: {
     type: "array",
     items: {
@@ -171233,6 +171317,27 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       type: "ref",
       ref: "status",
     },
+  },
+  ReposGetContentResponse: {
+    type: "union",
+    of: [
+      {
+        type: "ref",
+        ref: "content-directory",
+      },
+      {
+        type: "ref",
+        ref: "content-file",
+      },
+      {
+        type: "ref",
+        ref: "content-symlink",
+      },
+      {
+        type: "ref",
+        ref: "content-submodule",
+      },
+    ],
   },
   ReposListContributorsResponse: {
     type: "array",
@@ -171470,11 +171575,32 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
     },
     required: ["total_count", "variables"],
   },
+  ActivityListRepoEventsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
+    },
+  },
   ReposListForksResponse: {
     type: "array",
     items: {
       type: "ref",
       ref: "minimal-repository",
+    },
+  },
+  GitListMatchingRefsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "git-ref",
+    },
+  },
+  ReposListWebhooksResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "hook",
     },
   },
   ReposListWebhookDeliveriesResponse: {
@@ -171734,6 +171860,13 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "issue-suggestion",
     },
   },
+  IssuesListEventsForTimelineResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "timeline-issue-events",
+    },
+  },
   ReposListDeployKeysResponse: {
     type: "array",
     items: {
@@ -171807,6 +171940,13 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "pull-request-simple",
     },
   },
+  PullsListReviewCommentsForRepoResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "pull-request-review-comment",
+    },
+  },
   ReactionsListForPullRequestReviewCommentResponse: {
     type: "array",
     items: {
@@ -171814,11 +171954,39 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "reaction",
     },
   },
+  PullsListReviewCommentsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "pull-request-review-comment",
+    },
+  },
+  PullsListCommitsResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "commit",
+    },
+  },
+  PullsListFilesResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "diff-entry",
+    },
+  },
   PullsListReviewsResponse: {
     type: "array",
     items: {
       type: "ref",
       ref: "pull-request-review",
+    },
+  },
+  PullsListCommentsForReviewResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "review-comment",
     },
   },
   ReposListReleasesResponse: {
@@ -171861,6 +172029,13 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
     items: {
       type: "ref",
       ref: "ruleset-version",
+    },
+  },
+  SecretScanningListAlertsForRepoResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "secret-scanning-alert",
     },
   },
   SecretScanningListLocationsForAlertResponse: {
@@ -172693,6 +172868,27 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "package",
     },
   },
+  ActivityListEventsForAuthenticatedUserResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
+    },
+  },
+  ActivityListOrgEventsForAuthenticatedUserResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
+    },
+  },
+  ActivityListPublicEventsForUserResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
+    },
+  },
   UsersListFollowersForUserResponse: {
     type: "array",
     items: {
@@ -172705,6 +172901,13 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
     items: {
       type: "ref",
       ref: "simple-user",
+    },
+  },
+  GistsListForUserResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "base-gist",
     },
   },
   UsersListGpgKeysForUserResponse: {
@@ -172768,6 +172971,20 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
     items: {
       type: "ref",
       ref: "projects-v2-item-with-content",
+    },
+  },
+  ActivityListReceivedEventsForUserResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
+    },
+  },
+  ActivityListReceivedPublicEventsForUserResponse: {
+    type: "array",
+    items: {
+      type: "ref",
+      ref: "event",
     },
   },
   ReposListForUserResponse: {

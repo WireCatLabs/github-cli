@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: agent-merge
+# GitHub API: agent-merge
 
 ## `gthb api agents-repos-pulls-agent-merge-list [options]`
 

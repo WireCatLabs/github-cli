@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: oidc
+# GitHub API: oidc
 
 ## `gthb api enterprises-actions-oidc-customization-properties-repo-list [options]`
 

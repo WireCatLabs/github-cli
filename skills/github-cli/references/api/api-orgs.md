@@ -1,6 +1,6 @@
 <!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
 
-# GitHub v3 REST API: orgs
+# GitHub API: orgs
 
 ## `gthb api organizations-list [options]`
 
@@ -111,6 +111,16 @@
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
+## `gthb api orgs-hooks-config-list [options]`
+
+- What: Get a webhook configuration for an organization
+- Call: `GET /orgs/{org}/hooks/{hook_id}/config`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--hook-id <value>` | yes | The unique identifier of the hook. You can find this value in the \`X-GitHub-Hook-ID\` header of a webhook delivery. |
+
 ## `gthb api orgs-hooks-deliveries-get [options]`
 
 - What: Get a webhook delivery for an organization webhook
@@ -134,6 +144,27 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--cursor <value>` | no | Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to the \`link\` header for the next and previous page cursors. |
 | `--status <value>` | no | Returns webhook deliveries filtered by delivery outcome classification based on \`status\_code\` range. A \`status\` of \`success\` returns deliveries with a \`status\_code\` in the 200-399 range (inclusive). A \`status\` of \`failure\` returns deliveries with a \`status\_code\` in the 400-599 range (inclusive). |
+
+## `gthb api orgs-hooks-get [options]`
+
+- What: Get an organization webhook
+- Call: `GET /orgs/{org}/hooks/{hook_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--hook-id <value>` | yes | The unique identifier of the hook. You can find this value in the \`X-GitHub-Hook-ID\` header of a webhook delivery. |
+
+## `gthb api orgs-hooks-list [options]`
+
+- What: List organization webhooks
+- Call: `GET /orgs/{org}/hooks`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
 ## `gthb api orgs-insights-api-route-stats-get [options]`
 
