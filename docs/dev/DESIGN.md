@@ -39,13 +39,12 @@ Languages: en.
   `metadata` holds a file's or a note's text). It removes `patch`, `diff_hunk`, a check run's `output.text` (a
   linter's or a test's report; only a check run has an `output` with `text`), `secret`, `temp_download_token` and
   download links from every other answer, so commits, compares and pull request files are offered without their
-  diffs. `api show` names why an operation is left out. Three runner reads whose path parameter is `version` cannot
-  run: the program's `--version` answers first (a cli-core gap: it renames `timeout` but not `version`).
+  diffs. `api show` names why an operation is left out. A path parameter named `version` is `--version-name`.
 - **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. A GitHub App
   with device flow comes in a later slice.
-- **The account is the host, the GitHub user id and the owner** (plan, section 4). `session start` keeps
-  `github.com/<user id>`; the store's account adds the owner of the profile's repositories
-  (`github.com/<user id>/<owner>`). A fine-grained token covers one owner, so a profile reads one owner: `repos add`
+- **The account is the host, the GitHub user id and the owner** (plan, section 4). `session start --owner <name>`
+  keeps `github.com/<user id>/<owner>` from sign-in on (cli-core's `tokenSessionCommand({ owner })`); `GTHB_TOKEN`
+  takes `GTHB_TOKEN_OWNER` beside it. A fine-grained token covers one owner, so a profile reads one owner: `repos add`
   refuses a repository of another owner and names another profile. Two profiles on the same login with different
   owners are two accounts, and one's deletion pass never touches the other's issues.
 - **Repositories are chosen** with `repos add|list|remove`, kept per profile in the configuration folder
@@ -58,15 +57,15 @@ Languages: en.
 
 ## Known differences from the plan
 
-- **`teams list` and `sprints list`, not `repos` and `milestones` lists.** cli-core's `addTrackerCommands` mounts the
-  tracker's own words and takes no per-provider names yet (a cli-core gap). The plan (6.1) wants `repos list|show` and
-  `milestones list`; `repos list` here lists the chosen repositories from this computer, and `teams list` the copied
-  ones.
-- **`repos remove` and the deletion pass.** The next full id pass marks the removed repository's issues deleted: the
-  tracker port has one id pass per kind, not one per repository and stream that tells "removed from scope" from
-  "deleted" (plan gap G2). A repository GitHub refuses (403, 404) holds the pass instead: nothing is marked deleted.
-- **The account's owner comes from the first repository**, not from the token: GitHub's `GET /user` does not say which
-  owner a fine-grained token covers, and cli-core's token session keeps only what `verify` answers.
+- **`repos list` and `milestones list`** (cli-core's `addTrackerCommands({ words })`): `repos list` is gthb's own, the
+  chosen repositories from this computer, so the tracker mounts no list for its teams.
+- **Each repository is a tracker container** (`traits.scoped`, `scopes()`): issues, comments, labels, milestones and
+  states have a cursor and an id pass per repository. `repos remove` takes a repository out of scope: its issues stay,
+  marked `out_of_scope_at`, and leave lists and search until `repos add` chooses it again. A repository GitHub refuses
+  (403, 404) is named in `scopes.refused` and its pass marks nothing deleted. `issues show` still answers an
+  out-of-scope issue but does not print the mark (cli-core's show has no such field yet).
+- **Desktop's sign-in has no owner yet.** The manifest's sign-in method takes no `--owner` slot (cli-base), so a
+  Desktop sign-in fails until it does; the terminal's `session start --owner` works.
 - **`docs/dev/API_COVERAGE.md` lists every generated read**, those `limits` leaves out too: the coverage page is
   written before `limits` applies (`api show` names why each is left out).
 - **READMEs are documents** through cli-core's `documentLibrary` with `sourceFolders`: `repos add` makes the
@@ -88,10 +87,6 @@ Languages: en.
 - **READMEs are stored in full** (owner, 2026-12-01: READMEs are required). Text people write is kept, as plan section
   1 says; only code stays out: file contents, diffs (`patch`, `diff_hunk`), a check run's report text and annotations.
   The design answer "keep only metadata" is read as "keep no code".
-- **The account file holds the whole account after a sync.** cli-core's documents claim writes
-  `github.com/<user id>/<owner>` where `session start` wrote `github.com/<user id>`; `accountOf` reads only the host
-  and the id back. Between a new `session start` and the next sync, `documents` reads look under the user alone and
-  find nothing. Waits on cli-core: a `claim` hook in `tokenSessionCommand` that writes the whole account at sign-in.
 - **`repos add --clone <dir>`** keeps the owner's clone (the plan's `--path`, named by cli-base 3.1.6's vocabulary).
   Nothing reads it before the code slice.
 - **Not in slice 1 yet:** a test of a sync stopped and resumed through the CLI (the source's resume is tested through

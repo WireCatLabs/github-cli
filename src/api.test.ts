@@ -185,32 +185,19 @@ it("api show describes an operation from the generated files, without calling th
   expect(service.calls).toEqual([])
 })
 
-// A path parameter named `version` becomes `--version`, which the program answers with its own version before the
-// command runs, so these three never reach GitHub. cli-core renames `timeout` the same way it should rename `version`.
-const shadowed = offered.filter((operation) => argsOf(operation).includes("--version"))
-
-it("a parameter named version is shadowed by the program's --version: only these runner reads", () => {
-  expect(shadowed.map((operation) => operation.id).sort()).toEqual([
-    "actions/get-custom-image-version-for-org",
-    "actions/get-runner-version-deprecation-for-org",
-    "actions/get-runner-version-deprecation-for-repo",
-  ])
-})
-
 // One test each, so a large API stays inside the per-test timeout and a failure names its operation.
-it.each(
-  offered
-    .filter((operation) => !shadowed.includes(operation))
-    .map((operation) => [operation.command, operation] as const),
-)("sends %s as the spec describes it", async (_, operation) => {
-  writeFileSync(upload, new Uint8Array([0x89, 0x50, 0x4e, 0x47]))
-  withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])) })
-  const service = fake()
-  const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
-  expect(ran.code, ran.err).toBe(0)
-  expect(service.refusals).toEqual([])
-  expect(service.calls).toHaveLength(1)
-})
+it.each(offered.map((operation) => [operation.command, operation] as const))(
+  "sends %s as the spec describes it",
+  async (_, operation) => {
+    writeFileSync(upload, new Uint8Array([0x89, 0x50, 0x4e, 0x47]))
+    withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])) })
+    const service = fake()
+    const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
+    expect(ran.code, ran.err).toBe(0)
+    expect(service.refusals).toEqual([])
+    expect(service.calls).toHaveLength(1)
+  },
+)
 
 const destructive = offered.filter((operation) => operation.effect === "destructive")
 

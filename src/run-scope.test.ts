@@ -13,7 +13,7 @@ describe("each remote command runs inside cli-core's run", () => {
     definition: definition(),
     commands: {
       "repos add": ["personal", "repos", "add", "octo-org/app"],
-      "session start": ["personal", "session", "start"],
+      "session start": ["personal", "session", "start", "--owner", "octo-org"],
       "session status": ["personal", "session", "status", "--check"],
     },
     skip: {

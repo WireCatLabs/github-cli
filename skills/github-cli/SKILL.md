@@ -44,12 +44,12 @@ token covers one owner.
   gthb work issues show octo-org/app#12 --json          # the issue, its state, assignee and comments
   gthb work issues context octo-org/app#12 --json       # one bounded pack: card, newest comments, relations, missing
   gthb work documents show readme-101 --json            # a README; documents list names them
-  gthb work labels list --json                          # ids for label:; users/states/teams/sprints list too
+  gthb work labels list --json                          # ids for label:; users/states/milestones list too
   gthb work issues list type:unstarted assignee:none --json
   ```
 
-- **Words map to GitHub.** A repository is a `team` in the shared tracker commands (`teams list`, `team:`); a
-  milestone is a `sprint` (`sprints list`, `sprint:`). Each repository has four states: open (`unstarted`), closed
+- **Words map to GitHub.** A repository is a `team` in the query fields (`team:`), listed by `repos list`; a
+  milestone is a `sprint` (`milestones list`, `sprint:`). Each repository has four states: open (`unstarted`), closed
   as completed (`completed`), as not planned (`canceled`) and as a duplicate (`duplicate`).
 - **Filters take ids.** `issues list label:… state:… team:… sprint:…` match the id the matching `list` command
   shows, not the name.
@@ -60,8 +60,9 @@ token covers one owner.
 
 ## Set up (the owner's steps)
 
-- `gthb work session start` asks for a fine-grained personal access token, read-only, and checks it with GitHub.
-- `gthb work repos add octo-org/app` chooses a repository (and its README); `repos remove` stops copying one.
+- `gthb work session start --owner octo-org` asks for a fine-grained personal access token, read-only, and checks it with GitHub.
+- `gthb work repos add octo-org/app` chooses a repository (and its README); `repos remove` stops copying one, and
+  its issues leave lists and search until it is added again.
 
 ## Anything else
 

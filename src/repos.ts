@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { CliError, resolvePaths, writeSecurely } from "@wirecat/cli-base"
 import { IDENTITY } from "./identity.js"
@@ -49,8 +49,6 @@ const fileOf = (profile: string, env: NodeJS.ProcessEnv) =>
   join(resolvePaths({ appName: IDENTITY.appName, prefix: IDENTITY.envPrefix, env }).config, "repos", `${profile}.json`)
 
 interface Saved {
-  /** Kept when the last repository goes: the store's account names it, so the profile keeps reading that owner. */
-  owner?: string
   repos: ChosenRepo[]
 }
 
@@ -68,19 +66,11 @@ const read = (profile: string, env: NodeJS.ProcessEnv): Saved => {
 
 export const chosenRepos = (profile: string, env: NodeJS.ProcessEnv): ChosenRepo[] => read(profile, env).repos
 
-/**
- * A fine-grained token reads one owner's repositories, and the store keeps one account per owner (plan, section 4):
- * the profile's owner is the one its first repository named, for good.
- */
-export const ownerOf = (profile: string, env: NodeJS.ProcessEnv): string | undefined => {
-  const saved = read(profile, env)
-  return saved.owner ?? saved.repos[0]?.owner
-}
+/** Whether `repos add` ever ran for the profile: a profile whose repositories were all removed still syncs once more. */
+export const everChosen = (profile: string, env: NodeJS.ProcessEnv) => existsSync(fileOf(profile, env))
 
-export const saveRepos = (profile: string, env: NodeJS.ProcessEnv, repos: readonly ChosenRepo[]) => {
-  const owner = ownerOf(profile, env) ?? repos[0]?.owner
-  writeSecurely(fileOf(profile, env), `${JSON.stringify({ ...(owner ? { owner } : {}), repos }, null, 2)}\n`, 0o600)
-}
+export const saveRepos = (profile: string, env: NodeJS.ProcessEnv, repos: readonly ChosenRepo[]) =>
+  writeSecurely(fileOf(profile, env), `${JSON.stringify({ repos }, null, 2)}\n`, 0o600)
 
 /** Keeps what the last read of a chosen repository said of it; a repository removed meanwhile stays removed. */
 export const saveRepoDetails = (profile: string, env: NodeJS.ProcessEnv, id: number, details: RepoDetails) => {

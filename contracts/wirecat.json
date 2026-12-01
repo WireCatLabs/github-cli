@@ -7892,7 +7892,7 @@
       "path": [
         "sync"
       ],
-      "summary": "bring the tracker's copy in the local store up to date: teams, users,…",
+      "summary": "bring the tracker's copy in the local store up to date: repos, users,…",
       "effects": {
         "remote": "read",
         "local": "write"
@@ -7979,29 +7979,16 @@
     },
     {
       "path": [
-        "sprints",
+        "milestones",
         "list"
       ],
-      "summary": "sprints copied from the tracker, newest change first",
+      "summary": "milestones copied from the tracker, newest change first",
       "effects": {
         "remote": "none",
         "local": "read"
       },
-      "permission": "sprints.list",
+      "permission": "milestones.list",
       "entity": "tracker_sprint"
-    },
-    {
-      "path": [
-        "teams",
-        "list"
-      ],
-      "summary": "teams copied from the tracker, newest change first",
-      "effects": {
-        "remote": "none",
-        "local": "read"
-      },
-      "permission": "teams.list",
-      "entity": "tracker_team"
     },
     {
       "path": [

@@ -111,4 +111,5 @@ export const githubDocuments = () =>
     maxEntries: 10_000,
     coverage: "the README of each repository repos add chose",
     sourceFolders: true,
+    tracker: true,
   })

@@ -28,7 +28,11 @@ const chosen = async (profile: string) => {
       return github.fetch(input, init)
     },
   }
-  const started = await runCli([profile, "session", "start", "--json"], { keyring, service, stdin: FAKE_TOKEN })
+  const started = await runCli([profile, "session", "start", "--owner", "octo-org", "--json"], {
+    keyring,
+    service,
+    stdin: FAKE_TOKEN,
+  })
   expect(started.code, started.err).toBe(0)
   const run = async (...argv: string[]) => {
     const ran = await runCli([profile, ...argv, "--json"], { keyring, service })

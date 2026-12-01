@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1803 ✅ · 1201 ⛔ · 0 ❌** — 696 commands, 2308 options.
+**1812 ✅ · 1190 ⛔ · 0 ❌** — 695 commands, 2307 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `commands info` |  | ✅ |  |
 | `session start` |  | ✅ |  |
 | `session start` | `--credential-storage` | ✅ |  |
+| `session start` | `--owner` | ✅ |  |
 | `session status` |  | ✅ |  |
 | `session status` | `--check` | ✅ |  |
 | `session end` |  | ✅ |  |
@@ -347,10 +348,10 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api orgs-actions-hosted-runners-images-custom-versions-list` |  | ✅ |  |
 | `api orgs-actions-hosted-runners-images-custom-versions-list` | `--image-definition-id` | ✅ |  |
 | `api orgs-actions-hosted-runners-images-custom-versions-list` | `--org` | ✅ |  |
-| `api orgs-actions-hosted-runners-images-custom-versions-get` |  | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
-| `api orgs-actions-hosted-runners-images-custom-versions-get` | `--org` | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
-| `api orgs-actions-hosted-runners-images-custom-versions-get` | `--image-definition-id` | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
-| `api orgs-actions-hosted-runners-images-custom-versions-get` | `--version` | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
+| `api orgs-actions-hosted-runners-images-custom-versions-get` |  | ✅ |  |
+| `api orgs-actions-hosted-runners-images-custom-versions-get` | `--org` | ✅ |  |
+| `api orgs-actions-hosted-runners-images-custom-versions-get` | `--image-definition-id` | ✅ |  |
+| `api orgs-actions-hosted-runners-images-custom-versions-get` | `--version-name` | ✅ |  |
 | `api orgs-actions-hosted-runners-images-github-owned-list` |  | ✅ |  |
 | `api orgs-actions-hosted-runners-images-github-owned-list` | `--org` | ✅ |  |
 | `api orgs-actions-hosted-runners-images-partner-list` |  | ✅ |  |
@@ -434,9 +435,9 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api orgs-actions-runners-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api orgs-actions-runners-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api orgs-actions-runners-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs-actions-runners-deprecations-get` |  | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
-| `api orgs-actions-runners-deprecations-get` | `--org` | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
-| `api orgs-actions-runners-deprecations-get` | `--version` | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
+| `api orgs-actions-runners-deprecations-get` |  | ✅ |  |
+| `api orgs-actions-runners-deprecations-get` | `--org` | ✅ |  |
+| `api orgs-actions-runners-deprecations-get` | `--version-name` | ✅ |  |
 | `api orgs-actions-runners-downloads-list` |  | ✅ |  |
 | `api orgs-actions-runners-downloads-list` | `--org` | ✅ |  |
 | `api orgs-actions-runners-get` |  | ✅ |  |
@@ -1189,10 +1190,10 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api repos-actions-runners-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api repos-actions-runners-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api repos-actions-runners-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos-actions-runners-deprecations-get` |  | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
-| `api repos-actions-runners-deprecations-get` | `--owner` | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
-| `api repos-actions-runners-deprecations-get` | `--repo` | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
-| `api repos-actions-runners-deprecations-get` | `--version` | ⛔ | its path parameter is named version, and the program's --version answers first, so the command never runs (a cli-core gap); src/api.test.ts pins these three |
+| `api repos-actions-runners-deprecations-get` |  | ✅ |  |
+| `api repos-actions-runners-deprecations-get` | `--owner` | ✅ |  |
+| `api repos-actions-runners-deprecations-get` | `--repo` | ✅ |  |
+| `api repos-actions-runners-deprecations-get` | `--version-name` | ✅ |  |
 | `api repos-actions-runners-downloads-list` |  | ✅ |  |
 | `api repos-actions-runners-downloads-list` | `--owner` | ✅ |  |
 | `api repos-actions-runners-downloads-list` | `--repo` | ✅ |  |
@@ -2917,12 +2918,9 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `projects list` |  | ✅ |  |
 | `projects list` | `--limit` | ✅ |  |
 | `projects list` | `--page` | ✅ |  |
-| `sprints list` |  | ✅ |  |
-| `sprints list` | `--limit` | ✅ |  |
-| `sprints list` | `--page` | ✅ |  |
-| `teams list` |  | ✅ |  |
-| `teams list` | `--limit` | ✅ |  |
-| `teams list` | `--page` | ✅ |  |
+| `milestones list` |  | ✅ |  |
+| `milestones list` | `--limit` | ✅ |  |
+| `milestones list` | `--page` | ✅ |  |
 | `users list` |  | ✅ |  |
 | `users list` | `--limit` | ✅ |  |
 | `users list` | `--page` | ✅ |  |

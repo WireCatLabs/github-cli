@@ -5,8 +5,14 @@ import type { ServiceEnvironment } from "../context.js"
 import { run } from "../program.js"
 import { FAKE_TOKEN, fakeGitHub } from "./fake-github.js"
 
-/** A keyring where profile `personal` is already signed in to the fake service; never the real one (WC-TEST-2). */
-export const signedIn = (): KeyringStore => memoryKeyring({ "github-cli:token:personal": FAKE_TOKEN })
+/**
+ * A keyring where profile `personal` is already signed in to the fake service for owner `octo-org`, in the entry
+ * `session start --owner` writes; never the real one (WC-TEST-2).
+ */
+export const signedIn = (): KeyringStore =>
+  memoryKeyring({
+    "github-cli:token:personal": `wirecat-secrets:v1:${JSON.stringify({ token: FAKE_TOKEN, secrets: { owner: "octo-org" } })}`,
+  })
 
 export interface Ran {
   code: number

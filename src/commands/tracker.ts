@@ -1,3 +1,4 @@
+import { CliError } from "@wirecat/cli-base"
 import { addTrackerCommands, type MessageStore, openCrmStore, serviceApiCall, type TrackerRun } from "@wirecat/cli-core"
 import { Command } from "commander"
 import { accountOf } from "../account.js"
@@ -5,7 +6,7 @@ import { API } from "../config.js"
 import { contextOf, tokenOf } from "../context.js"
 import { githubSource, PROVIDER } from "../github/source.js"
 import { IDENTITY } from "../identity.js"
-import { chosenRepos } from "../repos.js"
+import { chosenRepos, everChosen } from "../repos.js"
 import { API_OPTIONS } from "./api.js"
 import { contextCommand } from "./context.js"
 import { githubDocuments } from "./documents.js"
@@ -38,8 +39,13 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
   return {
     account,
     store,
-    source: () =>
-      githubSource({
+    source: () => {
+      if (!everChosen(profile, env))
+        throw new CliError(
+          "configuration_error",
+          `${profile} copies no repository yet; run ${IDENTITY.command} ${profile} repos add <owner/name>`,
+        )
+      return githubSource({
         repos: chosenRepos(profile, env),
         call: serviceApiCall({
           manifest: API.manifest,
@@ -49,7 +55,8 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
           headers: API_OPTIONS.headers,
           failure: API_OPTIONS.failure,
         }).withHeaders,
-      }),
+      })
+    },
     close: () => store.close(),
   }
 }
@@ -61,7 +68,16 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
 export const trackerCommands = (): Command[] => {
   const library = githubDocuments()
   const holder = new Command(IDENTITY.command)
-  addTrackerCommands(holder, { app: IDENTITY, open: openTracker, documents: library.sync })
+  addTrackerCommands(holder, {
+    app: IDENTITY,
+    open: openTracker,
+    documents: library.sync,
+    // gthb's own `repos list` lists the chosen repositories, with their clones.
+    words: {
+      team: { one: "repository", many: "repos", list: false },
+      sprint: { one: "milestone", many: "milestones" },
+    },
+  })
   holder.commands.find((one) => one.name() === "issues")?.addCommand(contextCommand(openTracker))
   return [...library.commands, ...holder.commands]
 }

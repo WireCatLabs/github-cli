@@ -98,7 +98,7 @@
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--image-definition-id <value>` | yes | Image definition ID of custom image |
-| `--version <value>` | yes | Version of a custom image |
+| `--version-name <value>` | yes | Version of a custom image |
 
 ## `gthb api orgs-actions-hosted-runners-images-custom-versions-list [options]`
 
@@ -355,7 +355,7 @@
 | Flag | Required | What |
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--version <value>` | yes | The runner version to look up. |
+| `--version-name <value>` | yes | The runner version to look up. |
 
 ## `gthb api orgs-actions-runners-downloads-list [options]`
 
@@ -685,7 +685,7 @@
 |---|---|---|
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--version <value>` | yes | The runner version to look up. |
+| `--version-name <value>` | yes | The runner version to look up. |
 
 ## `gthb api repos-actions-runners-downloads-list [options]`
 
