@@ -1,7 +1,7 @@
 {
   "name": "@wirecat/github-cli",
   "version": "0.0.0",
-  "description": "A new WireCat CLI, started from cli-template",
+  "description": "Your GitHub issues, comments, labels and milestones in a local store for AI agents: read-only, chosen repositories, MCP server included",
   "license": "Apache-2.0",
   "author": "Viacheslav Ptsarev",
   "repository": {

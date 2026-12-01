@@ -129,7 +129,13 @@ const main = async () => {
     }
   } else {
     // --push would send the branch checked out, which on a feature branch becomes the default and takes the ruleset.
-    gh(["repo", "create", REPO, "--public", "--description", description, "--source", ROOT, "--remote", "origin"])
+    // No --source: gh does not take a git worktree (its .git is a file) as a repository.
+    gh(["repo", "create", REPO, "--public", "--description", description])
+    try {
+      git("remote", "get-url", "origin")
+    } catch {
+      git("remote", "add", "origin", `https://github.com/${REPO}.git`)
+    }
     git("push", "-q", "-u", "origin", "main")
     process.stdout.write(`${REPO} created and main pushed\n`)
   }
