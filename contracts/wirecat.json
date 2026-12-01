@@ -3891,18 +3891,6 @@
     {
       "path": [
         "api",
-        "repos-check-runs-annotations-list"
-      ],
-      "summary": "List check run annotations — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-check-runs-annotations-list"
-    },
-    {
-      "path": [
-        "api",
         "repos-check-suites-get"
       ],
       "summary": "Get a check suite — read (GET…",

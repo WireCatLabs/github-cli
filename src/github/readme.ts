@@ -97,7 +97,12 @@ const readmeFile = (repo: ChosenRepo, answer: Answer): GitHubFile => {
   }
 }
 
+// GitHub answers a file over 1 MB with `encoding: "none"` and no text
+// (https://docs.github.com/en/rest/repos/contents#get-repository-content).
+const tooLarge = (answer: Answer) => answer.encoding === "none"
+
 const decoded = (repo: ChosenRepo, answer: Answer) => {
+  if (tooLarge(answer)) return ""
   if (typeof answer.content !== "string" || answer.encoding !== "base64")
     throw new CliError("invalid_response", `GitHub answered the README of ${repo.name} without its text`, {
       reason: "source.no-text",
@@ -109,10 +114,13 @@ const missing = (error: unknown) => isCliError(error) && error.code === "not_fou
 
 // GitHub's answer about one repository (403, 404, a 301 for a renamed one, 410, 451): the sync reads the others, as
 // the tracker does. A spent limit, a refused token or a failed connection stops the whole run.
+// A 400, 408 or 422 says the request or the connection failed, not that one repository is out of reach.
+const REFUSALS = new Set([301, 302, 307, 308, 403, 404, 410, 451])
+
 const refusedRepo = (error: unknown) => {
   if (!isCliError(error) || error.code === "rate_limited" || error.code === "authentication_error") return undefined
   const status = (error.details as { status?: unknown }).status
-  return typeof status === "number" && status >= 300 && status < 500 ? status : undefined
+  return typeof status === "number" && REFUSALS.has(status) ? status : undefined
 }
 
 /**
@@ -218,7 +226,11 @@ export const readmeSource = (options: {
         markdown: kept,
         text: kept,
         tabs: [],
-        ...(kept.length < markdown.length ? { notRead: `the README is longer than ${maxChars} characters` } : {}),
+        ...(tooLarge(answer)
+          ? { notRead: "the README is larger than the 1 MB GitHub's API answers with its text" }
+          : kept.length < markdown.length
+            ? { notRead: `the README is longer than ${maxChars} characters` }
+            : {}),
       }
     },
     bytes: async (id) => {

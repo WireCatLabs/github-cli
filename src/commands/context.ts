@@ -88,7 +88,17 @@ export const contextCommand = (open: (command: Command, access: { readOnly: bool
           }),
         )
         const truncated = [
-          ...(cutComments ? [{ what: "comments", kept: BOUNDS.comments, which: "the newest" }] : []),
+          ...(cutComments
+            ? [
+                {
+                  what: "comments",
+                  kept: BOUNDS.comments,
+                  which: comments.hasMore
+                    ? `the newest by creation among the ${BOUNDS.read} changed last`
+                    : "the newest by creation",
+                },
+              ]
+            : []),
           ...(description.cut ? [{ what: "description", kept: BOUNDS.descriptionChars, which: "characters" }] : []),
           ...threads.filter((one) => one.cut).map((one) => ({ what: `comment ${one.id}`, kept: BOUNDS.commentChars })),
         ]

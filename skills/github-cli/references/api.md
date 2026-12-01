@@ -19,7 +19,7 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 | apps | `gthb skill show api-apps` | 19 | 19 | 0 | 0 |
 | billing | `gthb skill show api-billing` | 10 | 10 | 0 | 0 |
 | campaigns | `gthb skill show api-campaigns` | 2 | 2 | 0 | 0 |
-| checks | `gthb skill show api-checks` | 6 | 6 | 0 | 0 |
+| checks | `gthb skill show api-checks` | 5 | 5 | 0 | 0 |
 | classroom | `gthb skill show api-classroom` | 6 | 6 | 0 | 0 |
 | code-quality | `gthb skill show api-code-quality` | 3 | 3 | 0 | 0 |
 | code-scanning | `gthb skill show api-code-scanning` | 15 | 15 | 0 | 0 |

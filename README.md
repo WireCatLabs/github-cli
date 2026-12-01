@@ -15,9 +15,10 @@ find them in one command, offline, without spending GitHub's rate limit on every
 - **Search and lists from the copy.** `issues list|show|search|context`, `repos show`, `documents` for the READMEs,
   and `search all` in `wcat` across your other tools.
 - **No code.** It copies what people write about the work, not the code. The `api` group leaves out every operation
-  that returns file contents, archives, gists, logs, webhooks, Actions variables, code search, CODEOWNERS errors or
-  Copilot Space resources, and takes diffs
-  (`patch`, `diff_hunk`), secrets and download links out of every other answer.
+  that returns file contents, the README or LICENSE text, archives, gists, logs, webhooks, Actions variables, code
+  search, CODEOWNERS errors, check-run annotations or Copilot Space resources, and takes diffs (`patch`,
+  `diff_hunk`), a check run's report text, secrets and download links out of every other answer. The README's text
+  reaches only your local copy.
 
 Pull requests, reviews, commits and project boards come in later versions.
 

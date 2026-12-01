@@ -315,7 +315,6 @@
   "api repos-branches-protection-restrictions-teams-list": "read",
   "api repos-branches-protection-restrictions-users-list": "read",
   "api repos-check-runs-get": "read",
-  "api repos-check-runs-annotations-list": "read",
   "api repos-check-suites-get": "read",
   "api repos-check-suites-check-runs-list": "read",
   "api repos-code-quality-findings-list": "read",

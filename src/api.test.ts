@@ -79,6 +79,7 @@ const LEFT_OUT = {
   "organization-variables": "actions/list-repo-organization-variables",
   readme: "repos/get-readme",
   license: "licenses/get-for-repo",
+  annotations: "checks/list-annotations",
   codeowners: "repos/codeowners-errors",
   "copilot-spaces/{space_number}/resources": "copilot-spaces/get-resource-for-user",
 }
@@ -134,6 +135,37 @@ it("an answer keeps no diff: patch is taken out of a commit and named under miss
   expect(ran.out).not.toContain("@@ -1 +1 @@")
   expect(ran.out).toContain("src/auth.ts")
   expect(JSON.stringify(ran.json().missing)).toContain("patch")
+})
+
+it("a check run keeps its title and summary, not its report's text, which can quote code", async () => {
+  withPermissions({ api: "allow" })
+  const run = sampleOf({ type: "ref", ref: "CheckRun" }, definitions) as Record<string, unknown>
+  const service = fakeApi({
+    operations: API.manifest.operations,
+    definitions,
+    baseUrl: manifestBaseUrl(API.manifest),
+    ...(security ? { security } : {}),
+    ...(securitySchemes ? { securitySchemes } : {}),
+    token: FAKE_TOKEN,
+    answers: {
+      "checks/get": () => ({
+        body: {
+          ...run,
+          output: {
+            ...(run.output as Record<string, unknown>),
+            title: "2 lint errors",
+            summary: "eslint failed",
+            text: "src/auth.ts:3 const key = readKey()",
+          },
+        },
+      }),
+    },
+  })
+  const argv = ["api", "repos-check-runs-get", "--owner", "octo-org", "--repo", "app", "--check-run-id", "7"]
+  const json = await runCli(["personal", ...argv, "--json"], { service })
+  expect(json.code, json.err).toBe(0)
+  expect(json.out).not.toContain("readKey")
+  expect(json.out).toContain("2 lint errors")
 })
 
 it("api list names the offered operations, without calling the service", async () => {

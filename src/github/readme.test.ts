@@ -42,6 +42,34 @@ const sourceOver = (github: FakeGitHub, warnings: DocumentWarning[] = [], cache 
   })
 }
 
+// The README answered as GitHub refuses a malformed request, through the same request path.
+const readmeSourceFailing = (github: FakeGitHub, warnings: DocumentWarning[], status: number) => {
+  const fetch = hostsFetch(DESKTOP.hosts, async (input, init) =>
+    String(input).endsWith("/readme")
+      ? new Response(JSON.stringify({ message: "Validation Failed" }), {
+          status,
+          headers: { "content-type": "application/json" },
+        })
+      : github.fetch(input, init),
+  )
+  const call = serviceApiCall({
+    manifest: API.manifest,
+    service: API.service,
+    fetch,
+    token: () => FAKE_TOKEN,
+    headers: () => GITHUB_HEADERS,
+    failure: githubFailure,
+  })
+  return readmeSource({
+    account: "github.com/9001/octo-org",
+    repos: () => CHOSEN,
+    listing: call,
+    read: call,
+    saveDetails: () => {},
+    warn: (one) => warnings.push(one),
+  })
+}
+
 const scenario = () => {
   const made = octoOrg()
   fakes.push(made.github)
@@ -70,8 +98,23 @@ describe("documentSourceContract over the GitHub fake", () => {
 })
 
 describe("the README source", () => {
-  it("names the account the tracker reads, so one sync holds both halves", async () => {
-    expect(await sourceOver(scenario().github).identity()).toBe("github.com/9001/octo-org")
+  it("keeps a README over GitHub's 1 MB by name, without text, instead of failing", async () => {
+    const { github } = scenario()
+    const app = github.repos[0]
+    if (app?.readme) Object.assign(app.readme, { content: "", encoding: "none", size: 2_000_000 })
+    const source = sourceOver(github)
+    await source.children("repo-101")
+    const read = await source.content("readme-101")
+    expect(read.markdown).toBe("")
+    expect(read.notRead).toContain("1 MB")
+  })
+
+  it("a request GitHub cannot take stops the run: only a refused repository is a warning", async () => {
+    const { github } = scenario()
+    const warnings: DocumentWarning[] = []
+    const source = readmeSourceFailing(github, warnings, 422)
+    await expect(source.children("repo-101")).rejects.toMatchObject({ details: { status: 422 } })
+    expect(warnings).toEqual([])
   })
 
   it("an unchanged README is asked with its ETag, answered 304, and keeps its version", async () => {

@@ -5309,24 +5309,6 @@ gthb api repos-check-runs-get [options]
 
 **Example:** `gthb personal api repos-check-runs-get --owner <value> --repo <value> --check-run-id <value>`
 
-### `gthb api repos-check-runs-annotations-list`
-
-List check run annotations — read (GET /repos/{owner}/{repo}/check-runs/{check_run_id}/annotations)
-
-```sh
-gthb api repos-check-runs-annotations-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--check-run-id <value>` | The unique identifier of the check run. |
-| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-
-**Example:** `gthb personal api repos-check-runs-annotations-list --owner <value> --repo <value> --check-run-id <value>`
-
 ### `gthb api repos-check-suites-get`
 
 Get a check suite — read (GET /repos/{owner}/{repo}/check-suites/{check_suite_id})

@@ -16,6 +16,6 @@
   what this version does not copy (pull requests, timeline, commits, reactions).
 - A second command name, `wcat-gthb`, beside `gthb` and `wcat-github`.
 - The `api` group from GitHub's REST description: read operations only, without those that return file contents,
-  archives, gists, logs, webhooks, Actions variables, code search, the README, CODEOWNERS errors or Copilot Space
-  resources, and with diffs, secrets and download links taken
-  out of every answer.
+  archives, gists, logs, webhooks, Actions variables, code search, the README and LICENSE, check-run annotations,
+  CODEOWNERS errors or Copilot Space resources, and with diffs, a check run's report text, secrets and download links
+  taken out of every answer.

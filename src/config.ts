@@ -19,9 +19,10 @@ import { IDENTITY, SERVICE } from "./identity.js"
  * and whose deliveries hold whole payloads; no Actions variables, which teams fill with endpoints and keys; no
  * README, which the documents sync reads through its own call, and no LICENSE file's text; no CODEOWNERS errors,
  * whose `source` and `message` quote the file's line; no Copilot Space resources, whose `metadata` holds a file's or
- * a note's text. No answer keeps a diff (`patch`, `diff_hunk`), a `secret`, a runner download's
- * `temp_download_token`, or a link that may carry a token (`download_url`, `artifact_url`, `bundle_url`). The sync
- * keeps only the fields src/github/wire.ts maps, which hold none of them.
+ * a note's text; no check-run annotations, whose `raw_details` quote what a linter read. No answer keeps a diff
+ * (`patch`, `diff_hunk`), a check run's `output.text` (a linter's or a test's report, which can quote code), a
+ * `secret`, a runner download's `temp_download_token`, or a link that may carry a token (`download_url`,
+ * `artifact_url`, `bundle_url`). The sync keeps only the fields src/github/wire.ts maps, which hold none of them.
  */
 export const API = {
   manifest: { ...manifest, operations: serviceApiOperations(manifest).offered },
@@ -47,10 +48,12 @@ export const API = {
       "license",
       "codeowners",
       "copilot-spaces/{space_number}/resources",
+      "annotations",
     ],
     removedFields: [
       "patch",
       "diff_hunk",
+      "output.text",
       "secret",
       "download_url",
       "artifact_url",
