@@ -124,13 +124,19 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     return answer(call, rows.slice((page - 1) * perPage, page * perPage), links(call, rows.length, perPage, page))
   }
 
-  const since = (call: FakeCall, rows: Row[]) => {
+  /**
+   * Rows changed since `since`, in the order asked. Unsorted, GitHub lists issues newest first and a repository's
+   * comments by ascending id (https://docs.github.com/en/rest/issues/comments#list-issue-comments-for-a-repository).
+   */
+  const since = (call: FakeCall, rows: Row[], unsorted: "newest" | "id" = "newest") => {
     const from = call.query.since ? Date.parse(String(call.query.since)) : Number.NEGATIVE_INFINITY
     const kept = rows.filter((row) => Date.parse(String(row.updated_at)) >= from)
     const byUpdate = call.query.sort === "updated"
     const sorted = byUpdate
       ? [...kept].sort((a, b) => Date.parse(String(a.updated_at)) - Date.parse(String(b.updated_at)))
-      : [...kept].sort((a, b) => Date.parse(String(b.created_at)) - Date.parse(String(a.created_at)))
+      : unsorted === "id"
+        ? [...kept].sort((a, b) => Number(a.id) - Number(b.id))
+        : [...kept].sort((a, b) => Date.parse(String(b.created_at)) - Date.parse(String(a.created_at)))
     return call.query.direction === "desc" && byUpdate ? sorted.reverse() : sorted
   }
 
@@ -276,7 +282,10 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
         },
         true,
       ),
-      "issues/list-comments-for-repo": listing((repo) => repo.comments, since),
+      "issues/list-comments-for-repo": listing(
+        (repo) => repo.comments,
+        (call, rows) => since(call, rows, "id"),
+      ),
       "issues/list-labels-for-repo": listing((repo) => repo.labels),
       "issues/list-milestones": listing(
         (repo) => repo.milestones,

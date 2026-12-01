@@ -66,9 +66,13 @@ export const contextCommand = (open: (command: Command, access: { readOnly: bool
       try {
         const found = await issueNamed(run, reference)
         if (!found)
-          throw new CliError("not_found", `no issue ${reference} in the copy; run ${CLI} <profile> sync, then try again`, {
-            reason: "item.not-found",
-          })
+          throw new CliError(
+            "not_found",
+            `no issue ${reference} in the copy; run ${CLI} <profile> sync, then try again`,
+            {
+              reason: "item.not-found",
+            },
+          )
         const issue = found.record
         // The store lists by the last change, so an old comment edited today would push out a newer one: the pack keeps
         // the newest by creation among all the issue's comments.

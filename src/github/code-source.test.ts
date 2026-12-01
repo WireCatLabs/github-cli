@@ -160,3 +160,41 @@ const configOf = async (github: FakeGitHub) => {
   const rows = (await response.json()) as { sha: string; commit: { message: string } }[]
   return rows.find((row) => row.commit.message === "config")?.sha as string
 }
+
+describe("the code source", () => {
+  const context = (spend: () => void) => ({ spend, gap: () => {}, truncated: () => {} })
+
+  it("a failure of the run's budget other than a spent one stops the check, not marks a pull request deleted", async () => {
+    const { github } = host()
+    const broken = new Error("the run's record cannot be written")
+    const exists = codeSourceOver(github).exists(
+      "changes",
+      { repository: "101" },
+      "101#99",
+      context(() => {
+        throw broken
+      }),
+    )
+    await expect(exists).rejects.toBe(broken)
+  })
+
+  it("a page token it cannot read starts the list again instead of failing the sync", async () => {
+    const { github } = host()
+    const source = codeSourceOver(github)
+    const fresh = await source.changes(
+      "releases",
+      { repository: "101" },
+      null,
+      undefined,
+      context(() => {}),
+    )
+    const garbled = await source.changes(
+      "releases",
+      { repository: "101" },
+      null,
+      "{not json",
+      context(() => {}),
+    )
+    expect(garbled).toEqual(fresh)
+  })
+})

@@ -148,6 +148,20 @@ describe("documentSourceContract over the GitHub fake", () => {
 })
 
 describe("the README source", () => {
+  it("names a repository GitHub no longer shows as refused, not as one without a README", async () => {
+    const { github } = scenario()
+    const docs = github.repos[1]
+    if (docs) docs.refuses = 404
+    const warnings: DocumentWarning[] = []
+    expect(await sourceOver(github, warnings).children("repo-102")).toEqual([])
+    expect(warnings).toEqual([
+      expect.objectContaining({
+        reason: "readme.refused",
+        message: expect.stringMatching(/^GitHub refused octo-org\/docs:/),
+      }),
+    ])
+  })
+
   it("keeps a README over GitHub's 1 MB by name, without text, instead of failing", async () => {
     const { github } = scenario()
     const app = github.repos[0]

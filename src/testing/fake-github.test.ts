@@ -58,9 +58,33 @@ it("answers 404 for a repository it does not hold and 403 for one out of the tok
   expect(refused.headers.get("x-accepted-github-permissions")).toBe("issues=read")
 })
 
+it("answers 301 with the new address for a renamed repository, and 410 only on the issues of one without them", async () => {
+  const { github } = octoOrg()
+  const [app, docs] = github.repos
+  if (app) app.refuses = 301
+  const moved = await get(github.fetch, "/repos/octo-org/app/issues")
+  expect(moved.status).toBe(301)
+  expect(moved.headers.get("location")).toBe("https://api.github.com/repositories/101")
+  if (docs) docs.refuses = 410
+  expect((await get(github.fetch, "/repos/octo-org/docs/issues")).status).toBe(410)
+  expect((await get(github.fetch, "/repos/octo-org/docs")).status).toBe(200)
+  expect((await get(github.fetch, "/repos/octo-org/docs/labels")).status).toBe(200)
+})
+
+it("lists a repository's comments by ascending id unless asked to sort", async () => {
+  const { github, later } = octoOrg()
+  later()
+  github.addComment("octo-org/app", 1, 6999)
+  const comments = (await (await get(github.fetch, "/repos/octo-org/app/issues/comments")).json()) as { id: number }[]
+  expect(comments.map((one) => one.id)).toEqual([6999, 7001, 7002])
+})
+
 it("refuses a call without the token and a parameter GitHub's description does not have", async () => {
   const { github } = octoOrg()
-  expect((await github.fetch("https://api.github.com/user")).status).toBeGreaterThanOrEqual(400)
+  expect((await github.fetch("https://api.github.com/user")).status).toBe(401)
   await get(github.fetch, "/repos/octo-org/app/issues?nope=1")
-  expect(github.refusals.length).toBe(2)
+  expect(github.refusals).toEqual([
+    expect.stringContaining("users/get-authenticated: no sign-in"),
+    expect.stringContaining("nope"),
+  ])
 })
