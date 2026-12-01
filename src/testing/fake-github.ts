@@ -28,7 +28,7 @@ export interface FakeRepo {
   assignees: Row[]
   readme?: Row
   /** GitHub's answer for this repository instead of its rows: 404 when it is gone, 403 out of the token's reach. */
-  refuses?: 403 | 404
+  refuses?: 403 | 404 | 410
 }
 
 /**
@@ -53,16 +53,14 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     "x-ratelimit-resource": "core",
   })
 
+  const spent = (): FakeAnswer => ({
+    status: 403,
+    body: { message: `API rate limit exceeded for user ID ${user.id}.`, documentation_url: "https://docs.github.com" },
+    headers: headers(null),
+  })
+
   const answer = (call: FakeCall, body: unknown, extra: Record<string, string> = {}): FakeAnswer => {
-    if (remaining <= 0)
-      return {
-        status: 403,
-        body: {
-          message: `API rate limit exceeded for user ID ${user.id}.`,
-          documentation_url: "https://docs.github.com",
-        },
-        headers: headers(null),
-      }
+    if (remaining <= 0) return spent()
     const fresh = headers(body)
     if (call.headers.get("if-none-match") === fresh.etag) return { status: 304, headers: { ...fresh, ...extra } }
     remaining--
@@ -74,16 +72,21 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       (repo) => `${repo.owner}/${repo.name}`.toLowerCase() === `${call.path.owner}/${call.path.repo}`.toLowerCase(),
     )
 
+  // A spent limit answers first, as GitHub counts it before it looks at the repository.
   const refused = (repo: FakeRepo | undefined): FakeAnswer | undefined =>
-    !repo || repo.refuses === 404
-      ? { status: 404, body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" } }
-      : repo.refuses === 403
-        ? {
-            status: 403,
-            body: { message: "Resource not accessible by personal access token" },
-            headers: { ...headers(null), "x-accepted-github-permissions": "issues=read" },
-          }
-        : undefined
+    remaining <= 0
+      ? spent()
+      : !repo || repo.refuses === 404
+        ? { status: 404, body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" } }
+        : repo.refuses === 403
+          ? {
+              status: 403,
+              body: { message: "Resource not accessible by personal access token" },
+              headers: { ...headers(null), "x-accepted-github-permissions": "issues=read" },
+            }
+          : repo.refuses === 410
+            ? { status: 410, body: { message: "Issues are disabled for this repo" } }
+            : undefined
 
   /** One page of `rows`, by `per_page` (30 when absent, 100 at most) and `page`, with GitHub's `Link` header. */
   const paged = (call: FakeCall, rows: Row[]) => {

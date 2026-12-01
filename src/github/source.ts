@@ -33,15 +33,36 @@ const OVERLAP_MS = 5 * 60_000
 const PER_PAGE = "100"
 
 interface Page {
-  /** The repository's place in the chosen list. */
-  r: number
-  /** GitHub's page number in that repository. */
+  /** The repository's id: a repository removed from the list since then restarts the walk. */
+  id: number
+  /** GitHub's page number from `s` on. */
   p: number
   /** When the round began, by GitHub's clock: the cursor its last page gives back. */
   t: string
+  /**
+   * The `updated_at` the next page starts at. Issues and comments page by time, not by page number: a row that changes
+   * during the walk moves to the end, and with page numbers the next row would slide onto a page already read.
+   */
+  s?: string
+  /** The ids already read at `s`, which the next page answers again. */
+  x?: number[]
+  /** The repositories GitHub refused this round: the next round reads them from their first row again. */
+  g?: number[]
+}
+
+/** A feed's cursor: when the last round began, and the repositories it read, so one added since starts from nothing. */
+interface Round {
+  t: string
+  repos: number[]
 }
 
 const pageOf = (token: string | undefined): Page | undefined => (token ? (JSON.parse(token) as Page) : undefined)
+
+const roundOf = (cursor: string | null): Round | undefined => {
+  if (!cursor) return undefined
+  const round = JSON.parse(cursor) as Partial<Round>
+  return typeof round.t === "string" && Array.isArray(round.repos) ? { t: round.t, repos: round.repos } : undefined
+}
 
 const hasNext = (headers: Headers) => /<[^>]*>;\s*rel="next"/.test(headers.get("link") ?? "")
 
@@ -100,32 +121,58 @@ export const githubSource = (options: {
    */
   const walk = async (
     kind: Listed,
-    since: string | undefined,
+    sinceOf: (repo: ChosenRepo) => string | undefined,
     token: string | undefined,
     context: TrackerCallContext | undefined,
   ) => {
-    let at = pageOf(token) ?? { r: 0, p: 1, t: "" }
+    const saved = pageOf(token)
+    const from = saved ? repos.findIndex((repo) => repo.id === saved.id) : 0
+    let at: Omit<Page, "id"> & { r: number } =
+      saved && from >= 0 ? { ...saved, r: from } : { r: 0, p: 1, t: saved?.t ?? "" }
+    const refused = [...(saved?.g ?? [])]
+    const feed = kind === "issue" || kind === "comment"
     const items: unknown[] = []
     for (let sent = 0; at.r < repos.length; sent++) {
       const repo = repos[at.r] as ChosenRepo
       if (sent > 0) context?.spend()
       try {
+        const since = at.s ?? sinceOf(repo)
         const { body, headers } = await send(
           listOperation[kind],
           { owner: repo.owner, repo: repo.name.slice(repo.owner.length + 1) },
           { ...queryOf(kind, since), page: String(at.p) },
         )
         const t = at.t || roundStart(headers)
-        items.push(...rowsOf(kind, repo, body))
-        if (hasNext(headers)) return { items, next: { r: at.r, p: at.p + 1, t }, t }
+        const seen = new Set(at.x ?? [])
+        const answered = body as { id: number; updated_at?: string }[]
+        const rows = answered.filter((row) => !seen.has(row.id))
+        items.push(...rowsOf(kind, repo, rows))
+        if (hasNext(headers)) {
+          const last = answered.at(-1)?.updated_at
+          const ids = (stamp: string) => answered.filter((row) => row.updated_at === stamp).map((row) => row.id)
+          const next =
+            !feed || !last
+              ? { p: at.p + 1 }
+              : last === at.s
+                ? { p: at.p + 1, s: last, x: [...seen, ...ids(last)] }
+                : { p: 1, s: last, x: ids(last) }
+          // A page of rows already read (all at one `updated_at`) gives nothing to save: read on in this call.
+          if (rows.length === 0) {
+            at = { ...at, ...next, t }
+            continue
+          }
+          const page: Page = { id: repo.id, t, ...next, ...(refused.length ? { g: refused } : {}) }
+          return { items, next: page, t, refused }
+        }
         at = { r: at.r + 1, p: 1, t }
       } catch (error) {
         if (!refusedRepo(error)) throw error
         context?.gap({ kind, message: `${repo.name}: ${(error as Error).message}`, scope: repo.name })
+        refused.push(repo.id)
         at = { r: at.r + 1, p: 1, t: at.t }
       }
     }
-    return { items, next: undefined, t: at.t || new Date().toISOString() }
+    return { items, next: undefined, t: at.t || new Date().toISOString(), refused }
   }
 
   const everyRepo = async <T>(context: TrackerCallContext | undefined, read: (repo: ChosenRepo) => Promise<T[]>) => {
@@ -171,12 +218,19 @@ export const githubSource = (options: {
       if (kind === "project") return { items: [], hasMore: false, cursor: null }
       const listed = kind as Listed
       const feed = listed === "issue" || listed === "comment"
-      const since = feed && cursor ? new Date(Date.parse(cursor) - OVERLAP_MS).toISOString() : undefined
-      const { items, next, t } = await walk(listed, since, page, context)
+      const round = feed ? roundOf(cursor) : undefined
+      const since = round ? new Date(Date.parse(round.t) - OVERLAP_MS).toISOString() : undefined
+      const { items, next, t, refused } = await walk(
+        listed,
+        (repo) => (round?.repos.includes(repo.id) ? since : undefined),
+        page,
+        context,
+      )
+      const done: Round = { t, repos: repos.map((repo) => repo.id).filter((id) => !refused.includes(id)) }
       return {
         items: items as TrackerRecords[K][],
         hasMore: next !== undefined,
-        ...(next ? { nextCursor: JSON.stringify(next) } : { cursor: feed ? t : null }),
+        ...(next ? { nextCursor: JSON.stringify(next) } : { cursor: feed ? JSON.stringify(done) : null }),
       }
     },
     ids: async (kind: TrackerKind, page?: string, context?: TrackerCallContext): Promise<TrackerIdPage> => {
@@ -184,7 +238,7 @@ export const githubSource = (options: {
       if (kind === "state")
         return { items: repos.flatMap((repo) => statesOf(repo.id).map((state) => state.externalId)), hasMore: false }
       if (kind === "project") return { items: [], hasMore: false }
-      const { items, next } = await walk(kind as Listed, undefined, page, context)
+      const { items, next } = await walk(kind as Listed, () => undefined, page, context)
       return {
         items: (items as { externalId: string }[]).map((item) => item.externalId),
         hasMore: next !== undefined,

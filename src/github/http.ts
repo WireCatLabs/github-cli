@@ -19,6 +19,10 @@ export const githubFailure = (status: number, answer: unknown): CliError | undef
       status,
       retryable: true,
     })
+  // 410: the repository's issues are turned off; 451: GitHub blocks the repository for legal reasons. Both concern one
+  // repository, as a 404 does, and the sync reads the others.
+  if (status === 410 || status === 451)
+    return new CliError("not_found", typeof message === "string" ? message : `GitHub answered ${status}`, { status })
   return undefined
 }
 

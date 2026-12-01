@@ -101,7 +101,62 @@ describe("the source", () => {
     const next = await source.changes("comment", cursor)
     expect("items" in next && next.items.map((comment) => comment.body)).toEqual(["Seen on staging and in production"])
     const since = github.calls.at(-1)?.query.since
-    expect(Date.parse(String(since))).toBe(Date.parse(String(cursor)) - 5 * 60_000)
+    expect(Date.parse(String(since))).toBe(Date.parse(JSON.parse(String(cursor)).t) - 5 * 60_000)
+  })
+
+  it("reads a repository added after the last round from its first issue, the others since the cursor", async () => {
+    const { github, later } = scenario()
+    later(2)
+    const first = await sourceOver(github, CHOSEN.slice(0, 1)).changes("issue", null)
+    const cursor = "items" in first ? (first.cursor ?? null) : null
+    const next = await sourceOver(github).changes("issue", cursor)
+    expect("items" in next && next.items.map((issue) => issue.key)).toEqual(["octo-org/docs#1"])
+    const sinces = github.calls.slice(-2).map((call) => call.query.since)
+    expect(sinces[0]).toEqual(expect.any(String))
+    expect(sinces[1]).toBeUndefined()
+  })
+
+  it("a page token names its repository by id: one removed before the next page restarts the walk", async () => {
+    const { github } = scenario()
+    for (let number = 10; number < 115; number++) github.addIssue("octo-org/docs", number)
+    const both = await sourceOver(github).ids("issue")
+    expect(both.hasMore).toBe(true)
+    const docsOnly = await sourceOver(github, CHOSEN.slice(1)).ids("issue", both.nextCursor)
+    expect(docsOnly.items).toContain("102#114")
+    const appOnly = await sourceOver(github, CHOSEN.slice(0, 1)).ids("issue", both.nextCursor)
+    expect(appOnly.items).toEqual(["101#1", "101#2"])
+  })
+
+  it("an issue that changes between two pages is not lost: pages follow updated_at, not page numbers", async () => {
+    const { github, later } = scenario()
+    for (let number = 10; number < 120; number++) {
+      later()
+      github.addIssue("octo-org/app", number)
+    }
+    const source = sourceOver(github, CHOSEN.slice(0, 1))
+    const first = await source.changes("issue", null)
+    if (!("items" in first)) throw new Error("a reset")
+    later()
+    github.touch(github.repos[0]?.issues.find((issue) => issue.number === 10) ?? {}, { title: "Moved to the end" })
+    const second = await source.changes("issue", null, first.nextCursor)
+    if (!("items" in second)) throw new Error("a reset")
+    const keys = new Set([...first.items, ...second.items].map((issue) => issue.key))
+    for (let number = 10; number < 120; number++) expect(keys.has(`octo-org/app#${number}`), `#${number}`).toBe(true)
+    expect(second.items.map((issue) => issue.title)).toContain("Moved to the end")
+  })
+
+  it("a repository whose issues are turned off (410) is a gap, not a failed sync", async () => {
+    const { github } = scenario()
+    const docs = github.repos[1]
+    if (docs) docs.refuses = 410
+    const gaps: unknown[] = []
+    const issues = await sourceOver(github).changes("issue", null, undefined, {
+      spend: () => {},
+      gap: (gap) => gaps.push(gap),
+    })
+    expect("items" in issues && issues.items.map((issue) => issue.key)).toEqual(["octo-org/app#1", "octo-org/app#2"])
+    expect(gaps).toEqual([expect.objectContaining({ kind: "issue", scope: "octo-org/docs" })])
+    github.refusals.splice(0)
   })
 
   it("names a repository GitHub refuses as a gap and reads the others", async () => {
@@ -115,6 +170,8 @@ describe("the source", () => {
     })
     expect("items" in issues && issues.items.map((issue) => issue.key)).toEqual(["octo-org/app#1", "octo-org/app#2"])
     expect(gaps).toEqual([expect.objectContaining({ kind: "issue", scope: "octo-org/docs" })])
+    // The next round reads the refused repository from its first issue, not since this round.
+    expect("cursor" in issues && JSON.parse(String(issues.cursor)).repos).toEqual([101])
     github.refusals.splice(0)
   })
 
@@ -127,6 +184,7 @@ describe("the source", () => {
   it("asks GitHub for the signed-in user once", async () => {
     const { github } = scenario()
     expect(await sourceOver(github, CHOSEN).self?.()).toBe("9001")
+    expect(github.calls.map((call) => call.operation)).toEqual(["users/get-authenticated"])
   })
 })
 
@@ -149,6 +207,8 @@ describe("gthb through its own run()", () => {
     const synced = await runCli(["work", "sync", "--json"], { keyring, service: github })
     expect(synced.code, synced.err).toBe(0)
     expect((synced.json().item as { synced: { error?: string }[] }).synced.filter((one) => one.error)).toEqual([])
+    // The store's account is the host, GitHub's user id and the owner the profile reads.
+    expect(synced.json().item).toMatchObject({ account: "github.com/9001/octo-org" })
     const listed = await runCli(["work", "issues", "list", "--json"], { keyring, service: github })
     expect(listed.code, listed.err).toBe(0)
     const titles = (listed.json().items as { title: string }[]).map((issue) => issue.title).sort()
@@ -170,8 +230,8 @@ describe("gthb through its own run()", () => {
     const issue = (
       rescanned.json().item as { synced: { kind: string; pass?: string; unlisted: number }[] }
     ).synced.find((one) => one.kind === "issue")
-    expect(issue).toMatchObject({ unlisted: 0 })
-    expect(issue?.pass).not.toBe("complete")
+    expect(issue).toMatchObject({ unlisted: 0, pass: "held" })
+    expect(issue).not.toHaveProperty("error")
     const listed = await runCli(["held", "issues", "list", "--json"], { keyring })
     expect((listed.json().items as { title: string }[]).map((one) => one.title)).toContain(
       "Install guide is out of date",

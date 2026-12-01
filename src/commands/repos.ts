@@ -65,6 +65,13 @@ const addCommand = () =>
           { reason: "input.invalid" },
         )
       const found = await lookUp(this, owner, repo)
+      // A moved repository answers under its new owner, which is the one the profile then reads.
+      if (kept && kept.toLowerCase() !== found.owner.login.toLowerCase())
+        throw new CliError(
+          "validation_error",
+          `${found.full_name} belongs to ${found.owner.login} now; ${profile} reads ${kept}'s repositories, so add it to another profile`,
+          { reason: "input.invalid" },
+        )
       const clone = this.opts<{ clone?: string }>().clone
       const chosen: ChosenRepo = {
         id: found.id,
