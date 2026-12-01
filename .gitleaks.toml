@@ -1,8 +1,9 @@
 [extend]
 useDefault = true
 
+# spec/gthb/openapi.json is GitHub's own published REST description: its examples carry made-up tokens and keys.
 [allowlist]
-paths = ['''pnpm-lock\.yaml''']
+paths = ['''pnpm-lock\.yaml''', '''spec/gthb/openapi\.json''']
 
 # gitleaks' own rules know Google API keys (AIza…) only. Google calls its OAuth tokens opaque, so these prefixes are
 # the observed format, not a promised one: ya29. in Apigee's sample access token, 1// in the sample refresh token of
