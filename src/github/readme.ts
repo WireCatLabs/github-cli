@@ -1,7 +1,9 @@
-import { CliError, isCliError } from "@wirecat/cli-base"
+import { CliError } from "@wirecat/cli-base"
 import type { ServiceApiCall } from "@wirecat/cli-core"
 import type { DocumentWarning, FeedlessDocumentSource, SourceFile } from "@wirecat/cli-core/documents"
-import { type ChosenRepo, detailsOf, type RepoDetails } from "../repos.js"
+import type { ChosenRepo } from "../repos.js"
+import { isMoved, refusedRepo, repoPath, statusOf } from "./http.js"
+import { detailsOf, type RepoDetails } from "./wire.js"
 
 export interface GitHubFile extends SourceFile {
   providerMetadata:
@@ -110,19 +112,6 @@ const decoded = (repo: ChosenRepo, answer: Answer) => {
   return Buffer.from(answer.content, "base64").toString("utf8")
 }
 
-const missing = (error: unknown) => isCliError(error) && error.code === "not_found"
-
-// GitHub's answer about one repository (403, 404, a 301 for a renamed one, 410, 451): the sync reads the others, as
-// the tracker does. A spent limit, a refused token or a failed connection stops the whole run.
-// A 400, 408 or 422 says the request or the connection failed, not that one repository is out of reach.
-const REFUSALS = new Set([301, 302, 307, 308, 403, 404, 410, 451])
-
-const refusedRepo = (error: unknown) => {
-  if (!isCliError(error) || error.code === "rate_limited" || error.code === "authentication_error") return undefined
-  const status = (error.details as { status?: unknown }).status
-  return typeof status === "number" && REFUSALS.has(status) ? status : undefined
-}
-
 /**
  * Each chosen repository as a folder that holds its README, the one document this slice syncs (plan, section 7). A
  * README keeps its id across renames and branch changes. `listing` is the call with the ETag cache, so a sync whose
@@ -144,19 +133,36 @@ export const readmeSource = (options: {
   const repoNamed = (id: number) => {
     const repo = options.repos().find((one) => one.id === id)
     if (!repo)
-      throw new CliError("not_found", `the profile no longer copies repository ${id}`, { reason: "source.not-chosen" })
+      throw new CliError("not_found", `the profile no longer copies repository ${id}`, { reason: "folder.not-chosen" })
     return repo
   }
-  const pathOf = (repo: ChosenRepo) => {
-    const [owner, name] = repo.name.split("/")
-    return { owner: owner as string, repo: name as string }
-  }
-  const input = (repo: ChosenRepo) => ({ path: pathOf(repo), query: {}, headers: {}, fields: {} })
+  const input = (repo: ChosenRepo) => ({ path: repoPath(repo), query: {}, headers: {}, fields: {} })
 
   const readmeRepo = (id: string) => {
     const repo = repoIdOf(id, README)
-    if (!repo) throw new CliError("not_found", `${id} is not a README`, { reason: "source.unknown-id" })
+    if (!repo) throw new CliError("not_found", `${id} is not a README`, { reason: "document.not-found" })
     return repoNamed(repo)
+  }
+
+  /**
+   * GitHub's refusal of one repository or of its README: the sync reads the others, as the tracker does. A spent
+   * limit, a refused token or a failed connection stops the whole run.
+   */
+  const skipped = (repo: ChosenRepo, error: unknown, of: "repository" | "readme"): GitHubFile[] => {
+    if (!refusedRepo(error)) throw error
+    // An empty repository or one without a README answers 404 to the README alone; its issues still sync.
+    const none = of === "readme" && statusOf(error) === 404
+    options.warn({
+      id: readmeId(repo.id),
+      code: error.code,
+      reason: none ? "readme.none" : "readme.refused",
+      message: isMoved(error)
+        ? `${repo.name} moved or was renamed; run repos add with its new name`
+        : none
+          ? `${repo.name} has no README, or this token cannot read it`
+          : `GitHub refused ${of === "repository" ? repo.name : `the README of ${repo.name}`}: ${error.message}`,
+    })
+    return []
   }
 
   const readme = async (repo: ChosenRepo) => {
@@ -179,14 +185,14 @@ export const readmeSource = (options: {
         const repo = repoNamed(inFolder)
         // A refused repository stays a chosen folder as repos add saved it; its children name the refusal.
         return folder(repo).catch((error: unknown) => {
-          if (refusedRepo(error) === undefined) throw error
+          if (!refusedRepo(error)) throw error
           return repoFolder(repo, repo.details?.url ?? undefined)
         })
       }
       const ofReadme = repoIdOf(id, README)
       if (ofReadme) return readme(repoNamed(ofReadme))
       throw new CliError("not_found", `${id} is not a repository or a README this profile copies`, {
-        reason: "source.unknown-id",
+        reason: "document.not-found",
       })
     },
     children: async (id) => {
@@ -195,24 +201,13 @@ export const readmeSource = (options: {
       const repo = repoNamed(inFolder)
       try {
         await folder(repo)
+      } catch (error) {
+        return skipped(repo, error, "repository")
+      }
+      try {
         return [await readme(repo)]
       } catch (error) {
-        const status = refusedRepo(error)
-        if (status === undefined) throw error
-        // An empty repository or one without a README answers 404 to the README alone; the issues of it still sync.
-        const none = missing(error) && status === 404
-        options.warn({
-          id: readmeId(repo.id),
-          code: isCliError(error) ? error.code : "provider_error",
-          reason: none ? "readme.none" : "readme.refused",
-          message:
-            status >= 300 && status < 400
-              ? `${repo.name} moved; run repos add with its new name`
-              : none
-                ? `${repo.name} has no README, or this token cannot read it`
-                : `GitHub refused the README of ${repo.name} (HTTP ${status})`,
-        })
-        return []
+        return skipped(repo, error, "readme")
       }
     },
     content: async (id, maxChars, file) => {

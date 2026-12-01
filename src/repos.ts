@@ -1,6 +1,9 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { CliError, resolvePaths, writeSecurely } from "@wirecat/cli-base"
+import { documentProfile } from "@wirecat/cli-core/documents"
+import { folderId, type GitHubFile, repoFolder } from "./github/readme.js"
+import type { RepoDetails } from "./github/wire.js"
 import { IDENTITY } from "./identity.js"
 
 /** A repository the owner chose to sync, as GitHub named it when it was added. */
@@ -15,35 +18,6 @@ export interface ChosenRepo {
   /** What GitHub said of it at `repos add` or the last sync, for `repos show`. */
   details?: RepoDetails
 }
-
-export interface RepoDetails {
-  description: string | null
-  topics: string[]
-  default_branch: string | null
-  homepage: string | null
-  language: string | null
-  visibility: string | null
-  archived: boolean
-  url: string | null
-  pushed_at: string | null
-  checked_at: string
-}
-
-const text = (value: unknown) => (typeof value === "string" && value ? value : null)
-
-/** The repository's own fields from GitHub's answer, none of them code; its description is someone's text. */
-export const detailsOf = (answer: Record<string, unknown>, now: number): RepoDetails => ({
-  description: text(answer.description),
-  topics: Array.isArray(answer.topics) ? answer.topics.filter((one): one is string => typeof one === "string") : [],
-  default_branch: text(answer.default_branch),
-  homepage: text(answer.homepage),
-  language: text(answer.language),
-  visibility: text(answer.visibility),
-  archived: answer.archived === true,
-  url: text(answer.html_url),
-  pushed_at: text(answer.pushed_at),
-  checked_at: new Date(now).toISOString(),
-})
 
 const fileOf = (profile: string, env: NodeJS.ProcessEnv) =>
   join(resolvePaths({ appName: IDENTITY.appName, prefix: IDENTITY.envPrefix, env }).config, "repos", `${profile}.json`)
@@ -69,8 +43,37 @@ export const chosenRepos = (profile: string, env: NodeJS.ProcessEnv): ChosenRepo
 /** Whether `repos add` ever ran for the profile: a profile whose repositories were all removed still syncs once more. */
 export const everChosen = (profile: string, env: NodeJS.ProcessEnv) => existsSync(fileOf(profile, env))
 
-export const saveRepos = (profile: string, env: NodeJS.ProcessEnv, repos: readonly ChosenRepo[]) =>
+const saveRepos = (profile: string, env: NodeJS.ProcessEnv, repos: readonly ChosenRepo[]) =>
   writeSecurely(fileOf(profile, env), `${JSON.stringify({ repos }, null, 2)}\n`, 0o600)
+
+/**
+ * Keeps a repository in both lists the sync reads: the chosen repositories (issues, code) and the documents folders
+ * (its README). Choosing one again keeps its folder's date, so status reports no new scope.
+ */
+export const chooseRepo = (profile: string, env: NodeJS.ProcessEnv, chosen: ChosenRepo) => {
+  saveRepos(profile, env, [...chosenRepos(profile, env).filter((one) => one.id !== chosen.id), chosen])
+  const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
+  const { roots, files = {} } = documents.folders()
+  const folder = repoFolder(chosen, chosen.details?.url ?? undefined)
+  if (roots.includes(folder.id)) documents.saveFolderFile(folder)
+  else documents.saveFolders([...roots, folder.id], { ...files, [folder.id]: folder })
+}
+
+/** Takes a repository out of both lists `chooseRepo` writes. */
+export const unchooseRepo = (profile: string, env: NodeJS.ProcessEnv, gone: ChosenRepo) => {
+  saveRepos(
+    profile,
+    env,
+    chosenRepos(profile, env).filter((one) => one.id !== gone.id),
+  )
+  const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
+  const { roots, files = {} } = documents.folders()
+  const { [folderId(gone.id)]: _gone, ...kept } = files
+  documents.saveFolders(
+    roots.filter((root) => root !== folderId(gone.id)),
+    kept,
+  )
+}
 
 /** Keeps what the last read of a chosen repository said of it; a repository removed meanwhile stays removed. */
 export const saveRepoDetails = (profile: string, env: NodeJS.ProcessEnv, id: number, details: RepoDetails) => {

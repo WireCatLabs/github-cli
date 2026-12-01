@@ -1,13 +1,12 @@
 import { CliError } from "@wirecat/cli-base"
-import { addTrackerCommands, type MessageStore, openCrmStore, serviceApiCall, type TrackerRun } from "@wirecat/cli-core"
+import { addTrackerCommands, type MessageStore, openCrmStore, type TrackerRun } from "@wirecat/cli-core"
 import { Command } from "commander"
 import { accountOf } from "../account.js"
-import { API } from "../config.js"
-import { contextOf, tokenOf } from "../context.js"
+import { contextOf } from "../context.js"
 import { githubSource, PROVIDER } from "../github/source.js"
 import { IDENTITY } from "../identity.js"
 import { chosenRepos, everChosen } from "../repos.js"
-import { API_OPTIONS } from "./api.js"
+import { githubCall } from "./api.js"
 import { withCodeSync } from "./code-sync.js"
 import { contextCommand } from "./context.js"
 import { githubDocuments } from "./documents.js"
@@ -26,16 +25,7 @@ const openStore = async (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Pro
   })
 }
 
-/** GitHub's REST API with the profile's token, answers whole with their headers, as the sources read them. */
-export const callOf = (command: Command) =>
-  serviceApiCall({
-    manifest: API.manifest,
-    service: API.service,
-    fetch: API_OPTIONS.fetch(command),
-    token: () => tokenOf(command),
-    headers: API_OPTIONS.headers,
-    failure: API_OPTIONS.failure,
-  }).withHeaders
+const callOf = (command: Command) => githubCall(command).withHeaders
 
 export const openTracker = async (command: Command, { readOnly }: { readOnly: boolean }): Promise<TrackerRun> => {
   const { env, profile } = contextOf(command)
@@ -56,6 +46,7 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
         throw new CliError(
           "configuration_error",
           `${profile} copies no repository yet; run ${IDENTITY.command} ${profile} repos add <owner/name>`,
+          { reason: "repos.none" },
         )
       return githubSource({ repos: chosenRepos(profile, env), call: callOf(command) })
     },

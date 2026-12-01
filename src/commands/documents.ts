@@ -1,14 +1,14 @@
-import { providerNamed, serviceApiCall } from "@wirecat/cli-core"
+import { providerNamed } from "@wirecat/cli-core"
 import { type DocumentWords, documentIngestion, documentLibrary } from "@wirecat/cli-core/documents"
 import type { Command } from "commander"
 import { accountOf } from "../account.js"
-import { API, configuration } from "../config.js"
-import { contextOf, tokenOf } from "../context.js"
+import { configuration } from "../config.js"
+import { contextOf } from "../context.js"
 import { etagCache, etagFetch } from "../github/etag.js"
 import { type GitHubFile, isFolder, KEPT, readmeSource } from "../github/readme.js"
 import { IDENTITY, SERVICE } from "../identity.js"
 import { chosenRepos, saveRepoDetails } from "../repos.js"
-import { API_OPTIONS } from "./api.js"
+import { API_OPTIONS, githubCall } from "./api.js"
 
 // cli-core's registry holds github with both kinds, so search all lists one account for issues and READMEs.
 const PROVIDER = (() => {
@@ -51,21 +51,12 @@ export const githubDocuments = () =>
     service: SERVICE,
     source: (command: Command, _events, { warn }) => {
       const { env, profile } = contextOf(command)
-      const call = (fetch: ReturnType<typeof API_OPTIONS.fetch>) =>
-        serviceApiCall({
-          manifest: API.manifest,
-          service: API.service,
-          fetch,
-          token: () => tokenOf(command),
-          headers: API_OPTIONS.headers,
-          failure: API_OPTIONS.failure,
-        })
       const fetch = API_OPTIONS.fetch(command)
       return readmeSource({
         account: accountOf(command).account,
         repos: () => chosenRepos(profile, env),
-        listing: call(etagFetch(fetch, etagCache(profile, env), KEPT)),
-        read: call(fetch),
+        listing: githubCall(command, etagFetch(fetch, etagCache(profile, env), KEPT)),
+        read: githubCall(command, fetch),
         saveDetails: (repo, details) => saveRepoDetails(profile, env, repo, details),
         warn,
       })

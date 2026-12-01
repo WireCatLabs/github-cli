@@ -28,6 +28,7 @@ import {
   reviewOf,
   revisionOf,
 } from "./code-wire.js"
+import { hasNext, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
 import { PROVIDER } from "./source.js"
 
 type Row = Record<string, unknown>
@@ -43,12 +44,9 @@ const COMMITS_CAP = 250
 
 const STREAMS = ["repositories", "refs", "revisions", "changes", "releases"] as const satisfies readonly CodeStream[]
 
-const hasNext = (headers: Headers) => /<[^>]*>;\s*rel="next"/.test(headers.get("link") ?? "")
-const roundStart = (headers: Headers) => new Date(headers.get("date") ?? Date.now()).toISOString()
-const tokenOf = <T>(page: string | undefined): T | undefined => (page ? (JSON.parse(page) as T) : undefined)
-const refusal = (error: unknown) =>
-  error instanceof CliError && (error.code === "not_found" || error.code === "permission_error")
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
+// cli-core throws its BudgetSpent from `spend()` but does not export the class (cli-core#3586).
+const budgetSpent = (error: unknown) => error instanceof Error && error.constructor.name === "BudgetSpent"
 
 /**
  * The chosen repositories of one profile as a code host, read through GitHub's REST API (plan, section 7): repository
@@ -76,24 +74,24 @@ export const githubCodeSource = (options: {
     return repo
   }
 
-  const pathOf = (repo: ChosenRepo) => ({ owner: repo.owner, repo: repo.name.slice(repo.owner.length + 1) })
-
   /**
    * Whether the repository itself is out of reach now: then a read in it is a gap of the repository, not of a part.
    * With no request left in the run's budget the answer is "readable": the run's repositories round, read first, has
-   * already named a lost repository, and a stop here would leave the same task to stop the next run again.
+   * already named a lost repository and the engine sweeps nothing in it, and a stop here would leave the same task to
+   * stop the next run again (codeSyncContract's runs of one request).
    */
   const lost = async (scope: CodeScope, context: CodeCallContext | undefined) => {
     try {
       context?.spend()
-    } catch {
-      return false
+    } catch (error) {
+      if (budgetSpent(error)) return false
+      throw error
     }
     try {
-      await send("repos/get", pathOf(chosen(scope)))
+      await send("repos/get", repoPath(chosen(scope)))
       return false
     } catch (error) {
-      if (refusal(error)) return true
+      if (refusedRepo(error)) return true
       throw error
     }
   }
@@ -104,7 +102,7 @@ export const githubCodeSource = (options: {
    * holds every stream of that repository; that errs on keeping rows.
    */
   const gapOf = <T>(stream: CodeStream, scope: CodeScope, error: unknown, context: CodeCallContext | undefined) => {
-    if (!refusal(error)) throw error
+    if (!refusedRepo(error)) throw error
     context?.gap({ stream, scope, message: `${chosen(scope).name}: ${messageOf(error)}` })
     return { items: [] as T[], hasMore: false, cursor: null }
   }
@@ -115,7 +113,7 @@ export const githubCodeSource = (options: {
     page: number,
     query: Record<string, string> = {},
   ): Promise<{ rows: Row[]; headers: Headers; more: boolean }> => {
-    const { body, headers } = await send(operation, pathOf(chosen(scope)), {
+    const { body, headers } = await send(operation, repoPath(chosen(scope)), {
       per_page: PER_PAGE,
       page: String(page),
       ...query,
@@ -125,23 +123,23 @@ export const githubCodeSource = (options: {
 
   /** One repository a page: each page is one request, so a run of one request still moves on. */
   const repositories = async (page: string | undefined, context: CodeCallContext | undefined) => {
-    const at = tokenOf<{ i: number }>(page)?.i ?? 0
+    const at = pageOf<{ i: number }>(page)?.i ?? 0
     const repo = repos[at]
     const more = at + 1 < repos.length ? { hasMore: true, nextCursor: JSON.stringify({ i: at + 1 }) } : undefined
     if (!repo) return { items: [], hasMore: false as const, cursor: null }
     const scope = { repository: String(repo.id) }
     let items: CodeRecords["repositories"][] = []
     try {
-      items = [repositoryOf((await send("repos/get", pathOf(repo))).body as Row)]
+      items = [repositoryOf((await send("repos/get", repoPath(repo))).body as Row)]
     } catch (error) {
-      if (!refusal(error)) throw error
+      if (!refusedRepo(error)) throw error
       context?.gap({ stream: "repositories", scope, message: `${repo.name}: ${messageOf(error)}` })
     }
     return { items, ...(more ?? { hasMore: false, cursor: null }) }
   }
 
   const refs = async (scope: CodeScope, page: string | undefined) => {
-    const at = tokenOf<{ k: "branch" | "tag"; p: number }>(page) ?? { k: "branch", p: 1 }
+    const at = pageOf<{ k: "branch" | "tag"; p: number }>(page) ?? { k: "branch", p: 1 }
     const { rows, more } = await listPage(at.k === "branch" ? "repos/list-branches" : "repos/list-tags", scope, at.p)
     const next = more ? { k: at.k, p: at.p + 1 } : at.k === "branch" ? { k: "tag", p: 1 } : undefined
     return {
@@ -162,7 +160,7 @@ export const githubCodeSource = (options: {
   ): Promise<CodeChanges<CodeRecords["changes"]>> => {
     const floor = cursor === null ? Number.NEGATIVE_INFINITY : Date.parse(cursor) - OVERLAP_MS
     if (Number.isNaN(floor)) return { reset: true }
-    const at = tokenOf<{ p: number; t: string }>(page)
+    const at = pageOf<{ p: number; t: string }>(page)
     const { rows, headers, more } = await listPage("pulls/list", scope, at?.p ?? 1, {
       state: "all",
       sort: "updated",
@@ -177,7 +175,7 @@ export const githubCodeSource = (options: {
   }
 
   const releases = async (scope: CodeScope, page: string | undefined) => {
-    const at = tokenOf<{ p: number }>(page)?.p ?? 1
+    const at = pageOf<{ p: number }>(page)?.p ?? 1
     const { rows, more } = await listPage("repos/list-releases", scope, at)
     // A draft has no tag yet and shows only to those who can push.
     const items = rows.filter((row) => row.draft !== true).map(releaseOf)
@@ -213,12 +211,12 @@ export const githubCodeSource = (options: {
     page: string | undefined,
     context: CodeCallContext | undefined,
   ): Promise<CodeListPage<CodePartRecords[P]>> => {
-    const at = tokenOf<PartToken>(page) ?? { p: 1, n: 0, ...(part === "comments" ? { k: "line" as const } : {}) }
-    const path = { ...pathOf(chosen(scope)), pull_number: numberOf(change) }
+    const at = pageOf<PartToken>(page) ?? { p: 1, n: 0, ...(part === "comments" ? { k: "line" as const } : {}) }
+    const path = { ...repoPath(chosen(scope)), pull_number: numberOf(change) }
     const list = async (operation: string, issue = false) => {
       const { body, headers } = await send(
         operation,
-        issue ? { ...pathOf(chosen(scope)), issue_number: numberOf(change) } : path,
+        issue ? { ...repoPath(chosen(scope)), issue_number: numberOf(change) } : path,
         { per_page: PER_PAGE, page: String(at.p) },
       )
       return { rows: body as Row[], more: hasNext(headers) }
@@ -269,7 +267,7 @@ export const githubCodeSource = (options: {
       stream === "repositories" ? [{ repository: null }] : repos.map((repo) => ({ repository: String(repo.id) })),
     changes: (stream, scope, cursor, page, context) => read(stream, scope, cursor, page, context),
     walk: async (scope, from, since, page, context): Promise<CodePage<CodeRecords["revisions"]>> => {
-      const at = tokenOf<{ p: number }>(page)?.p ?? 1
+      const at = pageOf<{ p: number }>(page)?.p ?? 1
       try {
         const { rows, more } = await listPage("repos/list-commits", scope, at, {
           sha: from,
@@ -279,17 +277,17 @@ export const githubCodeSource = (options: {
         return more ? { items, hasMore: true, nextCursor: JSON.stringify({ p: at + 1 }) } : { items, hasMore: false }
       } catch (error) {
         // A 404 in a readable repository is a commit GitHub no longer has: the engine gives that walk up.
-        if (refusal(error) && (await lost(scope, context))) return gapOf("revisions", scope, error, context)
+        if (refusedRepo(error) && (await lost(scope, context))) return gapOf("revisions", scope, error, context)
         throw error
       }
     },
     files: async (scope, revision, page, context) => {
-      const at = tokenOf<{ p: number }>(page)?.p ?? 1
+      const at = pageOf<{ p: number }>(page)?.p ?? 1
       try {
         // https://docs.github.com/rest/commits/commits#get-a-commit: 300 files a page, by Link headers.
         const { body, headers } = await send(
           "repos/get-commit",
-          { ...pathOf(chosen(scope)), ref: revision },
+          { ...repoPath(chosen(scope)), ref: revision },
           {
             page: String(at),
           },
@@ -299,7 +297,7 @@ export const githubCodeSource = (options: {
           ? { items, hasMore: true, nextCursor: JSON.stringify({ p: at + 1 }) }
           : { items, hasMore: false }
       } catch (error) {
-        if (!refusal(error)) throw error
+        if (!refusedRepo(error)) throw error
         if (await lost(scope, context)) return gapOf("revisions", scope, error, context)
         // A commit GitHub no longer has in a readable repository: no files to copy, and the repository stays readable.
         if (error instanceof CliError && error.code === "not_found") return { items: [], hasMore: false }
@@ -310,7 +308,7 @@ export const githubCodeSource = (options: {
       try {
         return await partPage(scope, change, part, page, context)
       } catch (error) {
-        if (!refusal(error)) throw error
+        if (!refusedRepo(error)) throw error
         if (await lost(scope, context)) {
           context?.gap({ stream: "changes", scope, message: `${chosen(scope).name}: ${messageOf(error)}` })
           return { hasMore: false }
@@ -332,7 +330,7 @@ export const githubCodeSource = (options: {
       const listed =
         stream === "changes"
           ? await (async () => {
-              const at = tokenOf<{ p: number }>(page)?.p ?? 1
+              const at = pageOf<{ p: number }>(page)?.p ?? 1
               try {
                 const { rows, more } = await listPage("pulls/list", scope, at, {
                   state: "all",
@@ -359,18 +357,18 @@ export const githubCodeSource = (options: {
     exists: async (stream, scope, id, context) => {
       const target =
         stream === "changes"
-          ? () => send("pulls/get", { ...pathOf(chosen(scope)), pull_number: numberOf(id) })
+          ? () => send("pulls/get", { ...repoPath(chosen(scope)), pull_number: numberOf(id) })
           : stream === "releases"
-            ? () => send("repos/get-release", { ...pathOf(chosen(scope)), release_id: id })
+            ? () => send("repos/get-release", { ...repoPath(chosen(scope)), release_id: id })
             : stream === "repositories"
-              ? () => send("repos/get", pathOf(chosen({ repository: id })))
+              ? () => send("repos/get", repoPath(chosen({ repository: id })))
               : undefined
       if (!target) return true
       try {
         await target()
         return true
       } catch (error) {
-        if (!refusal(error)) throw error
+        if (!refusedRepo(error)) throw error
         // A repository that answers 404 or 403 becomes inaccessible, never deleted.
         if (stream === "repositories") return false
         if (await lost(scope, context)) {
