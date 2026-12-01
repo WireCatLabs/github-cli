@@ -2,8 +2,45 @@
 
 Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 
-## Unreleased
+## 0.1.0 — 01.12.2026
 
 ### Added
 
-- Started from `@wirecat/cli-template` 0.41.0.
+- The first release, started from `@wirecat/cli-template` 0.41.0. Three command names: `gthb`, `wcat-gthb` and
+  `wcat-github`.
+- `session start --owner <name>` takes a fine-grained GitHub token, read-only, and checks it with `GET /user`; it shows
+  how to make one first. The account is the host, the user id and the owner (the user or organization whose
+  repositories the token reads). `GTHB_TOKEN` takes `GTHB_TOKEN_OWNER` beside it. A never-signed-in profile answers
+  `not_found` with reason `profile.unknown`.
+- `repos add|list|show|remove` chooses the repositories a profile copies; one profile reads one owner. `repos add
+  --clone <dir>` keeps the owner's clone for later commit history. `repos show` answers from this computer: the
+  description, topics, default branch and the README's path, ref and sha. `repos remove` takes a repository out of
+  scope: its issues stay in the copy, leave lists and search, and come back when `repos add` chooses it again.
+- `sync`, `issues list|show|search`, `milestones list` and the lists of users, states and labels, from cli-core's
+  tracker commands: issues, comments, labels, milestones and assignees of the chosen repositories, with four states per
+  repository (open, closed as completed, as not planned, as a duplicate). Each repository has its own cursor and
+  deletion pass, so a repository GitHub refuses marks nothing deleted and is named in `scopes.refused`. A renamed or
+  moved repository is a gap named as moved, with `repos add` and the new name as the fix; the others still sync.
+- Each chosen repository's README is a document: `sync` copies it beside the issues, asking GitHub with the last ETag
+  so an unchanged README costs no rate limit, and `documents`, `search`, `catalog`, notes, tags, memories and facts
+  read it. `status` shows the README sync's state.
+- `sync` copies the code of the chosen repositories into the store's code domain after the issues and READMEs: pull
+  requests with their files, commits, reviews, line and conversation comments, branches and tags, commits walked from
+  each head (file names and line counts, never contents or diffs), and releases. The first sync reads the last 30
+  days; later syncs extend it in 30-day steps to 90 days. The report is under `documents.code`.
+- `issues context` packs one issue from the copy: the card with `issues show`'s field names, the newest comments,
+  milestone, labels and assignee, and what this version does not copy. It finds an issue by id, key or `tracker:` ref.
+- The `api` group from GitHub's REST description: read operations only, without those that return file contents,
+  archives, gists, logs, webhooks, Actions variables, code search, the README and LICENSE, check-run annotations,
+  CODEOWNERS errors or Copilot Space resources. Operations whose path parameter is named `version` take it as
+  `--version-name`.
+
+### Security
+
+- gthb takes only a fine-grained personal access token (`github_pat_`): `session start` and every request refuse a
+  classic or OAuth one, also one in `GTHB_TOKEN`, before anything is sent. Those can write to every repository the user
+  can.
+- The `api` group removes diffs, a check run's report text and summary, secrets, download links, a repository's
+  `temp_clone_token` (a Git credential) and any `payload` from every answer.
+- The description, the skill and the docs say what `sync` keeps of people: authors of issues, comments, pull requests
+  and reviews, and the names and e-mail addresses in commits.
