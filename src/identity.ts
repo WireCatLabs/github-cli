@@ -2,7 +2,7 @@ import type { ManifestIdentity } from "@wirecat/cli-base/wcat/manifest"
 import type { AppIdentity } from "@wirecat/cli-core"
 import { VERSION } from "./version.js"
 
-export const SERVICE = "GitHub v3 REST"
+export const SERVICE = "GitHub"
 
 export const PACKAGE = "@wirecat/github-cli"
 
@@ -10,7 +10,7 @@ export const IDENTITY: AppIdentity = {
   command: "gthb",
   appName: "github-cli",
   envPrefix: "GTHB",
-  description: "a new WireCat CLI, started from cli-template",
+  description: "your chosen GitHub repositories' issues, comments, labels and milestones, copied for agents to read",
   version: VERSION,
   issues: "https://github.com/WireCatLabs/github-cli/issues/new",
   messenger: false,
@@ -22,14 +22,23 @@ export const IDENTITY: AppIdentity = {
 export const DESKTOP = {
   ...IDENTITY,
   docs: "https://github.com/WireCatLabs/github-cli#readme",
-  // SAMPLE: every host the CLI contacts (WC-CMD-32); src/sample/transport.ts reaches only these.
-  hosts: ["comments.example.invalid", "api.github.com"],
-  tagline: "A new WireCat CLI, started from cli-template",
+  // Every host the CLI contacts (WC-CMD-32): GitHub's REST API, and nothing else.
+  hosts: ["api.github.com"],
+  tagline: "GitHub issues in your local WireCat store",
+  syncs: "issues and comments of chosen repos",
   signIn: {
-    gives: "Lets your agent read and change your account through gthb.",
-    asks: "An API token or key from the service.",
+    gives:
+      "Lets your agent read the issues, comments, labels and milestones of the repositories you choose. It never writes.",
+    asks: "A fine-grained personal access token with read-only access to the repositories you choose.",
     // Desktop signs in from this alone: it asks for the token in its window and sends it on stdin.
-    methods: [{ id: "token", label: "API token", words: ["{profile}", "session", "start", "--json"], stdin: true }],
+    methods: [
+      {
+        id: "token",
+        label: "GitHub fine-grained token",
+        words: ["{profile}", "session", "start", "--json"],
+        stdin: true,
+      },
+    ],
   },
 } satisfies ManifestIdentity
 
