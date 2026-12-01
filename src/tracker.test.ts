@@ -263,17 +263,15 @@ describe("gthb through its own run()", () => {
     github.refusals.splice(0)
   })
 
-  it("repos remove forgets a repository; repos add keeps the clone's folder", async () => {
+  it("repos remove forgets a repository", async () => {
     const { github } = scenario()
     const keyring = await signIn("clones", github)
-    await runCli(["clones", "repos", "add", "octo-org/docs", "--clone", "/tmp/docs-clone", "--json"], {
+    await runCli(["clones", "repos", "add", "octo-org/docs", "--json"], {
       keyring,
       service: github,
     })
     const listed = await runCli(["clones", "repos", "list", "--json"], { keyring })
-    expect(listed.json().items).toEqual([
-      { id: "102", name: "octo-org/docs", owner: "octo-org", clone: "/tmp/docs-clone" },
-    ])
+    expect(listed.json().items).toEqual([{ id: "102", name: "octo-org/docs", owner: "octo-org" }])
     const removed = await runCli(["clones", "repos", "remove", "octo-org/docs", "--json"], { keyring })
     expect(removed.json().item).toMatchObject({ id: "102", removed: true })
     expect((await runCli(["clones", "repos", "list", "--json"], { keyring })).json().items).toEqual([])

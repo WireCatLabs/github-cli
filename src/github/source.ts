@@ -60,7 +60,12 @@ const pageOf = (token: string | undefined): Page | undefined => (token ? (JSON.p
 
 const roundOf = (cursor: string | null): Round | undefined => {
   if (!cursor) return undefined
-  const round = JSON.parse(cursor) as Partial<Round>
+  let round: Partial<Round>
+  try {
+    round = JSON.parse(cursor) as Partial<Round>
+  } catch {
+    return undefined
+  }
   return typeof round.t === "string" && Array.isArray(round.repos) ? { t: round.t, repos: round.repos } : undefined
 }
 
@@ -136,7 +141,8 @@ export const githubSource = (options: {
       const repo = repos[at.r] as ChosenRepo
       if (sent > 0) context?.spend()
       try {
-        const since = at.s ?? sinceOf(repo)
+        // One second early: GitHub's docs say `since` gives rows updated after it, and rows at `s` itself may be left.
+        const since = at.s ? new Date(Date.parse(at.s) - 1000).toISOString() : sinceOf(repo)
         const { body, headers } = await send(
           listOperation[kind],
           { owner: repo.owner, repo: repo.name.slice(repo.owner.length + 1) },

@@ -1,4 +1,3 @@
-import { resolve } from "node:path"
 import { CliError } from "@wirecat/cli-base"
 import { annotate } from "@wirecat/cli-base/commands"
 import {
@@ -24,7 +23,6 @@ const rowOf = (repo: ChosenRepo) => ({
   id: String(repo.id),
   name: repo.name,
   owner: repo.owner,
-  clone: repo.clone ?? null,
 })
 
 /** Asks GitHub for the repository, so a typo or a repository the token cannot read is refused before it is kept. */
@@ -48,11 +46,10 @@ const addCommand = () =>
   annotate(new Command("add"), {
     effects: FETCH,
     offline: false,
-    examples: [`${CLI} work repos add octo-org/app`, `${CLI} work repos add octo-org/app --clone ~/code/app`],
+    examples: [`${CLI} work repos add octo-org/app`],
   })
     .description("choose a repository for sync to copy; one profile reads one owner's repositories")
     .argument("<repo>", "the repository as owner/name, such as octo-org/app")
-    .option("--clone <dir>", "your clone of it on this computer, for later commit history")
     .action(async function (this: Command, name: string) {
       const { profile, env } = contextOf(this)
       const { owner, repo } = splitName(name)
@@ -72,12 +69,10 @@ const addCommand = () =>
           `${found.full_name} belongs to ${found.owner.login} now; ${profile} reads ${kept}'s repositories, so add it to another profile`,
           { reason: "input.invalid" },
         )
-      const clone = this.opts<{ clone?: string }>().clone
       const chosen: ChosenRepo = {
         id: found.id,
         name: found.full_name,
         owner: found.owner.login,
-        ...(clone ? { clone: resolve(clone) } : {}),
       }
       saveRepos(profile, env, [...repos.filter((one) => one.id !== chosen.id), chosen])
       renderAnswer(this, outputFor(this), itemOf({ ...rowOf(chosen), added: true }))

@@ -10,8 +10,6 @@ export interface ChosenRepo {
   /** `owner/name`. */
   name: string
   owner: string
-  /** The owner's clone of it on this computer, which later slices read commit history from. */
-  clone?: string
 }
 
 const fileOf = (profile: string, env: NodeJS.ProcessEnv) =>

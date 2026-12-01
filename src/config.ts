@@ -39,6 +39,7 @@ export const API = {
       "hooks",
       "hook",
       "variables",
+      "organization-variables",
     ],
     removedFields: [
       "patch",

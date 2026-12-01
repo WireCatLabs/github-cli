@@ -76,6 +76,7 @@ const LEFT_OUT = {
   hooks: "repos/get-webhook-config-for-repo",
   hook: "apps/get-webhook-config-for-app",
   variables: "actions/list-repo-variables",
+  "organization-variables": "actions/list-repo-organization-variables",
 }
 
 it("the api group offers reads, and none that serves code, a secret or a signed download", () => {
