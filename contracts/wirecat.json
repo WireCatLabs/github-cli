@@ -1,10 +1,10 @@
 {
   "wcat_manifest": 2,
   "name": "gthb",
-  "description": "a new WireCat CLI, started from cli-template",
+  "description": "your chosen GitHub repositories' issues, comments, labels and milestones, copied for agents to read",
   "docs_url": "https://github.com/WireCatLabs/github-cli#readme",
   "package": "@wirecat/github-cli",
-  "bin": "wcat-gthb",
+  "bin": "gthb",
   "commands": [
     {
       "path": [
@@ -32,7 +32,7 @@
         "session",
         "start"
       ],
-      "summary": "sign in to GitHub v3 REST with its API token",
+      "summary": "sign in to GitHub with its fine-grained personal access token",
       "effects": {
         "remote": "read",
         "local": "write"
@@ -76,7 +76,7 @@
         "api",
         "list"
       ],
-      "summary": "list every GitHub v3 REST API operation this CLI offers, without calling…",
+      "summary": "list every GitHub API operation this CLI offers, without calling GitHub",
       "effects": {
         "remote": "none",
         "local": "none"
@@ -89,7 +89,7 @@
         "api",
         "show"
       ],
-      "summary": "show one operation's parameters and request schema, without calling GitHub…",
+      "summary": "show one operation's parameters and request schema, without calling GitHub",
       "effects": {
         "remote": "none",
         "local": "none"
@@ -299,30 +299,6 @@
         "local": "none"
       },
       "permission": "api.app-list"
-    },
-    {
-      "path": [
-        "api",
-        "app-hook-deliveries-list"
-      ],
-      "summary": "List deliveries for an app webhook — read (GET /app/hook/deliveries)",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.app-hook-deliveries-list"
-    },
-    {
-      "path": [
-        "api",
-        "app-hook-deliveries-get"
-      ],
-      "summary": "Get a delivery for an app webhook — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.app-hook-deliveries-get"
     },
     {
       "path": [
@@ -675,6 +651,18 @@
     {
       "path": [
         "api",
+        "events-list"
+      ],
+      "summary": "List public events — read (GET /events)",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.events-list"
+    },
+    {
+      "path": [
+        "api",
         "feeds-list"
       ],
       "summary": "Get feeds — read (GET /feeds)",
@@ -839,6 +827,18 @@
         "local": "none"
       },
       "permission": "api.meta-list"
+    },
+    {
+      "path": [
+        "api",
+        "networks-events-list"
+      ],
+      "summary": "List public events for a network of repositories — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.networks-events-list"
     },
     {
       "path": [
@@ -1491,42 +1491,6 @@
     {
       "path": [
         "api",
-        "orgs-actions-variables-list"
-      ],
-      "summary": "List organization variables — read (GET /orgs/{org}/actions/variables)",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-actions-variables-list"
-    },
-    {
-      "path": [
-        "api",
-        "orgs-actions-variables-get"
-      ],
-      "summary": "Get an organization variable — read (GET /orgs/{org}/actions/variables/{name})",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-actions-variables-get"
-    },
-    {
-      "path": [
-        "api",
-        "orgs-actions-variables-repositories-list"
-      ],
-      "summary": "List selected repositories for an organization variable — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-actions-variables-repositories-list"
-    },
-    {
-      "path": [
-        "api",
         "orgs-agents-secrets-list"
       ],
       "summary": "List organization secrets — read (GET /orgs/{org}/agents/secrets)",
@@ -1571,42 +1535,6 @@
         "local": "none"
       },
       "permission": "api.orgs-agents-secrets-repositories-list"
-    },
-    {
-      "path": [
-        "api",
-        "orgs-agents-variables-list"
-      ],
-      "summary": "List organization variables — read (GET /orgs/{org}/agents/variables)",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-agents-variables-list"
-    },
-    {
-      "path": [
-        "api",
-        "orgs-agents-variables-get"
-      ],
-      "summary": "Get an organization variable — read (GET /orgs/{org}/agents/variables/{name})",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-agents-variables-get"
-    },
-    {
-      "path": [
-        "api",
-        "orgs-agents-variables-repositories-list"
-      ],
-      "summary": "List selected repositories for an organization variable — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-agents-variables-repositories-list"
     },
     {
       "path": [
@@ -2163,6 +2091,18 @@
     {
       "path": [
         "api",
+        "orgs-events-list"
+      ],
+      "summary": "List public organization events — read (GET /orgs/{org}/events)",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.orgs-events-list"
+    },
+    {
+      "path": [
+        "api",
         "orgs-failed-invitations-list"
       ],
       "summary": "List failed organization invitations — read (GET /orgs/{org}/failed_invitations)",
@@ -2171,30 +2111,6 @@
         "local": "none"
       },
       "permission": "api.orgs-failed-invitations-list"
-    },
-    {
-      "path": [
-        "api",
-        "orgs-hooks-deliveries-list"
-      ],
-      "summary": "List deliveries for an organization webhook — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-hooks-deliveries-list"
-    },
-    {
-      "path": [
-        "api",
-        "orgs-hooks-deliveries-get"
-      ],
-      "summary": "Get a webhook delivery for an organization webhook — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-hooks-deliveries-get"
     },
     {
       "path": [
@@ -2495,18 +2411,6 @@
         "local": "none"
       },
       "permission": "api.orgs-migrations-get"
-    },
-    {
-      "path": [
-        "api",
-        "orgs-migrations-archive-list"
-      ],
-      "summary": "Download an organization migration archive — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.orgs-migrations-archive-list"
     },
     {
       "path": [
@@ -2967,6 +2871,18 @@
     {
       "path": [
         "api",
+        "orgs-secret-scanning-alerts-list"
+      ],
+      "summary": "List secret scanning alerts for an organization — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.orgs-secret-scanning-alerts-list"
+    },
+    {
+      "path": [
+        "api",
         "orgs-secret-scanning-custom-patterns-list"
       ],
       "summary": "List organization custom patterns — read (GET…",
@@ -3231,18 +3147,6 @@
     {
       "path": [
         "api",
-        "repos-actions-artifacts-get"
-      ],
-      "summary": "Download an artifact — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-actions-artifacts-get"
-    },
-    {
-      "path": [
-        "api",
         "repos-actions-cache-retention-limit-list"
       ],
       "summary": "Get GitHub Actions cache retention limit for a repository — read (GET…",
@@ -3327,30 +3231,6 @@
     {
       "path": [
         "api",
-        "repos-actions-jobs-logs-list"
-      ],
-      "summary": "Download job logs for a workflow run — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-actions-jobs-logs-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-actions-jobs-steps-logs-list"
-      ],
-      "summary": "Download step logs for a workflow run job — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-actions-jobs-steps-logs-list"
-    },
-    {
-      "path": [
-        "api",
         "repos-actions-oidc-customization-sub-list"
       ],
       "summary": "Get the customization template for an OIDC subject claim for a repository —…",
@@ -3371,18 +3251,6 @@
         "local": "none"
       },
       "permission": "api.repos-actions-organization-secrets-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-actions-organization-variables-list"
-      ],
-      "summary": "List repository organization variables — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-actions-organization-variables-list"
     },
     {
       "path": [
@@ -3627,18 +3495,6 @@
     {
       "path": [
         "api",
-        "repos-actions-runs-attempts-logs-list"
-      ],
-      "summary": "Download workflow run attempt logs — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-actions-runs-attempts-logs-list"
-    },
-    {
-      "path": [
-        "api",
         "repos-actions-runs-concurrency-groups-list"
       ],
       "summary": "List concurrency groups for a workflow run — read (GET…",
@@ -3659,18 +3515,6 @@
         "local": "none"
       },
       "permission": "api.repos-actions-runs-jobs-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-actions-runs-logs-list"
-      ],
-      "summary": "Download workflow run logs — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-actions-runs-logs-list"
     },
     {
       "path": [
@@ -3731,30 +3575,6 @@
         "local": "none"
       },
       "permission": "api.repos-actions-secrets-get"
-    },
-    {
-      "path": [
-        "api",
-        "repos-actions-variables-list"
-      ],
-      "summary": "List repository variables — read (GET /repos/{owner}/{repo}/actions/variables)",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-actions-variables-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-actions-variables-get"
-      ],
-      "summary": "Get a repository variable — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-actions-variables-get"
     },
     {
       "path": [
@@ -3831,18 +3651,6 @@
     {
       "path": [
         "api",
-        "repos-agents-organization-variables-list"
-      ],
-      "summary": "List repository organization variables — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-agents-organization-variables-list"
-    },
-    {
-      "path": [
-        "api",
         "repos-agents-secrets-list"
       ],
       "summary": "List repository secrets — read (GET /repos/{owner}/{repo}/agents/secrets)",
@@ -3875,30 +3683,6 @@
         "local": "none"
       },
       "permission": "api.repos-agents-secrets-get"
-    },
-    {
-      "path": [
-        "api",
-        "repos-agents-variables-list"
-      ],
-      "summary": "List repository variables — read (GET /repos/{owner}/{repo}/agents/variables)",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-agents-variables-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-agents-variables-get"
-      ],
-      "summary": "Get a repository variable — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-agents-variables-get"
     },
     {
       "path": [
@@ -3983,6 +3767,18 @@
         "local": "none"
       },
       "permission": "api.repos-branches-list"
+    },
+    {
+      "path": [
+        "api",
+        "repos-branches-get"
+      ],
+      "summary": "Get a branch — read (GET /repos/{owner}/{repo}/branches/{branch})",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-branches-get"
     },
     {
       "path": [
@@ -4539,6 +4335,18 @@
     {
       "path": [
         "api",
+        "repos-commits-list"
+      ],
+      "summary": "List commits — read (GET /repos/{owner}/{repo}/commits)",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-commits-list"
+    },
+    {
+      "path": [
+        "api",
         "repos-commits-branches-where-head-list"
       ],
       "summary": "List branches for HEAD commit — read (GET…",
@@ -4571,6 +4379,18 @@
         "local": "none"
       },
       "permission": "api.repos-commits-pulls-list"
+    },
+    {
+      "path": [
+        "api",
+        "repos-commits-get"
+      ],
+      "summary": "Get a commit — read (GET /repos/{owner}/{repo}/commits/{ref})",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-commits-get"
     },
     {
       "path": [
@@ -4631,6 +4451,18 @@
         "local": "none"
       },
       "permission": "api.repos-community-profile-list"
+    },
+    {
+      "path": [
+        "api",
+        "repos-compare-get"
+      ],
+      "summary": "Compare two commits — read (GET /repos/{owner}/{repo}/compare/{basehead})",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-compare-get"
     },
     {
       "path": [
@@ -4763,18 +4595,6 @@
         "local": "none"
       },
       "permission": "api.repos-dependency-graph-sbom-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-dependency-graph-sbom-fetch-report-get"
-      ],
-      "summary": "Fetch a software bill of materials (SBOM) for a repository. — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-dependency-graph-sbom-fetch-report-get"
     },
     {
       "path": [
@@ -4959,26 +4779,14 @@
     {
       "path": [
         "api",
-        "repos-environments-variables-list"
+        "repos-events-list"
       ],
-      "summary": "List environment variables — read (GET…",
+      "summary": "List repository events — read (GET /repos/{owner}/{repo}/events)",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.repos-environments-variables-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-environments-variables-get"
-      ],
-      "summary": "Get an environment variable — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-environments-variables-get"
+      "permission": "api.repos-events-list"
     },
     {
       "path": [
@@ -5003,30 +4811,6 @@
         "local": "none"
       },
       "permission": "api.repos-hash-algorithm-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-hooks-deliveries-list"
-      ],
-      "summary": "List deliveries for a repository webhook — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-hooks-deliveries-list"
-    },
-    {
-      "path": [
-        "api",
-        "repos-hooks-deliveries-get"
-      ],
-      "summary": "Get a delivery for a repository webhook — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.repos-hooks-deliveries-get"
     },
     {
       "path": [
@@ -5403,6 +5187,18 @@
     {
       "path": [
         "api",
+        "repos-issues-timeline-list"
+      ],
+      "summary": "List timeline events for an issue — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-issues-timeline-list"
+    },
+    {
+      "path": [
+        "api",
         "repos-keys-list"
       ],
       "summary": "List deploy keys — read (GET /repos/{owner}/{repo}/keys)",
@@ -5643,6 +5439,30 @@
     {
       "path": [
         "api",
+        "repos-pulls-comments-list-all"
+      ],
+      "summary": "List review comments in a repository — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-pulls-comments-list-all"
+    },
+    {
+      "path": [
+        "api",
+        "repos-pulls-comments-get"
+      ],
+      "summary": "Get a review comment for a pull request — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-pulls-comments-get"
+    },
+    {
+      "path": [
+        "api",
         "repos-pulls-comments-reactions-list"
       ],
       "summary": "List reactions for a pull request review comment — read (GET…",
@@ -5663,6 +5483,42 @@
         "local": "none"
       },
       "permission": "api.repos-pulls-get"
+    },
+    {
+      "path": [
+        "api",
+        "repos-pulls-comments-list"
+      ],
+      "summary": "List review comments on a pull request — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-pulls-comments-list"
+    },
+    {
+      "path": [
+        "api",
+        "repos-pulls-commits-list"
+      ],
+      "summary": "List commits on a pull request — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-pulls-commits-list"
+    },
+    {
+      "path": [
+        "api",
+        "repos-pulls-files-list"
+      ],
+      "summary": "List pull requests files — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-pulls-files-list"
     },
     {
       "path": [
@@ -5723,6 +5579,18 @@
         "local": "none"
       },
       "permission": "api.repos-pulls-reviews-get"
+    },
+    {
+      "path": [
+        "api",
+        "repos-pulls-reviews-comments-list"
+      ],
+      "summary": "List comments for a pull request review — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-pulls-reviews-comments-list"
     },
     {
       "path": [
@@ -5915,6 +5783,30 @@
         "local": "none"
       },
       "permission": "api.repos-rulesets-history-get"
+    },
+    {
+      "path": [
+        "api",
+        "repos-secret-scanning-alerts-list"
+      ],
+      "summary": "List secret scanning alerts for a repository — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-secret-scanning-alerts-list"
+    },
+    {
+      "path": [
+        "api",
+        "repos-secret-scanning-alerts-get"
+      ],
+      "summary": "Get a secret scanning alert — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.repos-secret-scanning-alerts-get"
     },
     {
       "path": [
@@ -6251,18 +6143,6 @@
         "local": "none"
       },
       "permission": "api.repositories-list"
-    },
-    {
-      "path": [
-        "api",
-        "search-code-list"
-      ],
-      "summary": "Search code — read (GET /search/code)",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.search-code-list"
     },
     {
       "path": [
@@ -6819,18 +6699,6 @@
     {
       "path": [
         "api",
-        "user-migrations-archive-list"
-      ],
-      "summary": "Download a user migration archive — read (GET…",
-      "effects": {
-        "remote": "read",
-        "local": "none"
-      },
-      "permission": "api.user-migrations-archive-list"
-    },
-    {
-      "path": [
-        "api",
         "user-migrations-repositories-list"
       ],
       "summary": "List repositories for a user migration — read (GET…",
@@ -7143,6 +7011,42 @@
     {
       "path": [
         "api",
+        "users-events-list"
+      ],
+      "summary": "List events for the authenticated user — read (GET /users/{username}/events)",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.users-events-list"
+    },
+    {
+      "path": [
+        "api",
+        "users-events-orgs-get"
+      ],
+      "summary": "List organization events for the authenticated user — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.users-events-orgs-get"
+    },
+    {
+      "path": [
+        "api",
+        "users-events-public-list"
+      ],
+      "summary": "List public events for a user — read (GET /users/{username}/events/public)",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.users-events-public-list"
+    },
+    {
+      "path": [
+        "api",
         "users-followers-list"
       ],
       "summary": "List followers of a user — read (GET /users/{username}/followers)",
@@ -7371,6 +7275,30 @@
     {
       "path": [
         "api",
+        "users-received-events-list"
+      ],
+      "summary": "List events received by the authenticated user — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.users-received-events-list"
+    },
+    {
+      "path": [
+        "api",
+        "users-received-events-public-list"
+      ],
+      "summary": "List public events received by a user — read (GET…",
+      "effects": {
+        "remote": "read",
+        "local": "none"
+      },
+      "permission": "api.users-received-events-public-list"
+    },
+    {
+      "path": [
+        "api",
         "users-repos-list"
       ],
       "summary": "List repositories for a user — read (GET /users/{username}/repos)",
@@ -7502,53 +7430,192 @@
     },
     {
       "path": [
-        "comments",
+        "repos",
+        "add"
+      ],
+      "summary": "choose a repository for sync to copy; one profile reads one owner's repositories",
+      "effects": {
+        "remote": "read",
+        "local": "write"
+      },
+      "permission": "repos.add"
+    },
+    {
+      "path": [
+        "repos",
         "list"
       ],
-      "summary": "list the comments in Example Comments, newest first",
+      "summary": "list the repositories sync copies",
       "effects": {
-        "remote": "read",
+        "remote": "none",
         "local": "read"
       },
-      "permission": "comments.list",
-      "entity": "comment"
+      "permission": "repos.list"
     },
     {
       "path": [
-        "comments",
+        "repos",
+        "remove"
+      ],
+      "summary": "stop copying a repository; what sync copied stays until the next full pass",
+      "effects": {
+        "remote": "none",
+        "local": "write"
+      },
+      "permission": "repos.remove"
+    },
+    {
+      "path": [
+        "sync"
+      ],
+      "summary": "bring the tracker's copy in the local store up to date: teams, users,…",
+      "effects": {
+        "remote": "read",
+        "local": "write"
+      },
+      "permission": "sync",
+      "entity": "tracker_sync"
+    },
+    {
+      "path": [
+        "issues",
+        "list"
+      ],
+      "summary": "issues copied from the tracker, newest change first; run sync to bring them…",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "issues.list",
+      "entity": "tracker_issue"
+    },
+    {
+      "path": [
+        "issues",
         "show"
       ],
-      "summary": "show one comment in Example Comments",
+      "summary": "one issue with its state, assignee and comments",
       "effects": {
-        "remote": "read",
+        "remote": "none",
         "local": "read"
       },
-      "permission": "comments.show",
-      "entity": "comment"
+      "permission": "issues.show",
+      "entity": "tracker_issue_detail"
     },
     {
       "path": [
-        "comments",
-        "create"
+        "issues",
+        "search"
       ],
-      "summary": "post a comment in Example Comments",
+      "summary": "find issues, projects and comments in the copy by their words, and by…",
       "effects": {
-        "remote": "write",
-        "local": "write"
+        "remote": "none",
+        "local": "read"
       },
-      "permission": "comments.create"
+      "permission": "issues.search",
+      "entity": "tracker_hit"
     },
     {
       "path": [
-        "comments",
-        "update"
+        "issues",
+        "assign"
       ],
-      "summary": "change the text of your comment in Example Comments",
+      "summary": "make an issue the owner's task, whoever it is assigned to: the task points…",
       "effects": {
-        "remote": "write",
+        "remote": "none",
         "local": "write"
       },
-      "permission": "comments.update"
+      "permission": "issues.assign",
+      "entity": "tracker_issue_task"
+    },
+    {
+      "path": [
+        "projects",
+        "list"
+      ],
+      "summary": "projects copied from the tracker, newest change first",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "projects.list",
+      "entity": "tracker_project"
+    },
+    {
+      "path": [
+        "sprints",
+        "list"
+      ],
+      "summary": "sprints copied from the tracker, newest change first",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "sprints.list",
+      "entity": "tracker_sprint"
+    },
+    {
+      "path": [
+        "teams",
+        "list"
+      ],
+      "summary": "teams copied from the tracker, newest change first",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "teams.list",
+      "entity": "tracker_team"
+    },
+    {
+      "path": [
+        "users",
+        "list"
+      ],
+      "summary": "users copied from the tracker, newest change first",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "users.list",
+      "entity": "tracker_user"
+    },
+    {
+      "path": [
+        "states",
+        "list"
+      ],
+      "summary": "states copied from the tracker, newest change first",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "states.list",
+      "entity": "tracker_state"
+    },
+    {
+      "path": [
+        "labels",
+        "list"
+      ],
+      "summary": "labels copied from the tracker, newest change first",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "labels.list",
+      "entity": "tracker_label"
+    },
+    {
+      "path": [
+        "status"
+      ],
+      "summary": "what this profile copies from GitHub and what its last sync could not read",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "status"
     },
     {
       "path": [
@@ -7869,11 +7936,6 @@
         "tag"
       ]
     },
-    "comment": {
-      "fields": [
-        "author"
-      ]
-    },
     "run": {
       "fields": [
         "run_id",
@@ -7907,7 +7969,6 @@
   },
   "network": {
     "hosts": [
-      "comments.example.invalid",
       "api.github.com",
       "registry.npmjs.org",
       "huggingface.co",
@@ -7918,7 +7979,7 @@
     ]
   },
   "desktop": {
-    "tagline": "A new WireCat CLI, started from cli-template",
+    "tagline": "GitHub issues in your local WireCat store",
     "profiles": {
       "args": [
         "session",
@@ -7961,12 +8022,12 @@
       "start"
     ],
     "signIn": {
-      "gives": "Lets your agent read and change your account through gthb.",
-      "asks": "An API token or key from the service.",
+      "gives": "Lets your agent read the issues, comments, labels and milestones of the repositories you choose. It never writes.",
+      "asks": "A fine-grained personal access token with read-only access to the repositories you choose.",
       "methods": [
         {
           "id": "token",
-          "label": "API token",
+          "label": "GitHub fine-grained token",
           "words": [
             "{profile}",
             "session",
@@ -8045,7 +8106,27 @@
       ]
     },
     "tasks": null,
-    "sync": null,
+    "sync": {
+      "run": [
+        "{profile}",
+        "sync",
+        "--record",
+        "--json"
+      ],
+      "last": [
+        "runs",
+        "list",
+        "command:sync",
+        "status:success",
+        "--limit",
+        "50",
+        "--no-record",
+        "--json"
+      ],
+      "lastShape": "runs",
+      "what": "issues and comments of chosen repos",
+      "note": null
+    },
     "storeInfo": null,
     "storeTables": null,
     "storeTableSizes": null,

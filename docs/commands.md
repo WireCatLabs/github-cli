@@ -53,11 +53,11 @@ gthb commands info [path]
 
 ## `gthb session`
 
-keep this profile's GitHub v3 REST API token in the OS keyring
+keep this profile's GitHub fine-grained personal access token in the OS keyring
 
 ### `gthb session start`
 
-sign this profile in: the GitHub v3 REST API token is asked hidden or read from stdin, never taken as an argument, checked with GitHub v3 REST, and only then kept in the keyring, or in a private file
+sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token, read-only, for one owner's chosen repositories.
 
 **Changes something on this computer only.**
 
@@ -73,7 +73,7 @@ gthb session start [options]
 
 ### `gthb session status`
 
-show where this profile's token comes from: GTHB_TOKEN, the keyring or a file, never the token; --check asks GitHub v3 REST whose token it is
+show where this profile's token comes from: GTHB_TOKEN, the keyring or a file, never the token; --check asks GitHub whose token it is
 
 ```sh
 gthb session status [options]
@@ -81,13 +81,13 @@ gthb session status [options]
 
 | Option | What it does |
 |---|---|
-| `--check` | ask GitHub v3 REST whether the token still works, and whose it is. |
+| `--check` | ask GitHub whether the token still works, and whose it is. |
 
 **Example:** `gthb personal session status`, `gthb personal session status --check --json`
 
 ### `gthb session end`
 
-forget this profile's token on this computer; the token itself stays valid in GitHub v3 REST
+forget this profile's token on this computer; the token itself stays valid in GitHub
 
 **Changes something on this computer only.**
 
@@ -109,11 +109,11 @@ gthb session list
 
 ## `gthb api`
 
-the raw GitHub v3 REST API, one command per operation of its OpenAPI document
+the raw GitHub API, one command per operation of its OpenAPI document
 
 ### `gthb api list`
 
-list every GitHub v3 REST API operation this CLI offers, without calling GitHub v3 REST
+list every GitHub API operation this CLI offers, without calling GitHub
 
 ```sh
 gthb api list [query]
@@ -127,7 +127,7 @@ gthb api list [query]
 
 ### `gthb api show`
 
-show one operation's parameters and request schema, without calling GitHub v3 REST
+show one operation's parameters and request schema, without calling GitHub
 
 ```sh
 gthb api show <operation>
@@ -433,36 +433,6 @@ gthb api app-list
 ```
 
 **Example:** `gthb personal api app-list`
-
-### `gthb api app-hook-deliveries-list`
-
-List deliveries for an app webhook — read (GET /app/hook/deliveries)
-
-```sh
-gthb api app-hook-deliveries-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--cursor <value>` | Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to the `link` header for the next and previous page cursors. |
-| `--status <value>` | Returns webhook deliveries filtered by delivery outcome classification based on `status_code` range. A `status` of `success` returns deliveries with a `status_code` in the 200-399 range (inclusive). A `status` of `failure` returns deliveries with a `status_code` in the 400-599 range (inclusive). |
-
-**Example:** `gthb personal api app-hook-deliveries-list`
-
-### `gthb api app-hook-deliveries-get`
-
-Get a delivery for an app webhook — read (GET /app/hook/deliveries/{delivery_id})
-
-```sh
-gthb api app-hook-deliveries-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--delivery-id <value>` | delivery_id. |
-
-**Example:** `gthb personal api app-hook-deliveries-get --delivery-id <value>`
 
 ### `gthb api app-installation-requests-list`
 
@@ -893,6 +863,21 @@ gthb api enterprises-dependabot-repository-access-list [options]
 
 **Example:** `gthb personal api enterprises-dependabot-repository-access-list --enterprise <value>`
 
+### `gthb api events-list`
+
+List public events — read (GET /events)
+
+```sh
+gthb api events-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api events-list`
+
 ### `gthb api feeds-list`
 
 Get feeds — read (GET /feeds)
@@ -1101,6 +1086,23 @@ gthb api meta-list
 ```
 
 **Example:** `gthb personal api meta-list`
+
+### `gthb api networks-events-list`
+
+List public events for a network of repositories — read (GET /networks/{owner}/{repo}/events)
+
+```sh
+gthb api networks-events-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api networks-events-list --owner <value> --repo <value>`
 
 ### `gthb api notifications-list`
 
@@ -1945,56 +1947,6 @@ gthb api orgs-actions-secrets-repositories-list [options]
 
 **Example:** `gthb personal api orgs-actions-secrets-repositories-list --org <value> --secret-name <value>`
 
-### `gthb api orgs-actions-variables-list`
-
-List organization variables — read (GET /orgs/{org}/actions/variables)
-
-```sh
-gthb api orgs-actions-variables-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--per-page <value>` | The number of results per page (max 30). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api orgs-actions-variables-list --org <value>`
-
-### `gthb api orgs-actions-variables-get`
-
-Get an organization variable — read (GET /orgs/{org}/actions/variables/{name})
-
-```sh
-gthb api orgs-actions-variables-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--name <value>` | The name of the variable. |
-
-**Example:** `gthb personal api orgs-actions-variables-get --org <value> --name <value>`
-
-### `gthb api orgs-actions-variables-repositories-list`
-
-List selected repositories for an organization variable — read (GET /orgs/{org}/actions/variables/{name}/repositories)
-
-```sh
-gthb api orgs-actions-variables-repositories-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--name <value>` | The name of the variable. |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api orgs-actions-variables-repositories-list --org <value> --name <value>`
-
 ### `gthb api orgs-agents-secrets-list`
 
 List organization secrets — read (GET /orgs/{org}/agents/secrets)
@@ -2058,56 +2010,6 @@ gthb api orgs-agents-secrets-repositories-list [options]
 | `--all` | read every page, as the API pages it. |
 
 **Example:** `gthb personal api orgs-agents-secrets-repositories-list --org <value> --secret-name <value>`
-
-### `gthb api orgs-agents-variables-list`
-
-List organization variables — read (GET /orgs/{org}/agents/variables)
-
-```sh
-gthb api orgs-agents-variables-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--per-page <value>` | The number of results per page (max 30). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api orgs-agents-variables-list --org <value>`
-
-### `gthb api orgs-agents-variables-get`
-
-Get an organization variable — read (GET /orgs/{org}/agents/variables/{name})
-
-```sh
-gthb api orgs-agents-variables-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--name <value>` | The name of the variable. |
-
-**Example:** `gthb personal api orgs-agents-variables-get --org <value> --name <value>`
-
-### `gthb api orgs-agents-variables-repositories-list`
-
-List selected repositories for an organization variable — read (GET /orgs/{org}/agents/variables/{name}/repositories)
-
-```sh
-gthb api orgs-agents-variables-repositories-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--name <value>` | The name of the variable. |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api orgs-agents-variables-repositories-list --org <value> --name <value>`
 
 ### `gthb api orgs-artifacts-metadata-deployment-record-cluster-jobs-get`
 
@@ -2854,6 +2756,22 @@ gthb api orgs-docker-conflicts-list [options]
 
 **Example:** `gthb personal api orgs-docker-conflicts-list --org <value>`
 
+### `gthb api orgs-events-list`
+
+List public organization events — read (GET /orgs/{org}/events)
+
+```sh
+gthb api orgs-events-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--org <value>` | The organization name. The name is not case sensitive. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api orgs-events-list --org <value>`
+
 ### `gthb api orgs-failed-invitations-list`
 
 List failed organization invitations — read (GET /orgs/{org}/failed_invitations)
@@ -2869,40 +2787,6 @@ gthb api orgs-failed-invitations-list [options]
 | `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
 
 **Example:** `gthb personal api orgs-failed-invitations-list --org <value>`
-
-### `gthb api orgs-hooks-deliveries-list`
-
-List deliveries for an organization webhook — read (GET /orgs/{org}/hooks/{hook_id}/deliveries)
-
-```sh
-gthb api orgs-hooks-deliveries-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--hook-id <value>` | The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery. |
-| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--cursor <value>` | Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to the `link` header for the next and previous page cursors. |
-| `--status <value>` | Returns webhook deliveries filtered by delivery outcome classification based on `status_code` range. A `status` of `success` returns deliveries with a `status_code` in the 200-399 range (inclusive). A `status` of `failure` returns deliveries with a `status_code` in the 400-599 range (inclusive). |
-
-**Example:** `gthb personal api orgs-hooks-deliveries-list --org <value> --hook-id <value>`
-
-### `gthb api orgs-hooks-deliveries-get`
-
-Get a webhook delivery for an organization webhook — read (GET /orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id})
-
-```sh
-gthb api orgs-hooks-deliveries-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--hook-id <value>` | The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery. |
-| `--delivery-id <value>` | delivery_id. |
-
-**Example:** `gthb personal api orgs-hooks-deliveries-get --org <value> --hook-id <value> --delivery-id <value>`
 
 ### `gthb api orgs-insights-api-route-stats-get`
 
@@ -3333,21 +3217,6 @@ gthb api orgs-migrations-get [options]
 | `--exclude <value>` | Exclude attributes from the API response to improve performance. |
 
 **Example:** `gthb personal api orgs-migrations-get --org <value> --migration-id <value>`
-
-### `gthb api orgs-migrations-archive-list`
-
-Download an organization migration archive — read (GET /orgs/{org}/migrations/{migration_id}/archive)
-
-```sh
-gthb api orgs-migrations-archive-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--org <value>` | The organization name. The name is not case sensitive. |
-| `--migration-id <value>` | The unique identifier of the migration. |
-
-**Example:** `gthb personal api orgs-migrations-archive-list --org <value> --migration-id <value>`
 
 ### `gthb api orgs-migrations-repositories-list`
 
@@ -3995,6 +3864,40 @@ gthb api orgs-rulesets-history-get [options]
 
 **Example:** `gthb personal api orgs-rulesets-history-get --org <value> --ruleset-id <value> --version-id <value>`
 
+### `gthb api orgs-secret-scanning-alerts-list`
+
+List secret scanning alerts for an organization — read (GET /orgs/{org}/secret-scanning/alerts)
+
+```sh
+gthb api orgs-secret-scanning-alerts-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--org <value>` | The organization name. The name is not case sensitive. |
+| `--state <value>` | Set to `open` or `resolved` to only list secret scanning alerts in a specific state. |
+| `--secret-type <value>` | A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter. See "[Supported secret scanning patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)" for a complete list of secret types. |
+| `--exclude-secret-types <value>` | A comma-separated list of secret types to exclude from the results. All default secret patterns are returned except those matching the specified types. Cannot be combined with the `secret_type` parameter. See "[Supported secret scanning patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)" for a complete list of secret types. |
+| `--exclude-providers <value>` | A comma-separated list of provider slugs to exclude from the results. |
+| `--providers <value>` | A comma-separated list of provider slugs to filter by. |
+| `--resolution <value>` | A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`. |
+| `--assignee <value>` | Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get all unassigned alerts, or a GitHub username to get alerts assigned to a specific user. |
+| `--sort <value>` | The property to sort the results by. `created` means when the alert was created. `updated` means when the alert was updated or resolved. |
+| `--direction <value>` | The direction to sort the results by. |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--before <value>` | A cursor, as given in the [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events before this cursor. To receive an initial cursor on your first request, include an empty "before" query string. |
+| `--after <value>` | A cursor, as given in the [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events after this cursor.  To receive an initial cursor on your first request, include an empty "after" query string. |
+| `--validity <value>` | A comma-separated list of validities that, when present, will return alerts that match the validities in this list. Valid options are `active`, `inactive`, and `unknown`. |
+| `--is-publicly-leaked <value>` | A boolean value representing whether or not to filter alerts by the publicly-leaked tag being present. |
+| `--is-multi-repo <value>` | A boolean value representing whether or not to filter alerts by the multi-repo tag being present. |
+| `--hide-secret <value>` | A boolean value representing whether or not to hide literal secrets in the results. |
+| `--is-bypassed <value>` | A boolean value (`true` or `false`) indicating whether to filter alerts by their push protection bypass status. When set to `true`, only alerts that were created because a push protection rule was bypassed will be returned. When set to `false`, only alerts that were not caused by a push protection bypass will be returned. |
+| `--included-metadata <value>` | A comma-separated list of metadata fields to filter alerts by. Only alerts that have all of the. |
+| `--owner-email-hash <value>` | Filters alerts to only those whose attached `owner_email` metadata field matches the. |
+
+**Example:** `gthb personal api orgs-secret-scanning-alerts-list --org <value>`
+
 ### `gthb api orgs-secret-scanning-custom-patterns-list`
 
 List organization custom patterns — read (GET /orgs/{org}/secret-scanning/custom-patterns)
@@ -4350,23 +4253,6 @@ gthb api repos-actions-artifacts-list-artifact-id [options]
 
 **Example:** `gthb personal api repos-actions-artifacts-list-artifact-id --owner <value> --repo <value> --artifact-id <value>`
 
-### `gthb api repos-actions-artifacts-get`
-
-Download an artifact — read (GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format})
-
-```sh
-gthb api repos-actions-artifacts-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--artifact-id <value>` | The unique identifier of the artifact. |
-| `--archive-format <value>` | archive_format. |
-
-**Example:** `gthb personal api repos-actions-artifacts-get --owner <value> --repo <value> --artifact-id <value> --archive-format <value>`
-
 ### `gthb api repos-actions-cache-retention-limit-list`
 
 Get GitHub Actions cache retention limit for a repository — read (GET /repos/{owner}/{repo}/actions/cache/retention-limit)
@@ -4485,39 +4371,6 @@ gthb api repos-actions-jobs-get [options]
 
 **Example:** `gthb personal api repos-actions-jobs-get --owner <value> --repo <value> --job-id <value>`
 
-### `gthb api repos-actions-jobs-logs-list`
-
-Download job logs for a workflow run — read (GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs)
-
-```sh
-gthb api repos-actions-jobs-logs-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--job-id <value>` | The unique identifier of the job. |
-
-**Example:** `gthb personal api repos-actions-jobs-logs-list --owner <value> --repo <value> --job-id <value>`
-
-### `gthb api repos-actions-jobs-steps-logs-list`
-
-Download step logs for a workflow run job — read (GET /repos/{owner}/{repo}/actions/jobs/{job_id}/steps/{step_number}/logs)
-
-```sh
-gthb api repos-actions-jobs-steps-logs-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--job-id <value>` | The unique identifier of the job. |
-| `--step-number <value>` | The number assigned to the step, as shown in the `number` field of the workflow job's `steps` array. |
-
-**Example:** `gthb personal api repos-actions-jobs-steps-logs-list --owner <value> --repo <value> --job-id <value> --step-number <value>`
-
 ### `gthb api repos-actions-oidc-customization-sub-list`
 
 Get the customization template for an OIDC subject claim for a repository — read (GET /repos/{owner}/{repo}/actions/oidc/customization/sub)
@@ -4550,24 +4403,6 @@ gthb api repos-actions-organization-secrets-list [options]
 | `--all` | read every page, as the API pages it. |
 
 **Example:** `gthb personal api repos-actions-organization-secrets-list --owner <value> --repo <value>`
-
-### `gthb api repos-actions-organization-variables-list`
-
-List repository organization variables — read (GET /repos/{owner}/{repo}/actions/organization-variables)
-
-```sh
-gthb api repos-actions-organization-variables-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--per-page <value>` | The number of results per page (max 30). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api repos-actions-organization-variables-list --owner <value> --repo <value>`
 
 ### `gthb api repos-actions-permissions-list`
 
@@ -4909,23 +4744,6 @@ gthb api repos-actions-runs-attempts-jobs-list [options]
 
 **Example:** `gthb personal api repos-actions-runs-attempts-jobs-list --owner <value> --repo <value> --run-id <value> --attempt-number <value>`
 
-### `gthb api repos-actions-runs-attempts-logs-list`
-
-Download workflow run attempt logs — read (GET /repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}/logs)
-
-```sh
-gthb api repos-actions-runs-attempts-logs-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--run-id <value>` | The unique identifier of the workflow run. |
-| `--attempt-number <value>` | The attempt number of the workflow run. |
-
-**Example:** `gthb personal api repos-actions-runs-attempts-logs-list --owner <value> --repo <value> --run-id <value> --attempt-number <value>`
-
 ### `gthb api repos-actions-runs-concurrency-groups-list`
 
 List concurrency groups for a workflow run — read (GET /repos/{owner}/{repo}/actions/runs/{run_id}/concurrency_groups)
@@ -4964,22 +4782,6 @@ gthb api repos-actions-runs-jobs-list [options]
 | `--all` | read every page, as the API pages it. |
 
 **Example:** `gthb personal api repos-actions-runs-jobs-list --owner <value> --repo <value> --run-id <value>`
-
-### `gthb api repos-actions-runs-logs-list`
-
-Download workflow run logs — read (GET /repos/{owner}/{repo}/actions/runs/{run_id}/logs)
-
-```sh
-gthb api repos-actions-runs-logs-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--run-id <value>` | The unique identifier of the workflow run. |
-
-**Example:** `gthb personal api repos-actions-runs-logs-list --owner <value> --repo <value> --run-id <value>`
 
 ### `gthb api repos-actions-runs-pending-deployments-list`
 
@@ -5061,40 +4863,6 @@ gthb api repos-actions-secrets-get [options]
 | `--secret-name <value>` | The name of the secret. |
 
 **Example:** `gthb personal api repos-actions-secrets-get --owner <value> --repo <value> --secret-name <value>`
-
-### `gthb api repos-actions-variables-list`
-
-List repository variables — read (GET /repos/{owner}/{repo}/actions/variables)
-
-```sh
-gthb api repos-actions-variables-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--per-page <value>` | The number of results per page (max 30). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api repos-actions-variables-list --owner <value> --repo <value>`
-
-### `gthb api repos-actions-variables-get`
-
-Get a repository variable — read (GET /repos/{owner}/{repo}/actions/variables/{name})
-
-```sh
-gthb api repos-actions-variables-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--name <value>` | The name of the variable. |
-
-**Example:** `gthb personal api repos-actions-variables-get --owner <value> --repo <value> --name <value>`
 
 ### `gthb api repos-actions-workflows-list`
 
@@ -5214,24 +4982,6 @@ gthb api repos-agents-organization-secrets-list [options]
 
 **Example:** `gthb personal api repos-agents-organization-secrets-list --owner <value> --repo <value>`
 
-### `gthb api repos-agents-organization-variables-list`
-
-List repository organization variables — read (GET /repos/{owner}/{repo}/agents/organization-variables)
-
-```sh
-gthb api repos-agents-organization-variables-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--per-page <value>` | The number of results per page (max 30). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api repos-agents-organization-variables-list --owner <value> --repo <value>`
-
 ### `gthb api repos-agents-secrets-list`
 
 List repository secrets — read (GET /repos/{owner}/{repo}/agents/secrets)
@@ -5280,40 +5030,6 @@ gthb api repos-agents-secrets-get [options]
 | `--secret-name <value>` | The name of the secret. |
 
 **Example:** `gthb personal api repos-agents-secrets-get --owner <value> --repo <value> --secret-name <value>`
-
-### `gthb api repos-agents-variables-list`
-
-List repository variables — read (GET /repos/{owner}/{repo}/agents/variables)
-
-```sh
-gthb api repos-agents-variables-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--per-page <value>` | The number of results per page (max 30). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api repos-agents-variables-list --owner <value> --repo <value>`
-
-### `gthb api repos-agents-variables-get`
-
-Get a repository variable — read (GET /repos/{owner}/{repo}/agents/variables/{name})
-
-```sh
-gthb api repos-agents-variables-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--name <value>` | The name of the variable. |
-
-**Example:** `gthb personal api repos-agents-variables-get --owner <value> --repo <value> --name <value>`
 
 ### `gthb api repos-assignees-list`
 
@@ -5431,6 +5147,22 @@ gthb api repos-branches-list [options]
 | `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
 
 **Example:** `gthb personal api repos-branches-list --owner <value> --repo <value>`
+
+### `gthb api repos-branches-get`
+
+Get a branch — read (GET /repos/{owner}/{repo}/branches/{branch})
+
+```sh
+gthb api repos-branches-get [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--branch <value>` | The name of the branch. Cannot contain wildcard characters. To use wildcard characters in branch names, use [the GraphQL API](https://docs.github.com/graphql). |
+
+**Example:** `gthb personal api repos-branches-get --owner <value> --repo <value> --branch <value>`
 
 ### `gthb api repos-branches-protection-list`
 
@@ -6217,6 +5949,29 @@ gthb api repos-comments-reactions-list [options]
 
 **Example:** `gthb personal api repos-comments-reactions-list --owner <value> --repo <value> --comment-id <value>`
 
+### `gthb api repos-commits-list`
+
+List commits — read (GET /repos/{owner}/{repo}/commits)
+
+```sh
+gthb api repos-commits-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--sha <value>` | SHA or branch to start listing commits from. Default: the repository’s default branch (usually `main`). |
+| `--path <value>` | Only commits containing this file path will be returned. |
+| `--author <value>` | GitHub username or email address to use to filter by commit author. |
+| `--committer <value>` | GitHub username or email address to use to filter by commit committer. |
+| `--since <value>` | Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`. Due to limitations of Git, timestamps must be between 1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be returned. |
+| `--until <value>` | Only commits before this date will be returned. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`. Due to limitations of Git, timestamps must be between 1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be returned. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api repos-commits-list --owner <value> --repo <value>`
+
 ### `gthb api repos-commits-branches-where-head-list`
 
 List branches for HEAD commit — read (GET /repos/{owner}/{repo}/commits/{commit_sha}/branches-where-head)
@@ -6268,6 +6023,24 @@ gthb api repos-commits-pulls-list [options]
 | `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
 
 **Example:** `gthb personal api repos-commits-pulls-list --owner <value> --repo <value> --commit-sha <value>`
+
+### `gthb api repos-commits-get`
+
+Get a commit — read (GET /repos/{owner}/{repo}/commits/{ref})
+
+```sh
+gthb api repos-commits-get [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--ref <value>` | The commit reference. Can be a commit SHA, branch name (`heads/BRANCH_NAME`), or tag name (`tags/TAG_NAME`). For more information, see "[Git References](https://git-scm.com/book/en/v2/Git-Internals-Git-References)" in the Git documentation. |
+
+**Example:** `gthb personal api repos-commits-get --owner <value> --repo <value> --ref <value>`
 
 ### `gthb api repos-commits-check-runs-list`
 
@@ -6363,6 +6136,24 @@ gthb api repos-community-profile-list [options]
 | `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
 
 **Example:** `gthb personal api repos-community-profile-list --owner <value> --repo <value>`
+
+### `gthb api repos-compare-get`
+
+Compare two commits — read (GET /repos/{owner}/{repo}/compare/{basehead})
+
+```sh
+gthb api repos-compare-get [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--basehead <value>` | The base branch and head branch to compare. This parameter expects the format `BASE...HEAD`. Both must be branch names in `repo`. To compare with a branch that exists in a different repository in the same network as `repo`, the `basehead` parameter expects the format `USERNAME:BASE...USERNAME:HEAD`. |
+
+**Example:** `gthb personal api repos-compare-get --owner <value> --repo <value> --basehead <value>`
 
 ### `gthb api repos-contributors-list`
 
@@ -6554,22 +6345,6 @@ gthb api repos-dependency-graph-sbom-list [options]
 | `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
 
 **Example:** `gthb personal api repos-dependency-graph-sbom-list --owner <value> --repo <value>`
-
-### `gthb api repos-dependency-graph-sbom-fetch-report-get`
-
-Fetch a software bill of materials (SBOM) for a repository. — read (GET /repos/{owner}/{repo}/dependency-graph/sbom/fetch-report/{sbom_uuid})
-
-```sh
-gthb api repos-dependency-graph-sbom-fetch-report-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--sbom-uuid <value>` | The unique identifier of the SBOM export. |
-
-**Example:** `gthb personal api repos-dependency-graph-sbom-fetch-report-get --owner <value> --repo <value> --sbom-uuid <value>`
 
 ### `gthb api repos-dependency-graph-sbom-generate-report-list`
 
@@ -6832,41 +6607,22 @@ gthb api repos-environments-secrets-get [options]
 
 **Example:** `gthb personal api repos-environments-secrets-get --owner <value> --repo <value> --environment-name <value> --secret-name <value>`
 
-### `gthb api repos-environments-variables-list`
+### `gthb api repos-events-list`
 
-List environment variables — read (GET /repos/{owner}/{repo}/environments/{environment_name}/variables)
+List repository events — read (GET /repos/{owner}/{repo}/events)
 
 ```sh
-gthb api repos-environments-variables-list [options]
+gthb api repos-events-list [options]
 ```
 
 | Option | What it does |
 |---|---|
 | `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--environment-name <value>` | The name of the environment. The name must be URL encoded. For example, any slashes in the name must be replaced with `%2F`. |
-| `--per-page <value>` | The number of results per page (max 30). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
 | `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
 
-**Example:** `gthb personal api repos-environments-variables-list --owner <value> --repo <value> --environment-name <value>`
-
-### `gthb api repos-environments-variables-get`
-
-Get an environment variable — read (GET /repos/{owner}/{repo}/environments/{environment_name}/variables/{name})
-
-```sh
-gthb api repos-environments-variables-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--environment-name <value>` | The name of the environment. The name must be URL encoded. For example, any slashes in the name must be replaced with `%2F`. |
-| `--name <value>` | The name of the variable. |
-
-**Example:** `gthb personal api repos-environments-variables-get --owner <value> --repo <value> --environment-name <value> --name <value>`
+**Example:** `gthb personal api repos-events-list --owner <value> --repo <value>`
 
 ### `gthb api repos-forks-list`
 
@@ -6900,42 +6656,6 @@ gthb api repos-hash-algorithm-list [options]
 | `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
 
 **Example:** `gthb personal api repos-hash-algorithm-list --owner <value> --repo <value>`
-
-### `gthb api repos-hooks-deliveries-list`
-
-List deliveries for a repository webhook — read (GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries)
-
-```sh
-gthb api repos-hooks-deliveries-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--hook-id <value>` | The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery. |
-| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--cursor <value>` | Used for pagination: the starting delivery from which the page of deliveries is fetched. Refer to the `link` header for the next and previous page cursors. |
-| `--status <value>` | Returns webhook deliveries filtered by delivery outcome classification based on `status_code` range. A `status` of `success` returns deliveries with a `status_code` in the 200-399 range (inclusive). A `status` of `failure` returns deliveries with a `status_code` in the 400-599 range (inclusive). |
-
-**Example:** `gthb personal api repos-hooks-deliveries-list --owner <value> --repo <value> --hook-id <value>`
-
-### `gthb api repos-hooks-deliveries-get`
-
-Get a delivery for a repository webhook — read (GET /repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id})
-
-```sh
-gthb api repos-hooks-deliveries-get [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--hook-id <value>` | The unique identifier of the hook. You can find this value in the `X-GitHub-Hook-ID` header of a webhook delivery. |
-| `--delivery-id <value>` | delivery_id. |
-
-**Example:** `gthb personal api repos-hooks-deliveries-get --owner <value> --repo <value> --hook-id <value> --delivery-id <value>`
 
 ### `gthb api repos-immutable-releases-list`
 
@@ -7477,6 +7197,25 @@ gthb api repos-issues-suggestions-list [options]
 
 **Example:** `gthb personal api repos-issues-suggestions-list --owner <value> --repo <value> --issue-number <value>`
 
+### `gthb api repos-issues-timeline-list`
+
+List timeline events for an issue — read (GET /repos/{owner}/{repo}/issues/{issue_number}/timeline)
+
+```sh
+gthb api repos-issues-timeline-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--issue-number <value>` | The number that identifies the issue. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--exclude <value>` | A comma-separated list of timeline event names to exclude from the response. |
+
+**Example:** `gthb personal api repos-issues-timeline-list --owner <value> --repo <value> --issue-number <value>`
+
 ### `gthb api repos-keys-list`
 
 List deploy keys — read (GET /repos/{owner}/{repo}/keys)
@@ -7811,6 +7550,42 @@ gthb api repos-pulls-list [options]
 
 **Example:** `gthb personal api repos-pulls-list --owner <value> --repo <value>`
 
+### `gthb api repos-pulls-comments-list-all`
+
+List review comments in a repository — read (GET /repos/{owner}/{repo}/pulls/comments)
+
+```sh
+gthb api repos-pulls-comments-list-all [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--sort <value>` | sort. |
+| `--direction <value>` | The direction to sort results. Ignored without `sort` parameter. |
+| `--since <value>` | Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api repos-pulls-comments-list-all --owner <value> --repo <value>`
+
+### `gthb api repos-pulls-comments-get`
+
+Get a review comment for a pull request — read (GET /repos/{owner}/{repo}/pulls/comments/{comment_id})
+
+```sh
+gthb api repos-pulls-comments-get [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--comment-id <value>` | The unique identifier of the comment. |
+
+**Example:** `gthb personal api repos-pulls-comments-get --owner <value> --repo <value> --comment-id <value>`
+
 ### `gthb api repos-pulls-comments-reactions-list`
 
 List reactions for a pull request review comment — read (GET /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions)
@@ -7845,6 +7620,63 @@ gthb api repos-pulls-get [options]
 | `--pull-number <value>` | The number that identifies the pull request. |
 
 **Example:** `gthb personal api repos-pulls-get --owner <value> --repo <value> --pull-number <value>`
+
+### `gthb api repos-pulls-comments-list`
+
+List review comments on a pull request — read (GET /repos/{owner}/{repo}/pulls/{pull_number}/comments)
+
+```sh
+gthb api repos-pulls-comments-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--pull-number <value>` | The number that identifies the pull request. |
+| `--sort <value>` | The property to sort the results by. |
+| `--direction <value>` | The direction to sort results. Ignored without `sort` parameter. |
+| `--since <value>` | Only show results that were last updated after the given time. This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api repos-pulls-comments-list --owner <value> --repo <value> --pull-number <value>`
+
+### `gthb api repos-pulls-commits-list`
+
+List commits on a pull request — read (GET /repos/{owner}/{repo}/pulls/{pull_number}/commits)
+
+```sh
+gthb api repos-pulls-commits-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--pull-number <value>` | The number that identifies the pull request. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api repos-pulls-commits-list --owner <value> --repo <value> --pull-number <value>`
+
+### `gthb api repos-pulls-files-list`
+
+List pull requests files — read (GET /repos/{owner}/{repo}/pulls/{pull_number}/files)
+
+```sh
+gthb api repos-pulls-files-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--pull-number <value>` | The number that identifies the pull request. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api repos-pulls-files-list --owner <value> --repo <value> --pull-number <value>`
 
 ### `gthb api repos-pulls-merge-list`
 
@@ -7929,6 +7761,25 @@ gthb api repos-pulls-reviews-get [options]
 | `--review-id <value>` | The unique identifier of the review. |
 
 **Example:** `gthb personal api repos-pulls-reviews-get --owner <value> --repo <value> --pull-number <value> --review-id <value>`
+
+### `gthb api repos-pulls-reviews-comments-list`
+
+List comments for a pull request review — read (GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments)
+
+```sh
+gthb api repos-pulls-reviews-comments-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--pull-number <value>` | The number that identifies the pull request. |
+| `--review-id <value>` | The unique identifier of the review. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api repos-pulls-reviews-comments-list --owner <value> --repo <value> --pull-number <value> --review-id <value>`
 
 ### `gthb api repos-readme-list`
 
@@ -8207,6 +8058,58 @@ gthb api repos-rulesets-history-get [options]
 | `--version-id <value>` | The ID of the version. |
 
 **Example:** `gthb personal api repos-rulesets-history-get --owner <value> --repo <value> --ruleset-id <value> --version-id <value>`
+
+### `gthb api repos-secret-scanning-alerts-list`
+
+List secret scanning alerts for a repository — read (GET /repos/{owner}/{repo}/secret-scanning/alerts)
+
+```sh
+gthb api repos-secret-scanning-alerts-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--state <value>` | Set to `open` or `resolved` to only list secret scanning alerts in a specific state. |
+| `--secret-type <value>` | A comma-separated list of secret types to return. All default secret patterns are returned. To return generic patterns, pass the token name(s) in the parameter. See "[Supported secret scanning patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)" for a complete list of secret types. |
+| `--exclude-secret-types <value>` | A comma-separated list of secret types to exclude from the results. All default secret patterns are returned except those matching the specified types. Cannot be combined with the `secret_type` parameter. See "[Supported secret scanning patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)" for a complete list of secret types. |
+| `--exclude-providers <value>` | A comma-separated list of provider slugs to exclude from the results. |
+| `--providers <value>` | A comma-separated list of provider slugs to filter by. |
+| `--resolution <value>` | A comma-separated list of resolutions. Only secret scanning alerts with one of these resolutions are listed. Valid resolutions are `false_positive`, `wont_fix`, `revoked`, `pattern_edited`, `pattern_deleted` or `used_in_tests`. |
+| `--assignee <value>` | Filters alerts by assignee. Use `*` to get all assigned alerts, `none` to get all unassigned alerts, or a GitHub username to get alerts assigned to a specific user. |
+| `--sort <value>` | The property to sort the results by. `created` means when the alert was created. `updated` means when the alert was updated or resolved. |
+| `--direction <value>` | The direction to sort the results by. |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--before <value>` | A cursor, as given in the [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events before this cursor. To receive an initial cursor on your first request, include an empty "before" query string. |
+| `--after <value>` | A cursor, as given in the [Link header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for events after this cursor.  To receive an initial cursor on your first request, include an empty "after" query string. |
+| `--validity <value>` | A comma-separated list of validities that, when present, will return alerts that match the validities in this list. Valid options are `active`, `inactive`, and `unknown`. |
+| `--is-publicly-leaked <value>` | A boolean value representing whether or not to filter alerts by the publicly-leaked tag being present. |
+| `--is-multi-repo <value>` | A boolean value representing whether or not to filter alerts by the multi-repo tag being present. |
+| `--hide-secret <value>` | A boolean value representing whether or not to hide literal secrets in the results. |
+| `--is-bypassed <value>` | A boolean value (`true` or `false`) indicating whether to filter alerts by their push protection bypass status. When set to `true`, only alerts that were created because a push protection rule was bypassed will be returned. When set to `false`, only alerts that were not caused by a push protection bypass will be returned. |
+| `--included-metadata <value>` | A comma-separated list of metadata fields to filter alerts by. Only alerts that have all of the. |
+| `--owner-email-hash <value>` | Filters alerts to only those whose attached `owner_email` metadata field matches the. |
+
+**Example:** `gthb personal api repos-secret-scanning-alerts-list --owner <value> --repo <value>`
+
+### `gthb api repos-secret-scanning-alerts-get`
+
+Get a secret scanning alert — read (GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number})
+
+```sh
+gthb api repos-secret-scanning-alerts-get [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
+| `--alert-number <value>` | The number that identifies an alert. You can find this at the end of the URL for a code scanning alert within GitHub, and in the `number` field in the response from the `GET /repos/{owner}/{repo}/code-scanning/alerts` operation. |
+| `--hide-secret <value>` | A boolean value representing whether or not to hide literal secrets in the results. |
+
+**Example:** `gthb personal api repos-secret-scanning-alerts-get --owner <value> --repo <value> --alert-number <value>`
 
 ### `gthb api repos-secret-scanning-alerts-locations-list`
 
@@ -8667,25 +8570,6 @@ gthb api repositories-list [options]
 | `--since <value>` | A repository ID. Only return repositories with an ID greater than this ID. |
 
 **Example:** `gthb personal api repositories-list`
-
-### `gthb api search-code-list`
-
-Search code — read (GET /search/code)
-
-```sh
-gthb api search-code-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--q <value>` | The query contains one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub. To learn more about the format of the query, see [Constructing a search query](https://docs.github.com/rest/search/search#constructing-a-search-query). See "[Searching code](https://docs.github.com/search-github/searching-on-github/searching-code)" for a detailed list of qualifiers. |
-| `--sort <value>` | **This field is closing down.** Sorts the results of your query. Can only be `indexed`, which indicates how recently a file has been indexed by the GitHub search infrastructure. Default: [best match](https://docs.github.com/rest/search/search#ranking-search-results). |
-| `--order <value>` | **This field is closing down.** Determines whether the first search result returned is the highest number of matches (`desc`) or lowest number of matches (`asc`). This parameter is ignored unless you provide `sort`. |
-| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
-| `--all` | read every page, as the API pages it. |
-
-**Example:** `gthb personal api search-code-list --q <value>`
 
 ### `gthb api search-commits-list`
 
@@ -9381,20 +9265,6 @@ gthb api user-migrations-get [options]
 
 **Example:** `gthb personal api user-migrations-get --migration-id <value>`
 
-### `gthb api user-migrations-archive-list`
-
-Download a user migration archive — read (GET /user/migrations/{migration_id}/archive)
-
-```sh
-gthb api user-migrations-archive-list [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--migration-id <value>` | The unique identifier of the migration. |
-
-**Example:** `gthb personal api user-migrations-archive-list --migration-id <value>`
-
 ### `gthb api user-migrations-repositories-list`
 
 List repositories for a user migration — read (GET /user/migrations/{migration_id}/repositories)
@@ -9804,6 +9674,55 @@ gthb api users-docker-conflicts-list [options]
 
 **Example:** `gthb personal api users-docker-conflicts-list --username <value>`
 
+### `gthb api users-events-list`
+
+List events for the authenticated user — read (GET /users/{username}/events)
+
+```sh
+gthb api users-events-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--username <value>` | The handle for the GitHub user account. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api users-events-list --username <value>`
+
+### `gthb api users-events-orgs-get`
+
+List organization events for the authenticated user — read (GET /users/{username}/events/orgs/{org})
+
+```sh
+gthb api users-events-orgs-get [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--username <value>` | The handle for the GitHub user account. |
+| `--org <value>` | The organization name. The name is not case sensitive. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api users-events-orgs-get --username <value> --org <value>`
+
+### `gthb api users-events-public-list`
+
+List public events for a user — read (GET /users/{username}/events/public)
+
+```sh
+gthb api users-events-public-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--username <value>` | The handle for the GitHub user account. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api users-events-public-list --username <value>`
+
 ### `gthb api users-followers-list`
 
 List followers of a user — read (GET /users/{username}/followers)
@@ -10120,6 +10039,38 @@ gthb api users-projects-v2-views-items-list [options]
 
 **Example:** `gthb personal api users-projects-v2-views-items-list --project-number <value> --username <value> --view-number <value>`
 
+### `gthb api users-received-events-list`
+
+List events received by the authenticated user — read (GET /users/{username}/received_events)
+
+```sh
+gthb api users-received-events-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--username <value>` | The handle for the GitHub user account. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api users-received-events-list --username <value>`
+
+### `gthb api users-received-events-public-list`
+
+List public events received by a user — read (GET /users/{username}/received_events/public)
+
+```sh
+gthb api users-received-events-public-list [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--username <value>` | The handle for the GitHub user account. |
+| `--per-page <value>` | The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+| `--page <value>` | The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).". |
+
+**Example:** `gthb personal api users-received-events-public-list --username <value>`
+
 ### `gthb api users-repos-list`
 
 List repositories for a user — read (GET /users/{username}/repos)
@@ -10300,16 +10251,83 @@ gthb api zen-list
 
 **Example:** `gthb personal api zen-list`
 
-## `gthb comments`
+## `gthb repos`
 
-read and write comments in Example Comments, the sample service
+the GitHub repositories this profile copies
 
-### `gthb comments list`
+### `gthb repos add`
 
-list the comments in Example Comments, newest first
+choose a repository for sync to copy; one profile reads one owner's repositories
+
+**Changes something on this computer only.**
 
 ```sh
-gthb comments list [query] [options]
+gthb repos add <repo>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as owner/name, such as octo-org/app. |
+
+**Example:** `gthb work repos add octo-org/app`
+
+### `gthb repos list`
+
+list the repositories sync copies
+
+```sh
+gthb repos list
+```
+
+**Example:** `gthb work repos list`, `gthb work repos list --json`
+
+### `gthb repos remove`
+
+stop copying a repository; what sync copied stays until the next full pass
+
+**Changes something on this computer only.**
+
+```sh
+gthb repos remove <repo>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as repos list names it. |
+
+**Example:** `gthb work repos remove octo-org/app`
+
+## `gthb sync`
+
+bring the tracker's copy in the local store up to date: teams, users, states, labels, projects, sprints, issues and comments that changed since the last sync, or everything with --rescan; once a day it also finds what the tracker deleted, and says when it next will. Open issues assigned to you become your tasks, and close when the issue is done, canceled, a duplicate, deleted or goes to someone else. A run stops before its deadline or --max-pages and the next one goes on from there
+
+**Changes something on this computer only.**
+
+```sh
+gthb sync [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--rescan` | list everything again, every id too, dropping a round in progress. |
+| `--allow-deletions <count>` | let this run mark deleted up to this many of what its full list no longer has, when the guard holds it. |
+| `--max-pages <pages>` | at most this many requests to the tracker in this run. |
+| `--embed` | also index new issues, projects and comments for meaning search, with a model already downloaded. |
+
+**Returns:** tracker sync — provider, account, state, complete, synced, gaps, progress, deletions, and 3 more; every field: gthb commands info sync
+
+**Example:** `gthb work sync`, `gthb work sync --rescan`
+
+## `gthb issues`
+
+the tracker's issues as last synced: state, team, project, assignee and labels
+
+### `gthb issues list`
+
+issues copied from the tracker, newest change first; run sync to bring them up to date
+
+```sh
+gthb issues list [query] [options]
 ```
 
 | Argument | | What it is |
@@ -10318,65 +10336,231 @@ gthb comments list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | how many to show. |
-| `--page <n>` | which page, starting at 1. |
-| `--all` | every row, no paging. |
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** comment — id, text, author, created_at; every field: gthb commands info comments list
+**Returns:** tracker issue — kind, external_id, deleted; every field: gthb commands info issues list
 
-**Example:** `gthb personal comments list`, `gthb personal comments list author:u2 --json=id,text`
+**Example:** `gthb work issues list type:started`, `gthb work issues list label:Bug assignee:none --json`
 
-### `gthb comments show`
+### `gthb issues show`
 
-show one comment in Example Comments
+one issue with its state, assignee and comments
 
 ```sh
-gthb comments show <id>
+gthb issues show <issue>
 ```
 
 | Argument | | What it is |
 |---|---|---|
-| `id` | required | the comment's id, as list prints it. |
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
 
-**Returns:** comment — id, text, author, created_at; every field: gthb commands info comments show
+**Returns:** tracker issue detail — kind, external_id, deleted; every field: gthb commands info issues show
 
-**Example:** `gthb personal comments show c1`, `gthb personal comments show c1 --json`
+**Example:** `gthb work issues show ENG-12`
 
-### `gthb comments create`
+### `gthb issues search`
 
-post a comment in Example Comments
-
-**Changes something in the service.**
+find issues, projects and comments in the copy by their words, and by meaning once sync --embed built their vectors
 
 ```sh
-gthb comments create [options]
-```
-
-| Option | What it does |
-|---|---|
-| `--text <text>` | the comment's text. |
-
-**Example:** `gthb personal comments create --text "Looks good to me"`, `gthb personal comments create --text "Looks good to me" --dry-run`
-
-### `gthb comments update`
-
-change the text of your comment in Example Comments
-
-**Changes something in the service.**
-
-```sh
-gthb comments update <id> [options]
+gthb issues search <words> [options]
 ```
 
 | Argument | | What it is |
 |---|---|---|
-| `id` | required | the comment's id, as list prints it. |
+| `words` | required | every word must match, in any form and any order; a word of four letters or more finds the words it begins; "a phrase" in quote marks inside the query keeps its words together; a question finds what holds some of its words. |
 
 | Option | What it does |
 |---|---|
-| `--text <text>` | the new text. |
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Example:** `gthb personal comments update c1 --text "Looks good now"`
+**Returns:** tracker hit — kind, external_id, deleted; every field: gthb commands info issues search
+
+**Example:** `gthb work issues search invoice currency`, `gthb work issues search "why do refunds round wrong?"`
+
+### `gthb issues assign`
+
+make an issue the owner's task, whoever it is assigned to: the task points at the issue and shows its key and title, which each sync keeps current; the same issue again answers its existing task
+
+**Changes something on this computer only.**
+
+```sh
+gthb issues assign <issue> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+
+| Option | What it does |
+|---|---|
+| `--due <time>` | when it is due: an ISO 8601 time, a day, today, or 3d from now. |
+
+**Returns:** tracker issue task — task_id, issue, created, key; every field: gthb commands info issues assign
+
+**Example:** `gthb work issues assign ENG-12 --due 2026-12-01`
+
+## `gthb projects`
+
+the tracker's projects: status, lead, teams and target date
+
+### `gthb projects list`
+
+projects copied from the tracker, newest change first
+
+```sh
+gthb projects list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** tracker project — kind, external_id, deleted; every field: gthb commands info projects list
+
+**Example:** `gthb work projects list`, `gthb work projects list archived:include`
+
+## `gthb sprints`
+
+each team's sprints (Linear's cycles): number, start, end and when completed
+
+### `gthb sprints list`
+
+sprints copied from the tracker, newest change first
+
+```sh
+gthb sprints list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** tracker sprint — kind, external_id, deleted; every field: gthb commands info sprints list
+
+**Example:** `gthb work sprints list`, `gthb work sprints list archived:include`
+
+## `gthb teams`
+
+the tracker's teams
+
+### `gthb teams list`
+
+teams copied from the tracker, newest change first
+
+```sh
+gthb teams list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** tracker team — kind, external_id, deleted; every field: gthb commands info teams list
+
+**Example:** `gthb work teams list`, `gthb work teams list archived:include`
+
+## `gthb users`
+
+the tracker's users, each with the person the store knows by the same e-mail
+
+### `gthb users list`
+
+users copied from the tracker, newest change first
+
+```sh
+gthb users list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** tracker user — kind, external_id, deleted; every field: gthb commands info users list
+
+**Example:** `gthb work users list`, `gthb work users list archived:include`
+
+## `gthb states`
+
+each team's workflow states and their type
+
+### `gthb states list`
+
+states copied from the tracker, newest change first
+
+```sh
+gthb states list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** tracker state — kind, external_id, deleted; every field: gthb commands info states list
+
+**Example:** `gthb work states list`, `gthb work states list archived:include`
+
+## `gthb labels`
+
+the tracker's labels
+
+### `gthb labels list`
+
+labels copied from the tracker, newest change first
+
+```sh
+gthb labels list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** tracker label — kind, external_id, deleted; every field: gthb commands info labels list
+
+**Example:** `gthb work labels list`, `gthb work labels list archived:include`
+
+## `gthb status`
+
+what this profile copies from GitHub and what its last sync could not read
+
+```sh
+gthb status
+```
+
+**Example:** `gthb work status`, `gthb work status --json`
 
 ## `gthb doctor`
 
@@ -10487,7 +10671,7 @@ gthb mcp serve [options]
 
 | Option | What it does |
 |---|---|
-| `--permission <key=level>` | make a permission stricter for this server only, like comments.create=deny; it never loosens the profile; repeat for more keys. |
+| `--permission <key=level>` | make a permission stricter for this server only, like api.list=deny; it never loosens the profile; repeat for more keys. |
 | `--profiles <names\|all>` | serve several profiles from one server instead of one: names, comma-separated, or all for every profile. |
 | `--http` | serve over HTTP on 127.0.0.1 for ChatGPT and Claude in the browser, behind your tunnel; the profile's permissions decide. |
 | `--port <port>` | the local port for --http (default 8765). |
@@ -10574,7 +10758,7 @@ gthb mcp config [options]
 
 | Option | What it does |
 |---|---|
-| `--permission <key=level>` | make a permission stricter for this server only, like comments.create=deny; it never loosens the profile; repeat for more keys. |
+| `--permission <key=level>` | make a permission stricter for this server only, like api.list=deny; it never loosens the profile; repeat for more keys. |
 | `--profiles <names\|all>` | serve several profiles from one server instead of one: names, comma-separated, or all for every profile. |
 
 **Example:** `gthb personal mcp config`, `gthb mcp config --profiles all`
@@ -10596,7 +10780,7 @@ gthb mcp add <client> [options]
 | Option | What it does |
 |---|---|
 | `--allow-writes` | acknowledge that this profile offers writing tools. |
-| `--permission <key=level>` | make a permission stricter for this server only, like comments.create=deny; it never loosens the profile; repeat for more keys. |
+| `--permission <key=level>` | make a permission stricter for this server only, like api.list=deny; it never loosens the profile; repeat for more keys. |
 
 **Example:** `gthb personal mcp add codex --allow-writes`
 
@@ -10610,7 +10794,7 @@ gthb mcp check [options]
 
 | Option | What it does |
 |---|---|
-| `--permission <key=level>` | make a permission stricter for this server only, like comments.create=deny; it never loosens the profile; repeat for more keys. |
+| `--permission <key=level>` | make a permission stricter for this server only, like api.list=deny; it never loosens the profile; repeat for more keys. |
 
 **Example:** `gthb personal mcp check`
 

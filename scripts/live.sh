@@ -3,10 +3,8 @@
 # the `# Needs:` lines below, passes the token on stdin and records the pass. Every folder is a temporary one and the
 # keyring is out of reach, so nothing touches the owner's store, keyring or settings.
 #   scripts/live.sh < token-file
-# SAMPLE: replace the comments reads with your own commands; checked against the sample, it fails at sign-in.
-# SAMPLE: one `# Needs:` line for each thing the test account must hold, so the owner prepares it before the run.
-# Needs: a token for a test account, never one that matters
-# Needs: at least one comment the token can read
+# Needs: a fine-grained read-only GitHub token for a test account, never one that matters
+# Needs: GTHB_LIVE_REPO set to owner/name, a repository that token reads, with at least one issue
 set -euo pipefail
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
 work=$(mktemp -d)
@@ -16,6 +14,7 @@ export GTHB_CONFIG_DIR="$work/config" GTHB_STATE_DIR="$work/state" GTHB_CACHE_DI
 export MESSAGING_STORE="$work/wirecat.db"
 export DBUS_SESSION_BUS_ADDRESS="disabled:"
 unset GTHB_TOKEN
+repo=${GTHB_LIVE_REPO:?set GTHB_LIVE_REPO to the owner/name of a repository the test token reads}
 cli=(node "$root/dist/bin/gthb.js")
 
 pnpm --dir "$root" -s build >/dev/null
@@ -32,11 +31,18 @@ mkdir -p "$HOME"
 "${cli[@]}" live session start --credential-storage file --json >/dev/null
 trap '"${cli[@]}" live session end --json >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
 
-"${cli[@]}" live comments list --json >"$work/list.json"
+"${cli[@]}" live repos add "$repo" --json >/dev/null
+"${cli[@]}" live sync --json >"$work/sync.json"
+"${cli[@]}" live issues list --json >"$work/list.json"
 node -e '
-  const list = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
-  if (!Array.isArray(list.items)) throw new Error(`no items: ${JSON.stringify(list).slice(0, 200)}`)' "$work/list.json"
+  const sync = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
+  const failed = sync.item.synced.filter((kind) => kind.error)
+  if (failed.length) throw new Error(`kinds failed: ${JSON.stringify(failed).slice(0, 300)}`)
+  const list = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"))
+  if (!Array.isArray(list.items) || list.items.length === 0) throw new Error(`no issues: ${JSON.stringify(list).slice(0, 200)}`)' \
+  "$work/sync.json" "$work/list.json"
+"${cli[@]}" live status --json >/dev/null
 "${cli[@]}" live doctor --json >/dev/null
 
 "${cli[@]}" live session end --json >/dev/null
-echo "live check passed: describe format 2, sign-in, comments list, doctor, sign-out"
+echo "live check passed: describe format 2, sign-in, repos add, sync, issues list, status, doctor, sign-out"

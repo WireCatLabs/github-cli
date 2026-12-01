@@ -62,20 +62,6 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-agents-organization-variables-list [options]`
-
-- What: List repository organization variables
-- Call: `GET /repos/{owner}/{repo}/agents/organization-variables`, effect: read
-- Pages: page number: send `page` (query), one more for each page; items in `variables`; the count of all in `total_count`; page size in `per_page` (query)
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--per-page <value>` | no | The number of results per page (max 30). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--all` | no | read every page, as the API pages it |
-
 ## `gthb api repos-agents-secrets-get [options]`
 
 - What: Get a repository secret

@@ -1,6 +1,8 @@
-# gthb: GitHub v3 REST CLI for AI agents
+# gthb: your GitHub issues for AI agents
 
-A new WireCat CLI, started from cli-template. One tool for you and for Claude Code, Codex or any agent that speaks MCP.
+`gthb` copies the issues of the GitHub repositories you choose into a local store, with their comments, labels,
+milestones and assignees, so you and your agent (Claude Code, Codex or any agent that speaks MCP) find them in one
+command, offline, without spending GitHub's rate limit on every question.
 
 <p align="center">
   <a href="https://github.com/WireCatLabs/github-cli/blob/main/docs/index.md">Docs</a> ·
@@ -8,22 +10,21 @@ A new WireCat CLI, started from cli-template. One tool for you and for Claude Co
   <a href="https://github.com/WireCatLabs/github-cli/blob/main/docs/usage.md">Usage</a>
 </p>
 
-- **Every operation of the GitHub v3 REST API is a command.** `gthb api list` shows them, each with its own
-  flags, help and `--json`.
-- **Your agent gets the same commands as tools.** An MCP server and an agent skill come with it, no second codebase.
-- **You decide what it may change.** Each profile allows, asks or denies each command, and a delete needs a key of
-  its own.
+- **Read-only.** It never writes to GitHub, and a fine-grained read-only token is all it asks for.
+- **You choose the repositories.** `gthb work repos add octo-org/app`, then `gthb work sync`.
+- **Search and lists from the copy.** `issues list|show|search`, and `search all` in `wcat` across your other tools.
+- **No code.** It copies what people write about the work, not the code. The `api` group leaves out every operation
+  that returns file contents, archives, gists, logs, webhooks, Actions variables or code search, and takes diffs
+  (`patch`, `diff_hunk`), secrets and download links out of every other answer.
 
-## What you get
-
-Ask your agent about GitHub v3 REST. It finds the right command with `gthb commands --json`, runs it, and answers
-from the result. A command it may not run stops with a clear refusal before anything reaches GitHub v3 REST.
+Pull requests, reviews, commits and project boards come in later versions.
 
 ## Why gthb
 
 - The token stays in the system keyring, and every command names the profile it uses.
-- Every operation is tested against a strict fake built from the API description, in `src/api.test.ts`.
-- `--dry-run` shows what a write would send, and sends nothing.
+- One profile reads one owner's repositories, as a fine-grained token does; a second owner is a second profile.
+- Every request is tested against a strict fake of GitHub built from GitHub's own API description: no test reaches
+  GitHub.
 
 ## Quick start
 
@@ -36,7 +37,14 @@ node dist/bin/gthb.js doctor
 Once it is on npm: `npm install -g @wirecat/github-cli`, then `gthb doctor`. Every command that uses an account
 starts with a profile, a name you choose: `gthb personal config show`.
 
-Sign in once with `gthb personal session start`. It asks for the token and keeps it in the keyring.
+Sign in once with `gthb work session start`. It shows how to make a fine-grained read-only token, asks for it,
+checks it with GitHub and keeps it in the keyring. Then choose the repositories and copy them:
+
+```sh
+gthb work repos add octo-org/app
+gthb work sync
+gthb work issues search login token
+```
 
 ## Use it with your agent
 
@@ -49,10 +57,8 @@ gthb skill install
 until you review its permissions and pass `--allow-writes`. `gthb personal mcp config` prints the setup for
 any other MCP client.
 
-Over MCP nobody is there to answer `ask`, so the agent runs the API's writes and deletes without asking. Each
-one is kept as a run in `gthb personal runs list`. To stop that, make the profile read-only with
-`gthb personal config set permissions.api readonly`, or refuse one operation with
-`gthb personal config set permissions.api.<operation> deny`. `gthb api list` names the operations.
+`gthb` only reads GitHub, so an agent over MCP can change nothing there. To keep it from the raw API too, refuse
+the group: `gthb personal config set permissions.api deny`.
 
 ## What it can do
 

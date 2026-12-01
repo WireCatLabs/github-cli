@@ -10,12 +10,12 @@ Effects: `read` changes nothing; `write` changes the service; `destructive` dele
 
 | Group | Read with | Commands | read | write | destructive |
 |---|---|---|---|---|---|
-| actions | `gthb skill show api-actions` | 88 | 88 | 0 | 0 |
+| actions | `gthb skill show api-actions` | 87 | 87 | 0 | 0 |
 | activity | `gthb skill show api-activity` | 24 | 24 | 0 | 0 |
 | agent-automations | `gthb skill show api-agent-automations` | 8 | 8 | 0 | 0 |
 | agent-merge | `gthb skill show api-agent-merge` | 1 | 1 | 0 | 0 |
 | agent-tasks | `gthb skill show api-agent-tasks` | 4 | 4 | 0 | 0 |
-| agents | `gthb skill show api-agents` | 9 | 9 | 0 | 0 |
+| agents | `gthb skill show api-agents` | 8 | 8 | 0 | 0 |
 | apps | `gthb skill show api-apps` | 19 | 19 | 0 | 0 |
 | billing | `gthb skill show api-billing` | 10 | 10 | 0 | 0 |
 | campaigns | `gthb skill show api-campaigns` | 2 | 2 | 0 | 0 |

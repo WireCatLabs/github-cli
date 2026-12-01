@@ -1,4 +1,5 @@
-gthb — a new WireCat CLI, started from cli-template
+gthb — your chosen GitHub repositories' issues, comments, labels and milestones, copied for agents
+to read
 
 Usage: gthb <profile> <command> [options]
 Account commands start with your profile, a name you choose; none is ever assumed.

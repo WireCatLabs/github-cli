@@ -5,7 +5,7 @@ The keyring, the permissions and the MCP rules that every WireCat tool shares ar
 [shared security page](https://wirecat.dev/en/docs/security).
 
 `gthb` keeps its settings in `config.json` and its state in the folders `gthb doctor` shows.
-Its `api` group reaches GitHub v3 REST; the sample's made-up address never resolves.
+It reaches only api.github.com, and only reads: the `api` group keeps GitHub's read operations, less those that return code or secrets.
 `session start` keeps the service's token in the OS
 keyring, or in a private file where no keyring works; the token goes only into the request's Authorization header,
 never into an address, an answer, a run record or the send journal (the list of writes a command made, kept

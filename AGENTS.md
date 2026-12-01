@@ -24,7 +24,9 @@ and the domain, the store and its commands from the reference CLI.
 <!-- cli-template:reference-cli:start -->
 ## Reference CLI
 
-No reference CLI for this category yet: pick the nearest one with the owner from the Reference CLIs page.
+**linear-cli**, the other tracker: its `src/commands/tracker.ts`, `src/commands/session.ts` and tests, and the
+tracker commands from cli-core it mounts. tg-cli for sync, stats and search in later slices.
+
 <!-- cli-template:reference-cli:end -->
 
 ## The sample: what to keep, what to replace
