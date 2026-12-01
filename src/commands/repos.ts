@@ -116,7 +116,7 @@ const removeCommand = () =>
     effects: LOCAL_WRITE,
     examples: [`${CLI} work repos remove octo-org/app`],
   })
-    .description("stop copying a repository; what sync copied stays until the next full pass")
+    .description("stop copying a repository; its issues leave lists and search until added again")
     .argument("<repo>", "the repository as repos list names it")
     .action(function (this: Command, name: string) {
       const { profile, env } = contextOf(this)

@@ -10157,7 +10157,7 @@ gthb repos show <repo>
 
 ### `gthb repos remove`
 
-stop copying a repository; what sync copied stays until the next full pass
+stop copying a repository; its issues leave lists and search until added again
 
 **Changes something on this computer only.**
 

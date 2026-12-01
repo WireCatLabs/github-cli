@@ -1,0 +1,51 @@
+import { memoryKeyring } from "@wirecat/cli-base"
+import { afterEach, expect, it } from "vitest"
+import { APP, codeHost } from "./testing/code-host.js"
+import { FAKE_TOKEN, type FakeGitHub } from "./testing/fake-github.js"
+import { runCli } from "./testing/harness.js"
+
+const fakes: FakeGitHub[] = []
+
+afterEach(() => {
+  expect(fakes.splice(0).flatMap((fake) => fake.refusals)).toEqual([])
+})
+
+interface CodeReport {
+  complete: boolean
+  progress: { saved: number }
+  synced: { stream: string; repository: string | null; saved: number; error?: string }[]
+  repositories: { repository: string; backfillDone: boolean }[]
+}
+
+it("sync copies the chosen repositories' pull requests, refs, commits and releases after the issues", async () => {
+  const { github, later } = codeHost()
+  fakes.push(github)
+  const keyring = memoryKeyring()
+  const started = await runCli(["code", "session", "start", "--owner", "octo-org", "--json"], {
+    keyring,
+    service: github,
+    stdin: FAKE_TOKEN,
+  })
+  expect(started.code, started.err).toBe(0)
+  await runCli(["code", "repos", "add", APP, "--json"], { keyring, service: github })
+  const sync = async () => {
+    const ran = await runCli(["code", "sync", "--json"], { keyring, service: github })
+    expect(ran.code, ran.err).toBe(0)
+    return (ran.json().item as { documents: { code: CodeReport } }).documents.code
+  }
+  const first = await sync()
+  expect(first.synced.filter((one) => one.error)).toEqual([])
+  expect(first.complete).toBe(true)
+  const saved = (stream: string) =>
+    first.synced.filter((one) => one.stream === stream).reduce((sum, one) => sum + one.saved, 0)
+  expect({
+    repositories: saved("repositories"),
+    refs: saved("refs"),
+    changes: saved("changes"),
+    releases: saved("releases"),
+  }).toEqual({ repositories: 1, refs: 6, changes: 4, releases: 1 })
+  expect(first.progress.saved).toBeGreaterThan(12)
+  expect(first.repositories).toEqual([expect.objectContaining({ repository: "101", backfillDone: true })])
+  later(1)
+  expect((await sync()).progress.saved).toBe(0)
+}, 60_000)

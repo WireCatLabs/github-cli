@@ -45,6 +45,8 @@ const mcpCommand = () =>
       "label, milestone and repository names, descriptions and topics",
       "README text, which anyone who can push to a repository wrote",
       "links in that text",
+      "pull request titles and bodies, reviews, line and conversation comments, commit messages, branch and tag " +
+        "names, release names and notes, which sync copies from the chosen repositories",
       "what the api group returns from GitHub: pull request and review text, commit messages, release notes, profiles",
     ],
     permissionExample: "api.list=deny",

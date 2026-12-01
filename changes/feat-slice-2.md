@@ -8,4 +8,11 @@
   when `repos add` chooses it again. Nothing is marked deleted for it.
 - `sync` reads each repository's issues, comments, labels and milestones with a cursor and a deletion pass of its own,
   so a repository GitHub refuses marks nothing deleted and is named in `scopes.refused`.
-- The runner reads whose path parameter is `version` run, with `--version-name`.
+- The `api` operations whose path parameter is named `version` take it as `--version-name`.
+
+### Added
+
+- `sync` copies the code of the chosen repositories into the store's code domain after the issues and READMEs: pull
+  requests with their files, commits, reviews, line and conversation comments, branches and tags, commits walked from
+  each head back to 90 days (file names and line counts, never contents or diffs), and releases. The first sync reads
+  every pull request the repository has. The report is under `documents.code`.

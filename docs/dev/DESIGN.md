@@ -6,7 +6,7 @@ answer, the code domain and the slices, is private (cli-private `plans/2026-12-0
 ## Answers
 
 - **Category:** issue tracker (issues, projects, teams)
-- **Kinds:** tracker, documents
+- **Kinds:** tracker, documents, code
 - **Content languages:** en
 - **Sign-in:** an API token or key
 - **The API:** official API documentation only
@@ -52,11 +52,32 @@ Languages: en.
 - **Issues stay in the tracker** (NEED-2953 D). A repository is a tracker team, a milestone a sprint, and each
   repository has four states: open, closed as completed, as not planned, as a duplicate. An issue's id is the
   repository's id and its number (`101#12`), its key `owner/name#12`. Pull requests, which GitHub's issues list also
-  returns, and their conversation comments are left out: they belong to the code domain (a later slice).
+  returns, and their conversation comments are left out of the tracker: they belong to the code domain.
 - **Text from other people is untrusted**: issue titles and bodies, comments, names, labels, milestones, links.
 
 ## Known differences from the plan
 
+- **Code is its own domain** (NEED-2953, cli-core's code domain): `src/github/code-source.ts` is the `CodeSource`
+  for GitHub, REST only. Repositories one a page; branches and tags in full each round (refs are cheap and their pass
+  runs every round); pull requests by `updated_at`, newest first, down to the cursor less 5 minutes (GitHub's list
+  takes no `since`); a pull request's files, commits, reviews, line comments and conversation comments read per pull
+  request; commits walked from each head with `since`; a commit's files from `commits/<sha>`; releases in full. Every
+  answer goes through `withoutForbiddenCodeFields`: `patch`, `diff_hunk` and contents never reach the store. A
+  change's id is its repository's id and number (`101#12`), as an issue's: the store keeps a change id unique in the
+  account, and a part is read by number. `codeSourceContract` and `codeSyncContract` run over the strict REST fake
+  (`src/github/code-source.test.ts`).
+- **`sync` runs the code sync after the READMEs**, in the same budget. cli-core's `addTrackerCommands` has no code
+  step yet, so the code report rides on the documents answer as `documents.code`, and a code failure is named in
+  `meta.issues` with `source: "code"` (a cli-core gap: a `code` step beside `documents`). Two limits follow from
+  that: `--allow-deletions` does not reach the code sync (its deletion cap is cli-core's default), and a documents step
+  that throws skips the code sync for the run.
+- **What the code sync does not do yet.** The first sync reads every pull request a repository ever had (GitHub's list
+  has no floor), while commits are walked back 90 days only. A repository `repos remove` drops becomes
+  `inaccessible` in the code domain, not out of scope: `store.code` has no out-of-scope mark yet. A refused list read
+  holds the whole repository for the run (cli-core's gap has no stream level), and only a 404 marks a pull request or
+  release deleted; a 403 keeps it. A pull request's 3,000-file and 250-commit caps are flagged when a read ends at or
+  past the cap, a guess GitHub does not confirm. Repositories are read by name, so a renamed repository answers
+  through GitHub's redirect.
 - **`repos list` and `milestones list`** (cli-core's `addTrackerCommands({ words })`): `repos list` is gthb's own, the
   chosen repositories from this computer, so the tracker mounts no list for its teams.
 - **Each repository is a tracker container** (`traits.scoped`, `scopes()`): issues, comments, labels, milestones and

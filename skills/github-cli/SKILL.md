@@ -60,7 +60,8 @@ token covers one owner.
 
 ## Set up (the owner's steps)
 
-- `gthb work session start --owner octo-org` asks for a fine-grained personal access token, read-only, and checks it with GitHub.
+- `gthb work session start --owner octo-org` asks for a fine-grained personal access token, read-only, and checks it
+  with GitHub.
 - `gthb work repos add octo-org/app` chooses a repository (and its README); `repos remove` stops copying one, and
   its issues leave lists and search until it is added again.
 
