@@ -40,7 +40,8 @@ node dist/bin/gthb.js doctor
 Once it is on npm: `npm install -g @wirecat/github-cli`, then `gthb doctor`. Every command that uses an account
 starts with a profile, a name you choose: `gthb personal config show`.
 
-Sign in once with `gthb work session start`. It shows how to make a fine-grained read-only token, asks for it,
+Sign in once with `gthb work session start --owner octo-org`, naming the user or organization whose repositories
+the token reads. It shows how to make a fine-grained read-only token, asks for it,
 checks it with GitHub and keeps it in the keyring. Then choose the repositories and copy them:
 
 ```sh

@@ -1,12 +1,20 @@
+import { rmSync } from "node:fs"
 import { Readable } from "node:stream"
 import { type KeyringStore, memoryKeyring } from "@wirecat/cli-base"
-import type { RunOptions } from "@wirecat/cli-core"
+import { pacePathFor, type RunOptions } from "@wirecat/cli-core"
 import type { ServiceEnvironment } from "../context.js"
+import { IDENTITY } from "../identity.js"
 import { run } from "../program.js"
 import { FAKE_TOKEN, fakeGitHub } from "./fake-github.js"
 
-/** A keyring where profile `personal` is already signed in to the fake service; never the real one (WC-TEST-2). */
-export const signedIn = (): KeyringStore => memoryKeyring({ "github-cli:token:personal": FAKE_TOKEN })
+/**
+ * A keyring where profile `personal` is already signed in to the fake service for owner `octo-org`, in the entry
+ * `session start --owner` writes; never the real one (WC-TEST-2).
+ */
+export const signedIn = (): KeyringStore =>
+  memoryKeyring({
+    "github-cli:token:personal": `wirecat-secrets:v1:${JSON.stringify({ token: FAKE_TOKEN, secrets: { owner: "octo-org" } })}`,
+  })
 
 export interface Ran {
   code: number
@@ -36,11 +44,16 @@ export const runCli = async (
 ): Promise<Ran> => {
   const out: string[] = []
   const err: string[] = []
+  const pace = pacePathFor(IDENTITY, argv[0] ?? "", { ...process.env, ...env })
   const options: RunOptions & ServiceEnvironment = {
     streams: { data: (text) => out.push(text), diagnostic: (text) => err.push(text) },
     tty: false,
     keyring,
-    fetch: service.fetch,
+    // A sync sends more than the pace's burst, and the rest would wait for real.
+    fetch: (input, init) => {
+      rmSync(pace, { force: true })
+      return service.fetch(input, init)
+    },
     ...(env ? { env: { ...process.env, ...env } } : {}),
     ...(answer ? { answer } : {}),
     ...(stdin === undefined ? {} : { stdin: Object.assign(Readable.from([stdin]), { isTTY: false }) }),

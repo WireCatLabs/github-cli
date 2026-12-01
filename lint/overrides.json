@@ -2,7 +2,14 @@
   {
     "rule": "list-without-query",
     "target": "repos list",
-    "reason": "lists the few repositories this profile chose, from a local file; the copied ones are teams list, which takes a query",
+    "reason": "lists the few repositories this profile chose, from a local file; the copied ones are read with issues list, which takes a query",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
+  },
+  {
+    "rule": "flag-two-meanings",
+    "target": "--owner",
+    "reason": "cli-core's tokenSessionCommand gives `session start --owner <name>`, the GitHub user or organization a token reads (cli-core 3.8.8); cli-base's vocabulary knows --owner only as a CRM user id. The family vocabulary needs the second meaning, or cli-core a different flag",
     "owner": "@leemour",
     "review_after": "2027-01-15"
   }

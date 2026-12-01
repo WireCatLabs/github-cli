@@ -1,6 +1,4 @@
-import { rmSync } from "node:fs"
 import { memoryKeyring } from "@wirecat/cli-base"
-import { pacePathFor } from "@wirecat/cli-core"
 import { documentCommandsContract } from "@wirecat/cli-core/testing"
 import { afterEach, describe, expect, it } from "vitest"
 import { WORDS } from "./commands/documents.js"
@@ -21,17 +19,14 @@ const chosen = async (profile: string) => {
   const { github, later } = octoOrg()
   fakes.push(github)
   const keyring = memoryKeyring()
-  // A sync sends more than the pace's burst, and the rest would wait for real.
-  const service = {
-    fetch: (input: string | URL | Request, init?: RequestInit) => {
-      rmSync(pacePathFor(IDENTITY, profile, process.env), { force: true })
-      return github.fetch(input, init)
-    },
-  }
-  const started = await runCli([profile, "session", "start", "--json"], { keyring, service, stdin: FAKE_TOKEN })
+  const started = await runCli([profile, "session", "start", "--owner", "octo-org", "--json"], {
+    keyring,
+    service: github,
+    stdin: FAKE_TOKEN,
+  })
   expect(started.code, started.err).toBe(0)
   const run = async (...argv: string[]) => {
-    const ran = await runCli([profile, ...argv, "--json"], { keyring, service })
+    const ran = await runCli([profile, ...argv, "--json"], { keyring, service: github })
     return ran
   }
   for (const repo of ["octo-org/app", "octo-org/docs"]) expect((await run("repos", "add", repo)).code).toBe(0)

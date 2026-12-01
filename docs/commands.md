@@ -57,7 +57,7 @@ keep this profile's GitHub fine-grained personal access token in the OS keyring
 
 ### `gthb session start`
 
-sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token, read-only, for one owner's chosen repositories.
+sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token, read-only, for one owner's chosen repositories; --owner names that owner.
 
 **Changes something on this computer only.**
 
@@ -68,8 +68,9 @@ gthb session start [options]
 | Option | What it does |
 |---|---|
 | `--credential-storage <storage>` | where the token is kept: keyring, which falls back to a private file by itself, or file. Default: `keyring`. |
+| `--owner <name>` | the user or organization whose data the token reads, as octo-org. |
 
-**Example:** `gthb personal session start`, `gthb personal session start --credential-storage file`
+**Example:** `gthb personal session start --owner octo-org`, `gthb personal session start --credential-storage file`
 
 ### `gthb session status`
 
@@ -1437,9 +1438,9 @@ gthb api orgs-actions-hosted-runners-images-custom-versions-get [options]
 |---|---|
 | `--org <value>` | The organization name. The name is not case sensitive. |
 | `--image-definition-id <value>` | Image definition ID of custom image. |
-| `--version <value>` | Version of a custom image. |
+| `--version-name <value>` | Version of a custom image. |
 
-**Example:** `gthb personal api orgs-actions-hosted-runners-images-custom-versions-get --org <value> --image-definition-id <value> --version <value>`
+**Example:** `gthb personal api orgs-actions-hosted-runners-images-custom-versions-get --org <value> --image-definition-id <value> --version-name <value>`
 
 ### `gthb api orgs-actions-hosted-runners-images-github-owned-list`
 
@@ -1835,9 +1836,9 @@ gthb api orgs-actions-runners-deprecations-get [options]
 | Option | What it does |
 |---|---|
 | `--org <value>` | The organization name. The name is not case sensitive. |
-| `--version <value>` | The runner version to look up. |
+| `--version-name <value>` | The runner version to look up. |
 
-**Example:** `gthb personal api orgs-actions-runners-deprecations-get --org <value> --version <value>`
+**Example:** `gthb personal api orgs-actions-runners-deprecations-get --org <value> --version-name <value>`
 
 ### `gthb api orgs-actions-runners-downloads-list`
 
@@ -4544,9 +4545,9 @@ gthb api repos-actions-runners-deprecations-get [options]
 |---|---|
 | `--owner <value>` | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | The name of the repository without the `.git` extension. The name is not case sensitive. |
-| `--version <value>` | The runner version to look up. |
+| `--version-name <value>` | The runner version to look up. |
 
-**Example:** `gthb personal api repos-actions-runners-deprecations-get --owner <value> --repo <value> --version <value>`
+**Example:** `gthb personal api repos-actions-runners-deprecations-get --owner <value> --repo <value> --version-name <value>`
 
 ### `gthb api repos-actions-runners-downloads-list`
 
@@ -10156,7 +10157,7 @@ gthb repos show <repo>
 
 ### `gthb repos remove`
 
-stop copying a repository; what sync copied stays until the next full pass
+stop copying a repository; its issues leave lists and search until added again
 
 **Changes something on this computer only.**
 
@@ -10982,7 +10983,7 @@ gthb identities link <document> <github-id> <person>
 
 ## `gthb sync`
 
-bring the tracker's copy in the local store up to date: teams, users, states, labels, projects, sprints, issues and comments that changed since the last sync, or everything with --rescan; once a day it also finds what the tracker deleted, and says when it next will. Open issues assigned to you become your tasks, and close when the issue is done, canceled, a duplicate, deleted or goes to someone else. It also imports what changed in the chosen document folders, answered under documents; a part that fails leaves the other's answer. A run stops before its deadline or --max-pages and the next one goes on from there
+bring the tracker's copy in the local store up to date: repos, users, states, labels, projects, milestones, issues and comments that changed since the last sync, or everything with --rescan; once a day it also finds what the tracker deleted, and says when it next will. Open issues assigned to you become your tasks, and close when the issue is done, canceled, a duplicate, deleted or goes to someone else. It also imports what changed in the chosen document folders, answered under documents; a part that fails leaves the other's answer. A run stops before its deadline or --max-pages and the next one goes on from there
 
 **Changes something on this computer only.**
 
@@ -10997,7 +10998,7 @@ gthb sync [options]
 | `--max-pages <pages>` | at most this many requests for the issues in this run, and as many for the documents. |
 | `--embed` | also index new issues, projects and comments and the documents' pending text for meaning search, with a model already downloaded. |
 
-**Returns:** tracker documents sync — provider, account, state, complete, synced, gaps, progress, deletions, and 5 more; every field: gthb commands info sync
+**Returns:** tracker documents sync — provider, account, state, complete, synced, gaps, progress, deletions, and 6 more; every field: gthb commands info sync
 
 **Example:** `gthb work sync`, `gthb work sync --rescan`
 
@@ -11124,16 +11125,16 @@ gthb projects list [query] [options]
 
 **Example:** `gthb work projects list`, `gthb work projects list archived:include`
 
-## `gthb sprints`
+## `gthb milestones`
 
-each team's sprints (Linear's cycles): number, start, end and when completed
+each repository's milestones: number, start, end and when completed
 
-### `gthb sprints list`
+### `gthb milestones list`
 
-sprints copied from the tracker, newest change first
+milestones copied from the tracker, newest change first
 
 ```sh
-gthb sprints list [query] [options]
+gthb milestones list [query] [options]
 ```
 
 | Argument | | What it is |
@@ -11145,34 +11146,9 @@ gthb sprints list [query] [options]
 | `--limit <n>` | rows per page, 1–500. Default: `50`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** tracker sprint — kind, external_id, deleted; every field: gthb commands info sprints list
+**Returns:** tracker sprint — kind, external_id, deleted; every field: gthb commands info milestones list
 
-**Example:** `gthb work sprints list`, `gthb work sprints list archived:include`
-
-## `gthb teams`
-
-the tracker's teams
-
-### `gthb teams list`
-
-teams copied from the tracker, newest change first
-
-```sh
-gthb teams list [query] [options]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `query` | optional | field:value terms that narrow the list — the fields are below. |
-
-| Option | What it does |
-|---|---|
-| `--limit <n>` | rows per page, 1–500. Default: `50`. |
-| `--page <n>` | which page, starting at 1. Default: `1`. |
-
-**Returns:** tracker team — kind, external_id, deleted; every field: gthb commands info teams list
-
-**Example:** `gthb work teams list`, `gthb work teams list archived:include`
+**Example:** `gthb work milestones list`, `gthb work milestones list archived:include`
 
 ## `gthb users`
 

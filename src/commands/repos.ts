@@ -13,11 +13,12 @@ import {
 } from "@wirecat/cli-core"
 import { documentProfile } from "@wirecat/cli-core/documents"
 import { Command } from "commander"
+import { ownerOf } from "../account.js"
 import { API } from "../config.js"
 import { contextOf, tokenOf } from "../context.js"
 import { folderId, type GitHubFile, readmeId, repoFolder } from "../github/readme.js"
 import { IDENTITY } from "../identity.js"
-import { type ChosenRepo, chosenRepos, detailsOf, ownerOf, saveRepos, splitName } from "../repos.js"
+import { type ChosenRepo, chosenRepos, detailsOf, saveRepos, splitName } from "../repos.js"
 import { API_OPTIONS } from "./api.js"
 
 const CLI = IDENTITY.command
@@ -59,16 +60,16 @@ const addCommand = () =>
       const { profile, env } = contextOf(this)
       const { owner, repo } = splitName(name)
       const repos = chosenRepos(profile, env)
-      const kept = ownerOf(profile, env)
-      if (kept && kept.toLowerCase() !== owner.toLowerCase())
+      const kept = ownerOf(this)
+      if (kept.toLowerCase() !== owner.toLowerCase())
         throw new CliError(
           "validation_error",
-          `${profile} reads ${kept}'s repositories; a GitHub token reads one owner, so add ${owner}'s to another profile: ${CLI} <profile> repos add ${owner}/${repo}`,
+          `${profile} reads ${kept}'s repositories; a GitHub token reads one owner, so add ${owner}'s to another profile: ${CLI} <profile> session start --owner ${owner}, then ${CLI} <profile> repos add ${owner}/${repo}`,
           { reason: "input.invalid" },
         )
       const found = await lookUp(this, owner, repo)
-      // A moved repository answers under its new owner, which is the one the profile then reads.
-      if (kept && kept.toLowerCase() !== found.owner.login.toLowerCase())
+      // A moved repository answers under its new owner, which another profile signs in for.
+      if (kept.toLowerCase() !== found.owner.login.toLowerCase())
         throw new CliError(
           "validation_error",
           `${found.full_name} belongs to ${found.owner.login} now; ${profile} reads ${kept}'s repositories, so add it to another profile`,
@@ -115,7 +116,7 @@ const removeCommand = () =>
     effects: LOCAL_WRITE,
     examples: [`${CLI} work repos remove octo-org/app`],
   })
-    .description("stop copying a repository; what sync copied stays until the next full pass")
+    .description("stop copying a repository; its issues leave lists and search until added again")
     .argument("<repo>", "the repository as repos list names it")
     .action(function (this: Command, name: string) {
       const { profile, env } = contextOf(this)

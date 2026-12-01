@@ -51,17 +51,6 @@ const SHARED_MCP =
 const SHARED_REPORTS = "cli-core's appDoctorCommand; its app-mcp-command test creates and shows a report"
 const LONG_RUNNING = `starts an HTTP server or a background process that runs until stopped; ${SHARED_MCP}`
 
-const SHADOWED =
-  "its path parameter is named version, and the program's --version answers first, so the command never runs " +
-  "(a cli-core gap); src/api.test.ts pins these three"
-const shadowed = [
-  ["orgs-actions-hosted-runners-images-custom-versions-get", "--org", "--image-definition-id", "--version"],
-  ["orgs-actions-runners-deprecations-get", "--org", "--version"],
-  ["repos-actions-runners-deprecations-get", "--owner", "--repo", "--version"],
-].flatMap(([name, ...options]) => [
-  { command: `api ${name}`, reason: SHADOWED },
-  ...options.map((option) => ({ command: `api ${name}`, option, reason: SHADOWED })),
-])
 const TRACKER =
   "cli-core's addTrackerCommands; its tracker tests drive it with a fake source, and src/tracker.test.ts runs sync, " +
   "the lists, show and search over this CLI's source"
@@ -80,7 +69,6 @@ export const UNTESTED: { command: string; option?: string; reason: string }[] = 
   { command: "memories extract", reason: MODEL },
   ...["--scope", "--tab", "--yes"].map((option) => ({ command: "memories extract", option, reason: MODEL })),
   ...apiOptions,
-  ...shadowed,
   { command: "sync", option: "--allow-deletions", reason: TRACKER },
   {
     command: "sync",

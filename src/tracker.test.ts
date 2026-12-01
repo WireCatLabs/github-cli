@@ -211,7 +211,7 @@ describe("the source", () => {
 
 describe("gthb through its own run()", () => {
   const signIn = async (profile: string, github: FakeGitHub, keyring = memoryKeyring()) => {
-    const started = await runCli([profile, "session", "start", "--json"], {
+    const started = await runCli([profile, "session", "start", "--owner", "octo-org", "--json"], {
       keyring,
       service: github,
       stdin: FAKE_TOKEN,
@@ -247,11 +247,8 @@ describe("gthb through its own run()", () => {
       expect(ran.code, `${words.join(" ")}: ${ran.err}`).toBe(0)
       return ran.json()
     }
-    expect((await read("teams", "list", "--limit", "1", "--page", "1")).items).toEqual([
-      expect.objectContaining({ name: "octo-org/app" }),
-    ])
     expect((await read("labels", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
-    expect((await read("sprints", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
+    expect((await read("milestones", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
     expect((await read("users", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
     expect((await read("states", "list", "--limit", "5", "--page", "1")).items).toHaveLength(4)
     expect((await read("projects", "list", "--limit", "5", "--page", "1")).items).toEqual([])
@@ -274,16 +271,43 @@ describe("gthb through its own run()", () => {
     if (docs) docs.refuses = 404
     const rescanned = await runCli(["held", "sync", "--rescan", "--json"], { keyring, service: github })
     expect(rescanned.code, rescanned.err).toBe(0)
-    const issue = (
-      rescanned.json().item as { synced: { kind: string; pass?: string; unlisted: number }[] }
-    ).synced.find((one) => one.kind === "issue")
-    expect(issue).toMatchObject({ unlisted: 0, pass: "held" })
-    expect(issue).not.toHaveProperty("error")
+    const item = rescanned.json().item as {
+      synced: { kind: string; scope?: string; unlisted: number }[]
+      scopes: { refused: string[] }
+    }
+    // The refused repository is named, and no pass in it marks anything deleted.
+    expect(item.scopes.refused).toEqual(["102"])
+    expect(item.synced.filter((one) => one.scope === "102" && one.unlisted > 0)).toEqual([])
     const listed = await runCli(["held", "issues", "list", "--json"], { keyring })
     expect((listed.json().items as { title: string }[]).map((one) => one.title)).toContain(
       "Install guide is out of date",
     )
     github.refusals.splice(0)
+  }, 60_000)
+
+  it("repos remove takes a repository out of scope: its issues leave lists and search, show still answers them", async () => {
+    const { github } = scenario()
+    const keyring = await signIn("scope", github)
+    for (const repo of ["octo-org/app", "octo-org/docs"])
+      await runCli(["scope", "repos", "add", repo, "--json"], { keyring, service: github })
+    expect((await runCli(["scope", "sync", "--json"], { keyring, service: github })).code).toBe(0)
+    const titles = async () =>
+      ((await runCli(["scope", "issues", "list", "--json"], { keyring })).json().items as { title: string }[]).map(
+        (one) => one.title,
+      )
+    expect(await titles()).toContain("Install guide is out of date")
+    await runCli(["scope", "repos", "remove", "octo-org/docs", "--json"], { keyring })
+    const synced = await runCli(["scope", "sync", "--json"], { keyring, service: github })
+    expect(synced.code, synced.err).toBe(0)
+    expect(synced.json().item).toMatchObject({ scopes: { removed: ["102"] } })
+    expect(await titles()).not.toContain("Install guide is out of date")
+    const found = await runCli(["scope", "issues", "search", "install", "--json"], { keyring })
+    expect(found.json().items).toEqual([])
+    const shown = await runCli(["scope", "issues", "show", "octo-org/docs#1", "--json"], { keyring })
+    expect(shown.json().item).toMatchObject({ title: "Install guide is out of date" })
+    await runCli(["scope", "repos", "add", "octo-org/docs", "--json"], { keyring, service: github })
+    expect((await runCli(["scope", "sync", "--json"], { keyring, service: github })).code).toBe(0)
+    expect(await titles()).toContain("Install guide is out of date")
   }, 60_000)
 
   it("a profile reads one owner: a repository of another owner goes to another profile", async () => {

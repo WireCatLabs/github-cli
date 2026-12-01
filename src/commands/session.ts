@@ -9,8 +9,8 @@ import { serviceFetch } from "./api.js"
 const GUIDE = `## Make a read-only GitHub token
 
 1. Open [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens/new).
-2. **Resource owner**: the user or organization whose repositories this profile reads. One profile reads one owner;
-   make another profile for another owner.
+2. **Resource owner**: the user or organization whose repositories this profile reads, the one you give as
+   \`--owner\`. One profile reads one owner; make another profile for another owner.
 3. **Repository access**: only the repositories you will add with \`repos add\`.
 4. **Repository permissions**, all **Read-only**: Metadata, Issues, Pull requests and Contents. Nothing else, and no
    write access: gthb only reads.
@@ -25,7 +25,8 @@ const verified = manifestVerify({
 
 /**
  * `session start | status | end | list` (WC-ACCT-12): GitHub's `GET /user` says whose the token is. The account is
- * the host and that user's id, so the same login on another GitHub host is another account.
+ * the host, that user's id and the owner `--owner` names, so the same login on another GitHub host, or on another
+ * owner, is another account.
  */
 export const sessionCommand = (): Command =>
   tokenSessionCommand({
@@ -33,7 +34,8 @@ export const sessionCommand = (): Command =>
     service: API.service,
     resolveSettings: configuration.resolveSettings,
     token: "fine-grained personal access token",
-    about: "A fine-grained token, read-only, for one owner's chosen repositories.",
+    about: "A fine-grained token, read-only, for one owner's chosen repositories; --owner names that owner.",
+    owner: { example: "octo-org" },
     guide: GUIDE,
     verify: async (command, token, events, site) => {
       const account = await verified(command, token, events, site)

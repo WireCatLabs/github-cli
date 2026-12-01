@@ -30,6 +30,7 @@ export const PROVIDER = "github"
 // GitHub's `since` compares with `updated_at`, which it stamps with its own clock; a change written while a page was
 // read may carry a time a little before the round began.
 const OVERLAP_MS = 5 * 60_000
+const SCOPED: readonly TrackerKind[] = ["team", "state", "label", "sprint", "issue", "comment"]
 const PER_PAGE = "100"
 
 interface Page {
@@ -104,7 +105,12 @@ export const githubSource = (options: {
   call: ServiceApiCallWithHeaders
   repos: readonly ChosenRepo[]
 }): TrackerSource => {
-  const { call, repos } = options
+  const { call } = options
+  /** A scoped kind reads only the repository the engine names (`context.scope`); users are read across them. */
+  const reposOf = (kind: TrackerKind, context: TrackerCallContext | undefined): readonly ChosenRepo[] =>
+    context?.scope !== undefined && SCOPED.includes(kind)
+      ? options.repos.filter((repo) => String(repo.id) === context.scope)
+      : options.repos
   const send = (operation: string, path: Record<string, string>, query: Record<string, string> = {}) =>
     call(operation, { path, query, headers: {}, fields: {} })
 
@@ -125,6 +131,7 @@ export const githubSource = (options: {
    * in the same call, and one GitHub refuses is a gap.
    */
   const walk = async (
+    repos: readonly ChosenRepo[],
     kind: Listed,
     sinceOf: (repo: ChosenRepo) => string | undefined,
     token: string | undefined,
@@ -182,7 +189,11 @@ export const githubSource = (options: {
     return { items, next: undefined, t: at.t || new Date().toISOString(), refused }
   }
 
-  const everyRepo = async <T>(context: TrackerCallContext | undefined, read: (repo: ChosenRepo) => Promise<T[]>) => {
+  const everyRepo = async <T>(
+    repos: readonly ChosenRepo[],
+    context: TrackerCallContext | undefined,
+    read: (repo: ChosenRepo) => Promise<T[]>,
+  ) => {
     const items: T[] = []
     for (const [index, repo] of repos.entries()) {
       if (index > 0) context?.spend()
@@ -197,14 +208,15 @@ export const githubSource = (options: {
   }
 
   const teams = (context: TrackerCallContext | undefined) =>
-    everyRepo(context, async (repo) => {
+    everyRepo(reposOf("team", context), context, async (repo) => {
       const { body } = await send("repos/get", { owner: repo.owner, repo: repo.name.slice(repo.owner.length + 1) })
       return [repoOf(body as WireRepo)]
     })
 
   return {
     provider: PROVIDER,
-    traits: { kinds: ["team", "user", "state", "label", "sprint", "issue", "comment"] },
+    traits: { kinds: ["team", "user", "state", "label", "sprint", "issue", "comment"], scoped: SCOPED },
+    scopes: async () => options.repos.map((repo) => String(repo.id)),
     self: async () => {
       const { body } = await send("users/get-authenticated", {})
       return String((body as { id: number }).id)
@@ -216,6 +228,7 @@ export const githubSource = (options: {
       context?: TrackerCallContext,
     ): Promise<TrackerChanges<TrackerRecords[K]>> => {
       if (kind === "team") return { items: (await teams(context)) as TrackerRecords[K][], hasMore: false, cursor: null }
+      const repos = reposOf(kind, context)
       if (kind === "state")
         return {
           items: repos.flatMap((repo) => statesOf(repo.id)) as TrackerRecords[K][],
@@ -228,6 +241,7 @@ export const githubSource = (options: {
       const round = feed ? roundOf(cursor) : undefined
       const since = round ? new Date(Date.parse(round.t) - OVERLAP_MS).toISOString() : undefined
       const { items, next, t, refused } = await walk(
+        repos,
         listed,
         (repo) => (round?.repos.includes(repo.id) ? since : undefined),
         page,
@@ -241,11 +255,12 @@ export const githubSource = (options: {
       }
     },
     ids: async (kind: TrackerKind, page?: string, context?: TrackerCallContext): Promise<TrackerIdPage> => {
+      const repos = reposOf(kind, context)
       if (kind === "team") return { items: (await teams(context)).map((team) => team.externalId), hasMore: false }
       if (kind === "state")
         return { items: repos.flatMap((repo) => statesOf(repo.id).map((state) => state.externalId)), hasMore: false }
       if (kind === "project") return { items: [], hasMore: false }
-      const { items, next } = await walk(kind as Listed, () => undefined, page, context)
+      const { items, next } = await walk(repos, kind as Listed, () => undefined, page, context)
       return {
         items: (items as { externalId: string }[]).map((item) => item.externalId),
         hasMore: next !== undefined,
