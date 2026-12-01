@@ -6,6 +6,7 @@ answer, the code domain and the slices, is private (cli-private `plans/2026-12-0
 ## Answers
 
 - **Category:** issue tracker (issues, projects, teams)
+- **Kinds:** tracker, documents
 - **Content languages:** en
 - **Sign-in:** an API token or key
 - **The API:** official API documentation only
@@ -13,6 +14,11 @@ answer, the code domain and the slices, is private (cli-private `plans/2026-12-0
 - **How people filter:** by time, by person, by container (chat, folder, calendar), by words in the text, by status or label
 - **Never in the store, a log or the output:** tokens and passwords, links that carry a secret, the full content, keep only metadata
 - **Untrusted input:** issues and comments others wrote, deals, contacts and comments others entered, names and titles set by others, links
+
+## Commands on PATH
+
+Three bins run the same file: `gthb`, `wcat-github` (the name the owner chose) and `wcat-gthb` (the name WireCat's
+launcher and `cli-dev lint`'s `wcat-bin-name` rule expect). All three stay until the owner picks one.
 
 ## Reference CLI
 

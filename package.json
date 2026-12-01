@@ -15,7 +15,8 @@
   "packageManager": "pnpm@11.28.8",
   "bin": {
     "gthb": "dist/bin/gthb.js",
-    "wcat-github": "dist/bin/gthb.js"
+    "wcat-github": "dist/bin/gthb.js",
+    "wcat-gthb": "dist/bin/gthb.js"
   },
   "files": [
     "dist",
