@@ -194,6 +194,27 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     },
   })
 
+  const denied = new Set<string>()
+  /** A fine-grained token without the permission an operation needs, as GitHub answers it (`denyOperation`). */
+  const deniable = (answers: Record<string, (call: FakeCall) => FakeAnswer>) =>
+    Object.fromEntries(
+      Object.entries(answers).map(([operation, answerOf]) => [
+        operation,
+        (call: FakeCall): FakeAnswer =>
+          denied.has(operation)
+            ? {
+                status: 403,
+                body: {
+                  message: "Resource not accessible by personal access token",
+                  documentation_url:
+                    "https://docs.github.com/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens",
+                },
+                headers: { ...headers(null), "x-accepted-github-permissions": "pull_requests=read" },
+              }
+            : answerOf(call),
+      ]),
+    )
+
   const fake = fakeApi({
     operations: API.manifest.operations,
     definitions,
@@ -202,7 +223,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     securitySchemes: API.manifest.securitySchemes,
     token,
     answers: {
-      ...code.answers,
+      ...deniable(code.answers),
       "users/get-authenticated": (call) => answer(call, user),
       "repos/get": (call) => {
         const repo = repoOf(call)
@@ -285,6 +306,11 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     ...fake,
     fetch,
     ...code.builders,
+    /** Every call of `operation` answers 403 from now on, as for a token without the permission it needs. */
+    denyOperation: (operation: string) => {
+      if (!(operation in code.answers)) throw new Error(`the code fake has no operation ${operation}`)
+      denied.add(operation)
+    },
     /** The next `calls` calls meet GitHub's secondary rate limit. */
     secondaryLimit: (calls: number, retryAfter = 60, status: 403 | 429 = 403) => {
       secondary = { calls, retryAfter, status }

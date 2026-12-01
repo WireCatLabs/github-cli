@@ -425,6 +425,25 @@ export const codeFake = (kit: FakeKit) => {
             .sort(byDate("submitted_at")),
         ),
       ),
+    // https://docs.github.com/rest/pulls/comments#list-review-comments-on-a-pull-request: ascending by id unless sorted.
+    "pulls/list-review-comments": (call) =>
+      pullAnswer(call, (repo, state, pull) => {
+        if (call.query.sort) notModelled("review comments of a pull request sorted")
+        const from = sinceOf(call)
+        return kit.paged(
+          call,
+          state.reviewComments
+            .filter((row) => row.pull_request_url === `${apiOf(repo)}/pulls/${pull.number}`)
+            .filter((row) => Date.parse(String(row.updated_at)) >= from)
+            .sort((a, b) => Number(a.id) - Number(b.id)),
+        )
+      }),
+    // https://docs.github.com/rest/releases/releases#get-a-release
+    "repos/get-release": (call) =>
+      inRepo(call, (_repo, state) => {
+        const row = state.releases.find((one) => one.id === Number(call.path.release_id))
+        return row ? kit.answer(call, row) : notFound
+      }),
     // https://docs.github.com/rest/pulls/comments#list-review-comments-in-a-repository: ascending by id unless
     // sorted; `direction` is ignored without `sort`, and its default is not documented (the fake takes asc).
     "pulls/list-review-comments-for-repo": (call) =>
@@ -685,10 +704,12 @@ export const codeFake = (kit: FakeKit) => {
       return sha
     },
     /** Git's garbage collection of a commit no branch or tag reaches any more, as after a force-push. */
-    gc: (name: string, sha: string) => {
+    gc: (name: string, sha: string, options: { lost?: boolean } = {}) => {
       const state = stateOf(kit.repoNamed(name))
       const live = [...state.branches.values(), ...state.tags.values()]
-      if (live.some((tip) => reach(state, tip).has(sha))) throw new Error(`${sha} is reachable; git keeps it`)
+      // `lost` drops a commit a branch still names as a parent, as a damaged or grafted history does.
+      if (!options.lost && live.some((tip) => reach(state, tip).has(sha)))
+        throw new Error(`${sha} is reachable; git keeps it`)
       state.gone.add(sha)
     },
     /** A pull request from `head` into `base` (the default branch); it is also an issue of the same number. */
@@ -945,5 +966,18 @@ export const codeFake = (kit: FakeKit) => {
     return pull?.closes.map((issue) => repo.issues.find((row) => row.number === issue) as Row)
   })
 
-  return { answers, builders, graphql }
+  const faults = {
+    /** A pull request deleted outright, with its issue, reviews and line comments (GitHub Support can do it). */
+    removePull: (name: string, number: number) => {
+      const repo = kit.repoNamed(name)
+      const state = stateOf(repo)
+      const url = `${apiOf(repo)}/pulls/${number}`
+      state.pulls = state.pulls.filter((one) => one.number !== number)
+      state.reviews = state.reviews.filter((one) => one.pull_request_url !== url)
+      state.reviewComments = state.reviewComments.filter((one) => one.pull_request_url !== url)
+      repo.issues = repo.issues.filter((one) => one.number !== number)
+    },
+  }
+
+  return { answers, builders: { ...builders, ...faults }, graphql }
 }
