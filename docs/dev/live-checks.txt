@@ -1,0 +1,2 @@
+# version commit date script tree — one line per passed live check
+0.1.0 d870e15fccc38acb4e2ec96e0dd5268495240e55 2026-12-01 scripts/live.sh v2:2c896ba5f00931ea9b5288c434fb77936f515885397c09bc301fabe2304d43a4
