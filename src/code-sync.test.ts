@@ -18,7 +18,8 @@ interface CodeReport {
 }
 
 it("sync copies the chosen repositories' pull requests, refs, commits and releases after the issues", async () => {
-  const { github, later } = codeHost()
+  // The CLI's first sync reads 30 days back from the real clock, so the fake's history must be newer than that.
+  const { github, later } = codeHost(Date.now() - 7 * 86_400_000)
   fakes.push(github)
   const keyring = memoryKeyring()
   const started = await runCli(["code", "session", "start", "--owner", "octo-org", "--json"], {
