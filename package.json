@@ -15,7 +15,7 @@
   "packageManager": "pnpm@11.28.8",
   "bin": {
     "gthb": "dist/bin/gthb.js",
-    "wcat-gthb": "dist/bin/gthb.js"
+    "wcat-github": "dist/bin/gthb.js"
   },
   "files": [
     "dist",
@@ -61,7 +61,7 @@
   },
   "dependencies": {
     "@wirecat/cli-base": "3.1.5",
-    "@wirecat/cli-core": "3.8.1",
+    "@wirecat/cli-core": "3.8.2",
     "commander": "15.0.0",
     "valibot": "1.5.0"
   },
