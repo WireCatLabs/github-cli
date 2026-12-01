@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "name": "gthb",
+      "url": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json",
+      "file": "openapi.json",
+      "sha256": "d84f59f8b6bbcba620ffd5a7946131fc1d23927e26e4bf1540612a93e906626a"
+    }
+  ],
+  "retrieved_at": "2026-12-01T00:28:52.943Z"
+}
