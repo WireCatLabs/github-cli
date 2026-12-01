@@ -28,15 +28,11 @@ import {
   reviewOf,
   revisionOf,
 } from "./code-wire.js"
-import { hasNext, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
+import { hasNext, OVERLAP_MS, PER_PAGE, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
 import { PROVIDER } from "./source.js"
 
 type Row = Record<string, unknown>
 
-const PER_PAGE = "100"
-// GitHub stamps `updated_at` with its own clock; a pull request changed while the first page was read may carry a time
-// a little before the round began.
-const OVERLAP_MS = 5 * 60_000
 /** https://docs.github.com/rest/pulls/pulls#list-pull-requests-files: at most 3,000 files. */
 const FILES_CAP = 3000
 /** https://docs.github.com/rest/pulls/pulls#list-commits-on-a-pull-request: at most 250 commits. */

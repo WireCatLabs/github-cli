@@ -1,4 +1,6 @@
+import { existsSync, readFileSync } from "node:fs"
 import { memoryKeyring } from "@wirecat/cli-base"
+import { storePath } from "@wirecat/cli-core"
 import { afterEach, expect, it } from "vitest"
 import { APP, codeHost } from "./testing/code-host.js"
 import { FAKE_TOKEN, type FakeGitHub } from "./testing/fake-github.js"
@@ -47,6 +49,15 @@ it("sync copies the chosen repositories' pull requests, refs, commits and releas
   }).toEqual({ repositories: 1, refs: 6, changes: 4, releases: 1 })
   expect(first.progress.saved).toBeGreaterThan(12)
   expect(first.repositories).toEqual([expect.objectContaining({ repository: "101", backfillDone: true })])
+  // The fake answers every file and line comment with its diff: none of it may reach the store's files.
+  const store = storePath(process.env)
+  const held = [store, `${store}-wal`]
+    .filter((path) => existsSync(path))
+    .map((path) => readFileSync(path).toString("latin1"))
+    .join("")
+  expect(held).toContain("octo-org/app")
+  expect(held).not.toContain("+new line 1")
+  expect(held).not.toContain("@@ -1,")
   later(1)
   expect((await sync()).progress.saved).toBe(0)
 }, 60_000)

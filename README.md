@@ -1,8 +1,10 @@
 # gthb: your GitHub issues for AI agents
 
-`gthb` copies the issues and the README of the GitHub repositories you choose into a local store, with the issues'
-comments, labels, milestones and assignees, so you and your agent (Claude Code, Codex or any agent that speaks MCP)
-find them in one command, offline, without spending GitHub's rate limit on every question.
+`gthb` copies the GitHub repositories you choose into a local store: the issues with their comments, labels,
+milestones and assignees, the README, and the pull requests with their reviews and comments, the branches and tags,
+the commits (messages and their authors' names and e-mail addresses, never the code) and the releases. You and your
+agent (Claude Code, Codex or any agent that speaks MCP) find them in one command, offline, without spending GitHub's
+rate limit on every question.
 
 <p align="center">
   <a href="https://github.com/WireCatLabs/github-cli/blob/main/docs/index.md">Docs</a> ·
@@ -20,7 +22,8 @@ find them in one command, offline, without spending GitHub's rate limit on every
   `diff_hunk`), a check run's report text, secrets and download links out of every other answer. The README's text
   reaches only your local copy.
 
-Pull requests, reviews, commits and project boards come in later versions.
+`gthb` has no commands of its own yet for the pull requests, commits and releases it copies; they come in a later
+version, and so do project boards.
 
 ## Why gthb
 

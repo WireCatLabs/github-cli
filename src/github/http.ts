@@ -44,6 +44,15 @@ export const statusOf = (error: CliError): number | undefined => {
 
 export const isMoved = (error: CliError) => MOVED.has(statusOf(error) ?? 0)
 
+/** GitHub's largest page. */
+export const PER_PAGE = "100"
+
+/**
+ * GitHub stamps `updated_at` with its own clock; a row changed while a page was read may carry a time a little before
+ * the round began, so each round reads back this far before the last one.
+ */
+export const OVERLAP_MS = 5 * 60_000
+
 export const hasNext = (headers: Headers) => /<[^>]*>;\s*rel="next"/.test(headers.get("link") ?? "")
 
 /** When a round began, by GitHub's clock: GitHub stamps `updated_at` with it, not with ours. */

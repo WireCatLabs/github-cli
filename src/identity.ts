@@ -11,7 +11,8 @@ export const IDENTITY: AppIdentity = {
   command: "gthb",
   appName: "github-cli",
   envPrefix: "GTHB",
-  description: "your chosen GitHub repositories' issues, comments, labels and milestones, copied for agents to read",
+  description:
+    "your chosen GitHub repositories' issues, pull requests, reviews, commits, releases and READMEs, copied for agents",
   version: VERSION,
   issues: "https://github.com/WireCatLabs/github-cli/issues/new",
   messenger: false,
@@ -26,11 +27,13 @@ export const DESKTOP = {
   docs: "https://github.com/WireCatLabs/github-cli#readme",
   // Every host the CLI contacts (WC-CMD-32): GitHub's REST API, and nothing else.
   hosts: ["api.github.com"],
-  tagline: "GitHub issues in your local WireCat store",
-  syncs: "issues and comments of chosen repos",
+  tagline: "GitHub issues and pull requests in your WireCat store",
+  syncs: "issues, PRs, commits and READMEs",
   signIn: {
     gives:
-      "Lets your agent read the issues, comments, labels and milestones of the repositories you choose. It never writes.",
+      "Lets your agent read the repositories you choose: issues and comments, labels, milestones, pull requests " +
+      "with their reviews and comments, commit messages with their authors' names and e-mail addresses, branches, " +
+      "tags, releases and READMEs. Never the code itself, and it never writes.",
     asks: "A fine-grained personal access token with read-only access to the repositories you choose.",
     // Desktop signs in from this alone: it asks for the token in its window and sends it on stdin.
     methods: [

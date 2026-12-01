@@ -8,7 +8,7 @@ import type {
   TrackerSource,
 } from "@wirecat/cli-core"
 import type { ChosenRepo } from "../repos.js"
-import { hasNext, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
+import { hasNext, OVERLAP_MS, PER_PAGE, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
 import {
   commentOf,
   isPull,
@@ -26,11 +26,7 @@ import {
 
 export const PROVIDER = "github"
 
-// GitHub's `since` compares with `updated_at`, which it stamps with its own clock; a change written while a page was
-// read may carry a time a little before the round began.
-const OVERLAP_MS = 5 * 60_000
 const SCOPED: readonly TrackerKind[] = ["team", "state", "label", "sprint", "issue", "comment"]
-const PER_PAGE = "100"
 
 interface Page {
   /** The repository's id: a repository removed from the list since then restarts the walk. */
@@ -145,7 +141,7 @@ export const githubSource = (options: {
         const seen = new Set(at.x ?? [])
         const answered = body as { id: number; updated_at?: string }[]
         const rows = answered.filter((row) => !seen.has(row.id))
-        items.push(...rowsOf(kind, repo, rows))
+        for (const row of rowsOf(kind, repo, rows)) items.push(row)
         if (hasNext(headers)) {
           const last = answered.at(-1)?.updated_at
           const ids = (stamp: string) => answered.filter((row) => row.updated_at === stamp).map((row) => row.id)
@@ -184,7 +180,7 @@ export const githubSource = (options: {
     for (const [index, repo] of repos.entries()) {
       if (index > 0) context?.spend()
       try {
-        items.push(...(await read(repo)))
+        for (const item of await read(repo)) items.push(item)
       } catch (error) {
         if (!refusedRepo(error)) throw error
         context?.gap({ kind: "team", message: `${repo.name}: ${(error as Error).message}`, scope: repo.name })
