@@ -7,6 +7,7 @@ import {
   commandsCommand,
   configCommand,
   createProgram as createSharedProgram,
+  type FirstScreen,
   outputFor,
   ProfileTokenStore,
   type ProgramDefinition,
@@ -54,8 +55,22 @@ const mcpCommand = () =>
     signedIn: (profile, env, keyring) => new ProfileTokenStore({ app: IDENTITY, env, keyring }).signedIn(profile),
   })
 
+const FIRST_SCREEN: FirstScreen = {
+  can: [
+    { command: "repos add octo-org/app", does: "choose a repository to copy, with its README" },
+    { command: "sync", does: "copy what changed; searchable with wcat" },
+    { command: "issues search <words>", does: "issues and comments by words, offline" },
+    { command: "issues list assignee:none", does: "narrow by repository, state, label or milestone" },
+    { command: "issues context octo-org/app#12", does: "an issue, its newest comments, relations and gaps" },
+    { command: "repos show octo-org/app", does: "description, topics, default branch and README" },
+    { command: "api repos-pulls-list --owner …", does: "pull requests and any other REST read, one command each" },
+  ],
+  start: "gthb personal session start --owner <user or organization>",
+}
+
 export const definition = (): ProgramDefinition => ({
   app: IDENTITY,
+  firstScreen: FIRST_SCREEN,
   // The daily "a newer version exists" line after a command that succeeded; <PREFIX>_NO_UPDATE_CHECK turns it off.
   update,
   // The whole object: cli-core refuses a command by its key only when it gets the permission table too.

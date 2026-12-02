@@ -4,27 +4,37 @@ READMEs, copied for agents
 Usage: gthb <profile> <command> [options]
 Account commands start with your profile, a name you choose; none is ever assumed.
 
-Works with:
-  tg                      Telegram in the same local store: search, review and tasks offline
-  max                     MAX in the same local store: search, review and tasks offline
-  wa                      WhatsApp in the same local store: search, review and tasks offline
-  zm                      Zoom meetings: transcripts and summaries, searchable with your other WireCat data
-  drive                   Google Drive and Docs as local text, searchable with your other WireCat data
-  gcal                    Google Calendar events, searchable with your other WireCat data
-  wcat context <person>   one person across messengers, mail, notes and meetings
-  files                   notes folders, Obsidian vaults, PDF and Word files, searchable with your other WireCat data
-  mail                    IMAP mail in the same local store: search your mailbox offline, next to your other WireCat data
-  b24                     Bitrix24 CRM: deals, leads and pipelines, searchable with your other WireCat data
-  amo                     amoCRM and Kommo: deals, contacts and companies, searchable with your other WireCat data
-  attio                   Attio CRM: deals, people and companies, searchable with your other WireCat data
-  pbx                     Asterisk PBX calls and recordings, searchable with your other WireCat data
-  notion                  Notion pages and databases as local text, searchable with your other WireCat data
-  ydisk                   Yandex Disk folders as local text, searchable with your other WireCat data
-  wordpress               WordPress posts and pages, searchable with your other WireCat data
-  linear                  Linear issues and projects, searchable with your other WireCat data
-  hubspot                 HubSpot CRM: deals, contacts, companies and pipelines, searchable with your other WireCat data
+What you can do:
+  repos add octo-org/app          choose a repository to copy, with its README
+  sync                            copy what changed; searchable with wcat
+  issues search <words>           issues and comments by words, offline
+  issues list assignee:none       narrow by repository, state, label or milestone
+  issues context octo-org/app#12  an issue, its newest comments, relations and gaps
+  repos show octo-org/app         description, topics, default branch and README
+  api repos-pulls-list --owner …  pull requests and any other REST read, one command each
 
-Next:         gthb session list  your profiles and their logged-in accounts
-              gthb commands      every command, by section
-              gthb help options  output, offline, timeouts, dry run
-For agents:   gthb skill show    rules and the discovery loop
+Works with:
+  tg                              Telegram in the same local store: search, review and tasks offline
+  max                             MAX in the same local store: search, review and tasks offline
+  wa                              WhatsApp in the same local store: search, review and tasks offline
+  zm                              Zoom meetings: transcripts and summaries, searchable with your other WireCat data
+  drive                           Google Drive and Docs as local text, searchable with your other WireCat data
+  gcal                            Google Calendar events, searchable with your other WireCat data
+  wcat context <person>           one person across messengers, mail, notes and meetings
+  files                           notes folders, Obsidian vaults, PDF and Word files, searchable with your other WireCat data
+  mail                            IMAP mail in the same local store: search your mailbox offline, next to your other WireCat data
+  b24                             Bitrix24 CRM: deals, leads and pipelines, searchable with your other WireCat data
+  amo                             amoCRM and Kommo: deals, contacts and companies, searchable with your other WireCat data
+  attio                           Attio CRM: deals, people and companies, searchable with your other WireCat data
+  pbx                             Asterisk PBX calls and recordings, searchable with your other WireCat data
+  notion                          Notion pages and databases as local text, searchable with your other WireCat data
+  ydisk                           Yandex Disk folders as local text, searchable with your other WireCat data
+  wordpress                       WordPress posts and pages, searchable with your other WireCat data
+  linear                          Linear issues and projects, searchable with your other WireCat data
+  hubspot                         HubSpot CRM: deals, contacts, companies and pipelines, searchable with your other WireCat data
+
+Start here:   gthb personal session start --owner <user or organization>  (any profile name works)
+              gthb session list                                           your profiles and their logged-in accounts
+Next:         gthb commands                                               every command, by section
+              gthb help options                                           output, offline, timeouts, dry run
+For agents:   gthb skill show                                             rules and the discovery loop
