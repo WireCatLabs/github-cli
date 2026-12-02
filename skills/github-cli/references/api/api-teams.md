@@ -2,6 +2,26 @@
 
 # GitHub API: teams
 
+## Contents
+
+- `orgs-teams-get`
+- `orgs-teams-invitations-list`
+- `orgs-teams-list`
+- `orgs-teams-members-list`
+- `orgs-teams-memberships-get`
+- `orgs-teams-repos-get`
+- `orgs-teams-repos-list`
+- `orgs-teams-teams-list`
+- `teams-get`
+- `teams-invitations-list`
+- `teams-members-get`
+- `teams-members-list`
+- `teams-memberships-get`
+- `teams-repos-get`
+- `teams-repos-list`
+- `teams-teams-list`
+- `user-teams-list`
+
 ## `gthb api orgs-teams-get [options]`
 
 - What: Get a team by name
