@@ -1,6 +1,10 @@
 ---
 name: github-cli
-description: Read the owner's GitHub issues with gthb, the WireCat CLI - a local copy of the chosen repositories' issues, comments, labels, milestones and READMEs, searchable offline. Read-only. Use when a task needs GitHub issues or a repository's README.
+description: >-
+  The owner's GitHub through gthb, the WireCat CLI, read-only: sync the chosen repositories' issues, comments, labels,
+  milestones and READMEs, list issues by state or assignee, read pull requests through the API. To find
+  or read what an issue or comment says (even when the question names GitHub), start with `wcat search all`; gthb's
+  own search and reads are the fallback when wcat is not installed.
 metadata:
   openclaw:
     requires:
@@ -28,7 +32,7 @@ user or an organization).
 
 1. See what is copied: `gthb <profile> repos list --json`.
 2. Bring it up to date: `gthb <profile> sync --json`. Run it again until `complete` is true; read `gaps`.
-3. Find: `wcat search all '<a few words>'`. Without wcat: `gthb <profile> issues search <key words> --json`.
+3. Find: `wcat search all '<a few words>' --compact`. Without wcat: `gthb <profile> issues search <key words> --json`.
 4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`, a
    milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or `duplicate`.
 5. Read one: `gthb <profile> issues context octo-org/app#12 --json`, with its newest comments, relations and
