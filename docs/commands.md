@@ -10616,7 +10616,7 @@ gthb notes add <document> <text> [options]
 |---|---|
 | `--title <title>` | a title for the note. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: gthb commands info notes add
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: gthb commands info notes add
 
 **Next usually:** `gthb notes show <document> <note>`, `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
 
@@ -10640,7 +10640,7 @@ gthb notes list <document> [query] [options]
 | `--limit <n>` | how many notes to return. Default: `50`. |
 | `--page <n>` | which page to return. Default: `1`. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: gthb commands info notes list
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: gthb commands info notes list
 
 **Next usually:** `gthb notes show <document> <note>`, `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
 
@@ -10659,7 +10659,7 @@ gthb notes show <document> <note>
 | `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
 | `note` | required | note:<id> reference, as notes list prints it. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: gthb commands info notes show
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: gthb commands info notes show
 
 **Next usually:** `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
 
@@ -10685,7 +10685,7 @@ gthb notes edit <document> <note> <text> [options]
 |---|---|
 | `--revision <n>` | revision from notes show; a newer note is not overwritten. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 15 more; every field: gthb commands info notes edit
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: gthb commands info notes edit
 
 **Next usually:** `gthb notes show <document> <note>`, `gthb notes remove <document> <note>`
 
@@ -10752,7 +10752,7 @@ gthb memories list <document> [query] [options]
 |---|---|
 | `--limit <n>` | how many memories to return. Default: `50`. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: gthb commands info memories list
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: gthb commands info memories list
 
 **Example:** `gthb personal memories list DOC_ID scope:work`, `gthb personal memories list DOC_ID kind:preference status:confirmed`
 
@@ -10818,7 +10818,7 @@ gthb memories search <document> <query>
 | `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
 | `query` | required | words to look for, and scope:personal or scope:work — the fields are below. |
 
-**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 13 more; every field: gthb commands info memories search
+**Returns:** memory — ref, id, kind, text, subject, author, model, confidence, and 16 more; every field: gthb commands info memories search
 
 **Example:** `gthb personal memories search DOC_ID reviews scope:work`, `gthb personal memories search DOC_ID 'reviews OR retros -weekly'`
 
@@ -10889,7 +10889,7 @@ gthb facts list <document> [query] [options]
 |---|---|
 | `--limit <n>` | how many facts to return. Default: `50`. |
 
-**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 14 more; every field: gthb commands info facts list
+**Returns:** fact — ref, id, kind, text, status, project, subject, occurred_at, and 17 more; every field: gthb commands info facts list
 
 **Example:** `gthb personal facts list DOC_ID status:proposed`, `gthb personal facts list DOC_ID kind:decision`
 
@@ -11284,7 +11284,7 @@ gthb skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-users, api-teams, api-security-advisories, api-secret-scanning, api-search, api-repos, api-reactions, api-rate-limit, api-pulls, api-projects, api-private-registries, api-packages, api-orgs, api-oidc, api-migrations, api-meta, api-licenses, api-issues, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot, api-copilot, api-copilot-spaces, api-codespaces, api-codes-of-conduct, api-code-security, api-code-scanning, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity, api-actions, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-private-registries, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot, api-copilot-spaces, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
 
 | Option | What it does |
 |---|---|
@@ -11581,7 +11581,7 @@ gthb runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: gthb commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: gthb commands info runs list
 
 **Example:** `gthb personal runs list --limit 10`
 
@@ -11601,7 +11601,7 @@ gthb runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: gthb commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: gthb commands info runs show
 
 **Example:** `gthb personal runs show run-101`
 

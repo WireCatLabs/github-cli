@@ -2,6 +2,18 @@
 
 # GitHub API: code-security
 
+## Contents
+
+- `enterprises-code-security-configurations-defaults-list`
+- `enterprises-code-security-configurations-get`
+- `enterprises-code-security-configurations-list`
+- `enterprises-code-security-configurations-repositories-list`
+- `orgs-code-security-configurations-defaults-list`
+- `orgs-code-security-configurations-get`
+- `orgs-code-security-configurations-list`
+- `orgs-code-security-configurations-repositories-list`
+- `repos-code-security-configuration-list`
+
 ## `gthb api enterprises-code-security-configurations-defaults-list [options]`
 
 - What: Get default code security configurations for an enterprise

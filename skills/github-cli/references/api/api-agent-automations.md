@@ -2,6 +2,17 @@
 
 # GitHub API: agent-automations
 
+## Contents
+
+- `agents-automations-list`
+- `agents-repos-automations-available-tools-list`
+- `agents-repos-automations-available-triggers-list`
+- `agents-repos-automations-get`
+- `agents-repos-automations-list`
+- `agents-repos-automations-revisions-get`
+- `agents-repos-automations-revisions-list`
+- `agents-repos-automations-tasks-list`
+
 ## `gthb api agents-automations-list [options]`
 
 - What: List automations for user

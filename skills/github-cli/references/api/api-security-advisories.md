@@ -2,6 +2,16 @@
 
 # GitHub API: security-advisories
 
+## Contents
+
+- `advisories-get`
+- `advisories-list`
+- `orgs-security-advisories-list`
+- `repos-security-advisories-comments-get`
+- `repos-security-advisories-comments-list`
+- `repos-security-advisories-get`
+- `repos-security-advisories-list`
+
 ## `gthb api advisories-get [options]`
 
 - What: Get a global security advisory

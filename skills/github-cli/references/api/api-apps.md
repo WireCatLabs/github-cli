@@ -2,6 +2,28 @@
 
 # GitHub API: apps
 
+## Contents
+
+- `app-installation-requests-list`
+- `app-installations-get`
+- `app-installations-list`
+- `app-list`
+- `apps-get`
+- `installation-repositories-list`
+- `marketplace-listing-accounts-get`
+- `marketplace-listing-plans-accounts-list`
+- `marketplace-listing-plans-list`
+- `marketplace-listing-stubbed-accounts-get`
+- `marketplace-listing-stubbed-plans-accounts-list`
+- `marketplace-listing-stubbed-plans-list`
+- `orgs-installation-list`
+- `repos-installation-list`
+- `user-installations-list`
+- `user-installations-repositories-list`
+- `user-marketplace-purchases-list`
+- `user-marketplace-purchases-stubbed-list`
+- `users-installation-list`
+
 ## `gthb api app-installation-requests-list [options]`
 
 - What: List installation requests for the authenticated app

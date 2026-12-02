@@ -2,6 +2,34 @@
 
 # GitHub API: copilot
 
+## Contents
+
+- `enterprises-copilot-metrics-reports-enterprise-1-day-list`
+- `enterprises-copilot-metrics-reports-enterprise-28-day-latest-list`
+- `enterprises-copilot-metrics-reports-repos-1-day-list`
+- `enterprises-copilot-metrics-reports-user-teams-1-day-list`
+- `enterprises-copilot-metrics-reports-users-1-day-list`
+- `enterprises-copilot-metrics-reports-users-28-day-latest-list`
+- `enterprises-copilot-policies-code-review-list`
+- `orgs-copilot-billing-list`
+- `orgs-copilot-billing-seats-list`
+- `orgs-copilot-code-review-runner-list`
+- `orgs-copilot-code-review-settings-list`
+- `orgs-copilot-coding-agent-permissions-list`
+- `orgs-copilot-coding-agent-permissions-repositories-list`
+- `orgs-copilot-content-exclusion-list`
+- `orgs-copilot-metrics-reports-organization-1-day-list`
+- `orgs-copilot-metrics-reports-organization-28-day-latest-list`
+- `orgs-copilot-metrics-reports-repos-1-day-list`
+- `orgs-copilot-metrics-reports-user-teams-1-day-list`
+- `orgs-copilot-metrics-reports-users-1-day-list`
+- `orgs-copilot-metrics-reports-users-28-day-latest-list`
+- `orgs-copilot-policies-code-review-list`
+- `orgs-members-copilot-list`
+- `orgs-teams-copilot-customizations-list`
+- `repos-copilot-cloud-agent-configuration-list`
+- `repos-copilot-code-review-settings-list`
+
 ## `gthb api enterprises-copilot-metrics-reports-enterprise-1-day-list [options]`
 
 - What: Get Copilot enterprise usage metrics for a specific day

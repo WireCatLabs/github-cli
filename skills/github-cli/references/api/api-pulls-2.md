@@ -1,0 +1,27 @@
+<!-- Generated from the API manifest and the command tree by pnpm generate. Do not edit. -->
+
+# GitHub API: pulls, part 2
+
+## `gthb api repos-stacks-get [options]`
+
+- What: Get a pull request stack
+- Call: `GET /repos/{owner}/{repo}/stacks/{stack_number}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--stack-number <value>` | yes | The number that identifies the pull request stack. |
+
+## `gthb api repos-stacks-list [options]`
+
+- What: List pull request stacks
+- Call: `GET /repos/{owner}/{repo}/stacks`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--pull-request <value>` | no | Filter to the stack containing this repository pull request number. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |

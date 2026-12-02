@@ -2,6 +2,19 @@
 
 # GitHub API: billing
 
+## Contents
+
+- `organizations-settings-billing-ai-credit-usage-list`
+- `organizations-settings-billing-budgets-get`
+- `organizations-settings-billing-budgets-list`
+- `organizations-settings-billing-premium-request-usage-list`
+- `organizations-settings-billing-usage-list`
+- `organizations-settings-billing-usage-summary-list`
+- `users-settings-billing-ai-credit-usage-list`
+- `users-settings-billing-premium-request-usage-list`
+- `users-settings-billing-usage-list`
+- `users-settings-billing-usage-summary-list`
+
 ## `gthb api organizations-settings-billing-ai-credit-usage-list [options]`
 
 - What: Get billing AI credit usage report for an organization
