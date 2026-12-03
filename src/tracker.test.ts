@@ -382,6 +382,8 @@ describe("gthb through its own run()", () => {
     expect((found.items as { title: string }[]).map((one) => one.title)).toEqual(["Login fails after an hour"])
     const shown = await read("issues", "show", "octo-org/app#1")
     expect(shown.item).toMatchObject({ title: "Login fails after an hour" })
+    const comments = await read("issues", "comments", "list", "octo-org/app#1", "--limit", "5", "--page", "1")
+    expect(comments.items).toHaveLength(1)
     expect(github.calls.length).toBe(sent)
   })
 
