@@ -86,7 +86,6 @@ const LEFT_OUT = {
   "generate-report": "dependency-graph/generate-sbom-report",
 }
 
-/** The words after `api` for an operation id. */
 const pathOf = (id: string) => {
   const operation = API.manifest.operations.find((one) => one.id === id)
   if (!operation) throw new Error(`no operation ${id}`)
@@ -157,13 +156,25 @@ it("an answer keeps no diff: patch is taken out of a commit and named under miss
   expect(JSON.stringify(ran.json().missing)).toContain("patch")
 })
 
-const REMOVED = API.limits.removedFields ?? []
+// Pinned here, not read from src/config.ts: a field dropped there must fail a test, not lose its own.
+const REMOVED = [
+  "patch",
+  "diff_hunk",
+  "output.text",
+  "output.summary",
+  "payload",
+  "secret",
+  "download_url",
+  "artifact_url",
+  "bundle_url",
+  "temp_download_token",
+  "temp_clone_token",
+]
 
-it("each removed field has its own test below", () => {
-  expect(REMOVED.length).toBeGreaterThan(0)
+it("removes every pinned field from api answers", () => {
+  expect([...(API.limits.removedFields ?? [])].sort()).toEqual([...REMOVED].sort())
 })
 
-// One test per field, so dropping any one from `removedFields` in src/config.ts fails here.
 it.each(REMOVED.map((field) => [field]))("an answer keeps no %s, at any depth", async (field) => {
   withPermissions({ api: "allow" })
   const repo = sampleOf({ type: "ref", ref: "FullRepository" }, definitions) as Record<string, unknown>

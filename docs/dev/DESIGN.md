@@ -18,11 +18,13 @@ answer, the code domain and the slices, is private (cli-private `plans/2026-12-0
 ## Commands on PATH
 
 Two bins run the same file: `gthb` and `wcat-gthb` (the name WireCat's launcher and `cli-dev lint`'s `wcat-bin-name`
-rule expect). `wcat-github` was dropped before the first release (review round 2), so no installed name ever changes.
+rule expect). `wcat-github` was dropped before the first release, so no installed name ever changes.
 
 ## MCP port
 
-`gthb mcp server` listens on 8750 by default. WireCat Desktop's catalog gives the official tools 8751 to 8769, and
+WireCat Desktop starts gthb's MCP server on 8750 (`mcpPort` in the Desktop manifest, `src/identity.ts`). Run by
+hand, `mcp serve --http` and `mcp server start` keep cli-core's default unless `--port` names one. WireCat Desktop's
+catalog gives the official tools 8751 to 8769, and
 cli-docs' `scripts/official-tools.ts` keeps official tools inside 8700 to 8769 (a user's own tool starts at 8770).
 8750 is the free port next to that range; no WireCat repository used it on 2026-12-03.
 
@@ -86,8 +88,10 @@ Languages: en.
   [cli-core#3586](https://github.com/WireCatLabs/cli-core/issues/3586)). Two limits follow from that:
   `--allow-deletions` does not reach the code sync (its deletion cap is cli-core's default), and a documents step that
   throws skips the code sync for the run.
-- **What the code sync does not do yet.** The first sync reads every pull request a repository ever had (GitHub's list
-  has no floor), while commits are walked back 90 days only. A repository `repos remove` drops becomes
+- **What the code sync does not do yet.** The first sync reads every pull request a repository ever had: GitHub's
+  list takes no `since`, and cli-core's floor applies to commit walks only (`floorOf` in cli-core's
+  `dist/code/sync.js`). Commits are walked back 30 days on the first sync, then 30 days more on each later sync, to
+  90 days. A repository `repos remove` drops becomes
   `inaccessible` in the code domain, not out of scope: `store.code` has no out-of-scope mark yet. A refused list read
   holds the whole repository for the run (cli-core's gap has no stream level), and only a 404 marks a pull request or
   release deleted; a 403 keeps it. A pull request's 3,000-file and 250-commit caps are flagged when a read ends at or
@@ -141,17 +145,17 @@ Languages: en.
 - **READMEs are stored in full** (owner, 2026-12-01: READMEs are required). Text people write is kept, as plan section
   1 says; only code stays out: file contents, diffs (`patch`, `diff_hunk`), a check run's report text and annotations.
   The design answer "keep only metadata" is read as "keep no code".
-- **No `repos add --clone`.** It kept a path nothing read; it was dropped before the first release (review round 2).
+- **No `repos add --clone`.** It kept a path nothing read; it was dropped before the first release.
   The code slice reads GitHub, not a local clone.
 - **Not in slice 1 yet:** a test of a sync stopped and resumed through the CLI (the source's resume is tested through
   `trackerSourceContract`).
 - **Users come from each repository's assignees only.** An issue's and a comment's author is kept as GitHub's user
-  id (`null` for a deleted account, GitHub's ghost). An author who is not assignable has no user row, so the copy
+  id (`null` when GitHub's answer names no user). An author who is not assignable has no user row, so the copy
   knows the author by id only, with no login or name. cli-core reads users before issues and a tracker page cannot
   name the users it references, so collecting authors would read every issue and comment list twice. A cli-core
   change, not a gthb one.
 - **A pull request's comment is told apart by its `html_url` (`/pull/`)**, as GitHub's issue comment answers link to
-  the pull request page. The live check (`bin/live`) confirms it on a real answer before each release.
+  the pull request page. Not yet checked against a live answer: `bin/live` does not read comments.
 - **The tracker cursor is a time, not a position.** Each repository keeps its own cursor (`tracker:<kind>@<id>`), the
   round's start from GitHub's `Date` header; the next round reads from it less 5 minutes. A page token names the
   repository by id, so a repository removed between two pages restarts the walk instead of reading the wrong one. A

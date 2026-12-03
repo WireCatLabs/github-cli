@@ -7,7 +7,6 @@ export const PROVIDER = "github"
 /** The GitHub instance an account lives on; an Enterprise host is another instance with its own user ids. */
 export const GITHUB_HOST = "github.com"
 
-/** Where a repository's own page is: `https://github.com/<owner>/<name>`. */
 export const webPageOf = (name: string) => `https://${GITHUB_HOST}/${name}`
 
 /**

@@ -10,7 +10,6 @@ afterEach(() => {
   expect(fakes.splice(0).flatMap((fake) => fake.refusals)).toEqual([])
 })
 
-/** Profile `profile` signed in to the octo-org fake, with octo-org/app chosen. */
 const chosen = async (profile: string, service?: { fetch: FakeGitHub["fetch"] }) => {
   const { github } = octoOrg()
   fakes.push(github)

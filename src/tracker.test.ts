@@ -55,7 +55,6 @@ describe("trackerSourceContract over the GitHub fake", () => {
     it(name, run)
 })
 
-/** Every page of a kind from `cursor`, one call a page, as the engine reads it. */
 const listed = async <K extends TrackerKind>(
   source: TrackerSource,
   kind: K,
@@ -182,7 +181,6 @@ describe("the source", () => {
       docsOnly.push(...read.items)
       page = read.nextCursor
     }
-    // It goes on where the token left off: the issues of the page already read do not come again.
     expect(docsOnly).toContain("102#114")
     expect(docsOnly).not.toContain("102#1")
     const appOnly = await sourceOver(github, CHOSEN.slice(0, 1)).ids("issue", docs.nextCursor)

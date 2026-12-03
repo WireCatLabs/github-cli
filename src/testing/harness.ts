@@ -48,7 +48,6 @@ export const runCli = async (
     env?: NodeJS.ProcessEnv
     /** The owner's answer to a question; cli-core never asks under --json, so a test of `ask` leaves it out. */
     answer?: (question: string) => string | null
-    /** The waits between retries, in place of real ones. */
     sleep?: SleepLike
   } = {},
 ): Promise<Ran> => {

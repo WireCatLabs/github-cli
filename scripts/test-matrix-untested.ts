@@ -6,13 +6,17 @@ const API_OPTION =
   "src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns " +
   "every optional flag into the request the same way, and its own tests drive that"
 const api = (createProgram() as unknown as Node).commands.find((command) => command.name() === "api")
-const apiOptions = (api?.commands ?? []).flatMap((command) =>
-  command.options
-    .filter((option) => !option.mandatory)
-    .map((option) => option.long ?? "")
-    .filter((name) => name && name !== "--help")
-    .map((option) => ({ command: `api ${command.name()}`, option, reason: API_OPTION })),
-)
+const operations = (node: Node, path: string): { node: Node; path: string }[] =>
+  node.commands.length ? node.commands.flatMap((one) => operations(one, `${path} ${one.name()}`)) : [{ node, path }]
+const apiOptions = (api?.commands ?? [])
+  .flatMap((command) => operations(command, `api ${command.name()}`))
+  .flatMap(({ node, path }) =>
+    node.options
+      .filter((option) => !option.mandatory)
+      .map((option) => option.long ?? "")
+      .filter((name) => name && name !== "--help")
+      .map((option) => ({ command: path, option, reason: API_OPTION })),
+  )
 
 const MODEL =
   "needs a downloaded meaning model or a configured model provider; cli-core's documents kit tests the shared " +

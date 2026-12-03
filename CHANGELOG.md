@@ -35,7 +35,7 @@ Notable changes to `@wirecat/github-cli`. One section per version, newest first.
   read operations only, without those that return file contents, archives, gists, logs, webhooks, Actions variables,
   code search, the README and LICENSE, check-run annotations, CODEOWNERS errors, Copilot Space resources or an
   organisation's private registries. Operations whose path parameter is named `version` take it as `--version-name`.
-- `gthb mcp server` listens on port 8750 by default.
+- WireCat Desktop starts gthb's MCP server on port 8750.
 
 ### Fixed
 

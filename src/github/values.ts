@@ -1,4 +1,3 @@
-/** A GitHub time as epoch milliseconds; anything else, or a time GitHub left out, is `null`. */
 export const time = (value: unknown): number | null => {
   const at = typeof value === "string" ? Date.parse(value) : Number.NaN
   return Number.isNaN(at) ? null : at
@@ -11,5 +10,4 @@ export const cutAt = (value: string, most: number): string => {
   return value.slice(0, code >= 0xd800 && code <= 0xdbff ? end - 1 : end)
 }
 
-/** A string GitHub gave; an empty one or anything else is `null`. */
 export const text = (value: unknown): string | null => (typeof value === "string" && value ? value : null)

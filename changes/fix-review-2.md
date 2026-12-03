@@ -1,9 +1,10 @@
 ### Fixed
 
-- **`sync` sends one request per step.** A step that read users across several repositories could send many requests
-  in one call, past the run's budget. Each call now reads one page and hands over to the next repository.
-- **A repository GitHub refuses keeps its place.** Its issues and comments are read again from where they stopped once
-  GitHub shows it again, instead of from the time of the refused round.
+- **`sync` sends one request per step.** A step that read across several repositories sent a request for each in one
+  step, and when the run's budget ran out the rows it had already read were dropped. Each step now reads one page and
+  hands over to the next repository.
+- **A repository GitHub refuses is named by its id** in the sync's gaps, as `scopes.refused` names it, and keeps its
+  cursor, so it is read from where it stopped once GitHub shows it again.
 - **GitHub's secondary rate limit is waited out.** A 403 answer with `retry-after` is retried after the wait, as a 429
   is, in `sync` and in the `api` group.
 - **Clearer errors.** A moved or renamed repository answers with reason `repo.moved`, a repository GitHub blocked
