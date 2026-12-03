@@ -10711,7 +10711,7 @@ gthb notes add <document> <text> [options]
 |---|---|
 | `--title <title>` | a title for the note. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: gthb commands info notes add
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: gthb commands info notes add
 
 **Next usually:** `gthb notes show <document> <note>`, `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
 
@@ -10735,7 +10735,7 @@ gthb notes list <document> [query] [options]
 | `--limit <n>` | how many notes to return. Default: `50`. |
 | `--page <n>` | which page to return. Default: `1`. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: gthb commands info notes list
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: gthb commands info notes list
 
 **Next usually:** `gthb notes show <document> <note>`, `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
 
@@ -10754,7 +10754,7 @@ gthb notes show <document> <note>
 | `document` | required | GitHub file or folder id or URL in the local catalog, or a document:<n> ref. |
 | `note` | required | note:<id> reference, as notes list prints it. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: gthb commands info notes show
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: gthb commands info notes show
 
 **Next usually:** `gthb notes edit <document> <note> <text>`, `gthb notes remove <document> <note>`
 
@@ -10780,7 +10780,7 @@ gthb notes edit <document> <note> <text> [options]
 |---|---|
 | `--revision <n>` | revision from notes show; a newer note is not overwritten. |
 
-**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 18 more; every field: gthb commands info notes edit
+**Returns:** note — ref, id, source, folder_id, path, title, text, revision, and 19 more; every field: gthb commands info notes edit
 
 **Next usually:** `gthb notes show <document> <note>`, `gthb notes remove <document> <note>`
 
@@ -11118,7 +11118,7 @@ gthb issues list [query] [options]
 | `--limit <n>` | rows per page, 1–500. Default: `50`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** tracker issue — kind, external_id, deleted; every field: gthb commands info issues list
+**Returns:** tracker issue — kind, external_id, deleted, key, identifier, title, description, url, and 23 more; every field: gthb commands info issues list
 
 **Example:** `gthb work issues list type:started`, `gthb work issues list label:Bug assignee:none --json`
 
@@ -11180,6 +11180,32 @@ gthb issues assign <issue> [options]
 **Returns:** tracker issue task — task_id, issue, created, key; every field: gthb commands info issues assign
 
 **Example:** `gthb work issues assign ENG-12 --due 2026-12-01`
+
+### `gthb issues comments`
+
+comments on the tracker's issues
+
+#### `gthb issues comments list`
+
+an issue's comments, newest change first; an empty list means it has none in the copy
+
+```sh
+gthb issues comments list <issue> [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** tracker comment — kind, external_id, deleted; every field: gthb commands info issues comments list
+
+**Example:** `gthb work issues comments list ENG-12`
 
 ### `gthb issues context`
 
@@ -11265,7 +11291,7 @@ gthb users list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--limit <n>` | rows per page, 1–500. Default: `500`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
 **Returns:** tracker user — kind, external_id, deleted; every field: gthb commands info users list
@@ -11290,7 +11316,7 @@ gthb states list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--limit <n>` | rows per page, 1–500. Default: `500`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
 **Returns:** tracker state — kind, external_id, deleted; every field: gthb commands info states list
@@ -11315,7 +11341,7 @@ gthb labels list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--limit <n>` | rows per page, 1–500. Default: `500`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
 **Returns:** tracker label — kind, external_id, deleted; every field: gthb commands info labels list
