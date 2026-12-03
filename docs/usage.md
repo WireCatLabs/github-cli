@@ -49,9 +49,10 @@ gthb work sync
 one: its issues leave lists and search, and come back when you add it again.
 
 `sync` copies the issues with their comments, labels, milestones and assignees, and each repository's README. Then it
-copies the pull requests with their reviews and comments, the commits, the branches, the tags and the releases. It
-starts with the last 30 days of those, and later syncs reach further back, up to 90 days. Each later `sync` takes only
-what changed, and an unchanged README costs nothing from your rate limit.
+copies the pull requests with their reviews and comments, the commits, the branches, the tags and the releases. Pull
+requests are read in full on the first sync. Commits start with the last 30 days, and each later sync reaches 30 days
+further back, up to 90. Each later `sync` takes only what changed, and an unchanged README costs nothing from your
+rate limit.
 
 `gthb` sends at most 60 requests a minute, so your own `gh` and other tools keep a share of GitHub's limit. A large
 first sync stops before its time limit and says so with `complete: false`. Run `sync` again, and it goes on from
@@ -124,6 +125,8 @@ GitHub's read operations, and needs the network.
 ```sh
 gthb work api list                                     # every operation, without calling GitHub
 gthb skill show api                                    # the operations by group, with their commands
+gthb work api pulls list --owner octo-org --repo app --state open
+gthb work api repos list-releases --owner octo-org --repo app
 ```
 
 `gthb work api list` and `gthb skill show api` name the command for pull requests, reviews, commits and releases, and
