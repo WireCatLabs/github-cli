@@ -2,7 +2,7 @@ import { existsSync } from "node:fs"
 import { homedir } from "node:os"
 import { join } from "node:path"
 import { expect, it } from "vitest"
-import { run } from "./program.js"
+import { definition, run } from "./program.js"
 
 const ran = async (argv: string[]) => {
   const out: string[] = []
@@ -93,4 +93,18 @@ it("help prints the first screen", async () => {
   const { code, out } = await ran(["help"])
   expect(code).toBe(0)
   expect(out).toContain("gthb")
+})
+
+it("every command the first screen shows exists", async () => {
+  type Listed = { path: string[]; commands?: Listed[] }
+  const paths = (listed: Listed[]): string[] =>
+    listed.flatMap((one) => [one.path.join(" "), ...paths(one.commands ?? [])])
+  const known = new Set(paths(JSON.parse((await ran(["commands", "--json"])).out).commands))
+  const shown = (definition().firstScreen?.can ?? []).map(({ command }) =>
+    command
+      .split(" ")
+      .filter((_, at, words) => words.slice(0, at + 1).every((word) => /^[a-z][a-z-]*$/.test(word)))
+      .join(" "),
+  )
+  expect(shown.filter((path) => !known.has(path))).toEqual([])
 })
