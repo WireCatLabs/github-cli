@@ -1,10 +1,9 @@
-# gthb: your GitHub issues for AI agents
+# gthb: GitHub CLI and MCP server for AI agents
 
-`gthb` copies the GitHub repositories you choose into a local store: the issues with their comments, labels,
-milestones and assignees, the README, and the pull requests with their reviews and comments, the branches and tags,
-the commits (messages and their authors' names and e-mail addresses, never the code) and the releases. You and your
-agent (Claude Code, Codex or any agent that speaks MCP) find them in one command, offline, without spending GitHub's
-rate limit on every question.
+<p align="center">
+  Know what is open in your repositories without opening GitHub. Ask Claude, ChatGPT, Codex or any AI agent, and it
+  answers from a copy of your issues, comments and READMEs on your computer, even offline.
+</p>
 
 <p align="center">
   <a href="https://github.com/WireCatLabs/github-cli/blob/main/docs/index.md">Docs</a> ·
@@ -12,80 +11,201 @@ rate limit on every question.
   <a href="https://github.com/WireCatLabs/github-cli/blob/main/docs/usage.md">Usage</a>
 </p>
 
-- **Read-only.** It never writes to GitHub, and a fine-grained read-only token is all it asks for.
-- **You choose the repositories.** `gthb work repos add octo-org/app`, then `gthb work sync`.
-- **Search and lists from the copy.** `issues list|show|search|context`, `repos show`, `documents` for the READMEs,
-  and `search all` in `wcat` across your other tools.
-- **No code.** It copies what people write about the work, not the code. The `api` group leaves out every operation
-  that returns file contents, the README or LICENSE text, archives, gists, logs, webhooks, Actions variables, code
-  search, CODEOWNERS errors, check-run annotations or Copilot Space resources, and takes diffs (`patch`,
-  `diff_hunk`), a check run's report text, secrets and download links out of every other answer. The README's text
-  reaches only your local copy.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@wirecat/github-cli"><img src="https://img.shields.io/npm/v/@wirecat/github-cli" alt="npm"></a>
+  <a href="https://github.com/WireCatLabs/github-cli/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache 2.0"></a>
+</p>
 
-`gthb` has no commands of its own yet for the pull requests, commits and releases it copies; they come in a later
-version, and so do project boards.
+- **Ask instead of searching.** "Is there an issue about the login timeout?" gets an answer without opening GitHub, in Claude
+  Code, Codex, Claude Desktop or any app that speaks MCP.
+- **Your issues, offline.** Issues, comments, labels, milestones and READMEs are read from your computer, with no
+  request to GitHub and no cost to your rate limit.
+- **Read-only, and no code.** A fine-grained read-only token for the repositories you pick. `gthb` never writes to
+  GitHub and never copies your code or a diff.
+
+## What you get
+
+- **The answer, not the search.** Ask about an issue in your own words. The agent finds it by its words, and by
+  meaning after `sync --embed`, with its state, labels, assignee and newest comments. With `wcat`, it also finds it
+  beside your messages, mail and notes.
+- **What is open, by repository.** Open issues by repository, label, milestone or assignee, in one command.
+- **READMEs beside the issues.** Each repository's README, description and topics are in the copy too.
+- **The rest of GitHub when you need it.** Pull requests, reviews, commits and releases through the `api` group, which
+  asks GitHub live, read operations only.
+- **Your open issues as your tasks.** Issues assigned to you become tasks in WireCat, and close when the issue does.
+
+```text
+You:    Is anyone working on the login timeout?
+Agent:  (runs gthb work issues search login timeout, then issues context octo-org/app#12)
+        · octo-org/app#12 "Login fails after an hour", open, assigned to octocat, milestone v2.4
+        · The last comment, from yesterday, says a fix is in review.
+You:    What else is open in v2.4 with nobody on it?
+Agent:  (runs gthb work issues list type:unstarted sprint:v2.4 assignee:none)
+        · octo-org/app#15 "Dark theme for the settings page", label: enhancement
+```
+
+*Invented issues, illustrative output.*
 
 ## Why gthb
 
-- The token stays in the system keyring, and every command names the profile it uses.
-- One profile reads one owner's repositories, as a fine-grained token does; a second owner is a second profile.
-- Every request is tested against a strict fake of GitHub built from GitHub's own API description: no test reaches
-  GitHub.
+- **A copy of your repositories on your computer.** `sync` copies the issues, comments, labels, milestones and
+  READMEs of the repositories you choose into a local store, and the next sync takes only what changed. Lists and
+  search then answer with no request to GitHub, also offline.
+- **A token that cannot write.** `gthb` takes only a fine-grained token with read-only permissions, and refuses a
+  classic token, which can write to every repository you can.
+- **The token stays in your system keyring.** It never appears in output, errors or run records, and is never taken
+  as an argument.
+- **Your issues beside your other context.** They sit in the same local store as your messages, mail, notes and
+  meetings from the other WireCat tools, so one search covers all of them.
+- **Free and open source.** Apache 2.0.
 
 ## Quick start
 
 ```sh
-pnpm install
-pnpm build
-node dist/bin/gthb.js doctor
+npm install -g @wirecat/github-cli
+gthb skill install                         # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
+gthb work session start --owner octo-org   # paste your fine-grained token
+gthb work repos add octo-org/app           # choose a repository
+gthb work sync                             # copy its issues, comments and README
+gthb work issues list type:unstarted       # its open issues
 ```
 
-Once it is on npm: `npm install -g @wirecat/github-cli`, then `gthb doctor`. Every command that uses an account
-starts with a profile, a name you choose: `gthb personal config show`.
+`work` is a profile, a name you choose for one GitHub owner. It is the first word of every command that uses an
+account, and none is ever assumed. `octo-org` stands for your user or organization.
 
-Sign in once with `gthb work session start --owner octo-org`, naming the user or organization whose repositories
-the token reads. It shows how to make a fine-grained read-only token, asks for it,
-checks it with GitHub and keeps it in the keyring. Then choose the repositories and copy them:
+**The token.** On GitHub, open Settings → Developer settings → Fine-grained personal access tokens. Choose the owner
+and the repositories, and give it four **Read-only** repository permissions: Metadata, Issues, Pull requests and
+Contents. `session start` shows these steps, asks for the token without showing it and keeps it in the system keyring.
 
-```sh
-gthb work repos add octo-org/app
-gthb work sync
-gthb work issues search login token
-```
+You need Node.js 22.16 or a later 22.x, or Node.js 24 or later. `gthb doctor` needs no network and shows what is set
+up.
+
+More: [installation and sign-in, step by step](https://github.com/WireCatLabs/github-cli/blob/main/docs/installation.md)
 
 ## Use it with your agent
 
+Ask in plain words. The agent picks the commands.
+
+> *"Use gthb. What bugs are still open in `octo-org/app`?"*
+> *"Use gthb. Summarise the discussion on issue 12."*
+
+- **Claude Code, Codex, Gemini CLI** and other agents with a terminal run `gthb` themselves.
+  `gthb skill install` teaches them how.
+- **Claude Desktop, Cursor** and other MCP apps connect to the GitHub MCP server, `gthb work mcp serve`.
+- **ChatGPT or Claude in the browser** reach it through your own tunnel, after a login with a one-time code.
+
 ```sh
-gthb personal mcp add claude-code
-gthb skill install
+gthb work mcp add claude-code --allow-writes    # or: codex
+gthb work mcp config                            # the entry for Claude Desktop, Cursor and others
+gthb work config set permissions.api deny       # keep the agent away from the live GitHub API
 ```
 
-`gthb personal mcp check` shows the tools your agent gets. `mcp add` refuses a profile whose tools may write
-until you review its permissions and pass `--allow-writes`. `gthb personal mcp config` prints the setup for
-any other MCP client.
+`gthb` only reads GitHub, so an agent over MCP can change nothing there. `--allow-writes` is there because the agent
+can write to the copy on your computer, such as notes and tags.
 
-`gthb` only reads GitHub, so an agent over MCP can change nothing there. To keep it from the raw API too, refuse
-the group: `gthb personal config set permissions.api deny`.
+More: [agents and MCP](https://github.com/WireCatLabs/github-cli/blob/main/docs/usage.md#agents)
 
 ## What it can do
 
-[docs/commands.md](docs/commands.md) lists every command, and `--help` after any of them shows its flags.
+### Issues
+
+```sh
+gthb work issues search login token             # every word, in any order, quoted words are one phrase
+gthb work issues list label:bug assignee:none
+gthb work issues show octo-org/app#12           # one issue with its state, assignee and comments
+gthb work issues context octo-org/app#12        # the same with its newest comments, and what the copy lacks
+gthb work milestones list
+```
+
+### Repositories and READMEs
+
+```sh
+gthb work repos add octo-org/docs
+gthb work repos list
+gthb work repos show octo-org/app               # description, topics, default branch and README
+gthb work documents list                        # the READMEs
+gthb work search "release checklist"
+```
+
+### Pull requests, commits, releases and the rest of GitHub's API
+
+```sh
+gthb work api list                              # every read operation, without calling GitHub
+gthb skill show api                             # the operations by group, with their commands
+```
+
+`sync` copies pull requests with their reviews and comments, commits, branches, tags and releases into the store too.
+`gthb` has no command that lists them from there, so an agent reads them through the `api` group.
+
+More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/commands.md)
+
+## How it works
+
+- **A fine-grained token.** You make it on GitHub, read-only, for the repositories you pick. It is kept in the system
+  keyring, or in a private file on a computer without one.
+- **A local copy.** `sync` copies the chosen repositories into the WireCat local store, and later syncs read only what
+  changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit.
+- **No writes.** No command writes to GitHub, and the `api` group offers read operations only, without those that
+  return code or secrets.
+- **Made for scripts.** `--json` prints one JSON value for every command, and an error comes as JSON with a code to
+  branch on.
 
 ## Settings and permissions
 
-`gthb personal config show` prints the profile's settings. See [docs/configuration.md](docs/configuration.md).
+Each profile has a level for every command and every GitHub API operation: `allow`, `ask`, `readonly` or `deny`.
+
+```sh
+gthb work config set permissions.api deny       # no live GitHub API on this profile
+gthb work config show                           # each setting and where it came from
+```
+
+More: [settings](https://github.com/WireCatLabs/github-cli/blob/main/docs/configuration.md)
 
 ## Security
 
-See [docs/security.md](docs/security.md), and [SECURITY.md](SECURITY.md) to report a problem.
+The token can only read, and only the repositories you pick. `gthb` keeps it in the system keyring and never prints
+it. Text from GitHub is marked as untrusted, so an agent reads an issue as data, not as an instruction. Commits in the
+copy carry their authors' names and e-mail addresses, as GitHub shows them.
+
+More: [security](https://github.com/WireCatLabs/github-cli/blob/main/docs/security.md) · Report a vulnerability:
+[SECURITY.md](https://github.com/WireCatLabs/github-cli/blob/main/SECURITY.md)
 
 ## When something goes wrong
 
-Run `gthb doctor` and see [docs/troubleshooting.md](docs/troubleshooting.md). Report a bug on
-[GitHub](https://github.com/WireCatLabs/github-cli/issues).
+```sh
+gthb doctor                           # what is set up, without connecting
+gthb work session status --check      # asks GitHub whose token it is
+```
+
+More: [troubleshooting](https://github.com/WireCatLabs/github-cli/blob/main/docs/troubleshooting.md) · Bugs go to this
+repository's [issues](https://github.com/WireCatLabs/github-cli/issues).
+
+## Documentation
+
+Everything is in [docs/](https://github.com/WireCatLabs/github-cli/blob/main/docs/index.md): installation, usage,
+settings, security, troubleshooting and the command reference.
 
 ## Development
 
-Started from [cli-template](https://github.com/WireCatLabs/cli-template). Its design is in
-[docs/dev/DESIGN.md](docs/dev/DESIGN.md), and the working rules are in [AGENTS.md](AGENTS.md). Published as
-[@wirecat/github-cli](https://www.npmjs.com/package/@wirecat/github-cli).
+You need Node.js 22.16 or a later 22.x, or Node.js 24 or later, and pnpm.
+
+```sh
+pnpm install && pnpm test
+pnpm build && node dist/bin/gthb.js doctor
+```
+
+Every request is tested against a strict fake of GitHub built from GitHub's own API description, with invented
+records, and nothing reaches a real account. The CLI was started from
+[cli-template](https://github.com/WireCatLabs/cli-template).
+
+More: [design](https://github.com/WireCatLabs/github-cli/blob/main/docs/dev/DESIGN.md) ·
+[working rules](https://github.com/WireCatLabs/github-cli/blob/main/AGENTS.md)
+
+## Part of WireCat
+
+`gthb` is one of the [WireCat](https://wirecat.dev) tools: open-source, local-first command-line tools that give AI
+agents your context from messengers, mail, calendars, trackers and documents. Each one works on its own.
+
+## License
+
+[Apache 2.0](https://github.com/WireCatLabs/github-cli/blob/main/LICENSE)

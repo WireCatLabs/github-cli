@@ -1,15 +1,30 @@
 # Start with gthb
 
-Your agent answers questions about your account in your own words, straight from the account. You run the same
-commands in a terminal or a script, and you decide for each profile what an agent may change.
+Know what is open in your GitHub repositories without opening GitHub. Your AI agent answers your questions about
+issues in your own words, with the issue, its comments and its labels. `gthb`, the GitHub command-line tool, keeps a
+copy of the issues, comments and READMEs of the repositories you choose on your computer, so the agent reads them even
+offline. It only reads: nothing it runs changes GitHub, and it never copies your code.
 
-`gthb` is the command-line tool that does this.
-It copies the GitHub repositories you choose into the local store: issues with their comments, labels and
-milestones, READMEs, pull requests with their reviews and comments, branches, tags, commit messages with their
-authors' names and e-mail addresses, and releases. It never copies the code and never writes to GitHub. Its `api` group reaches GitHub's REST API, read operations only, one command
-per operation.
+## Choose your starting point
 
-`gthb doctor` shows what is set up, and the [command reference](commands.md) lists every command: `session`,
-`repos`, `sync`, `issues`, `status`, the lists, and the shared ones such as `config` and `mcp`.
+- **New to gthb:** [install it and sign in](installation.md) with a read-only GitHub token. It takes about five
+  minutes.
+- **Already signed in:** [choose repositories and find issues](usage.md).
+- **Before you connect an agent:** read what the token reaches and what the copy holds on
+  [security](security.md).
 
-Start with [installation](installation.md), then [usage](usage.md).
+## What you can do
+
+- Find issues and comments by their words, or by meaning after `sync --embed`, in every repository you chose.
+- List open issues by repository, label, milestone or assignee, and read one issue with its newest comments.
+- Read each repository's README, description and topics from the copy.
+- Read pull requests, reviews, commits and releases through the `api` group, which asks GitHub live.
+- Give the same commands to Claude Code, Codex and other agents through the skill, or to any MCP app.
+
+## What it does not do
+
+`gthb` does not create, close or comment on issues, and it never copies your code or a diff. The README is the one file whose text it copies. One profile
+reads one GitHub user or organization, because a fine-grained token reads one owner's repositories.
+
+The [command reference](commands.md) lists every command. When something fails, start with
+[troubleshooting](troubleshooting.md).
