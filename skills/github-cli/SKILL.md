@@ -12,7 +12,7 @@ metadata:
     install:
       - kind: node
         package: "@wirecat/github-cli"
-        bins: [gthb, wcat-gthb]
+        bins: [gthb, wcat-github, wcat-gthb]
 ---
 
 # gthb
