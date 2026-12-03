@@ -3,7 +3,7 @@ import type { ServiceApiCallWithHeaders, TrackerRun } from "@wirecat/cli-core"
 import { syncCode } from "@wirecat/cli-core"
 import type { DocumentSyncOutcome, DocumentSyncStep } from "@wirecat/cli-core/documents"
 import type { Command } from "commander"
-import { contextOf } from "../context.js"
+import { contextOf, nowOf } from "../context.js"
 import { githubCodeSource } from "../github/code-source.js"
 import { chosenRepos } from "../repos.js"
 
@@ -33,7 +33,7 @@ export const withCodeSync =
       const run = await gthb.open(command, { readOnly: false })
       try {
         const report = await syncCode(
-          githubCodeSource({ repos: chosenRepos(profile, env), call: gthb.call(command) }),
+          githubCodeSource({ repos: chosenRepos(profile, env), call: gthb.call(command), now: nowOf(command) }),
           run.store,
           run.account,
           { budget: args.budget, ...(args.rescan ? { rescan: true } : {}) },
@@ -44,12 +44,13 @@ export const withCodeSync =
         await run.close?.()
       }
     } catch (error) {
+      // A failure that is not GitHub's or the store's is a bug, and reads as one rather than as a provider's.
+      if (!isCliError(error)) throw error
       complete = false
-      const message = error instanceof Error ? error.message : String(error)
-      code = { error: message }
+      code = { error: error.message }
       issues.push({
-        code: isCliError(error) ? error.code : "provider_error",
-        reason: (isCliError(error) && typeof error.details.reason === "string" && error.details.reason) || "code.sync",
+        code: error.code,
+        reason: (typeof error.details.reason === "string" && error.details.reason) || "code.sync",
         source: "code",
       })
     }

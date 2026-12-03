@@ -1,9 +1,9 @@
 import { hostsFetch, serviceApiCall } from "@wirecat/cli-core"
 import { API } from "../config.js"
+import type { ChosenRepo } from "../github/chosen.js"
 import { GITHUB_HEADERS, githubFailure } from "../github/http.js"
 import { githubSource } from "../github/source.js"
 import { DESKTOP } from "../identity.js"
-import type { ChosenRepo } from "../repos.js"
 import { FAKE_TOKEN, type FakeGitHub, fakeGitHub } from "./fake-github.js"
 
 const HOUR = 3_600_000
@@ -54,9 +54,10 @@ export const CHOSEN: ChosenRepo[] = [
 ]
 
 /** The source over the fake, through the same request path the CLI uses. */
-export const sourceOver = (github: FakeGitHub, repos: readonly ChosenRepo[] = CHOSEN) =>
+export const sourceOver = (github: FakeGitHub, repos: readonly ChosenRepo[] = CHOSEN, now?: () => number) =>
   githubSource({
     repos,
+    ...(now ? { now } : {}),
     call: serviceApiCall({
       manifest: API.manifest,
       service: API.service,

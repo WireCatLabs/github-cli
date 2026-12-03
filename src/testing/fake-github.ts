@@ -127,6 +127,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
   /**
    * Rows changed since `since`, in the order asked. Unsorted, GitHub lists issues newest first and a repository's
    * comments by ascending id (https://docs.github.com/en/rest/issues/comments#list-issue-comments-for-a-repository).
+   * Sorted, issues go `desc` unless asked otherwise (https://docs.github.com/en/rest/issues/issues#list-repository-issues).
    */
   const since = (call: FakeCall, rows: Row[], unsorted: "newest" | "id" = "newest") => {
     const from = call.query.since ? Date.parse(String(call.query.since)) : Number.NEGATIVE_INFINITY
@@ -137,7 +138,10 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       : unsorted === "id"
         ? [...kept].sort((a, b) => Number(a.id) - Number(b.id))
         : [...kept].sort((a, b) => Date.parse(String(b.created_at)) - Date.parse(String(a.created_at)))
-    return call.query.direction === "desc" && byUpdate ? sorted.reverse() : sorted
+    const direction = call.query.direction ?? (unsorted === "newest" ? "desc" : undefined)
+    if (byUpdate && direction === undefined)
+      throw new Error("GitHub documents no default direction for this list: the call must name one")
+    return direction === "desc" && byUpdate ? sorted.reverse() : sorted
   }
 
   const listing =

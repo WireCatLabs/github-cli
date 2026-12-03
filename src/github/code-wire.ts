@@ -10,14 +10,10 @@ import type {
   CodeRevision,
 } from "@wirecat/cli-core"
 import { GITHUB_HOST } from "./http.js"
+import { text, time } from "./values.js"
 
 type Row = Record<string, unknown>
 
-const time = (value: unknown) => {
-  const at = typeof value === "string" ? Date.parse(value) : Number.NaN
-  return Number.isNaN(at) ? null : at
-}
-const text = (value: unknown) => (typeof value === "string" && value ? value : null)
 const count = (value: unknown) => (typeof value === "number" ? value : null)
 const id = (value: unknown) => (value === null || value === undefined ? null : String(value))
 
@@ -119,7 +115,6 @@ export const fileOf = (row: Row): CodeFile => ({
  */
 export const changeId = (repository: string, number: number | string) => `${repository}#${number}`
 
-/** The number in a change's id. */
 export const numberOf = (change: string) => change.slice(change.indexOf("#") + 1)
 
 /** A pull request's card, from the list or from `pulls/<n>`. */

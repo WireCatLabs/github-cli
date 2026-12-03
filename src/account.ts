@@ -3,7 +3,7 @@ import { recalledAccount, signedInOwner } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { configuration } from "./config.js"
 import { contextOf } from "./context.js"
-import { PROVIDER } from "./github/source.js"
+import { PROVIDER } from "./github/http.js"
 import { IDENTITY } from "./identity.js"
 
 /** The user or organization `session start --owner` named: a fine-grained token reads one owner's repositories. */

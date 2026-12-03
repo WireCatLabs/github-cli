@@ -29,11 +29,12 @@ export const DESKTOP = {
   hosts: ["api.github.com"],
   tagline: "GitHub issues and pull requests in your WireCat store",
   syncs: "issues, PRs, commits and READMEs",
+  mcpPort: 8750,
   signIn: {
     gives:
-      "Lets your agent read the repositories you choose: issues and comments, labels, milestones, pull requests " +
-      "with their reviews and comments, commit messages with their authors' names and e-mail addresses, branches, " +
-      "tags, releases and READMEs. Never the code itself, and it never writes.",
+      "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, " +
+      "commits with their authors' and committers' names and e-mails and the paths of the files they changed, " +
+      "branches, tags, releases and READMEs. Never the code itself, and it never writes.",
     asks: "A fine-grained personal access token with read-only access to the repositories you choose.",
     // Desktop signs in from this alone: it asks for the token in its window and sends it on stdin.
     methods: [

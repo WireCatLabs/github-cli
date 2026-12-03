@@ -60,4 +60,4 @@ it("sync copies the chosen repositories' pull requests, refs, commits and releas
   expect(held).not.toContain("@@ -1,")
   later(1)
   expect((await sync()).progress.saved).toBe(0)
-}, 60_000)
+})

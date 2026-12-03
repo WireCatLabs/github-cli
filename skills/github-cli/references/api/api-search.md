@@ -2,7 +2,7 @@
 
 # GitHub API: search
 
-## `gthb api search-commits-list [options]`
+## `gthb api search commits [options]`
 
 - What: Search commits
 - Call: `GET /search/commits`, effect: read
@@ -17,7 +17,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api search-issues-list [options]`
+## `gthb api search issues-and-pull-requests [options]`
 
 - What: Search issues and pull requests
 - Call: `GET /search/issues`, effect: read
@@ -34,7 +34,7 @@
 | `--search-type <value>` | no | The type of search to perform on issues. When not specified, the default is lexical search. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api search-labels-list [options]`
+## `gthb api search labels [options]`
 
 - What: Search labels
 - Call: `GET /search/labels`, effect: read
@@ -50,7 +50,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api search-repositories-list [options]`
+## `gthb api search repos [options]`
 
 - What: Search repositories
 - Call: `GET /search/repositories`, effect: read
@@ -65,7 +65,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api search-topics-list [options]`
+## `gthb api search topics [options]`
 
 - What: Search topics
 - Call: `GET /search/topics`, effect: read
@@ -78,7 +78,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api search-users-list [options]`
+## `gthb api search users [options]`
 
 - What: Search users
 - Call: `GET /search/users`, effect: read

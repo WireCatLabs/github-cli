@@ -1,4 +1,4 @@
-import { CliError } from "@wirecat/cli-base"
+import { CliError, type SleepLike } from "@wirecat/cli-base"
 import {
   type BaseEnvironment,
   baseContext,
@@ -11,9 +11,14 @@ import type { Command } from "commander"
 import { configuration } from "./config.js"
 import { IDENTITY, SERVICE } from "./identity.js"
 
-/** What a test hands `run()` beside cli-core's own: the fake service in place of the network (WC-ARCH-10). */
+/**
+ * What a test hands `run()` beside cli-core's own: the fake service in place of the network, a clock and the wait
+ * between retries (WC-ARCH-10).
+ */
 export interface ServiceEnvironment extends BaseEnvironment {
   fetch?: typeof fetch
+  now?: () => number
+  sleep?: SleepLike
 }
 
 // 5,000 requests an hour for a personal access token, shared with the owner's own `gh` and agents
@@ -40,6 +45,8 @@ export const contextOf = (command: Command) => {
     }),
   }
 }
+
+export const nowOf = (command: Command): (() => number) => contextOf(command).environment.now ?? Date.now
 
 // https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#githubs-token-formats
 const FINE_GRAINED = "github_pat_"

@@ -48,6 +48,8 @@ const mcpCommand = () =>
       "links in that text",
       "pull request titles and bodies, reviews, line and conversation comments, commit messages, branch and tag " +
         "names, release names and notes, which sync copies from the chosen repositories",
+      "commit authors' and committers' names and e-mail addresses and the file paths a commit or pull request " +
+        "changed, which whoever made the commit wrote",
       "what the api group returns from GitHub: pull request and review text, commit messages, release notes, profiles",
     ],
     permissionExample: "api.list=deny",

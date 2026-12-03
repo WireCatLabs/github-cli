@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { join, resolve } from "node:path"
 import {
+  apiCommandPath,
   coverageGenerator,
   definitionsGenerator,
   generate,
@@ -28,7 +29,7 @@ const artifacts = generate(
     coverageGenerator({
       path: "docs/dev/API_COVERAGE.md",
       title: "API coverage",
-      command: (operation) => `gthb <profile> api ${operation.command}`,
+      command: (operation) => `gthb <profile> api ${apiCommandPath(operation).join(" ")}`,
     }),
   ],
   {
@@ -36,17 +37,28 @@ const artifacts = generate(
     // scripts/spec-model.ts keeps reads only, so no method misleads and no POST is offered.
     overrides: {},
     readingPosts: false,
-    // From the paths, a repository-wide list and the one under an issue come out the same (issues/{n}/comments and
-    // issues/comments, pulls/{n}/comments and pulls/comments); the repository-wide one is `-all`. `GET /` would be
-    // `list`, which `api list` already is.
+    // No `fromPath`: a name from the path repeats the group word (`api issues repos-issues-get`), and GitHub's
+    // operation ids are unique without it (`api issues list-for-repo`).
     names: {
-      fromPath: true,
-      commands: {
-        "meta/root": "meta-root",
-        "issues/list-comments-for-repo": "repos-issues-comments-list-all",
-        "issues/list-events-for-repo": "repos-issues-events-list-all",
-        "pulls/list-review-comments-for-repo": "repos-pulls-comments-list-all",
-      },
+      groups: "tags",
+      // GitHub repeats the tag in these ids (`copilot/copilot-users-usage-metrics`); WC-CMD-33 drops it.
+      commands: Object.fromEntries(
+        [
+          "content-exclusion-for-organization",
+          "enterprise-one-day-usage-metrics",
+          "enterprise-repos-one-day-report",
+          "enterprise-usage-metrics",
+          "enterprise-user-teams-one-day-report",
+          "organization-one-day-usage-metrics",
+          "organization-repos-one-day-report",
+          "organization-usage-metrics",
+          "organization-user-teams-one-day-report",
+          "organization-users-one-day-usage-metrics",
+          "organization-users-usage-metrics",
+          "users-one-day-usage-metrics",
+          "users-usage-metrics",
+        ].map((name) => [`copilot/copilot-${name}`, `copilot-${name}`]),
+      ),
     },
     permissions: { group: "gthb", deletingFlags: [] },
     pagination: true,

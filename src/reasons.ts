@@ -11,6 +11,8 @@ const OWN: [reason: string, code: string, message: string][] = [
   ["readme.none", "not_found", "the repository has no README, or the token cannot read it"],
   ["readme.refused", "permission_error", "GitHub refused the README's repository: gone, moved or out of reach"],
   ["code.sync", "provider_error", "the code sync failed; the issues and READMEs of the run stand"],
+  ["repo.moved", "not_found", "the repository moved or was renamed on GitHub; repos add takes it by its new name"],
+  ["repo.unavailable", "not_found", "GitHub turned this part of the repository off, or blocks it (410, 451)"],
 ]
 
 export const REASONS = defineReasons(

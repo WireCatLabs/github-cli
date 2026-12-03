@@ -117,7 +117,7 @@ describe("READMEs as documents", () => {
 
   it("the api group leaves the README out; its text reaches only the store", async () => {
     const { run } = await chosen("apiread")
-    const shown = await run("api", "show", "repos-readme-list")
+    const shown = await run("api", "show", "repos get-readme")
     expect(shown.code).not.toBe(0)
     expect(shown.err).toContain("leaves out readme")
   })
@@ -130,7 +130,7 @@ describe("READMEs as documents", () => {
   })
 })
 
-describe("repos show and --clone", () => {
+describe("repos show", () => {
   it("shows what GitHub said of the repository and its README, from this computer", async () => {
     const { github, run } = await chosen("show")
     expect((await run("sync")).code).toBe(0)
@@ -151,16 +151,6 @@ describe("repos show and --clone", () => {
     expect(docs.json().item).toMatchObject({ readme: null, missing: [{ what: "readme" }, { what: "latest_release" }] })
     expect(github.calls.length).toBe(sent)
     expect((await run("repos", "show", "octo-org/nope")).json()).toMatchObject({ error: { code: "not_found" } })
-  })
-
-  it("repos add --clone keeps the clone, and adding the repository again keeps it", async () => {
-    const { run } = await chosen("clone")
-    const added = await run("repos", "add", "octo-org/app", "--clone", "/tmp/octo-app")
-    expect(added.json().item).toMatchObject({ clone: "/tmp/octo-app" })
-    await run("repos", "add", "octo-org/app")
-    expect((await run("repos", "list")).json().items).toEqual(
-      expect.arrayContaining([expect.objectContaining({ name: "octo-org/app", clone: "/tmp/octo-app" })]),
-    )
   })
 })
 
@@ -206,6 +196,8 @@ describe("issues context", () => {
       expect(found.code, found.err).toBe(0)
       expect((found.json().item as { card: unknown }).card).toMatchObject({ key: "octo-org/app#1" })
     }
+    // GitHub's ids are the same for every account, so a ref another profile printed names the same issue here, as
+    // issues show reads it.
     const elsewhere = formatReference({
       type: "tracker",
       provider: "github",
@@ -213,9 +205,10 @@ describe("issues context", () => {
       kind: "issue",
       id: String(shown.external_id),
     })
-    expect((await run("issues", "context", elsewhere)).json()).toMatchObject({
-      error: { code: "validation_error", reason: "ref.wrong-account" },
-    })
+    const shownElsewhere = (await run("issues", "show", elsewhere)).json()
+    const contextElsewhere = (await run("issues", "context", elsewhere)).json()
+    expect(shownElsewhere.item).toMatchObject({ key: "octo-org/app#1" })
+    expect((contextElsewhere.item as { card: unknown }).card).toMatchObject({ key: "octo-org/app#1" })
   })
 
   it("keeps the newest comments by creation, leaves out an old one edited since, and says it cut the rest", async () => {
@@ -259,5 +252,5 @@ describe("documentCommandsContract over gthb's mounted commands", () => {
       sourceFolders: true,
     }
   }))
-    it(c.name, c.run, 60_000)
+    it(c.name, c.run)
 })

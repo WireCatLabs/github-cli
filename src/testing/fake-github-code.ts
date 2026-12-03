@@ -60,7 +60,7 @@ interface FakePull {
   id: number
   title: string
   body: string | null
-  user: string
+  user: string | null
   head: string
   base: string
   fork?: string
@@ -107,6 +107,8 @@ export const codeFake = (kit: FakeKit) => {
   const states = new WeakMap<FakeRepo, CodeState>()
   let seq = 0
   let nextId = 50_000
+  // Set by `removeDuringIds`: the pull request list in pages of `size`, and one pull request deleted once `page` is read.
+  let duringIds: { name: string; number: number; page: number; size: number } | null = null
 
   const stateOf = (repo: FakeRepo): CodeState => {
     let state = states.get(repo)
@@ -131,7 +133,9 @@ export const codeFake = (kit: FakeKit) => {
   const apiOf = (repo: FakeRepo) => `https://api.github.com/repos/${fullName(repo)}`
   const webOf = (repo: FakeRepo) => `https://github.com/${fullName(repo)}`
   const defaultBranch = (repo: FakeRepo) => repo.branch ?? "main"
-  const userRow = (login: string) => kit.sample("SimpleUser", { login, id: idOf(login) })
+  // GitHub answers `user: null` for an account deleted since (its ghost).
+  const userRow = (login: string | null) =>
+    login === null ? null : kit.sample("SimpleUser", { login, id: idOf(login) })
 
   const reach = (state: CodeState, from: string | undefined): Set<string> => {
     const seen = new Set<string>()
@@ -390,7 +394,14 @@ export const codeFake = (kit: FakeKit) => {
           .filter((pull) => !call.query.head || `${pull.fork ?? repo.owner}:${pull.head}` === call.query.head)
           .map((pull) => pullRow(repo, pull, false))
           .sort(byDate(field))
-        return kit.paged(call, direction === "desc" ? rows.reverse() : rows)
+        const fault = duringIds?.name === `${repo.owner}/${repo.name}` && sort === "created" ? duringIds : null
+        if (!fault) return kit.paged(call, direction === "desc" ? rows.reverse() : rows)
+        const answer = kit.paged({ ...call, query: { ...call.query, per_page: String(fault.size) } }, rows)
+        if (Number(call.query.page ?? 1) === fault.page) {
+          duringIds = null
+          faults.removePull(fault.name, fault.number)
+        }
+        return answer
       }),
     // https://docs.github.com/rest/pulls/pulls#get-a-pull-request: after a rebase merge `merge_commit_sha` is the
     // commit the base branch was updated to; after a squash, the squashed commit.
@@ -722,7 +733,7 @@ export const codeFake = (kit: FakeKit) => {
         fork?: string
         title?: string
         body?: string | null
-        user?: string
+        user?: string | null
         draft?: boolean
         closes?: number[]
       },
@@ -731,18 +742,14 @@ export const codeFake = (kit: FakeKit) => {
       const state = stateOf(repo)
       const at = kit.iso(kit.now())
       const title = values.title ?? `Pull request ${values.number}`
-      const issue = kit.addIssue(
-        name,
-        values.number,
-        { title, body: values.body ?? null, user: userRow(values.user ?? repo.owner) },
-        true,
-      )
+      const user = values.user === undefined ? repo.owner : values.user
+      const issue = kit.addIssue(name, values.number, { title, body: values.body ?? null, user: userRow(user) }, true)
       const pull: FakePull = {
         number: values.number,
         id: repo.id * 100_000 + values.number,
         title,
         body: values.body ?? null,
-        user: values.user ?? repo.owner,
+        user,
         head: values.head,
         base: values.base ?? defaultBranch(repo),
         fork: values.fork,
@@ -825,7 +832,7 @@ export const codeFake = (kit: FakeKit) => {
       values: {
         state: "APPROVED" | "CHANGES_REQUESTED" | "COMMENTED" | "DISMISSED"
         body?: string
-        user?: string
+        user?: string | null
         touch?: boolean
       },
     ) => {
@@ -838,7 +845,7 @@ export const codeFake = (kit: FakeKit) => {
       const row = kit.sample("PullRequestReview", {
         id,
         node_id: `PRR_${id}`,
-        user: userRow(values.user ?? "octo-friend"),
+        user: userRow(values.user === undefined ? "octo-friend" : values.user),
         body: values.body ?? "",
         state: values.state,
         html_url: `${page}#pullrequestreview-${id}`,
@@ -976,6 +983,13 @@ export const codeFake = (kit: FakeKit) => {
       state.reviews = state.reviews.filter((one) => one.pull_request_url !== url)
       state.reviewComments = state.reviewComments.filter((one) => one.pull_request_url !== url)
       repo.issues = repo.issues.filter((one) => one.number !== number)
+    },
+    /**
+     * Lists `name`'s pull requests by creation in pages of `size`, standing in for a list longer than GitHub's 100, and
+     * deletes `number` right after page `page` is read: the next page by offset then skips a row that still exists.
+     */
+    removeDuringIds: (name: string, number: number, page: number, size: number) => {
+      duringIds = { name, number, page, size }
     },
   }
 

@@ -1,7 +1,17 @@
 import { CliError } from "@wirecat/cli-base"
 import { annotate } from "@wirecat/cli-base/commands"
-import { itemOf, LOCAL_READ, outputFor, parseReference, renderAnswer, type TrackerRun } from "@wirecat/cli-core"
+import {
+  answerEntity,
+  itemOf,
+  LOCAL_READ,
+  outputFor,
+  renderAnswer,
+  type TrackerRun,
+  trackerIssueNamed,
+} from "@wirecat/cli-core"
 import { Command } from "commander"
+import * as v from "valibot"
+import { cutAt } from "../github/values.js"
 import { IDENTITY } from "../identity.js"
 
 const CLI = IDENTITY.command
@@ -23,45 +33,57 @@ const MISSING = [
 const iso = (ms: number | null | undefined) => (typeof ms === "number" ? new Date(ms).toISOString() : null)
 
 const cut = (text: string | null | undefined, most: number) =>
-  text == null ? { text: null, cut: false } : { text: text.slice(0, most), cut: text.length > most }
+  text == null ? { text: null, cut: false } : { text: cutAt(text, most), cut: text.length > most }
 
 const nameOf = async (run: TrackerRun, kind: "user" | "label" | "sprint" | "team" | "state", id?: string | null) =>
   id
     ? ((await run.store.tracker.get(run.account, kind, id))?.record as { name?: string; type?: string } | undefined)
     : undefined
 
-/**
- * The issue a person or an agent names: its id, its key in any case, or the `tracker:` ref `search all` printed for it
- * or one of its comments. cli-core's `trackerIssueNamed` (cli-core#3585) does this once it is released; then this goes.
- */
-const issueNamed = async (run: TrackerRun, reference: string) => {
-  const text = reference.trim()
-  if (text.startsWith("tracker:")) {
-    const named = parseReference(text)
-    if (named.type !== "tracker" || named.provider !== run.account.provider)
-      throw new CliError("validation_error", `${text} is not a GitHub issue's ref`, { reason: "ref.wrong-provider" })
-    if (named.kind !== "issue" && named.kind !== "comment")
-      throw new CliError(
-        "validation_error",
-        `${text} names a tracker ${named.kind}; this takes an issue or a comment`,
-        {
-          reason: "ref.wrong-kind",
-        },
-      )
-    if (named.account !== run.account.account)
-      throw new CliError(
-        "validation_error",
-        `${text} belongs to account ${named.account}; this profile is account ${run.account.account}`,
-        { reason: "ref.wrong-account" },
-      )
-    if (named.kind === "comment") {
-      const comment = await run.store.tracker.get(run.account, "comment", named.id)
-      return comment && run.store.tracker.get(run.account, "issue", comment.record.issue)
-    }
-    return run.store.tracker.get(run.account, "issue", named.id)
-  }
-  return (await run.store.tracker.get(run.account, "issue", text)) ?? run.store.tracker.issueByKey(run.account, text)
-}
+const text = v.string()
+const nullableText = v.nullable(text)
+const untrusted = v.array(text)
+
+const CONTEXT = v.strictObject({
+  card: v.strictObject({
+    kind: v.literal("issue"),
+    external_id: text,
+    key: nullableText,
+    title: text,
+    url: nullableText,
+    state: nullableText,
+    state_name: nullableText,
+    state_type: nullableText,
+    team: nullableText,
+    repo: nullableText,
+    creator: nullableText,
+    author_name: nullableText,
+    assignee: nullableText,
+    assignee_name: nullableText,
+    created_at: nullableText,
+    updated_at: nullableText,
+    completed_at: nullableText,
+    canceled_at: nullableText,
+    deleted: v.boolean(),
+    description: nullableText,
+    untrusted,
+  }),
+  comments: v.array(
+    v.strictObject({
+      external_id: text,
+      author: nullableText,
+      author_name: nullableText,
+      created_at: nullableText,
+      url: nullableText,
+      body: nullableText,
+      cut: v.optional(v.literal(true)),
+      untrusted,
+    }),
+  ),
+  relations: v.strictObject({ milestone: nullableText, labels: v.array(text), untrusted }),
+  missing: v.array(v.strictObject({ what: text, why: text })),
+  truncated: v.array(v.strictObject({ what: text, kept: v.number(), which: v.optional(text) })),
+})
 
 /**
  * `issues context`: one issue as a bounded pack from the copy, with no request and no model call (plan 6.3): the card,
@@ -69,16 +91,20 @@ const issueNamed = async (run: TrackerRun, reference: string) => {
  * Every text in it is someone else's and is listed in each object's `untrusted`.
  */
 export const contextCommand = (open: (command: Command, access: { readOnly: boolean }) => Promise<TrackerRun>) =>
-  annotate(new Command("context"), {
-    effects: LOCAL_READ,
-    examples: [`${CLI} work issues context octo-org/app#12`, `${CLI} work issues context octo-org/app#12 --json`],
-  })
+  answerEntity(
+    annotate(new Command("context"), {
+      effects: LOCAL_READ,
+      examples: [`${CLI} work issues context octo-org/app#12`, `${CLI} work issues context octo-org/app#12 --json`],
+    }),
+    "github_issue_context",
+    CONTEXT,
+  )
     .description("one issue with its newest comments, relations and what the copy lacks")
     .argument("<issue>", "the issue's key (octo-org/app#12), id or tracker: ref")
     .action(async function (this: Command, reference: string) {
       const run = await open(this, { readOnly: true })
       try {
-        const found = await issueNamed(run, reference)
+        const found = await trackerIssueNamed(run.store, run.account, reference)
         if (!found)
           throw new CliError(
             "not_found",

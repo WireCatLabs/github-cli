@@ -2,18 +2,7 @@
 
 # GitHub API: pulls, part 2
 
-## `gthb api repos-stacks-get [options]`
-
-- What: Get a pull request stack
-- Call: `GET /repos/{owner}/{repo}/stacks/{stack_number}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--stack-number <value>` | yes | The number that identifies the pull request stack. |
-
-## `gthb api repos-stacks-list [options]`
+## `gthb api pulls pull-request-stacks-list [options]`
 
 - What: List pull request stacks
 - Call: `GET /repos/{owner}/{repo}/stacks`, effect: read

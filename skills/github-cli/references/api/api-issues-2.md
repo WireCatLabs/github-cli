@@ -4,44 +4,17 @@
 
 ## Contents
 
-- `repos-issues-dependencies-blocking-list`
-- `repos-issues-events-get`
-- `repos-issues-events-list`
-- `repos-issues-events-list-all`
-- `repos-issues-get`
-- `repos-issues-issue-field-values-list`
-- `repos-issues-labels-list`
-- `repos-issues-list`
-- `repos-issues-parent-list`
-- `repos-issues-relates-to-list`
-- `repos-issues-sub-issues-list`
-- `repos-issues-suggestions-list`
+- `list-events`
+- `list-events-for-repo`
+- `list-events-for-timeline`
+- `list-for-authenticated-user`
+- `list-for-org`
+- `list-for-repo`
+- `list-issue-artifacts`
+- `list-issue-field-values-for-issue`
+- `list-labels-for-milestone`
 
-## `gthb api repos-issues-dependencies-blocking-list [options]`
-
-- What: List dependencies an issue is blocking
-- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--issue-number <value>` | yes | The number that identifies the issue. |
-| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-
-## `gthb api repos-issues-events-get [options]`
-
-- What: Get an issue event
-- Call: `GET /repos/{owner}/{repo}/issues/events/{event_id}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--event-id <value>` | yes | event\_id |
-
-## `gthb api repos-issues-events-list [options]`
+## `gthb api issues list-events [options]`
 
 - What: List issue events
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/events`, effect: read
@@ -54,7 +27,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-events-list-all [options]`
+## `gthb api issues list-events-for-repo [options]`
 
 - What: List issue events for a repository
 - Call: `GET /repos/{owner}/{repo}/issues/events`, effect: read
@@ -66,21 +39,10 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-get [options]`
+## `gthb api issues list-events-for-timeline [options]`
 
-- What: Get an issue
-- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--issue-number <value>` | yes | The number that identifies the issue. |
-
-## `gthb api repos-issues-issue-field-values-list [options]`
-
-- What: List issue field values for an issue
-- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values`, effect: read
+- What: List timeline events for an issue
+- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/timeline`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
@@ -89,21 +51,43 @@
 | `--issue-number <value>` | yes | The number that identifies the issue. |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--exclude <value>` | no | A comma-separated list of timeline event names to exclude from the response. |
 
-## `gthb api repos-issues-labels-list [options]`
+## `gthb api issues list-for-authenticated-user [options]`
 
-- What: List labels for an issue
-- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/labels`, effect: read
+- What: List user account issues assigned to the authenticated user
+- Call: `GET /user/issues`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--issue-number <value>` | yes | The number that identifies the issue. |
+| `--filter <value>` | no | Indicates which sorts of issues to return. \`assigned\` means issues assigned to you. \`created\` means issues created by you. \`mentioned\` means issues mentioning you. \`subscribed\` means issues you're subscribed to updates for. \`all\` or \`repos\` means all issues you can see, regardless of participation or creation. |
+| `--state <value>` | no | Indicates the state of the issues to return. |
+| `--labels <value>` | no | A list of comma separated label names. Example: \`bug,ui,@high\` |
+| `--sort <value>` | no | What to sort results by. |
+| `--direction <value>` | no | The direction to sort the results by. |
+| `--since <value>` | no | Only show results that were last updated after the given time. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-list [options]`
+## `gthb api issues list-for-org [options]`
+
+- What: List organization issues assigned to the authenticated user
+- Call: `GET /orgs/{org}/issues`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--filter <value>` | no | Indicates which sorts of issues to return. \`assigned\` means issues assigned to you. \`created\` means issues created by you. \`mentioned\` means issues mentioning you. \`subscribed\` means issues you're subscribed to updates for. \`all\` or \`repos\` means all issues you can see, regardless of participation or creation. |
+| `--state <value>` | no | Indicates the state of the issues to return. |
+| `--labels <value>` | no | A list of comma separated label names. Example: \`bug,ui,@high\` |
+| `--type <value>` | no | Can be the name of an issue type. |
+| `--sort <value>` | no | What to sort results by. |
+| `--direction <value>` | no | The direction to sort the results by. |
+| `--since <value>` | no | Only show results that were last updated after the given time. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api issues list-for-repo [options]`
 
 - What: List repository issues
 - Call: `GET /repos/{owner}/{repo}/issues`, effect: read
@@ -126,21 +110,24 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-parent-list [options]`
+## `gthb api issues list-issue-artifacts [options]`
 
-- What: Get parent issue
-- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/parent`, effect: read
+- What: List issue artifacts
+- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--issue-number <value>` | yes | The number that identifies the issue. |
+| `--type <value>` | no | The artifact type to return. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-relates-to-list [options]`
+## `gthb api issues list-issue-field-values-for-issue [options]`
 
-- What: List issues related to an issue
-- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to`, effect: read
+- What: List issue field values for an issue
+- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
@@ -150,30 +137,15 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-sub-issues-list [options]`
+## `gthb api issues list-labels-for-milestone [options]`
 
-- What: List sub-issues
-- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--issue-number <value>` | yes | The number that identifies the issue. |
-| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-
-## `gthb api repos-issues-suggestions-list [options]`
-
-- What: List issue suggestions
-- Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions`, effect: read
+- What: List labels for issues in a milestone
+- Call: `GET /repos/{owner}/{repo}/milestones/{milestone_number}/labels`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
-| `--issue-number <value>` | yes | The number that identifies the issue. |
-| `--state <value>` | no | Filter suggestions by their state. |
-| `--action <value>` | no | Filter suggestions by the change they propose. |
+| `--milestone-number <value>` | yes | The number that identifies the milestone. |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |

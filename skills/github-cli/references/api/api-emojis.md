@@ -2,7 +2,7 @@
 
 # GitHub API: emojis
 
-## `gthb api emojis-list`
+## `gthb api emojis-get`
 
 - What: Get emojis
 - Call: `GET /emojis`, effect: read

@@ -2,7 +2,7 @@
 
 # GitHub API: agent-merge
 
-## `gthb api agents-repos-pulls-agent-merge-list [options]`
+## `gthb api agent-merge-get-agent-merge-enrollment [options]`
 
 - What: Get Agent Merge configuration for a pull request
 - Call: `GET /agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge`, effect: read

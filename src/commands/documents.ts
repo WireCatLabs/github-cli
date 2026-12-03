@@ -3,16 +3,17 @@ import { type DocumentWords, documentIngestion, documentLibrary } from "@wirecat
 import type { Command } from "commander"
 import { accountOf } from "../account.js"
 import { configuration } from "../config.js"
-import { contextOf } from "../context.js"
+import { contextOf, nowOf } from "../context.js"
 import { etagCache, etagFetch } from "../github/etag.js"
+import { PROVIDER } from "../github/http.js"
 import { type GitHubFile, isFolder, KEPT, readmeSource } from "../github/readme.js"
 import { IDENTITY, SERVICE } from "../identity.js"
 import { chosenRepos, saveRepoDetails } from "../repos.js"
 import { API_OPTIONS, githubCall } from "./api.js"
 
 // cli-core's registry holds github with both kinds, so search all lists one account for issues and READMEs.
-const PROVIDER = (() => {
-  const entry = providerNamed("github")
+export const PROVIDER_ENTRY = (() => {
+  const entry = providerNamed(PROVIDER)
   if (!entry)
     throw new Error("cli-core's provider registry has no github entry; this CLI needs cli-core 3.8.1 or newer")
   return entry
@@ -20,9 +21,9 @@ const PROVIDER = (() => {
 
 export const WORDS: DocumentWords = {
   app: IDENTITY.command,
-  remote: "github",
+  remote: PROVIDER,
   provider: SERVICE,
-  source: PROVIDER.name,
+  source: PROVIDER_ENTRY.name,
   text: {
     documents: "read the READMEs synced to this computer",
     documentsList: "list the synced READMEs with their repositories",
@@ -46,7 +47,7 @@ export const githubDocuments = () =>
   documentLibrary<GitHubFile>({
     app: IDENTITY,
     resolveSettings: configuration.resolveSettings,
-    provider: PROVIDER,
+    provider: PROVIDER_ENTRY,
     words: WORDS,
     service: SERVICE,
     source: (command: Command, _events, { warn }) => {
@@ -59,11 +60,12 @@ export const githubDocuments = () =>
         read: githubCall(command, fetch),
         saveDetails: (repo, details) => saveRepoDetails(profile, env, repo, details),
         warn,
+        now: nowOf(command),
       })
     },
     ingestion: (store) =>
       documentIngestion<GitHubFile>(store, {
-        provider: PROVIDER.name,
+        provider: PROVIDER_ENTRY.name,
         command: IDENTITY.command,
         externalId: external,
         catalogInput: (file) => ({
@@ -75,7 +77,7 @@ export const githubDocuments = () =>
           mime: file.mime,
         }),
         frontMatter: ({ metadata }) => ({
-          source: PROVIDER.name,
+          source: PROVIDER_ENTRY.name,
           sourceUrl: metadata.url,
           documentId: metadata.id,
           ...(metadata.providerMetadata.kind === "readme"
