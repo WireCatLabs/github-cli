@@ -8506,6 +8506,20 @@
     {
       "path": [
         "issues",
+        "comments",
+        "list"
+      ],
+      "summary": "an issue's comments, newest change first; an empty list means it has none in…",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "issues.comments.list",
+      "entity": "tracker_comment"
+    },
+    {
+      "path": [
+        "issues",
         "context"
       ],
       "summary": "one issue with its newest comments, relations and what the copy lacks",
@@ -8950,6 +8964,7 @@
         "updated_at",
         "deleted_at",
         "tags",
+        "author",
         "excerpt",
         "found_by"
       ]

@@ -1,1 +1,65 @@
-[]
+[
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity note",
+    "reason": "cli-core 3.12.0 adds `author` to `note`; the published drive, linear, max, tg, wa and wcat are on an older cli-core, and the entry goes once they publish on 3.12.0.",
+    "review_after": "2026-12-10"
+  },
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity tracker_hit",
+    "reason": "cli-core 3.12.0 changes the tracker records; the published linear is on cli-core 3.9.0, and the entry goes once it publishes on 3.12.0.",
+    "review_after": "2026-12-10"
+  },
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity tracker_issue",
+    "reason": "cli-core 3.12.0 changes the tracker records; the published linear is on cli-core 3.9.0, and the entry goes once it publishes on 3.12.0.",
+    "review_after": "2026-12-10"
+  },
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity tracker_issue_detail",
+    "reason": "cli-core 3.12.0 changes the tracker records; the published linear is on cli-core 3.9.0, and the entry goes once it publishes on 3.12.0.",
+    "review_after": "2026-12-10"
+  },
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity tracker_label",
+    "reason": "cli-core 3.12.0 changes the tracker records; the published linear is on cli-core 3.9.0, and the entry goes once it publishes on 3.12.0.",
+    "review_after": "2026-12-10"
+  },
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity tracker_project",
+    "reason": "cli-core 3.12.0 changes the tracker records; the published linear is on cli-core 3.9.0, and the entry goes once it publishes on 3.12.0.",
+    "review_after": "2026-12-10"
+  },
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity tracker_sprint",
+    "reason": "cli-core 3.12.0 changes the tracker records; the published linear is on cli-core 3.9.0, and the entry goes once it publishes on 3.12.0.",
+    "review_after": "2026-12-10"
+  },
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity tracker_state",
+    "reason": "cli-core 3.12.0 changes the tracker records; the published linear is on cli-core 3.9.0, and the entry goes once it publishes on 3.12.0.",
+    "review_after": "2026-12-10"
+  },
+  {
+    "group": "gthb",
+    "rule": "same-entity-schema",
+    "target": "entity tracker_user",
+    "reason": "cli-core 3.12.0 changes the tracker records; the published linear is on cli-core 3.9.0, and the entry goes once it publishes on 3.12.0.",
+    "review_after": "2026-12-10"
+  }
+]
