@@ -17,8 +17,9 @@ answer, the code domain and the slices, is private (cli-private `plans/2026-12-0
 
 ## Commands on PATH
 
-Two bins run the same file: `gthb` and `wcat-gthb` (the name WireCat's launcher and `cli-dev lint`'s `wcat-bin-name`
-rule expect). `wcat-github` was dropped before the first release, so no installed name ever changes.
+Three bins run the same file: `gthb`, `wcat-github` (the name the owner chose) and `wcat-gthb` (the name WireCat's
+launcher and `cli-dev lint`'s `wcat-bin-name` rule expect). The owner keeps all three (NEED-2961 C, 2026-12-01); review
+round 2's suggestion to drop `wcat-github` was overruled by that ruling.
 
 ## MCP port
 
@@ -73,6 +74,8 @@ Languages: en.
 
 ## Known differences from the plan
 
+- **Three bins, not one** (owner, NEED-2961 C, 2026-12-01): `gthb`, `wcat-github` and `wcat-gthb` all ship; review
+  round 2 asked to drop `wcat-github`, and the ruling stands. See [Commands on PATH](#commands-on-path).
 - **Code is its own domain** (NEED-2953, cli-core's code domain): `src/github/code-source.ts` is the `CodeSource`
   for GitHub, REST only. Repositories one a page; branches and tags in full each round (refs are cheap and their pass
   runs every round); pull requests by `updated_at`, newest first, down to the cursor less 5 minutes (GitHub's list

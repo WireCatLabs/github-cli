@@ -6,7 +6,8 @@ Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 
 ### Added
 
-- The first release, started from `@wirecat/cli-template` 0.41.0. Two command names: `gthb` and `wcat-gthb`.
+- The first release, started from `@wirecat/cli-template` 0.41.0. Three command names: `gthb`, `wcat-gthb` and
+  `wcat-github`.
 - `session start --owner <name>` takes a fine-grained GitHub token, read-only, and checks it with `GET /user`; it shows
   how to make one first. The account is the host, the user id and the owner (the user or organization whose
   repositories the token reads). `GTHB_TOKEN` takes `GTHB_TOKEN_OWNER` beside it. A never-signed-in profile answers

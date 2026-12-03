@@ -12,7 +12,7 @@ describe("WCAT", () => {
       commands: describeProgram(createProgram()),
       pkg: {
         name: "@wirecat/github-cli",
-        bin: { gthb: "dist/bin/gthb.js", "wcat-gthb": "dist/bin/gthb.js" },
+        bin: { gthb: "dist/bin/gthb.js", "wcat-github": "dist/bin/gthb.js", "wcat-gthb": "dist/bin/gthb.js" },
       },
       skills: true,
     })
