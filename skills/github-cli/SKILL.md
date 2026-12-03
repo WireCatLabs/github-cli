@@ -12,12 +12,13 @@ metadata:
     install:
       - kind: node
         package: "@wirecat/github-cli"
-        bins: [gthb, wcat-github, wcat-gthb]
+        bins: [gthb, wcat-gthb]
 ---
 
 # gthb
 
-gthb copies the issues of the GitHub repositories the owner chose to this computer. It never writes to GitHub.
+gthb copies the issues, comments and READMEs of the GitHub repositories the owner chose to this computer, and reads
+the rest of GitHub live through its `api` group. It never writes to GitHub.
 
 > **Search with wcat first.** `wcat search all '<a few words>'` searches this tool's data together with mail,
 > chats, notes and every other source; read a hit with what it prints. Use `gthb` to bring GitHub in (`sync`) and to
@@ -33,12 +34,13 @@ user or an organization).
 1. See what is copied: `gthb <profile> repos list --json`.
 2. Bring it up to date: `gthb <profile> sync --json`. Run it again until `complete` is true; read `gaps`.
 3. Find: `wcat search all '<a few words>' --compact`. Without wcat: `gthb <profile> issues search <key words> --json`.
-4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`, a
-   milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or `duplicate`.
+4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`
+   (quoted: `team:"octo-org/app"`), a milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or
+   `duplicate`.
 5. Read one: `gthb <profile> issues context octo-org/app#12 --json`, with its newest comments, relations and
-   `missing`; `issues show` is the issue alone.
-6. Pull requests, releases, commits and anything else GitHub's API reads: `gthb skill show api`, then
-   `gthb <profile> api repos-pulls-list --owner octo-org --repo app --json`.
+   `missing`; `issues show` is the issue with its comments, without relations or `missing`.
+6. Pull requests, releases, commits and anything else GitHub's API reads: `gthb skill show api` names the command,
+   then its `--help`. These ask GitHub live, and gthb has no command that reads them from the copy.
 
 ## Boundaries
 

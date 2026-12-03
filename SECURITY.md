@@ -1,6 +1,6 @@
 # Reporting a vulnerability
 
-Please report a security problem privately — never in a public issue:
+Please report a security problem privately, never in a public issue:
 
 - by email: [hello@wirecat.dev](mailto:hello@wirecat.dev);
 - or through [GitHub's private vulnerability reporting](https://github.com/WireCatLabs/github-cli/security/advisories/new).
