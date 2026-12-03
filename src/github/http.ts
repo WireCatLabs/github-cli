@@ -23,7 +23,7 @@ const MOVED = new Set([301, 302, 307, 308])
 /**
  * GitHub answers a secondary rate limit with 403 or 429 and a `retry-after` to wait
  * (https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits).
- * cli-base's `retrying` waits on a 429 only, so the 403 is handed on as one.
+ * cli-base's `retrying` waits on 408, 429 and 5xx, never on a 403, so this 403 is handed on as a 429.
  */
 export const secondaryLimitWaits =
   (send: FetchLike): FetchLike =>
@@ -45,7 +45,7 @@ export const githubFailure = (status: number, answer: unknown): CliError | undef
     return new CliError("rate_limited", "GitHub's rate limit for this token is spent; run the command again later", {
       status,
       retryable: true,
-      reason: "github.rate-limited",
+      reason: "provider.rate-limited",
     })
   if (MOVED.has(status))
     return new CliError("not_found", `GitHub answered ${status}: the repository moved or was renamed`, {

@@ -1,3 +1,4 @@
+import { DEFAULT_RETRY } from "@wirecat/cli-base"
 import { retrying } from "@wirecat/cli-base/http"
 import { hostsFetch, Pacer, pacePathFor, serviceApiCall, serviceApiCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
@@ -21,6 +22,9 @@ export const API_OPTIONS = {
   fetch: (command: Command) => {
     const { environment, env, profile } = contextOf(command)
     return retrying(secondaryLimitWaits(serviceFetch(environment)), {
+      // GitHub's secondary limit asks for a minute or more; at cli-base's 30 s cap the answer came back unwaited and the
+      // sync went on sending inside the limit.
+      retry: { ...DEFAULT_RETRY, maxRetryAfterMs: 120_000 },
       pacer: new Pacer(pacePathFor(IDENTITY, profile, env), PACE),
       ...(environment.sleep ? { sleep: environment.sleep } : {}),
     })

@@ -32,7 +32,7 @@ export const DESKTOP = {
   mcpPort: 8750,
   signIn: {
     gives:
-      "Lets your agent read the repositories you choose: issues, comments, milestones, pull requests and reviews, " +
+      "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, " +
       "commits with their authors' and committers' names and e-mails and the paths of the files they changed, " +
       "branches, tags, releases and READMEs. Never the code itself, and it never writes.",
     asks: "A fine-grained personal access token with read-only access to the repositories you choose.",

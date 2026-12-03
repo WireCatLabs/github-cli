@@ -53,9 +53,11 @@ Languages: en.
   organisation's private registries (their settings name registry hosts and users) and the SBOM report request. The
   full list, with why each is out, is `limits` in [src/config.ts](../../src/config.ts). `api show` names why an
   operation is left out. A path parameter named `version` is `--version-name`.
-- **`api` commands are grouped by GitHub's tags** (`gthb <profile> api repos get`, `api issues repos-issues-list`), the
-  generator's `names.groups: "tags"`: about 660 reads in one flat list were too many to browse. `api list` prints
-  each as the words to type; `api show` takes them quoted.
+- **`api` commands are grouped by GitHub's tags and named by its operation ids** (`gthb <profile> api repos get`,
+  `api issues list-for-repo`): the generator's `names.groups: "tags"`, without `fromPath`. About 660 reads in one flat
+  list were too many to browse, and names from the paths repeated the group word (`api issues repos-issues-get`,
+  WC-CMD-33). GitHub's ids are unique, so no command needs a name of its own. `api list` prints each as the words to
+  type; `api show` takes them quoted.
 - **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. `session
   start` and every request refuse any other token, `GTHB_TOKEN` included, by its prefix (`github_pat_`, GitHub's token
   formats): a classic or OAuth token can write to every repository the user can. A GitHub App with device flow comes in a later slice.

@@ -61,12 +61,13 @@ it("every option of the tracker commands runs over a synced copy", async () => {
   }
 })
 
-it("waits out GitHub's secondary limit when it answers 403 with retry-after, then syncs", async () => {
+it("waits out GitHub's secondary limit when it answers 403 with a minute's retry-after, then syncs", async () => {
   const { github, run, waits } = await chosen("secondary")
-  github.secondaryLimit(1, 7, 403)
+  github.secondaryLimit(1, 60, 403)
   const synced = await run(["sync"])
   expect(synced.code, synced.err).toBe(0)
-  expect(waits).toContain(7_000)
+  expect(synced.json().item).toMatchObject({ complete: true })
+  expect(waits).toContain(60_000)
 })
 
 it("sends a read again after GitHub's 502 and 503, then syncs", async () => {

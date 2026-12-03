@@ -120,6 +120,31 @@ describe("the source", () => {
     expect(last).toMatchObject({ hasMore: false, cursor: expect.any(String) })
   })
 
+  it("a page whose rows were all read returns empty with a token, and the next call reads on by page", async () => {
+    const { github, later } = scenario()
+    const cursor = new Date(later()).toISOString()
+    // 150 issues changed in the same second: the page after the first starts at that second and repeats its rows.
+    for (let number = 200; number < 350; number++) github.addIssue("octo-org/app", number)
+    const source = sourceOver(github, CHOSEN.slice(0, 1))
+    const keys: string[] = []
+    const sizes: number[] = []
+    let page: string | undefined
+    for (let call = 0; call < 10; call++) {
+      const sent = github.calls.length
+      const read = await source.changes("issue", cursor, page)
+      if (!("items" in read)) throw new Error("a reset")
+      expect(github.calls.length - sent).toBe(1)
+      keys.push(...read.items.map((issue) => String(issue.key)))
+      sizes.push(read.items.length)
+      if (!read.hasMore) break
+      page = read.nextCursor ?? undefined
+    }
+    expect(sizes).toContain(0)
+    expect(sizes.at(-1)).toBeGreaterThan(0)
+    expect(new Set(keys).size).toBe(keys.length)
+    for (let number = 200; number < 350; number++) expect(keys).toContain(`octo-org/app#${number}`)
+  })
+
   it("asks for issues and comments oldest change first: GitHub's own order is newest first", async () => {
     const { github } = scenario()
     const source = sourceOver(github, CHOSEN.slice(0, 1))

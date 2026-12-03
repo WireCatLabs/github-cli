@@ -117,7 +117,7 @@ describe("READMEs as documents", () => {
 
   it("the api group leaves the README out; its text reaches only the store", async () => {
     const { run } = await chosen("apiread")
-    const shown = await run("api", "show", "repos readme-list")
+    const shown = await run("api", "show", "repos get-readme")
     expect(shown.code).not.toBe(0)
     expect(shown.err).toContain("leaves out readme")
   })

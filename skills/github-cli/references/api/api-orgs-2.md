@@ -4,79 +4,160 @@
 
 ## Contents
 
-- `insights-api-time-stats-get`
-- `insights-api-time-stats-list`
-- `insights-api-time-stats-users-get`
-- `insights-api-user-stats-get`
-- `installations-list`
-- `invitations-list`
-- `invitations-teams-list`
-- `issue-fields-list`
-- `issue-types-list`
-- `members-get`
-- `members-list`
-- `memberships-get`
-- `organization-roles-get`
-- `organization-roles-list`
-- `organization-roles-teams-list`
+- `custom-properties-for-repos-get-organization-values`
+- `external-properties-for-repos-get-organization-app-installations`
+- `external-properties-for-repos-get-organization-definitions`
+- `get`
+- `get-cluster-deployment-records-job`
+- `get-immutable-releases-settings`
+- `get-immutable-releases-settings-repositories`
+- `get-membership-for-authenticated-user`
+- `get-membership-for-user`
+- `get-org-role`
+- `get-org-ruleset-history`
+- `get-org-ruleset-version`
+- `list`
+- `list-app-installations`
+- `list-artifact-deployment-records`
+- `list-artifact-storage-records`
+- `list-attestation-repositories`
+- `list-attestations`
 
-## `gthb api orgs insights-api-time-stats-get [options]`
+## `gthb api orgs custom-properties-for-repos-get-organization-values [options]`
 
-- What: Get time stats by actor
-- Call: `GET /orgs/{org}/insights/api/time-stats/{actor_type}/{actor_id}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--actor-type <value>` | yes | The type of the actor |
-| `--actor-id <value>` | yes | The ID of the actor |
-| `--min-timestamp <value>` | yes | The minimum timestamp to query for stats. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
-| `--max-timestamp <value>` | no | The maximum timestamp to query for stats. Defaults to the time 30 days ago. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
-| `--timestamp-increment <value>` | yes | The increment of time used to breakdown the query results (5m, 10m, 1h, etc.) |
-
-## `gthb api orgs insights-api-time-stats-list [options]`
-
-- What: Get time stats
-- Call: `GET /orgs/{org}/insights/api/time-stats`, effect: read
+- What: List custom property values for organization repositories
+- Call: `GET /orgs/{org}/properties/values`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--min-timestamp <value>` | yes | The minimum timestamp to query for stats. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
-| `--max-timestamp <value>` | no | The maximum timestamp to query for stats. Defaults to the time 30 days ago. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
-| `--timestamp-increment <value>` | yes | The increment of time used to breakdown the query results (5m, 10m, 1h, etc.) |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--repository-query <value>` | no | Finds repositories in the organization with a query containing one or more search keywords and qualifiers. Qualifiers allow you to limit your search to specific areas of GitHub. The REST API supports the same qualifiers as the web interface for GitHub. To learn more about the format of the query, see \[Constructing a search query\](https://docs.github.com/rest/search/search#constructing-a-search-query). See "\[Searching for repositories\](https://docs.github.com/articles/searching-for-repositories/)" for a detailed list of qualifiers. |
 
-## `gthb api orgs insights-api-time-stats-users-get [options]`
+## `gthb api orgs external-properties-for-repos-get-organization-app-installations [options]`
 
-- What: Get time stats by user
-- Call: `GET /orgs/{org}/insights/api/time-stats/users/{user_id}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--user-id <value>` | yes | The ID of the user to query for stats |
-| `--min-timestamp <value>` | yes | The minimum timestamp to query for stats. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
-| `--max-timestamp <value>` | no | The maximum timestamp to query for stats. Defaults to the time 30 days ago. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
-| `--timestamp-increment <value>` | yes | The increment of time used to breakdown the query results (5m, 10m, 1h, etc.) |
-
-## `gthb api orgs insights-api-user-stats-get [options]`
-
-- What: Get user stats
-- Call: `GET /orgs/{org}/insights/api/user-stats/{user_id}`, effect: read
+- What: Get registered app installations for external custom properties
+- Call: `GET /orgs/{org}/properties/installations`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--user-id <value>` | yes | The ID of the user to query for stats |
-| `--min-timestamp <value>` | yes | The minimum timestamp to query for stats. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
-| `--max-timestamp <value>` | no | The maximum timestamp to query for stats. Defaults to the time 30 days ago. This is a timestamp in \[ISO 8601\](https://en.wikipedia.org/wiki/ISO\_8601) format: \`YYYY-MM-DDTHH:MM:SSZ\`. |
+
+## `gthb api orgs external-properties-for-repos-get-organization-definitions [options]`
+
+- What: Get all external custom properties for a GitHub App installation in an organization
+- Call: `GET /orgs/{org}/properties/installations/schema`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+
+## `gthb api orgs get [options]`
+
+- What: Get an organization
+- Call: `GET /orgs/{org}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+
+## `gthb api orgs get-cluster-deployment-records-job [options]`
+
+- What: Get cluster deployment records job status
+- Call: `GET /orgs/{org}/artifacts/metadata/deployment-record/cluster/{cluster}/jobs/{job_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--cluster <value>` | yes | The cluster name. |
+| `--job-id <value>` | yes | The ID of the job. |
+
+## `gthb api orgs get-immutable-releases-settings [options]`
+
+- What: Get immutable releases settings for an organization
+- Call: `GET /orgs/{org}/settings/immutable-releases`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+
+## `gthb api orgs get-immutable-releases-settings-repositories [options]`
+
+- What: List selected repositories for immutable releases enforcement
+- Call: `GET /orgs/{org}/settings/immutable-releases/repositories`, effect: read
+- Pages: page number: send `page` (query), one more for each page; items in `repositories`; the count of all in `total_count`; page size in `per_page` (query)
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--direction <value>` | no | The direction to sort the results by. |
-| `--sort <value>` | no | The property to sort the results by. |
-| `--actor-name-substring <value>` | no | Providing a substring will filter results where the actor name contains the substring. This is a case-insensitive search. |
+| `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs installations-list [options]`
+## `gthb api orgs get-membership-for-authenticated-user [options]`
+
+- What: Get an organization membership for the authenticated user
+- Call: `GET /user/memberships/orgs/{org}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+
+## `gthb api orgs get-membership-for-user [options]`
+
+- What: Get organization membership for a user
+- Call: `GET /orgs/{org}/memberships/{username}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--username <value>` | yes | The handle for the GitHub user account. |
+
+## `gthb api orgs get-org-role [options]`
+
+- What: Get an organization role
+- Call: `GET /orgs/{org}/organization-roles/{role_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--role-id <value>` | yes | The unique identifier of the role. |
+
+## `gthb api orgs get-org-ruleset-history [options]`
+
+- What: Get organization ruleset history
+- Call: `GET /orgs/{org}/rulesets/{ruleset_id}/history`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--ruleset-id <value>` | yes | The ID of the ruleset. |
+
+## `gthb api orgs get-org-ruleset-version [options]`
+
+- What: Get organization ruleset version
+- Call: `GET /orgs/{org}/rulesets/{ruleset_id}/history/{version_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--ruleset-id <value>` | yes | The ID of the ruleset. |
+| `--version-id <value>` | yes | The ID of the version |
+
+## `gthb api orgs list [options]`
+
+- What: List organizations
+- Call: `GET /organizations`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--since <value>` | no | An organization ID. Only return organizations with an ID greater than this ID. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api orgs list-app-installations [options]`
 
 - What: List app installations for an organization
 - Call: `GET /orgs/{org}/installations`, effect: read
@@ -89,109 +170,49 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs invitations-list [options]`
+## `gthb api orgs list-artifact-deployment-records [options]`
 
-- What: List pending organization invitations
-- Call: `GET /orgs/{org}/invitations`, effect: read
+- What: List artifact deployment records
+- Call: `GET /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--subject-digest <value>` | yes | The SHA256 digest of the artifact, in the form \`sha256:HEX\_DIGEST\`. |
+
+## `gthb api orgs list-artifact-storage-records [options]`
+
+- What: List artifact storage records
+- Call: `GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--subject-digest <value>` | yes | The parameter should be set to the attestation's subject's SHA256 digest, in the form \`sha256:HEX\_DIGEST\`. |
+
+## `gthb api orgs list-attestation-repositories [options]`
+
+- What: List attestation repositories
+- Call: `GET /orgs/{org}/attestations/repositories`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--role <value>` | no | Filter invitations by their member role. |
-| `--invitation-source <value>` | no | Filter invitations by their invitation source. |
+| `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--predicate-type <value>` | no | Optional filter for fetching attestations with a given predicate type. |
 
-## `gthb api orgs invitations-teams-list [options]`
+## `gthb api orgs list-attestations [options]`
 
-- What: List organization invitation teams
-- Call: `GET /orgs/{org}/invitations/{invitation_id}/teams`, effect: read
+- What: List attestations
+- Call: `GET /orgs/{org}/attestations/{subject_digest}`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--invitation-id <value>` | yes | The unique identifier of the invitation. |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-
-## `gthb api orgs issue-fields-list [options]`
-
-- What: List issue fields for an organization
-- Call: `GET /orgs/{org}/issue-fields`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
+| `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
-
-## `gthb api orgs issue-types-list [options]`
-
-- What: List issue types for an organization
-- Call: `GET /orgs/{org}/issue-types`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-
-## `gthb api orgs members-get [options]`
-
-- What: Check organization membership for a user
-- Call: `GET /orgs/{org}/members/{username}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--username <value>` | yes | The handle for the GitHub user account. |
-
-## `gthb api orgs members-list [options]`
-
-- What: List organization members
-- Call: `GET /orgs/{org}/members`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--filter <value>` | no | Filter members returned in the list. \`2fa\_disabled\` means that only members without \[two-factor authentication\](https://github.com/blog/1614-two-factor-authentication) enabled will be returned. \`2fa\_insecure\` means that only members with \[insecure 2FA methods\](https://docs.github.com/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization#requiring-secure-methods-of-two-factor-authentication-in-your-organization) will be returned. These options are only available for organization owners. |
-| `--role <value>` | no | Filter members returned by their role. |
-| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-
-## `gthb api orgs memberships-get [options]`
-
-- What: Get organization membership for a user
-- Call: `GET /orgs/{org}/memberships/{username}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--username <value>` | yes | The handle for the GitHub user account. |
-
-## `gthb api orgs organization-roles-get [options]`
-
-- What: Get an organization role
-- Call: `GET /orgs/{org}/organization-roles/{role_id}`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--role-id <value>` | yes | The unique identifier of the role. |
-
-## `gthb api orgs organization-roles-list [options]`
-
-- What: Get all organization roles for an organization
-- Call: `GET /orgs/{org}/organization-roles`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-
-## `gthb api orgs organization-roles-teams-list [options]`
-
-- What: List teams that are assigned to an organization role
-- Call: `GET /orgs/{org}/organization-roles/{role_id}/teams`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--role-id <value>` | yes | The unique identifier of the role. |
-| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
-| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--subject-digest <value>` | yes | The parameter should be set to the attestation's subject's SHA256 digest, in the form \`sha256:HEX\_DIGEST\`. |
+| `--predicate-type <value>` | no | Optional filter for fetching attestations with a given predicate type. |

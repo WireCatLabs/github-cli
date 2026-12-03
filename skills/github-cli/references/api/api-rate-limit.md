@@ -2,7 +2,7 @@
 
 # GitHub API: rate-limit
 
-## `gthb api rate-limit-list`
+## `gthb api rate-limit-get`
 
 - What: Get rate limit status for the authenticated user
 - Call: `GET /rate_limit`, effect: read

@@ -13,7 +13,6 @@ const OWN: [reason: string, code: string, message: string][] = [
   ["code.sync", "provider_error", "the code sync failed; the issues and READMEs of the run stand"],
   ["repo.moved", "not_found", "the repository moved or was renamed on GitHub; repos add takes it by its new name"],
   ["repo.unavailable", "not_found", "GitHub turned this part of the repository off, or blocks it (410, 451)"],
-  ["github.rate-limited", "rate_limited", "GitHub's rate limit for this token is spent; run the command again later"],
 ]
 
 export const REASONS = defineReasons(

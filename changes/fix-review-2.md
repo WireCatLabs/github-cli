@@ -1,16 +1,12 @@
-### Fixed
+### Added
 
-- **`sync` sends one request per step.** A step that read across several repositories sent a request for each in one
-  step, and when the run's budget ran out the rows it had already read were dropped. Each step now reads one page and
-  hands over to the next repository.
-- **A repository GitHub refuses is named by its id** in the sync's gaps, as `scopes.refused` names it, and keeps its
-  cursor, so it is read from where it stopped once GitHub shows it again.
-- **GitHub's secondary rate limit is waited out.** A 403 answer with `retry-after` is retried after the wait, as a 429
-  is, in `sync` and in the `api` group.
-- **Clearer errors.** A moved or renamed repository answers with reason `repo.moved`, a repository GitHub blocked
-  (410, 451) with `repo.unavailable`, a rate limit with `github.rate-limited`, and a repository list file that cannot
-  be read with `config.unreadable`.
-- **Text cut to fit stays whole.** A README or a comment cut at its limit no longer splits an emoji or another
-  character made of two code units.
+- **`api` commands come in GitHub's own groups**, named by GitHub's operation ids: `gthb <profile> api issues
+  list-for-repo`, `api pulls get`, `api repos list-releases`. `api list` prints each as the words to type.
+- **GitHub's secondary rate limit is waited out**, up to two minutes: a 403 or 429 answer with `retry-after` is sent
+  again after the wait, in `sync` and in the `api` group.
+- **Errors name their cause**: a moved or renamed repository answers with reason `repo.moved`, a repository GitHub
+  blocks (410, 451) with `repo.unavailable`, a spent rate limit with `provider.rate-limited`, and a repository list
+  file that cannot be read with `config.unreadable`.
+- **WireCat Desktop starts gthb's MCP server on port 8750.**
 - **The sign-in screen names what `sync` keeps of commits**: the names and e-mail addresses of authors and committers,
   and the paths of the files each commit changed.

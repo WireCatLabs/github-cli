@@ -11,7 +11,7 @@
 |---|---|---|
 | `--license <value>` | yes | license |
 
-## `gthb api licenses list [options]`
+## `gthb api licenses get-all-commonly-used [options]`
 
 - What: Get all commonly used licenses
 - Call: `GET /licenses`, effect: read

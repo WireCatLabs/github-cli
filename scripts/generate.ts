@@ -37,19 +37,11 @@ const artifacts = generate(
     // scripts/spec-model.ts keeps reads only, so no method misleads and no POST is offered.
     overrides: {},
     readingPosts: false,
-    // From the paths, a repository-wide list and the one under an issue come out the same (issues/{n}/comments and
-    // issues/comments, pulls/{n}/comments and pulls/comments); the repository-wide one is `-all`. `GET /` would be
-    // `list`, which `api list` already is.
+    // GitHub's operation ids are unique and name the action (`issues/list-for-repo`), so under its tag each command
+    // is `api issues list-for-repo`; names from the paths repeated the tag (`api issues repos-issues-get`).
     names: {
-      fromPath: true,
-      // GitHub tags each operation with its resource (`issues`, `pulls`, `actions`): `api <tag> <command>`.
       groups: "tags",
-      commands: {
-        "meta/root": "meta-root",
-        "issues/list-comments-for-repo": "repos-issues-comments-list-all",
-        "issues/list-events-for-repo": "repos-issues-events-list-all",
-        "pulls/list-review-comments-for-repo": "repos-pulls-comments-list-all",
-      },
+      commands: {},
     },
     permissions: { group: "gthb", deletingFlags: [] },
     pagination: true,

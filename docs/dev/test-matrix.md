@@ -23,908 +23,908 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api list` |  | ✅ |  |
 | `api show` |  | ✅ |  |
 | `api meta root` |  | ✅ |  |
-| `api meta list` |  | ✅ |  |
-| `api meta octocat-list` |  | ✅ |  |
-| `api meta octocat-list` | `--s` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api meta versions-list` |  | ✅ |  |
-| `api meta zen-list` |  | ✅ |  |
-| `api security-advisories advisories-list` |  | ✅ |  |
-| `api security-advisories advisories-list` | `--ghsa-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--cve-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--ecosystem` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--cwes` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--is-withdrawn` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--affects` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--published` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--updated` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--modified` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--epss-percentage` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--epss-percentile` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories advisories-get` |  | ✅ |  |
-| `api security-advisories advisories-get` | `--ghsa-id` | ✅ |  |
-| `api security-advisories orgs-security-advisories-list` |  | ✅ |  |
-| `api security-advisories orgs-security-advisories-list` | `--org` | ✅ |  |
-| `api security-advisories orgs-security-advisories-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories orgs-security-advisories-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories orgs-security-advisories-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories orgs-security-advisories-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories orgs-security-advisories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories orgs-security-advisories-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-list` |  | ✅ |  |
-| `api security-advisories repos-security-advisories-list` | `--owner` | ✅ |  |
-| `api security-advisories repos-security-advisories-list` | `--repo` | ✅ |  |
-| `api security-advisories repos-security-advisories-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-get` |  | ✅ |  |
-| `api security-advisories repos-security-advisories-get` | `--owner` | ✅ |  |
-| `api security-advisories repos-security-advisories-get` | `--repo` | ✅ |  |
-| `api security-advisories repos-security-advisories-get` | `--ghsa-id` | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-list` |  | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-list` | `--owner` | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-list` | `--repo` | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-list` | `--ghsa-id` | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-comments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-comments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api security-advisories repos-security-advisories-comments-get` |  | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-get` | `--owner` | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-get` | `--repo` | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-get` | `--ghsa-id` | ✅ |  |
-| `api security-advisories repos-security-advisories-comments-get` | `--comment-id` | ✅ |  |
-| `api agent-automations agents-automations-list` |  | ✅ |  |
-| `api agent-automations agents-automations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-automations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-automations-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-list` |  | ✅ |  |
-| `api agent-automations agents-repos-automations-list` | `--owner` | ✅ |  |
-| `api agent-automations agents-repos-automations-list` | `--repo` | ✅ |  |
-| `api agent-automations agents-repos-automations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-available-tools-list` |  | ✅ |  |
-| `api agent-automations agents-repos-automations-available-tools-list` | `--owner` | ✅ |  |
-| `api agent-automations agents-repos-automations-available-tools-list` | `--repo` | ✅ |  |
-| `api agent-automations agents-repos-automations-available-triggers-list` |  | ✅ |  |
-| `api agent-automations agents-repos-automations-available-triggers-list` | `--owner` | ✅ |  |
-| `api agent-automations agents-repos-automations-available-triggers-list` | `--repo` | ✅ |  |
-| `api agent-automations agents-repos-automations-get` |  | ✅ |  |
-| `api agent-automations agents-repos-automations-get` | `--owner` | ✅ |  |
-| `api agent-automations agents-repos-automations-get` | `--repo` | ✅ |  |
-| `api agent-automations agents-repos-automations-get` | `--automation-id` | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-list` |  | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-list` | `--owner` | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-list` | `--repo` | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-list` | `--automation-id` | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-list` | `--cursor` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-revisions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-revisions-get` |  | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-get` | `--owner` | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-get` | `--repo` | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-get` | `--automation-id` | ✅ |  |
-| `api agent-automations agents-repos-automations-revisions-get` | `--revision-id` | ✅ |  |
-| `api agent-automations agents-repos-automations-tasks-list` |  | ✅ |  |
-| `api agent-automations agents-repos-automations-tasks-list` | `--owner` | ✅ |  |
-| `api agent-automations agents-repos-automations-tasks-list` | `--repo` | ✅ |  |
-| `api agent-automations agents-repos-automations-tasks-list` | `--automation-id` | ✅ |  |
-| `api agent-automations agents-repos-automations-tasks-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-tasks-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-tasks-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-tasks-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-tasks-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-tasks-list` | `--is-archived` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-automations agents-repos-automations-tasks-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents-repos-pulls-agent-merge-list` |  | ✅ |  |
-| `api agents-repos-pulls-agent-merge-list` | `--owner` | ✅ |  |
-| `api agents-repos-pulls-agent-merge-list` | `--repo` | ✅ |  |
-| `api agents-repos-pulls-agent-merge-list` | `--pull-number` | ✅ |  |
-| `api agent-tasks agents-repos-tasks-list` |  | ✅ |  |
-| `api agent-tasks agents-repos-tasks-list` | `--owner` | ✅ |  |
-| `api agent-tasks agents-repos-tasks-list` | `--repo` | ✅ |  |
-| `api agent-tasks agents-repos-tasks-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-list` | `--is-archived` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-list` | `--creator-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-repos-tasks-get` |  | ✅ |  |
-| `api agent-tasks agents-repos-tasks-get` | `--owner` | ✅ |  |
-| `api agent-tasks agents-repos-tasks-get` | `--repo` | ✅ |  |
-| `api agent-tasks agents-repos-tasks-get` | `--task-id` | ✅ |  |
-| `api agent-tasks agents-tasks-list` |  | ✅ |  |
-| `api agent-tasks agents-tasks-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-tasks-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-tasks-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-tasks-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-tasks-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-tasks-list` | `--is-archived` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-tasks-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-tasks-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agent-tasks agents-tasks-get` |  | ✅ |  |
-| `api agent-tasks agents-tasks-get` | `--task-id` | ✅ |  |
-| `api apps app-list` |  | ✅ |  |
-| `api apps app-installation-requests-list` |  | ✅ |  |
-| `api apps app-installation-requests-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps app-installation-requests-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps app-installations-list` |  | ✅ |  |
-| `api apps app-installations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps app-installations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps app-installations-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps app-installations-list` | `--outdated` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps app-installations-get` |  | ✅ |  |
-| `api apps app-installations-get` | `--installation-id` | ✅ |  |
-| `api apps get` |  | ✅ |  |
-| `api apps get` | `--app-slug` | ✅ |  |
-| `api apps installation-repositories-list` |  | ✅ |  |
-| `api apps installation-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps installation-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps installation-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-accounts-get` |  | ✅ |  |
-| `api apps marketplace-listing-accounts-get` | `--account-id` | ✅ |  |
-| `api apps marketplace-listing-plans-list` |  | ✅ |  |
-| `api apps marketplace-listing-plans-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-plans-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-plans-accounts-list` |  | ✅ |  |
-| `api apps marketplace-listing-plans-accounts-list` | `--plan-id` | ✅ |  |
-| `api apps marketplace-listing-plans-accounts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-plans-accounts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-plans-accounts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-plans-accounts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-stubbed-accounts-get` |  | ✅ |  |
-| `api apps marketplace-listing-stubbed-accounts-get` | `--account-id` | ✅ |  |
-| `api apps marketplace-listing-stubbed-plans-list` |  | ✅ |  |
-| `api apps marketplace-listing-stubbed-plans-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-stubbed-plans-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-stubbed-plans-accounts-list` |  | ✅ |  |
-| `api apps marketplace-listing-stubbed-plans-accounts-list` | `--plan-id` | ✅ |  |
-| `api apps marketplace-listing-stubbed-plans-accounts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-stubbed-plans-accounts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-stubbed-plans-accounts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps marketplace-listing-stubbed-plans-accounts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps orgs-installation-list` |  | ✅ |  |
-| `api apps orgs-installation-list` | `--org` | ✅ |  |
-| `api apps repos-installation-list` |  | ✅ |  |
-| `api apps repos-installation-list` | `--owner` | ✅ |  |
-| `api apps repos-installation-list` | `--repo` | ✅ |  |
-| `api apps user-installations-list` |  | ✅ |  |
-| `api apps user-installations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-installations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-installations-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-installations-repositories-list` |  | ✅ |  |
-| `api apps user-installations-repositories-list` | `--installation-id` | ✅ |  |
-| `api apps user-installations-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-installations-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-installations-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-marketplace-purchases-list` |  | ✅ |  |
-| `api apps user-marketplace-purchases-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-marketplace-purchases-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-marketplace-purchases-stubbed-list` |  | ✅ |  |
-| `api apps user-marketplace-purchases-stubbed-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps user-marketplace-purchases-stubbed-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api apps users-installation-list` |  | ✅ |  |
-| `api apps users-installation-list` | `--username` | ✅ |  |
-| `api classroom assignments-get` |  | ✅ |  |
-| `api classroom assignments-get` | `--assignment-id` | ✅ |  |
-| `api classroom assignments-accepted-assignments-list` |  | ✅ |  |
-| `api classroom assignments-accepted-assignments-list` | `--assignment-id` | ✅ |  |
-| `api classroom assignments-grades-list` |  | ✅ |  |
-| `api classroom assignments-grades-list` | `--assignment-id` | ✅ |  |
-| `api classroom classrooms-list` |  | ✅ |  |
-| `api classroom classrooms-get` |  | ✅ |  |
-| `api classroom classrooms-get` | `--classroom-id` | ✅ |  |
-| `api classroom classrooms-assignments-list` |  | ✅ |  |
-| `api classroom classrooms-assignments-list` | `--classroom-id` | ✅ |  |
-| `api codes-of-conduct list` |  | ✅ |  |
-| `api codes-of-conduct get` |  | ✅ |  |
-| `api codes-of-conduct get` | `--key` | ✅ |  |
-| `api emojis-list` |  | ✅ |  |
-| `api actions enterprises-actions-cache-retention-limit-list` |  | ✅ |  |
-| `api actions enterprises-actions-cache-retention-limit-list` | `--enterprise` | ✅ |  |
-| `api actions enterprises-actions-cache-storage-limit-list` |  | ✅ |  |
-| `api actions enterprises-actions-cache-storage-limit-list` | `--enterprise` | ✅ |  |
-| `api actions organizations-actions-cache-retention-limit-list` |  | ✅ |  |
-| `api actions organizations-actions-cache-retention-limit-list` | `--org` | ✅ |  |
-| `api actions organizations-actions-cache-storage-limit-list` |  | ✅ |  |
-| `api actions organizations-actions-cache-storage-limit-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-cache-usage-list` |  | ✅ |  |
-| `api actions orgs-actions-cache-usage-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-cache-usage-by-repository-list` |  | ✅ |  |
-| `api actions orgs-actions-cache-usage-by-repository-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-cache-usage-by-repository-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-cache-usage-by-repository-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-cache-usage-by-repository-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-hosted-runners-list` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-hosted-runners-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-hosted-runners-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-hosted-runners-images-custom-list` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-get` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-get` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-get` | `--image-definition-id` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-versions-list` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-versions-list` | `--image-definition-id` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-versions-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-versions-get` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-versions-get` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-versions-get` | `--image-definition-id` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-custom-versions-get` | `--version-name` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-github-owned-list` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-github-owned-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-partner-list` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-images-partner-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-limits-list` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-limits-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-machine-sizes-list` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-machine-sizes-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-platforms-list` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-platforms-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-get` |  | ✅ |  |
-| `api actions orgs-actions-hosted-runners-get` | `--org` | ✅ |  |
-| `api actions orgs-actions-hosted-runners-get` | `--hosted-runner-id` | ✅ |  |
-| `api actions orgs-actions-permissions-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-permissions-artifact-and-log-retention-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-artifact-and-log-retention-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-permissions-fork-pr-contributor-approval-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-fork-pr-contributor-approval-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-permissions-fork-pr-workflows-private-repos-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-fork-pr-workflows-private-repos-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-permissions-repositories-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-repositories-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-permissions-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-permissions-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-permissions-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-permissions-selected-actions-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-selected-actions-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-permissions-self-hosted-runners-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-self-hosted-runners-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-permissions-self-hosted-runners-repositories-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-self-hosted-runners-repositories-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-permissions-self-hosted-runners-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-permissions-self-hosted-runners-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-permissions-self-hosted-runners-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-permissions-workflow-list` |  | ✅ |  |
-| `api actions orgs-actions-permissions-workflow-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-policies-list` |  | ✅ |  |
-| `api actions orgs-actions-policies-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-policies-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-policies-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-policies-list` | `--has-parents` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-policies-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-policies-get` |  | ✅ |  |
-| `api actions orgs-actions-policies-get` | `--org` | ✅ |  |
-| `api actions orgs-actions-policies-get` | `--policy-id` | ✅ |  |
-| `api actions orgs-actions-runner-groups-list` |  | ✅ |  |
-| `api actions orgs-actions-runner-groups-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-runner-groups-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-list` | `--visible-to-repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-get` |  | ✅ |  |
-| `api actions orgs-actions-runner-groups-get` | `--org` | ✅ |  |
-| `api actions orgs-actions-runner-groups-get` | `--runner-group-id` | ✅ |  |
-| `api actions orgs-actions-runner-groups-hosted-runners-list` |  | ✅ |  |
-| `api actions orgs-actions-runner-groups-hosted-runners-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-runner-groups-hosted-runners-list` | `--runner-group-id` | ✅ |  |
-| `api actions orgs-actions-runner-groups-hosted-runners-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-hosted-runners-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-hosted-runners-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-repositories-list` |  | ✅ |  |
-| `api actions orgs-actions-runner-groups-repositories-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-runner-groups-repositories-list` | `--runner-group-id` | ✅ |  |
-| `api actions orgs-actions-runner-groups-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-runners-list` |  | ✅ |  |
-| `api actions orgs-actions-runner-groups-runners-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-runner-groups-runners-list` | `--runner-group-id` | ✅ |  |
-| `api actions orgs-actions-runner-groups-runners-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-runners-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runner-groups-runners-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runners-list` |  | ✅ |  |
-| `api actions orgs-actions-runners-list` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runners-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-runners-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runners-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runners-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-runners-deprecations-get` |  | ✅ |  |
-| `api actions orgs-actions-runners-deprecations-get` | `--org` | ✅ |  |
-| `api actions orgs-actions-runners-deprecations-get` | `--version-name` | ✅ |  |
-| `api actions orgs-actions-runners-downloads-list` |  | ✅ |  |
-| `api actions orgs-actions-runners-downloads-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-runners-get` |  | ✅ |  |
-| `api actions orgs-actions-runners-get` | `--org` | ✅ |  |
-| `api actions orgs-actions-runners-get` | `--runner-id` | ✅ |  |
-| `api actions orgs-actions-runners-labels-list` |  | ✅ |  |
-| `api actions orgs-actions-runners-labels-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-runners-labels-list` | `--runner-id` | ✅ |  |
-| `api actions orgs-actions-secrets-list` |  | ✅ |  |
-| `api actions orgs-actions-secrets-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-secrets-public-key-list` |  | ✅ |  |
-| `api actions orgs-actions-secrets-public-key-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-secrets-get` |  | ✅ |  |
-| `api actions orgs-actions-secrets-get` | `--org` | ✅ |  |
-| `api actions orgs-actions-secrets-get` | `--secret-name` | ✅ |  |
-| `api actions orgs-actions-secrets-repositories-list` |  | ✅ |  |
-| `api actions orgs-actions-secrets-repositories-list` | `--org` | ✅ |  |
-| `api actions orgs-actions-secrets-repositories-list` | `--secret-name` | ✅ |  |
-| `api actions orgs-actions-secrets-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-secrets-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions orgs-actions-secrets-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-artifacts-list` |  | ✅ |  |
-| `api actions repos-actions-artifacts-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-artifacts-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-artifacts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-artifacts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-artifacts-list` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-artifacts-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-artifacts-list-artifact-id` |  | ✅ |  |
-| `api actions repos-actions-artifacts-list-artifact-id` | `--owner` | ✅ |  |
-| `api actions repos-actions-artifacts-list-artifact-id` | `--repo` | ✅ |  |
-| `api actions repos-actions-artifacts-list-artifact-id` | `--artifact-id` | ✅ |  |
-| `api actions repos-actions-cache-retention-limit-list` |  | ✅ |  |
-| `api actions repos-actions-cache-retention-limit-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-cache-retention-limit-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-cache-storage-limit-list` |  | ✅ |  |
-| `api actions repos-actions-cache-storage-limit-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-cache-storage-limit-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-cache-usage-list` |  | ✅ |  |
-| `api actions repos-actions-cache-usage-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-cache-usage-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-caches-list` |  | ✅ |  |
-| `api actions repos-actions-caches-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-caches-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-caches-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-caches-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-caches-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-caches-list` | `--key` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-caches-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-caches-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-caches-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-concurrency-groups-list` |  | ✅ |  |
-| `api actions repos-actions-concurrency-groups-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-concurrency-groups-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-concurrency-groups-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-concurrency-groups-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-concurrency-groups-get` |  | ✅ |  |
-| `api actions repos-actions-concurrency-groups-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-concurrency-groups-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-concurrency-groups-get` | `--concurrency-group-name` | ✅ |  |
-| `api actions repos-actions-concurrency-groups-get` | `--ahead-of-run` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-concurrency-groups-get` | `--ahead-of-job` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-jobs-get` |  | ✅ |  |
-| `api actions repos-actions-jobs-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-jobs-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-jobs-get` | `--job-id` | ✅ |  |
-| `api actions repos-actions-oidc-customization-sub-list` |  | ✅ |  |
-| `api actions repos-actions-oidc-customization-sub-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-oidc-customization-sub-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-organization-secrets-list` |  | ✅ |  |
-| `api actions repos-actions-organization-secrets-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-organization-secrets-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-organization-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-organization-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-organization-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-permissions-list` |  | ✅ |  |
-| `api actions repos-actions-permissions-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-permissions-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-permissions-access-list` |  | ✅ |  |
-| `api actions repos-actions-permissions-access-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-permissions-access-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-permissions-artifact-and-log-retention-list` |  | ✅ |  |
-| `api actions repos-actions-permissions-artifact-and-log-retention-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-permissions-artifact-and-log-retention-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-permissions-fork-pr-contributor-approval-list` |  | ✅ |  |
-| `api actions repos-actions-permissions-fork-pr-contributor-approval-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-permissions-fork-pr-contributor-approval-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-permissions-fork-pr-workflows-private-repos-list` |  | ✅ |  |
-| `api actions repos-actions-permissions-fork-pr-workflows-private-repos-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-permissions-fork-pr-workflows-private-repos-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-permissions-selected-actions-list` |  | ✅ |  |
-| `api actions repos-actions-permissions-selected-actions-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-permissions-selected-actions-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-permissions-workflow-list` |  | ✅ |  |
-| `api actions repos-actions-permissions-workflow-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-permissions-workflow-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-policies-list` |  | ✅ |  |
-| `api actions repos-actions-policies-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-policies-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-policies-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-policies-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-policies-list` | `--has-parents` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-policies-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-policies-get` |  | ✅ |  |
-| `api actions repos-actions-policies-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-policies-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-policies-get` | `--policy-id` | ✅ |  |
-| `api actions repos-actions-runners-list` |  | ✅ |  |
-| `api actions repos-actions-runners-list` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runners-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runners-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runners-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runners-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runners-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runners-deprecations-get` |  | ✅ |  |
-| `api actions repos-actions-runners-deprecations-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-runners-deprecations-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-runners-deprecations-get` | `--version-name` | ✅ |  |
-| `api actions repos-actions-runners-downloads-list` |  | ✅ |  |
-| `api actions repos-actions-runners-downloads-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runners-downloads-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runners-get` |  | ✅ |  |
-| `api actions repos-actions-runners-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-runners-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-runners-get` | `--runner-id` | ✅ |  |
-| `api actions repos-actions-runners-labels-list` |  | ✅ |  |
-| `api actions repos-actions-runners-labels-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runners-labels-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runners-labels-list` | `--runner-id` | ✅ |  |
-| `api actions repos-actions-runs-list` |  | ✅ |  |
-| `api actions repos-actions-runs-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-list` | `--actor` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--branch` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--event` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--created` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--exclude-pull-requests` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--check-suite-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--head-sha` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-get` |  | ✅ |  |
-| `api actions repos-actions-runs-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-get` | `--run-id` | ✅ |  |
-| `api actions repos-actions-runs-get` | `--exclude-pull-requests` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-approvals-list` |  | ✅ |  |
-| `api actions repos-actions-runs-approvals-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-approvals-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-approvals-list` | `--run-id` | ✅ |  |
-| `api actions repos-actions-runs-artifacts-list` |  | ✅ |  |
-| `api actions repos-actions-runs-artifacts-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-artifacts-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-artifacts-list` | `--run-id` | ✅ |  |
-| `api actions repos-actions-runs-artifacts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-artifacts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-artifacts-list` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-artifacts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-artifacts-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-attempts-get` |  | ✅ |  |
-| `api actions repos-actions-runs-attempts-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-attempts-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-attempts-get` | `--run-id` | ✅ |  |
-| `api actions repos-actions-runs-attempts-get` | `--attempt-number` | ✅ |  |
-| `api actions repos-actions-runs-attempts-get` | `--exclude-pull-requests` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-attempts-jobs-list` |  | ✅ |  |
-| `api actions repos-actions-runs-attempts-jobs-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-attempts-jobs-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-attempts-jobs-list` | `--run-id` | ✅ |  |
-| `api actions repos-actions-runs-attempts-jobs-list` | `--attempt-number` | ✅ |  |
-| `api actions repos-actions-runs-attempts-jobs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-attempts-jobs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-attempts-jobs-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-concurrency-groups-list` |  | ✅ |  |
-| `api actions repos-actions-runs-concurrency-groups-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-concurrency-groups-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-concurrency-groups-list` | `--run-id` | ✅ |  |
-| `api actions repos-actions-runs-concurrency-groups-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-concurrency-groups-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-concurrency-groups-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-jobs-list` |  | ✅ |  |
-| `api actions repos-actions-runs-jobs-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-jobs-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-jobs-list` | `--run-id` | ✅ |  |
-| `api actions repos-actions-runs-jobs-list` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-jobs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-jobs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-jobs-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-runs-pending-deployments-list` |  | ✅ |  |
-| `api actions repos-actions-runs-pending-deployments-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-pending-deployments-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-pending-deployments-list` | `--run-id` | ✅ |  |
-| `api actions repos-actions-runs-timing-list` |  | ✅ |  |
-| `api actions repos-actions-runs-timing-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-runs-timing-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-runs-timing-list` | `--run-id` | ✅ |  |
-| `api actions repos-actions-secrets-list` |  | ✅ |  |
-| `api actions repos-actions-secrets-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-secrets-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-secrets-public-key-list` |  | ✅ |  |
-| `api actions repos-actions-secrets-public-key-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-secrets-public-key-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-secrets-get` |  | ✅ |  |
-| `api actions repos-actions-secrets-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-secrets-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-secrets-get` | `--secret-name` | ✅ |  |
-| `api actions repos-actions-workflows-list` |  | ✅ |  |
-| `api actions repos-actions-workflows-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-workflows-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-workflows-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-get` |  | ✅ |  |
-| `api actions repos-actions-workflows-get` | `--owner` | ✅ |  |
-| `api actions repos-actions-workflows-get` | `--repo` | ✅ |  |
-| `api actions repos-actions-workflows-get` | `--workflow-id` | ✅ |  |
-| `api actions repos-actions-workflows-runs-list` |  | ✅ |  |
-| `api actions repos-actions-workflows-runs-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-workflows-runs-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-workflows-runs-list` | `--workflow-id` | ✅ |  |
-| `api actions repos-actions-workflows-runs-list` | `--actor` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--branch` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--event` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--created` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--exclude-pull-requests` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--check-suite-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--head-sha` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-runs-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-actions-workflows-timing-list` |  | ✅ |  |
-| `api actions repos-actions-workflows-timing-list` | `--owner` | ✅ |  |
-| `api actions repos-actions-workflows-timing-list` | `--repo` | ✅ |  |
-| `api actions repos-actions-workflows-timing-list` | `--workflow-id` | ✅ |  |
-| `api actions repos-environments-secrets-list` |  | ✅ |  |
-| `api actions repos-environments-secrets-list` | `--owner` | ✅ |  |
-| `api actions repos-environments-secrets-list` | `--repo` | ✅ |  |
-| `api actions repos-environments-secrets-list` | `--environment-name` | ✅ |  |
-| `api actions repos-environments-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-environments-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-environments-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api actions repos-environments-secrets-public-key-list` |  | ✅ |  |
-| `api actions repos-environments-secrets-public-key-list` | `--owner` | ✅ |  |
-| `api actions repos-environments-secrets-public-key-list` | `--repo` | ✅ |  |
-| `api actions repos-environments-secrets-public-key-list` | `--environment-name` | ✅ |  |
-| `api actions repos-environments-secrets-get` |  | ✅ |  |
-| `api actions repos-environments-secrets-get` | `--owner` | ✅ |  |
-| `api actions repos-environments-secrets-get` | `--repo` | ✅ |  |
-| `api actions repos-environments-secrets-get` | `--environment-name` | ✅ |  |
-| `api actions repos-environments-secrets-get` | `--secret-name` | ✅ |  |
-| `api oidc enterprises-actions-oidc-customization-properties-repo-list` |  | ✅ |  |
-| `api oidc enterprises-actions-oidc-customization-properties-repo-list` | `--enterprise` | ✅ |  |
-| `api oidc orgs-actions-oidc-customization-properties-repo-list` |  | ✅ |  |
-| `api oidc orgs-actions-oidc-customization-properties-repo-list` | `--org` | ✅ |  |
-| `api oidc orgs-actions-oidc-customization-sub-list` |  | ✅ |  |
-| `api oidc orgs-actions-oidc-customization-sub-list` | `--org` | ✅ |  |
-| `api code-security enterprises-code-security-configurations-list` |  | ✅ |  |
-| `api code-security enterprises-code-security-configurations-list` | `--enterprise` | ✅ |  |
-| `api code-security enterprises-code-security-configurations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security enterprises-code-security-configurations-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security enterprises-code-security-configurations-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security enterprises-code-security-configurations-defaults-list` |  | ✅ |  |
-| `api code-security enterprises-code-security-configurations-defaults-list` | `--enterprise` | ✅ |  |
-| `api code-security enterprises-code-security-configurations-get` |  | ✅ |  |
-| `api code-security enterprises-code-security-configurations-get` | `--enterprise` | ✅ |  |
-| `api code-security enterprises-code-security-configurations-get` | `--configuration-id` | ✅ |  |
-| `api code-security enterprises-code-security-configurations-repositories-list` |  | ✅ |  |
-| `api code-security enterprises-code-security-configurations-repositories-list` | `--enterprise` | ✅ |  |
-| `api code-security enterprises-code-security-configurations-repositories-list` | `--configuration-id` | ✅ |  |
-| `api code-security enterprises-code-security-configurations-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security enterprises-code-security-configurations-repositories-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security enterprises-code-security-configurations-repositories-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security enterprises-code-security-configurations-repositories-list` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security orgs-code-security-configurations-list` |  | ✅ |  |
-| `api code-security orgs-code-security-configurations-list` | `--org` | ✅ |  |
-| `api code-security orgs-code-security-configurations-list` | `--target-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security orgs-code-security-configurations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security orgs-code-security-configurations-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security orgs-code-security-configurations-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security orgs-code-security-configurations-defaults-list` |  | ✅ |  |
-| `api code-security orgs-code-security-configurations-defaults-list` | `--org` | ✅ |  |
-| `api code-security orgs-code-security-configurations-get` |  | ✅ |  |
-| `api code-security orgs-code-security-configurations-get` | `--org` | ✅ |  |
-| `api code-security orgs-code-security-configurations-get` | `--configuration-id` | ✅ |  |
-| `api code-security orgs-code-security-configurations-repositories-list` |  | ✅ |  |
-| `api code-security orgs-code-security-configurations-repositories-list` | `--org` | ✅ |  |
-| `api code-security orgs-code-security-configurations-repositories-list` | `--configuration-id` | ✅ |  |
-| `api code-security orgs-code-security-configurations-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security orgs-code-security-configurations-repositories-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security orgs-code-security-configurations-repositories-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security orgs-code-security-configurations-repositories-list` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-security repos-code-security-configuration-list` |  | ✅ |  |
-| `api code-security repos-code-security-configuration-list` | `--owner` | ✅ |  |
-| `api code-security repos-code-security-configuration-list` | `--repo` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-enterprise-1-day-list` |  | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-enterprise-1-day-list` | `--enterprise` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-enterprise-1-day-list` | `--day` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-enterprise-28-day-latest-list` |  | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-enterprise-28-day-latest-list` | `--enterprise` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-repos-1-day-list` |  | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-repos-1-day-list` | `--enterprise` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-repos-1-day-list` | `--day` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-user-teams-1-day-list` |  | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-user-teams-1-day-list` | `--enterprise` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-user-teams-1-day-list` | `--day` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-users-1-day-list` |  | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-users-1-day-list` | `--enterprise` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-users-1-day-list` | `--day` | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-users-28-day-latest-list` |  | ✅ |  |
-| `api copilot enterprises-copilot-metrics-reports-users-28-day-latest-list` | `--enterprise` | ✅ |  |
-| `api copilot enterprises-copilot-policies-code-review-list` |  | ✅ |  |
-| `api copilot enterprises-copilot-policies-code-review-list` | `--enterprise` | ✅ |  |
-| `api copilot orgs-copilot-billing-list` |  | ✅ |  |
-| `api copilot orgs-copilot-billing-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-billing-seats-list` |  | ✅ |  |
-| `api copilot orgs-copilot-billing-seats-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-billing-seats-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot orgs-copilot-billing-seats-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot orgs-copilot-billing-seats-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot orgs-copilot-code-review-runner-list` |  | ✅ |  |
-| `api copilot orgs-copilot-code-review-runner-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-code-review-settings-list` |  | ✅ |  |
-| `api copilot orgs-copilot-code-review-settings-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-coding-agent-permissions-list` |  | ✅ |  |
-| `api copilot orgs-copilot-coding-agent-permissions-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-coding-agent-permissions-repositories-list` |  | ✅ |  |
-| `api copilot orgs-copilot-coding-agent-permissions-repositories-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-coding-agent-permissions-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot orgs-copilot-coding-agent-permissions-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot orgs-copilot-coding-agent-permissions-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot orgs-copilot-content-exclusion-list` |  | ✅ |  |
-| `api copilot orgs-copilot-content-exclusion-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-organization-1-day-list` |  | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-organization-1-day-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-organization-1-day-list` | `--day` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-organization-28-day-latest-list` |  | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-organization-28-day-latest-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-repos-1-day-list` |  | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-repos-1-day-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-repos-1-day-list` | `--day` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-user-teams-1-day-list` |  | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-user-teams-1-day-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-user-teams-1-day-list` | `--day` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-users-1-day-list` |  | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-users-1-day-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-users-1-day-list` | `--day` | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-users-28-day-latest-list` |  | ✅ |  |
-| `api copilot orgs-copilot-metrics-reports-users-28-day-latest-list` | `--org` | ✅ |  |
-| `api copilot orgs-copilot-policies-code-review-list` |  | ✅ |  |
-| `api copilot orgs-copilot-policies-code-review-list` | `--org` | ✅ |  |
-| `api copilot orgs-members-copilot-list` |  | ✅ |  |
-| `api copilot orgs-members-copilot-list` | `--org` | ✅ |  |
-| `api copilot orgs-members-copilot-list` | `--username` | ✅ |  |
-| `api copilot orgs-teams-copilot-customizations-list` |  | ✅ |  |
-| `api copilot orgs-teams-copilot-customizations-list` | `--org` | ✅ |  |
-| `api copilot orgs-teams-copilot-customizations-list` | `--team-slug` | ✅ |  |
-| `api copilot repos-copilot-cloud-agent-configuration-list` |  | ✅ |  |
-| `api copilot repos-copilot-cloud-agent-configuration-list` | `--owner` | ✅ |  |
-| `api copilot repos-copilot-cloud-agent-configuration-list` | `--repo` | ✅ |  |
-| `api copilot repos-copilot-code-review-settings-list` |  | ✅ |  |
-| `api copilot repos-copilot-code-review-settings-list` | `--owner` | ✅ |  |
-| `api copilot repos-copilot-code-review-settings-list` | `--repo` | ✅ |  |
-| `api dependabot enterprises-dependabot-alerts-list` |  | ✅ |  |
-| `api dependabot enterprises-dependabot-alerts-list` | `--enterprise` | ✅ |  |
-| `api dependabot enterprises-dependabot-alerts-list` | `--classification` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--ecosystem` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--package` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--epss-percentage` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--has` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--scope` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--relationship` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-alerts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-repository-access-list` |  | ✅ |  |
-| `api dependabot enterprises-dependabot-repository-access-list` | `--enterprise` | ✅ |  |
-| `api dependabot enterprises-dependabot-repository-access-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-repository-access-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot enterprises-dependabot-repository-access-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` |  | ✅ |  |
-| `api dependabot orgs-dependabot-alerts-list` | `--org` | ✅ |  |
-| `api dependabot orgs-dependabot-alerts-list` | `--classification` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--ecosystem` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--package` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--epss-percentage` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--artifact-registry-url` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--artifact-registry` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--has` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--runtime-risk` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--scope` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--relationship` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-alerts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-repository-access-list` |  | ✅ |  |
-| `api dependabot orgs-dependabot-repository-access-list` | `--org` | ✅ |  |
-| `api dependabot orgs-dependabot-repository-access-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-repository-access-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-repository-access-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-secrets-list` |  | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-list` | `--org` | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-secrets-public-key-list` |  | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-public-key-list` | `--org` | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-get` |  | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-get` | `--org` | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-get` | `--secret-name` | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-repositories-list` |  | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-repositories-list` | `--org` | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-repositories-list` | `--secret-name` | ✅ |  |
-| `api dependabot orgs-dependabot-secrets-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-secrets-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot orgs-dependabot-secrets-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` |  | ✅ |  |
-| `api dependabot repos-dependabot-alerts-list` | `--owner` | ✅ |  |
-| `api dependabot repos-dependabot-alerts-list` | `--repo` | ✅ |  |
-| `api dependabot repos-dependabot-alerts-list` | `--classification` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--ecosystem` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--package` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--manifest` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--epss-percentage` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--has` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--scope` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--relationship` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-alerts-get` |  | ✅ |  |
-| `api dependabot repos-dependabot-alerts-get` | `--owner` | ✅ |  |
-| `api dependabot repos-dependabot-alerts-get` | `--repo` | ✅ |  |
-| `api dependabot repos-dependabot-alerts-get` | `--alert-number` | ✅ |  |
-| `api dependabot repos-dependabot-runner-settings-list` |  | ✅ |  |
-| `api dependabot repos-dependabot-runner-settings-list` | `--owner` | ✅ |  |
-| `api dependabot repos-dependabot-runner-settings-list` | `--repo` | ✅ |  |
-| `api dependabot repos-dependabot-secrets-list` |  | ✅ |  |
-| `api dependabot repos-dependabot-secrets-list` | `--owner` | ✅ |  |
-| `api dependabot repos-dependabot-secrets-list` | `--repo` | ✅ |  |
-| `api dependabot repos-dependabot-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependabot repos-dependabot-secrets-public-key-list` |  | ✅ |  |
-| `api dependabot repos-dependabot-secrets-public-key-list` | `--owner` | ✅ |  |
-| `api dependabot repos-dependabot-secrets-public-key-list` | `--repo` | ✅ |  |
-| `api dependabot repos-dependabot-secrets-get` |  | ✅ |  |
-| `api dependabot repos-dependabot-secrets-get` | `--owner` | ✅ |  |
-| `api dependabot repos-dependabot-secrets-get` | `--repo` | ✅ |  |
-| `api dependabot repos-dependabot-secrets-get` | `--secret-name` | ✅ |  |
-| `api activity events-list` |  | ✅ |  |
-| `api activity events-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity events-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity feeds-list` |  | ✅ |  |
-| `api activity networks-events-list` |  | ✅ |  |
-| `api activity networks-events-list` | `--owner` | ✅ |  |
-| `api activity networks-events-list` | `--repo` | ✅ |  |
-| `api activity networks-events-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity networks-events-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity notifications-list` |  | ✅ |  |
-| `api activity notifications-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity notifications-list` | `--is-done` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity notifications-list` | `--participating` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity notifications-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity notifications-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity notifications-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity notifications-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity notifications-threads-get` |  | ✅ |  |
-| `api activity notifications-threads-get` | `--thread-id` | ✅ |  |
-| `api activity notifications-threads-subscription-list` |  | ✅ |  |
-| `api activity notifications-threads-subscription-list` | `--thread-id` | ✅ |  |
-| `api activity orgs-events-list` |  | ✅ |  |
-| `api activity orgs-events-list` | `--org` | ✅ |  |
-| `api activity orgs-events-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity orgs-events-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-events-list` |  | ✅ |  |
-| `api activity repos-events-list` | `--owner` | ✅ |  |
-| `api activity repos-events-list` | `--repo` | ✅ |  |
-| `api activity repos-events-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-events-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-notifications-list` |  | ✅ |  |
-| `api activity repos-notifications-list` | `--owner` | ✅ |  |
-| `api activity repos-notifications-list` | `--repo` | ✅ |  |
-| `api activity repos-notifications-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-notifications-list` | `--is-done` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-notifications-list` | `--participating` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-notifications-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-notifications-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-notifications-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-notifications-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-stargazers-list` |  | ✅ |  |
-| `api activity repos-stargazers-list` | `--owner` | ✅ |  |
-| `api activity repos-stargazers-list` | `--repo` | ✅ |  |
-| `api activity repos-stargazers-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-stargazers-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-stargazers-count-list` |  | ✅ |  |
-| `api activity repos-stargazers-count-list` | `--owner` | ✅ |  |
-| `api activity repos-stargazers-count-list` | `--repo` | ✅ |  |
-| `api activity repos-stargazers-history-list` |  | ✅ |  |
-| `api activity repos-stargazers-history-list` | `--owner` | ✅ |  |
-| `api activity repos-stargazers-history-list` | `--repo` | ✅ |  |
-| `api activity repos-stargazers-history-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-stargazers-history-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-subscribers-list` |  | ✅ |  |
-| `api activity repos-subscribers-list` | `--owner` | ✅ |  |
-| `api activity repos-subscribers-list` | `--repo` | ✅ |  |
-| `api activity repos-subscribers-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-subscribers-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity repos-subscription-list` |  | ✅ |  |
-| `api activity repos-subscription-list` | `--owner` | ✅ |  |
-| `api activity repos-subscription-list` | `--repo` | ✅ |  |
-| `api activity user-starred-list` |  | ✅ |  |
-| `api activity user-starred-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity user-starred-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity user-starred-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity user-starred-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity user-starred-get` |  | ✅ |  |
-| `api activity user-starred-get` | `--owner` | ✅ |  |
-| `api activity user-starred-get` | `--repo` | ✅ |  |
-| `api activity user-subscriptions-list` |  | ✅ |  |
-| `api activity user-subscriptions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity user-subscriptions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-events-list` |  | ✅ |  |
-| `api activity users-events-list` | `--username` | ✅ |  |
-| `api activity users-events-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-events-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-events-orgs-get` |  | ✅ |  |
-| `api activity users-events-orgs-get` | `--username` | ✅ |  |
-| `api activity users-events-orgs-get` | `--org` | ✅ |  |
-| `api activity users-events-orgs-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-events-orgs-get` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-events-public-list` |  | ✅ |  |
-| `api activity users-events-public-list` | `--username` | ✅ |  |
-| `api activity users-events-public-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-events-public-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-received-events-list` |  | ✅ |  |
-| `api activity users-received-events-list` | `--username` | ✅ |  |
-| `api activity users-received-events-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-received-events-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-received-events-public-list` |  | ✅ |  |
-| `api activity users-received-events-public-list` | `--username` | ✅ |  |
-| `api activity users-received-events-public-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-received-events-public-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-starred-list` |  | ✅ |  |
-| `api activity users-starred-list` | `--username` | ✅ |  |
-| `api activity users-starred-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-starred-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-starred-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-starred-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-subscriptions-list` |  | ✅ |  |
-| `api activity users-subscriptions-list` | `--username` | ✅ |  |
-| `api activity users-subscriptions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api activity users-subscriptions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api gitignore templates-list` |  | ✅ |  |
-| `api gitignore templates-get` |  | ✅ |  |
-| `api gitignore templates-get` | `--name` | ✅ |  |
+| `api meta get` |  | ✅ |  |
+| `api meta get-octocat` |  | ✅ |  |
+| `api meta get-octocat` | `--s` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api meta get-all-versions` |  | ✅ |  |
+| `api meta get-zen` |  | ✅ |  |
+| `api security-advisories list-global-advisories` |  | ✅ |  |
+| `api security-advisories list-global-advisories` | `--ghsa-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--cve-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--ecosystem` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--cwes` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--is-withdrawn` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--affects` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--published` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--updated` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--modified` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--epss-percentage` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--epss-percentile` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-global-advisories` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories get-global-advisory` |  | ✅ |  |
+| `api security-advisories get-global-advisory` | `--ghsa-id` | ✅ |  |
+| `api security-advisories list-org-repository-advisories` |  | ✅ |  |
+| `api security-advisories list-org-repository-advisories` | `--org` | ✅ |  |
+| `api security-advisories list-org-repository-advisories` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-org-repository-advisories` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-org-repository-advisories` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-org-repository-advisories` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-org-repository-advisories` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-org-repository-advisories` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-repository-advisories` |  | ✅ |  |
+| `api security-advisories list-repository-advisories` | `--owner` | ✅ |  |
+| `api security-advisories list-repository-advisories` | `--repo` | ✅ |  |
+| `api security-advisories list-repository-advisories` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-repository-advisories` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-repository-advisories` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-repository-advisories` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-repository-advisories` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-repository-advisories` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories get-repository-advisory` |  | ✅ |  |
+| `api security-advisories get-repository-advisory` | `--owner` | ✅ |  |
+| `api security-advisories get-repository-advisory` | `--repo` | ✅ |  |
+| `api security-advisories get-repository-advisory` | `--ghsa-id` | ✅ |  |
+| `api security-advisories list-repository-advisory-comments` |  | ✅ |  |
+| `api security-advisories list-repository-advisory-comments` | `--owner` | ✅ |  |
+| `api security-advisories list-repository-advisory-comments` | `--repo` | ✅ |  |
+| `api security-advisories list-repository-advisory-comments` | `--ghsa-id` | ✅ |  |
+| `api security-advisories list-repository-advisory-comments` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-repository-advisory-comments` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories list-repository-advisory-comments` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api security-advisories get-repository-advisory-comment` |  | ✅ |  |
+| `api security-advisories get-repository-advisory-comment` | `--owner` | ✅ |  |
+| `api security-advisories get-repository-advisory-comment` | `--repo` | ✅ |  |
+| `api security-advisories get-repository-advisory-comment` | `--ghsa-id` | ✅ |  |
+| `api security-advisories get-repository-advisory-comment` | `--comment-id` | ✅ |  |
+| `api agent-automations list-automations` |  | ✅ |  |
+| `api agent-automations list-automations` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-automations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-automations` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automations` |  | ✅ |  |
+| `api agent-automations list-repo-automations` | `--owner` | ✅ |  |
+| `api agent-automations list-repo-automations` | `--repo` | ✅ |  |
+| `api agent-automations list-repo-automations` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automations` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automations` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-available-repo-automation-tools` |  | ✅ |  |
+| `api agent-automations list-available-repo-automation-tools` | `--owner` | ✅ |  |
+| `api agent-automations list-available-repo-automation-tools` | `--repo` | ✅ |  |
+| `api agent-automations list-available-repo-automation-triggers` |  | ✅ |  |
+| `api agent-automations list-available-repo-automation-triggers` | `--owner` | ✅ |  |
+| `api agent-automations list-available-repo-automation-triggers` | `--repo` | ✅ |  |
+| `api agent-automations get-repo-automation` |  | ✅ |  |
+| `api agent-automations get-repo-automation` | `--owner` | ✅ |  |
+| `api agent-automations get-repo-automation` | `--repo` | ✅ |  |
+| `api agent-automations get-repo-automation` | `--automation-id` | ✅ |  |
+| `api agent-automations list-automation-revisions` |  | ✅ |  |
+| `api agent-automations list-automation-revisions` | `--owner` | ✅ |  |
+| `api agent-automations list-automation-revisions` | `--repo` | ✅ |  |
+| `api agent-automations list-automation-revisions` | `--automation-id` | ✅ |  |
+| `api agent-automations list-automation-revisions` | `--cursor` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-automation-revisions` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations get-automation-revision` |  | ✅ |  |
+| `api agent-automations get-automation-revision` | `--owner` | ✅ |  |
+| `api agent-automations get-automation-revision` | `--repo` | ✅ |  |
+| `api agent-automations get-automation-revision` | `--automation-id` | ✅ |  |
+| `api agent-automations get-automation-revision` | `--revision-id` | ✅ |  |
+| `api agent-automations list-repo-automation-tasks` |  | ✅ |  |
+| `api agent-automations list-repo-automation-tasks` | `--owner` | ✅ |  |
+| `api agent-automations list-repo-automation-tasks` | `--repo` | ✅ |  |
+| `api agent-automations list-repo-automation-tasks` | `--automation-id` | ✅ |  |
+| `api agent-automations list-repo-automation-tasks` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automation-tasks` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automation-tasks` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automation-tasks` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automation-tasks` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automation-tasks` | `--is-archived` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-automations list-repo-automation-tasks` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-merge-get-agent-merge-enrollment` |  | ✅ |  |
+| `api agent-merge-get-agent-merge-enrollment` | `--owner` | ✅ |  |
+| `api agent-merge-get-agent-merge-enrollment` | `--repo` | ✅ |  |
+| `api agent-merge-get-agent-merge-enrollment` | `--pull-number` | ✅ |  |
+| `api agent-tasks list-tasks-for-repo` |  | ✅ |  |
+| `api agent-tasks list-tasks-for-repo` | `--owner` | ✅ |  |
+| `api agent-tasks list-tasks-for-repo` | `--repo` | ✅ |  |
+| `api agent-tasks list-tasks-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks-for-repo` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks-for-repo` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks-for-repo` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks-for-repo` | `--is-archived` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks-for-repo` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks-for-repo` | `--creator-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks-for-repo` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks get-task-by-repo-and-id` |  | ✅ |  |
+| `api agent-tasks get-task-by-repo-and-id` | `--owner` | ✅ |  |
+| `api agent-tasks get-task-by-repo-and-id` | `--repo` | ✅ |  |
+| `api agent-tasks get-task-by-repo-and-id` | `--task-id` | ✅ |  |
+| `api agent-tasks list-tasks` |  | ✅ |  |
+| `api agent-tasks list-tasks` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks` | `--is-archived` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks list-tasks` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agent-tasks get-task-by-id` |  | ✅ |  |
+| `api agent-tasks get-task-by-id` | `--task-id` | ✅ |  |
+| `api apps get-authenticated` |  | ✅ |  |
+| `api apps list-installation-requests-for-authenticated-app` |  | ✅ |  |
+| `api apps list-installation-requests-for-authenticated-app` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installation-requests-for-authenticated-app` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installations` |  | ✅ |  |
+| `api apps list-installations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installations` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installations` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installations` | `--outdated` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps get-installation` |  | ✅ |  |
+| `api apps get-installation` | `--installation-id` | ✅ |  |
+| `api apps get-by-slug` |  | ✅ |  |
+| `api apps get-by-slug` | `--app-slug` | ✅ |  |
+| `api apps list-repos-accessible-to-installation` |  | ✅ |  |
+| `api apps list-repos-accessible-to-installation` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-repos-accessible-to-installation` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-repos-accessible-to-installation` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps get-subscription-plan-for-account` |  | ✅ |  |
+| `api apps get-subscription-plan-for-account` | `--account-id` | ✅ |  |
+| `api apps list-plans` |  | ✅ |  |
+| `api apps list-plans` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-plans` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-accounts-for-plan` |  | ✅ |  |
+| `api apps list-accounts-for-plan` | `--plan-id` | ✅ |  |
+| `api apps list-accounts-for-plan` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-accounts-for-plan` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-accounts-for-plan` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-accounts-for-plan` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps get-subscription-plan-for-account-stubbed` |  | ✅ |  |
+| `api apps get-subscription-plan-for-account-stubbed` | `--account-id` | ✅ |  |
+| `api apps list-plans-stubbed` |  | ✅ |  |
+| `api apps list-plans-stubbed` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-plans-stubbed` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-accounts-for-plan-stubbed` |  | ✅ |  |
+| `api apps list-accounts-for-plan-stubbed` | `--plan-id` | ✅ |  |
+| `api apps list-accounts-for-plan-stubbed` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-accounts-for-plan-stubbed` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-accounts-for-plan-stubbed` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-accounts-for-plan-stubbed` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps get-org-installation` |  | ✅ |  |
+| `api apps get-org-installation` | `--org` | ✅ |  |
+| `api apps get-repo-installation` |  | ✅ |  |
+| `api apps get-repo-installation` | `--owner` | ✅ |  |
+| `api apps get-repo-installation` | `--repo` | ✅ |  |
+| `api apps list-installations-for-authenticated-user` |  | ✅ |  |
+| `api apps list-installations-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installations-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installations-for-authenticated-user` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installation-repos-for-authenticated-user` |  | ✅ |  |
+| `api apps list-installation-repos-for-authenticated-user` | `--installation-id` | ✅ |  |
+| `api apps list-installation-repos-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installation-repos-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-installation-repos-for-authenticated-user` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-subscriptions-for-authenticated-user` |  | ✅ |  |
+| `api apps list-subscriptions-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-subscriptions-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-subscriptions-for-authenticated-user-stubbed` |  | ✅ |  |
+| `api apps list-subscriptions-for-authenticated-user-stubbed` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps list-subscriptions-for-authenticated-user-stubbed` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api apps get-user-installation` |  | ✅ |  |
+| `api apps get-user-installation` | `--username` | ✅ |  |
+| `api classroom get-an-assignment` |  | ✅ |  |
+| `api classroom get-an-assignment` | `--assignment-id` | ✅ |  |
+| `api classroom list-accepted-assignments-for-an-assignment` |  | ✅ |  |
+| `api classroom list-accepted-assignments-for-an-assignment` | `--assignment-id` | ✅ |  |
+| `api classroom get-assignment-grades` |  | ✅ |  |
+| `api classroom get-assignment-grades` | `--assignment-id` | ✅ |  |
+| `api classroom list-classrooms` |  | ✅ |  |
+| `api classroom get-a-classroom` |  | ✅ |  |
+| `api classroom get-a-classroom` | `--classroom-id` | ✅ |  |
+| `api classroom list-assignments-for-a-classroom` |  | ✅ |  |
+| `api classroom list-assignments-for-a-classroom` | `--classroom-id` | ✅ |  |
+| `api codes-of-conduct get-all-codes-of-conduct` |  | ✅ |  |
+| `api codes-of-conduct get-conduct-code` |  | ✅ |  |
+| `api codes-of-conduct get-conduct-code` | `--key` | ✅ |  |
+| `api emojis-get` |  | ✅ |  |
+| `api actions get-actions-cache-retention-limit-for-enterprise` |  | ✅ |  |
+| `api actions get-actions-cache-retention-limit-for-enterprise` | `--enterprise` | ✅ |  |
+| `api actions get-actions-cache-storage-limit-for-enterprise` |  | ✅ |  |
+| `api actions get-actions-cache-storage-limit-for-enterprise` | `--enterprise` | ✅ |  |
+| `api actions get-actions-cache-retention-limit-for-organization` |  | ✅ |  |
+| `api actions get-actions-cache-retention-limit-for-organization` | `--org` | ✅ |  |
+| `api actions get-actions-cache-storage-limit-for-organization` |  | ✅ |  |
+| `api actions get-actions-cache-storage-limit-for-organization` | `--org` | ✅ |  |
+| `api actions get-actions-cache-usage-for-org` |  | ✅ |  |
+| `api actions get-actions-cache-usage-for-org` | `--org` | ✅ |  |
+| `api actions get-actions-cache-usage-by-repo-for-org` |  | ✅ |  |
+| `api actions get-actions-cache-usage-by-repo-for-org` | `--org` | ✅ |  |
+| `api actions get-actions-cache-usage-by-repo-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-actions-cache-usage-by-repo-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-actions-cache-usage-by-repo-for-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-hosted-runners-for-org` |  | ✅ |  |
+| `api actions list-hosted-runners-for-org` | `--org` | ✅ |  |
+| `api actions list-hosted-runners-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-hosted-runners-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-hosted-runners-for-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-custom-images-for-org` |  | ✅ |  |
+| `api actions list-custom-images-for-org` | `--org` | ✅ |  |
+| `api actions get-custom-image-for-org` |  | ✅ |  |
+| `api actions get-custom-image-for-org` | `--org` | ✅ |  |
+| `api actions get-custom-image-for-org` | `--image-definition-id` | ✅ |  |
+| `api actions list-custom-image-versions-for-org` |  | ✅ |  |
+| `api actions list-custom-image-versions-for-org` | `--image-definition-id` | ✅ |  |
+| `api actions list-custom-image-versions-for-org` | `--org` | ✅ |  |
+| `api actions get-custom-image-version-for-org` |  | ✅ |  |
+| `api actions get-custom-image-version-for-org` | `--org` | ✅ |  |
+| `api actions get-custom-image-version-for-org` | `--image-definition-id` | ✅ |  |
+| `api actions get-custom-image-version-for-org` | `--version-name` | ✅ |  |
+| `api actions get-hosted-runners-github-owned-images-for-org` |  | ✅ |  |
+| `api actions get-hosted-runners-github-owned-images-for-org` | `--org` | ✅ |  |
+| `api actions get-hosted-runners-partner-images-for-org` |  | ✅ |  |
+| `api actions get-hosted-runners-partner-images-for-org` | `--org` | ✅ |  |
+| `api actions get-hosted-runners-limits-for-org` |  | ✅ |  |
+| `api actions get-hosted-runners-limits-for-org` | `--org` | ✅ |  |
+| `api actions get-hosted-runners-machine-specs-for-org` |  | ✅ |  |
+| `api actions get-hosted-runners-machine-specs-for-org` | `--org` | ✅ |  |
+| `api actions get-hosted-runners-platforms-for-org` |  | ✅ |  |
+| `api actions get-hosted-runners-platforms-for-org` | `--org` | ✅ |  |
+| `api actions get-hosted-runner-for-org` |  | ✅ |  |
+| `api actions get-hosted-runner-for-org` | `--org` | ✅ |  |
+| `api actions get-hosted-runner-for-org` | `--hosted-runner-id` | ✅ |  |
+| `api actions get-github-actions-permissions-organization` |  | ✅ |  |
+| `api actions get-github-actions-permissions-organization` | `--org` | ✅ |  |
+| `api actions get-artifact-and-log-retention-settings-organization` |  | ✅ |  |
+| `api actions get-artifact-and-log-retention-settings-organization` | `--org` | ✅ |  |
+| `api actions get-fork-pr-contributor-approval-permissions-organization` |  | ✅ |  |
+| `api actions get-fork-pr-contributor-approval-permissions-organization` | `--org` | ✅ |  |
+| `api actions get-private-repo-fork-pr-workflows-settings-organization` |  | ✅ |  |
+| `api actions get-private-repo-fork-pr-workflows-settings-organization` | `--org` | ✅ |  |
+| `api actions list-selected-repositories-enabled-github-actions-organization` |  | ✅ |  |
+| `api actions list-selected-repositories-enabled-github-actions-organization` | `--org` | ✅ |  |
+| `api actions list-selected-repositories-enabled-github-actions-organization` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-selected-repositories-enabled-github-actions-organization` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-selected-repositories-enabled-github-actions-organization` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-allowed-actions-organization` |  | ✅ |  |
+| `api actions get-allowed-actions-organization` | `--org` | ✅ |  |
+| `api actions get-self-hosted-runners-permissions-organization` |  | ✅ |  |
+| `api actions get-self-hosted-runners-permissions-organization` | `--org` | ✅ |  |
+| `api actions list-selected-repositories-self-hosted-runners-organization` |  | ✅ |  |
+| `api actions list-selected-repositories-self-hosted-runners-organization` | `--org` | ✅ |  |
+| `api actions list-selected-repositories-self-hosted-runners-organization` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-selected-repositories-self-hosted-runners-organization` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-selected-repositories-self-hosted-runners-organization` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-github-actions-default-workflow-permissions-organization` |  | ✅ |  |
+| `api actions get-github-actions-default-workflow-permissions-organization` | `--org` | ✅ |  |
+| `api actions get-org-actions-policies` |  | ✅ |  |
+| `api actions get-org-actions-policies` | `--org` | ✅ |  |
+| `api actions get-org-actions-policies` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-org-actions-policies` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-org-actions-policies` | `--has-parents` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-org-actions-policies` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-org-actions-policy` |  | ✅ |  |
+| `api actions get-org-actions-policy` | `--org` | ✅ |  |
+| `api actions get-org-actions-policy` | `--policy-id` | ✅ |  |
+| `api actions list-self-hosted-runner-groups-for-org` |  | ✅ |  |
+| `api actions list-self-hosted-runner-groups-for-org` | `--org` | ✅ |  |
+| `api actions list-self-hosted-runner-groups-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runner-groups-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runner-groups-for-org` | `--visible-to-repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runner-groups-for-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-self-hosted-runner-group-for-org` |  | ✅ |  |
+| `api actions get-self-hosted-runner-group-for-org` | `--org` | ✅ |  |
+| `api actions get-self-hosted-runner-group-for-org` | `--runner-group-id` | ✅ |  |
+| `api actions list-github-hosted-runners-in-group-for-org` |  | ✅ |  |
+| `api actions list-github-hosted-runners-in-group-for-org` | `--org` | ✅ |  |
+| `api actions list-github-hosted-runners-in-group-for-org` | `--runner-group-id` | ✅ |  |
+| `api actions list-github-hosted-runners-in-group-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-github-hosted-runners-in-group-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-github-hosted-runners-in-group-for-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-access-to-self-hosted-runner-group-in-org` |  | ✅ |  |
+| `api actions list-repo-access-to-self-hosted-runner-group-in-org` | `--org` | ✅ |  |
+| `api actions list-repo-access-to-self-hosted-runner-group-in-org` | `--runner-group-id` | ✅ |  |
+| `api actions list-repo-access-to-self-hosted-runner-group-in-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-access-to-self-hosted-runner-group-in-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-access-to-self-hosted-runner-group-in-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-in-group-for-org` |  | ✅ |  |
+| `api actions list-self-hosted-runners-in-group-for-org` | `--org` | ✅ |  |
+| `api actions list-self-hosted-runners-in-group-for-org` | `--runner-group-id` | ✅ |  |
+| `api actions list-self-hosted-runners-in-group-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-in-group-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-in-group-for-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-for-org` |  | ✅ |  |
+| `api actions list-self-hosted-runners-for-org` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-for-org` | `--org` | ✅ |  |
+| `api actions list-self-hosted-runners-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-for-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-runner-version-deprecation-for-org` |  | ✅ |  |
+| `api actions get-runner-version-deprecation-for-org` | `--org` | ✅ |  |
+| `api actions get-runner-version-deprecation-for-org` | `--version-name` | ✅ |  |
+| `api actions list-runner-applications-for-org` |  | ✅ |  |
+| `api actions list-runner-applications-for-org` | `--org` | ✅ |  |
+| `api actions get-self-hosted-runner-for-org` |  | ✅ |  |
+| `api actions get-self-hosted-runner-for-org` | `--org` | ✅ |  |
+| `api actions get-self-hosted-runner-for-org` | `--runner-id` | ✅ |  |
+| `api actions list-labels-for-self-hosted-runner-for-org` |  | ✅ |  |
+| `api actions list-labels-for-self-hosted-runner-for-org` | `--org` | ✅ |  |
+| `api actions list-labels-for-self-hosted-runner-for-org` | `--runner-id` | ✅ |  |
+| `api actions list-org-secrets` |  | ✅ |  |
+| `api actions list-org-secrets` | `--org` | ✅ |  |
+| `api actions list-org-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-org-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-org-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-org-public-key` |  | ✅ |  |
+| `api actions get-org-public-key` | `--org` | ✅ |  |
+| `api actions get-org-secret` |  | ✅ |  |
+| `api actions get-org-secret` | `--org` | ✅ |  |
+| `api actions get-org-secret` | `--secret-name` | ✅ |  |
+| `api actions list-selected-repos-for-org-secret` |  | ✅ |  |
+| `api actions list-selected-repos-for-org-secret` | `--org` | ✅ |  |
+| `api actions list-selected-repos-for-org-secret` | `--secret-name` | ✅ |  |
+| `api actions list-selected-repos-for-org-secret` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-selected-repos-for-org-secret` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-selected-repos-for-org-secret` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-artifacts-for-repo` |  | ✅ |  |
+| `api actions list-artifacts-for-repo` | `--owner` | ✅ |  |
+| `api actions list-artifacts-for-repo` | `--repo` | ✅ |  |
+| `api actions list-artifacts-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-artifacts-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-artifacts-for-repo` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-artifacts-for-repo` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-artifact` |  | ✅ |  |
+| `api actions get-artifact` | `--owner` | ✅ |  |
+| `api actions get-artifact` | `--repo` | ✅ |  |
+| `api actions get-artifact` | `--artifact-id` | ✅ |  |
+| `api actions get-actions-cache-retention-limit-for-repository` |  | ✅ |  |
+| `api actions get-actions-cache-retention-limit-for-repository` | `--owner` | ✅ |  |
+| `api actions get-actions-cache-retention-limit-for-repository` | `--repo` | ✅ |  |
+| `api actions get-actions-cache-storage-limit-for-repository` |  | ✅ |  |
+| `api actions get-actions-cache-storage-limit-for-repository` | `--owner` | ✅ |  |
+| `api actions get-actions-cache-storage-limit-for-repository` | `--repo` | ✅ |  |
+| `api actions get-actions-cache-usage` |  | ✅ |  |
+| `api actions get-actions-cache-usage` | `--owner` | ✅ |  |
+| `api actions get-actions-cache-usage` | `--repo` | ✅ |  |
+| `api actions get-actions-cache-list` |  | ✅ |  |
+| `api actions get-actions-cache-list` | `--owner` | ✅ |  |
+| `api actions get-actions-cache-list` | `--repo` | ✅ |  |
+| `api actions get-actions-cache-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-actions-cache-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-actions-cache-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-actions-cache-list` | `--key` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-actions-cache-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-actions-cache-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-actions-cache-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-concurrency-groups-for-repository` |  | ✅ |  |
+| `api actions list-concurrency-groups-for-repository` | `--owner` | ✅ |  |
+| `api actions list-concurrency-groups-for-repository` | `--repo` | ✅ |  |
+| `api actions list-concurrency-groups-for-repository` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-concurrency-groups-for-repository` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-concurrency-group-for-repository` |  | ✅ |  |
+| `api actions get-concurrency-group-for-repository` | `--owner` | ✅ |  |
+| `api actions get-concurrency-group-for-repository` | `--repo` | ✅ |  |
+| `api actions get-concurrency-group-for-repository` | `--concurrency-group-name` | ✅ |  |
+| `api actions get-concurrency-group-for-repository` | `--ahead-of-run` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-concurrency-group-for-repository` | `--ahead-of-job` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-job-for-workflow-run` |  | ✅ |  |
+| `api actions get-job-for-workflow-run` | `--owner` | ✅ |  |
+| `api actions get-job-for-workflow-run` | `--repo` | ✅ |  |
+| `api actions get-job-for-workflow-run` | `--job-id` | ✅ |  |
+| `api actions get-custom-oidc-sub-claim-for-repo` |  | ✅ |  |
+| `api actions get-custom-oidc-sub-claim-for-repo` | `--owner` | ✅ |  |
+| `api actions get-custom-oidc-sub-claim-for-repo` | `--repo` | ✅ |  |
+| `api actions list-repo-organization-secrets` |  | ✅ |  |
+| `api actions list-repo-organization-secrets` | `--owner` | ✅ |  |
+| `api actions list-repo-organization-secrets` | `--repo` | ✅ |  |
+| `api actions list-repo-organization-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-organization-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-organization-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-github-actions-permissions-repository` |  | ✅ |  |
+| `api actions get-github-actions-permissions-repository` | `--owner` | ✅ |  |
+| `api actions get-github-actions-permissions-repository` | `--repo` | ✅ |  |
+| `api actions get-workflow-access-to-repository` |  | ✅ |  |
+| `api actions get-workflow-access-to-repository` | `--owner` | ✅ |  |
+| `api actions get-workflow-access-to-repository` | `--repo` | ✅ |  |
+| `api actions get-artifact-and-log-retention-settings-repository` |  | ✅ |  |
+| `api actions get-artifact-and-log-retention-settings-repository` | `--owner` | ✅ |  |
+| `api actions get-artifact-and-log-retention-settings-repository` | `--repo` | ✅ |  |
+| `api actions get-fork-pr-contributor-approval-permissions-repository` |  | ✅ |  |
+| `api actions get-fork-pr-contributor-approval-permissions-repository` | `--owner` | ✅ |  |
+| `api actions get-fork-pr-contributor-approval-permissions-repository` | `--repo` | ✅ |  |
+| `api actions get-private-repo-fork-pr-workflows-settings-repository` |  | ✅ |  |
+| `api actions get-private-repo-fork-pr-workflows-settings-repository` | `--owner` | ✅ |  |
+| `api actions get-private-repo-fork-pr-workflows-settings-repository` | `--repo` | ✅ |  |
+| `api actions get-allowed-actions-repository` |  | ✅ |  |
+| `api actions get-allowed-actions-repository` | `--owner` | ✅ |  |
+| `api actions get-allowed-actions-repository` | `--repo` | ✅ |  |
+| `api actions get-github-actions-default-workflow-permissions-repository` |  | ✅ |  |
+| `api actions get-github-actions-default-workflow-permissions-repository` | `--owner` | ✅ |  |
+| `api actions get-github-actions-default-workflow-permissions-repository` | `--repo` | ✅ |  |
+| `api actions get-repo-actions-policies` |  | ✅ |  |
+| `api actions get-repo-actions-policies` | `--owner` | ✅ |  |
+| `api actions get-repo-actions-policies` | `--repo` | ✅ |  |
+| `api actions get-repo-actions-policies` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-repo-actions-policies` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-repo-actions-policies` | `--has-parents` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-repo-actions-policies` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-repo-actions-policy` |  | ✅ |  |
+| `api actions get-repo-actions-policy` | `--owner` | ✅ |  |
+| `api actions get-repo-actions-policy` | `--repo` | ✅ |  |
+| `api actions get-repo-actions-policy` | `--policy-id` | ✅ |  |
+| `api actions list-self-hosted-runners-for-repo` |  | ✅ |  |
+| `api actions list-self-hosted-runners-for-repo` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-for-repo` | `--owner` | ✅ |  |
+| `api actions list-self-hosted-runners-for-repo` | `--repo` | ✅ |  |
+| `api actions list-self-hosted-runners-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-self-hosted-runners-for-repo` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-runner-version-deprecation-for-repo` |  | ✅ |  |
+| `api actions get-runner-version-deprecation-for-repo` | `--owner` | ✅ |  |
+| `api actions get-runner-version-deprecation-for-repo` | `--repo` | ✅ |  |
+| `api actions get-runner-version-deprecation-for-repo` | `--version-name` | ✅ |  |
+| `api actions list-runner-applications-for-repo` |  | ✅ |  |
+| `api actions list-runner-applications-for-repo` | `--owner` | ✅ |  |
+| `api actions list-runner-applications-for-repo` | `--repo` | ✅ |  |
+| `api actions get-self-hosted-runner-for-repo` |  | ✅ |  |
+| `api actions get-self-hosted-runner-for-repo` | `--owner` | ✅ |  |
+| `api actions get-self-hosted-runner-for-repo` | `--repo` | ✅ |  |
+| `api actions get-self-hosted-runner-for-repo` | `--runner-id` | ✅ |  |
+| `api actions list-labels-for-self-hosted-runner-for-repo` |  | ✅ |  |
+| `api actions list-labels-for-self-hosted-runner-for-repo` | `--owner` | ✅ |  |
+| `api actions list-labels-for-self-hosted-runner-for-repo` | `--repo` | ✅ |  |
+| `api actions list-labels-for-self-hosted-runner-for-repo` | `--runner-id` | ✅ |  |
+| `api actions list-workflow-runs-for-repo` |  | ✅ |  |
+| `api actions list-workflow-runs-for-repo` | `--owner` | ✅ |  |
+| `api actions list-workflow-runs-for-repo` | `--repo` | ✅ |  |
+| `api actions list-workflow-runs-for-repo` | `--actor` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--branch` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--event` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--created` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--exclude-pull-requests` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--check-suite-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--head-sha` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs-for-repo` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-workflow-run` |  | ✅ |  |
+| `api actions get-workflow-run` | `--owner` | ✅ |  |
+| `api actions get-workflow-run` | `--repo` | ✅ |  |
+| `api actions get-workflow-run` | `--run-id` | ✅ |  |
+| `api actions get-workflow-run` | `--exclude-pull-requests` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-reviews-for-run` |  | ✅ |  |
+| `api actions get-reviews-for-run` | `--owner` | ✅ |  |
+| `api actions get-reviews-for-run` | `--repo` | ✅ |  |
+| `api actions get-reviews-for-run` | `--run-id` | ✅ |  |
+| `api actions list-workflow-run-artifacts` |  | ✅ |  |
+| `api actions list-workflow-run-artifacts` | `--owner` | ✅ |  |
+| `api actions list-workflow-run-artifacts` | `--repo` | ✅ |  |
+| `api actions list-workflow-run-artifacts` | `--run-id` | ✅ |  |
+| `api actions list-workflow-run-artifacts` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-run-artifacts` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-run-artifacts` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-run-artifacts` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-run-artifacts` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-workflow-run-attempt` |  | ✅ |  |
+| `api actions get-workflow-run-attempt` | `--owner` | ✅ |  |
+| `api actions get-workflow-run-attempt` | `--repo` | ✅ |  |
+| `api actions get-workflow-run-attempt` | `--run-id` | ✅ |  |
+| `api actions get-workflow-run-attempt` | `--attempt-number` | ✅ |  |
+| `api actions get-workflow-run-attempt` | `--exclude-pull-requests` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-jobs-for-workflow-run-attempt` |  | ✅ |  |
+| `api actions list-jobs-for-workflow-run-attempt` | `--owner` | ✅ |  |
+| `api actions list-jobs-for-workflow-run-attempt` | `--repo` | ✅ |  |
+| `api actions list-jobs-for-workflow-run-attempt` | `--run-id` | ✅ |  |
+| `api actions list-jobs-for-workflow-run-attempt` | `--attempt-number` | ✅ |  |
+| `api actions list-jobs-for-workflow-run-attempt` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-jobs-for-workflow-run-attempt` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-jobs-for-workflow-run-attempt` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-concurrency-groups-for-workflow-run` |  | ✅ |  |
+| `api actions list-concurrency-groups-for-workflow-run` | `--owner` | ✅ |  |
+| `api actions list-concurrency-groups-for-workflow-run` | `--repo` | ✅ |  |
+| `api actions list-concurrency-groups-for-workflow-run` | `--run-id` | ✅ |  |
+| `api actions list-concurrency-groups-for-workflow-run` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-concurrency-groups-for-workflow-run` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-concurrency-groups-for-workflow-run` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-jobs-for-workflow-run` |  | ✅ |  |
+| `api actions list-jobs-for-workflow-run` | `--owner` | ✅ |  |
+| `api actions list-jobs-for-workflow-run` | `--repo` | ✅ |  |
+| `api actions list-jobs-for-workflow-run` | `--run-id` | ✅ |  |
+| `api actions list-jobs-for-workflow-run` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-jobs-for-workflow-run` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-jobs-for-workflow-run` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-jobs-for-workflow-run` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-pending-deployments-for-run` |  | ✅ |  |
+| `api actions get-pending-deployments-for-run` | `--owner` | ✅ |  |
+| `api actions get-pending-deployments-for-run` | `--repo` | ✅ |  |
+| `api actions get-pending-deployments-for-run` | `--run-id` | ✅ |  |
+| `api actions get-workflow-run-usage` |  | ✅ |  |
+| `api actions get-workflow-run-usage` | `--owner` | ✅ |  |
+| `api actions get-workflow-run-usage` | `--repo` | ✅ |  |
+| `api actions get-workflow-run-usage` | `--run-id` | ✅ |  |
+| `api actions list-repo-secrets` |  | ✅ |  |
+| `api actions list-repo-secrets` | `--owner` | ✅ |  |
+| `api actions list-repo-secrets` | `--repo` | ✅ |  |
+| `api actions list-repo-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-repo-public-key` |  | ✅ |  |
+| `api actions get-repo-public-key` | `--owner` | ✅ |  |
+| `api actions get-repo-public-key` | `--repo` | ✅ |  |
+| `api actions get-repo-secret` |  | ✅ |  |
+| `api actions get-repo-secret` | `--owner` | ✅ |  |
+| `api actions get-repo-secret` | `--repo` | ✅ |  |
+| `api actions get-repo-secret` | `--secret-name` | ✅ |  |
+| `api actions list-repo-workflows` |  | ✅ |  |
+| `api actions list-repo-workflows` | `--owner` | ✅ |  |
+| `api actions list-repo-workflows` | `--repo` | ✅ |  |
+| `api actions list-repo-workflows` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-workflows` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-repo-workflows` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-workflow` |  | ✅ |  |
+| `api actions get-workflow` | `--owner` | ✅ |  |
+| `api actions get-workflow` | `--repo` | ✅ |  |
+| `api actions get-workflow` | `--workflow-id` | ✅ |  |
+| `api actions list-workflow-runs` |  | ✅ |  |
+| `api actions list-workflow-runs` | `--owner` | ✅ |  |
+| `api actions list-workflow-runs` | `--repo` | ✅ |  |
+| `api actions list-workflow-runs` | `--workflow-id` | ✅ |  |
+| `api actions list-workflow-runs` | `--actor` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--branch` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--event` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--created` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--exclude-pull-requests` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--check-suite-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--head-sha` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-workflow-runs` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-workflow-usage` |  | ✅ |  |
+| `api actions get-workflow-usage` | `--owner` | ✅ |  |
+| `api actions get-workflow-usage` | `--repo` | ✅ |  |
+| `api actions get-workflow-usage` | `--workflow-id` | ✅ |  |
+| `api actions list-environment-secrets` |  | ✅ |  |
+| `api actions list-environment-secrets` | `--owner` | ✅ |  |
+| `api actions list-environment-secrets` | `--repo` | ✅ |  |
+| `api actions list-environment-secrets` | `--environment-name` | ✅ |  |
+| `api actions list-environment-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-environment-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions list-environment-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api actions get-environment-public-key` |  | ✅ |  |
+| `api actions get-environment-public-key` | `--owner` | ✅ |  |
+| `api actions get-environment-public-key` | `--repo` | ✅ |  |
+| `api actions get-environment-public-key` | `--environment-name` | ✅ |  |
+| `api actions get-environment-secret` |  | ✅ |  |
+| `api actions get-environment-secret` | `--owner` | ✅ |  |
+| `api actions get-environment-secret` | `--repo` | ✅ |  |
+| `api actions get-environment-secret` | `--environment-name` | ✅ |  |
+| `api actions get-environment-secret` | `--secret-name` | ✅ |  |
+| `api oidc list-oidc-custom-property-inclusions-for-enterprise` |  | ✅ |  |
+| `api oidc list-oidc-custom-property-inclusions-for-enterprise` | `--enterprise` | ✅ |  |
+| `api oidc list-oidc-custom-property-inclusions-for-org` |  | ✅ |  |
+| `api oidc list-oidc-custom-property-inclusions-for-org` | `--org` | ✅ |  |
+| `api oidc get-oidc-custom-sub-template-for-org` |  | ✅ |  |
+| `api oidc get-oidc-custom-sub-template-for-org` | `--org` | ✅ |  |
+| `api code-security get-configurations-for-enterprise` |  | ✅ |  |
+| `api code-security get-configurations-for-enterprise` | `--enterprise` | ✅ |  |
+| `api code-security get-configurations-for-enterprise` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-configurations-for-enterprise` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-configurations-for-enterprise` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-default-configurations-for-enterprise` |  | ✅ |  |
+| `api code-security get-default-configurations-for-enterprise` | `--enterprise` | ✅ |  |
+| `api code-security get-single-configuration-for-enterprise` |  | ✅ |  |
+| `api code-security get-single-configuration-for-enterprise` | `--enterprise` | ✅ |  |
+| `api code-security get-single-configuration-for-enterprise` | `--configuration-id` | ✅ |  |
+| `api code-security get-repositories-for-enterprise-configuration` |  | ✅ |  |
+| `api code-security get-repositories-for-enterprise-configuration` | `--enterprise` | ✅ |  |
+| `api code-security get-repositories-for-enterprise-configuration` | `--configuration-id` | ✅ |  |
+| `api code-security get-repositories-for-enterprise-configuration` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-repositories-for-enterprise-configuration` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-repositories-for-enterprise-configuration` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-repositories-for-enterprise-configuration` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-configurations-for-org` |  | ✅ |  |
+| `api code-security get-configurations-for-org` | `--org` | ✅ |  |
+| `api code-security get-configurations-for-org` | `--target-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-configurations-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-configurations-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-configurations-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-default-configurations` |  | ✅ |  |
+| `api code-security get-default-configurations` | `--org` | ✅ |  |
+| `api code-security get-configuration` |  | ✅ |  |
+| `api code-security get-configuration` | `--org` | ✅ |  |
+| `api code-security get-configuration` | `--configuration-id` | ✅ |  |
+| `api code-security get-repositories-for-configuration` |  | ✅ |  |
+| `api code-security get-repositories-for-configuration` | `--org` | ✅ |  |
+| `api code-security get-repositories-for-configuration` | `--configuration-id` | ✅ |  |
+| `api code-security get-repositories-for-configuration` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-repositories-for-configuration` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-repositories-for-configuration` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-repositories-for-configuration` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-security get-configuration-for-repository` |  | ✅ |  |
+| `api code-security get-configuration-for-repository` | `--owner` | ✅ |  |
+| `api code-security get-configuration-for-repository` | `--repo` | ✅ |  |
+| `api copilot copilot-enterprise-one-day-usage-metrics` |  | ✅ |  |
+| `api copilot copilot-enterprise-one-day-usage-metrics` | `--enterprise` | ✅ |  |
+| `api copilot copilot-enterprise-one-day-usage-metrics` | `--day` | ✅ |  |
+| `api copilot copilot-enterprise-usage-metrics` |  | ✅ |  |
+| `api copilot copilot-enterprise-usage-metrics` | `--enterprise` | ✅ |  |
+| `api copilot copilot-enterprise-repos-one-day-report` |  | ✅ |  |
+| `api copilot copilot-enterprise-repos-one-day-report` | `--enterprise` | ✅ |  |
+| `api copilot copilot-enterprise-repos-one-day-report` | `--day` | ✅ |  |
+| `api copilot copilot-enterprise-user-teams-one-day-report` |  | ✅ |  |
+| `api copilot copilot-enterprise-user-teams-one-day-report` | `--enterprise` | ✅ |  |
+| `api copilot copilot-enterprise-user-teams-one-day-report` | `--day` | ✅ |  |
+| `api copilot copilot-users-one-day-usage-metrics` |  | ✅ |  |
+| `api copilot copilot-users-one-day-usage-metrics` | `--enterprise` | ✅ |  |
+| `api copilot copilot-users-one-day-usage-metrics` | `--day` | ✅ |  |
+| `api copilot copilot-users-usage-metrics` |  | ✅ |  |
+| `api copilot copilot-users-usage-metrics` | `--enterprise` | ✅ |  |
+| `api copilot get-enterprise-code-review-policy` |  | ✅ |  |
+| `api copilot get-enterprise-code-review-policy` | `--enterprise` | ✅ |  |
+| `api copilot get-copilot-organization-details` |  | ✅ |  |
+| `api copilot get-copilot-organization-details` | `--org` | ✅ |  |
+| `api copilot list-copilot-seats` |  | ✅ |  |
+| `api copilot list-copilot-seats` | `--org` | ✅ |  |
+| `api copilot list-copilot-seats` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot list-copilot-seats` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot list-copilot-seats` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot get-organization-code-review-runner` |  | ✅ |  |
+| `api copilot get-organization-code-review-runner` | `--org` | ✅ |  |
+| `api copilot get-organization-code-review-settings` |  | ✅ |  |
+| `api copilot get-organization-code-review-settings` | `--org` | ✅ |  |
+| `api copilot get-copilot-coding-agent-permissions-organization` |  | ✅ |  |
+| `api copilot get-copilot-coding-agent-permissions-organization` | `--org` | ✅ |  |
+| `api copilot list-copilot-coding-agent-selected-repositories-for-organization` |  | ✅ |  |
+| `api copilot list-copilot-coding-agent-selected-repositories-for-organization` | `--org` | ✅ |  |
+| `api copilot list-copilot-coding-agent-selected-repositories-for-organization` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot list-copilot-coding-agent-selected-repositories-for-organization` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot list-copilot-coding-agent-selected-repositories-for-organization` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot copilot-content-exclusion-for-organization` |  | ✅ |  |
+| `api copilot copilot-content-exclusion-for-organization` | `--org` | ✅ |  |
+| `api copilot copilot-organization-one-day-usage-metrics` |  | ✅ |  |
+| `api copilot copilot-organization-one-day-usage-metrics` | `--org` | ✅ |  |
+| `api copilot copilot-organization-one-day-usage-metrics` | `--day` | ✅ |  |
+| `api copilot copilot-organization-usage-metrics` |  | ✅ |  |
+| `api copilot copilot-organization-usage-metrics` | `--org` | ✅ |  |
+| `api copilot copilot-organization-repos-one-day-report` |  | ✅ |  |
+| `api copilot copilot-organization-repos-one-day-report` | `--org` | ✅ |  |
+| `api copilot copilot-organization-repos-one-day-report` | `--day` | ✅ |  |
+| `api copilot copilot-organization-user-teams-one-day-report` |  | ✅ |  |
+| `api copilot copilot-organization-user-teams-one-day-report` | `--org` | ✅ |  |
+| `api copilot copilot-organization-user-teams-one-day-report` | `--day` | ✅ |  |
+| `api copilot copilot-organization-users-one-day-usage-metrics` |  | ✅ |  |
+| `api copilot copilot-organization-users-one-day-usage-metrics` | `--org` | ✅ |  |
+| `api copilot copilot-organization-users-one-day-usage-metrics` | `--day` | ✅ |  |
+| `api copilot copilot-organization-users-usage-metrics` |  | ✅ |  |
+| `api copilot copilot-organization-users-usage-metrics` | `--org` | ✅ |  |
+| `api copilot get-organization-code-review-policy` |  | ✅ |  |
+| `api copilot get-organization-code-review-policy` | `--org` | ✅ |  |
+| `api copilot get-copilot-seat-details-for-user` |  | ✅ |  |
+| `api copilot get-copilot-seat-details-for-user` | `--org` | ✅ |  |
+| `api copilot get-copilot-seat-details-for-user` | `--username` | ✅ |  |
+| `api copilot get-copilot-team-customizations` |  | ✅ |  |
+| `api copilot get-copilot-team-customizations` | `--org` | ✅ |  |
+| `api copilot get-copilot-team-customizations` | `--team-slug` | ✅ |  |
+| `api copilot get-copilot-cloud-agent-configuration` |  | ✅ |  |
+| `api copilot get-copilot-cloud-agent-configuration` | `--owner` | ✅ |  |
+| `api copilot get-copilot-cloud-agent-configuration` | `--repo` | ✅ |  |
+| `api copilot get-repository-code-review-settings` |  | ✅ |  |
+| `api copilot get-repository-code-review-settings` | `--owner` | ✅ |  |
+| `api copilot get-repository-code-review-settings` | `--repo` | ✅ |  |
+| `api dependabot list-alerts-for-enterprise` |  | ✅ |  |
+| `api dependabot list-alerts-for-enterprise` | `--enterprise` | ✅ |  |
+| `api dependabot list-alerts-for-enterprise` | `--classification` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--ecosystem` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--package` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--epss-percentage` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--has` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--scope` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--relationship` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-enterprise` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot repository-access-for-enterprise` |  | ✅ |  |
+| `api dependabot repository-access-for-enterprise` | `--enterprise` | ✅ |  |
+| `api dependabot repository-access-for-enterprise` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot repository-access-for-enterprise` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot repository-access-for-enterprise` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` |  | ✅ |  |
+| `api dependabot list-alerts-for-org` | `--org` | ✅ |  |
+| `api dependabot list-alerts-for-org` | `--classification` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--ecosystem` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--package` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--epss-percentage` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--artifact-registry-url` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--artifact-registry` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--has` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--runtime-risk` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--scope` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--relationship` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot repository-access-for-org` |  | ✅ |  |
+| `api dependabot repository-access-for-org` | `--org` | ✅ |  |
+| `api dependabot repository-access-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot repository-access-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot repository-access-for-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-org-secrets` |  | ✅ |  |
+| `api dependabot list-org-secrets` | `--org` | ✅ |  |
+| `api dependabot list-org-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-org-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-org-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot get-org-public-key` |  | ✅ |  |
+| `api dependabot get-org-public-key` | `--org` | ✅ |  |
+| `api dependabot get-org-secret` |  | ✅ |  |
+| `api dependabot get-org-secret` | `--org` | ✅ |  |
+| `api dependabot get-org-secret` | `--secret-name` | ✅ |  |
+| `api dependabot list-selected-repos-for-org-secret` |  | ✅ |  |
+| `api dependabot list-selected-repos-for-org-secret` | `--org` | ✅ |  |
+| `api dependabot list-selected-repos-for-org-secret` | `--secret-name` | ✅ |  |
+| `api dependabot list-selected-repos-for-org-secret` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-selected-repos-for-org-secret` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-selected-repos-for-org-secret` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` |  | ✅ |  |
+| `api dependabot list-alerts-for-repo` | `--owner` | ✅ |  |
+| `api dependabot list-alerts-for-repo` | `--repo` | ✅ |  |
+| `api dependabot list-alerts-for-repo` | `--classification` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--ecosystem` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--package` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--manifest` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--epss-percentage` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--has` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--scope` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--relationship` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-alerts-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot get-alert` |  | ✅ |  |
+| `api dependabot get-alert` | `--owner` | ✅ |  |
+| `api dependabot get-alert` | `--repo` | ✅ |  |
+| `api dependabot get-alert` | `--alert-number` | ✅ |  |
+| `api dependabot get-repository-runner-settings` |  | ✅ |  |
+| `api dependabot get-repository-runner-settings` | `--owner` | ✅ |  |
+| `api dependabot get-repository-runner-settings` | `--repo` | ✅ |  |
+| `api dependabot list-repo-secrets` |  | ✅ |  |
+| `api dependabot list-repo-secrets` | `--owner` | ✅ |  |
+| `api dependabot list-repo-secrets` | `--repo` | ✅ |  |
+| `api dependabot list-repo-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-repo-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot list-repo-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependabot get-repo-public-key` |  | ✅ |  |
+| `api dependabot get-repo-public-key` | `--owner` | ✅ |  |
+| `api dependabot get-repo-public-key` | `--repo` | ✅ |  |
+| `api dependabot get-repo-secret` |  | ✅ |  |
+| `api dependabot get-repo-secret` | `--owner` | ✅ |  |
+| `api dependabot get-repo-secret` | `--repo` | ✅ |  |
+| `api dependabot get-repo-secret` | `--secret-name` | ✅ |  |
+| `api activity list-public-events` |  | ✅ |  |
+| `api activity list-public-events` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-public-events` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity get-feeds` |  | ✅ |  |
+| `api activity list-public-events-for-repo-network` |  | ✅ |  |
+| `api activity list-public-events-for-repo-network` | `--owner` | ✅ |  |
+| `api activity list-public-events-for-repo-network` | `--repo` | ✅ |  |
+| `api activity list-public-events-for-repo-network` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-public-events-for-repo-network` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-notifications-for-authenticated-user` |  | ✅ |  |
+| `api activity list-notifications-for-authenticated-user` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-notifications-for-authenticated-user` | `--is-done` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-notifications-for-authenticated-user` | `--participating` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-notifications-for-authenticated-user` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-notifications-for-authenticated-user` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-notifications-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-notifications-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity get-thread` |  | ✅ |  |
+| `api activity get-thread` | `--thread-id` | ✅ |  |
+| `api activity get-thread-subscription-for-authenticated-user` |  | ✅ |  |
+| `api activity get-thread-subscription-for-authenticated-user` | `--thread-id` | ✅ |  |
+| `api activity list-public-org-events` |  | ✅ |  |
+| `api activity list-public-org-events` | `--org` | ✅ |  |
+| `api activity list-public-org-events` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-public-org-events` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-events` |  | ✅ |  |
+| `api activity list-repo-events` | `--owner` | ✅ |  |
+| `api activity list-repo-events` | `--repo` | ✅ |  |
+| `api activity list-repo-events` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-events` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-notifications-for-authenticated-user` |  | ✅ |  |
+| `api activity list-repo-notifications-for-authenticated-user` | `--owner` | ✅ |  |
+| `api activity list-repo-notifications-for-authenticated-user` | `--repo` | ✅ |  |
+| `api activity list-repo-notifications-for-authenticated-user` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-notifications-for-authenticated-user` | `--is-done` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-notifications-for-authenticated-user` | `--participating` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-notifications-for-authenticated-user` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-notifications-for-authenticated-user` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-notifications-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repo-notifications-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-stargazers-for-repo` |  | ✅ |  |
+| `api activity list-stargazers-for-repo` | `--owner` | ✅ |  |
+| `api activity list-stargazers-for-repo` | `--repo` | ✅ |  |
+| `api activity list-stargazers-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-stargazers-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity get-stargazer-count-for-repo` |  | ✅ |  |
+| `api activity get-stargazer-count-for-repo` | `--owner` | ✅ |  |
+| `api activity get-stargazer-count-for-repo` | `--repo` | ✅ |  |
+| `api activity get-stargazer-history-for-repo` |  | ✅ |  |
+| `api activity get-stargazer-history-for-repo` | `--owner` | ✅ |  |
+| `api activity get-stargazer-history-for-repo` | `--repo` | ✅ |  |
+| `api activity get-stargazer-history-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity get-stargazer-history-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-watchers-for-repo` |  | ✅ |  |
+| `api activity list-watchers-for-repo` | `--owner` | ✅ |  |
+| `api activity list-watchers-for-repo` | `--repo` | ✅ |  |
+| `api activity list-watchers-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-watchers-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity get-repo-subscription` |  | ✅ |  |
+| `api activity get-repo-subscription` | `--owner` | ✅ |  |
+| `api activity get-repo-subscription` | `--repo` | ✅ |  |
+| `api activity list-repos-starred-by-authenticated-user` |  | ✅ |  |
+| `api activity list-repos-starred-by-authenticated-user` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-starred-by-authenticated-user` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-starred-by-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-starred-by-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity check-repo-is-starred-by-authenticated-user` |  | ✅ |  |
+| `api activity check-repo-is-starred-by-authenticated-user` | `--owner` | ✅ |  |
+| `api activity check-repo-is-starred-by-authenticated-user` | `--repo` | ✅ |  |
+| `api activity list-watched-repos-for-authenticated-user` |  | ✅ |  |
+| `api activity list-watched-repos-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-watched-repos-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-events-for-authenticated-user` |  | ✅ |  |
+| `api activity list-events-for-authenticated-user` | `--username` | ✅ |  |
+| `api activity list-events-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-events-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-org-events-for-authenticated-user` |  | ✅ |  |
+| `api activity list-org-events-for-authenticated-user` | `--username` | ✅ |  |
+| `api activity list-org-events-for-authenticated-user` | `--org` | ✅ |  |
+| `api activity list-org-events-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-org-events-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-public-events-for-user` |  | ✅ |  |
+| `api activity list-public-events-for-user` | `--username` | ✅ |  |
+| `api activity list-public-events-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-public-events-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-received-events-for-user` |  | ✅ |  |
+| `api activity list-received-events-for-user` | `--username` | ✅ |  |
+| `api activity list-received-events-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-received-events-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-received-public-events-for-user` |  | ✅ |  |
+| `api activity list-received-public-events-for-user` | `--username` | ✅ |  |
+| `api activity list-received-public-events-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-received-public-events-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-starred-by-user` |  | ✅ |  |
+| `api activity list-repos-starred-by-user` | `--username` | ✅ |  |
+| `api activity list-repos-starred-by-user` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-starred-by-user` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-starred-by-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-starred-by-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-watched-by-user` |  | ✅ |  |
+| `api activity list-repos-watched-by-user` | `--username` | ✅ |  |
+| `api activity list-repos-watched-by-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api activity list-repos-watched-by-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api gitignore get-all-templates` |  | ✅ |  |
+| `api gitignore get-template` |  | ✅ |  |
+| `api gitignore get-template` | `--name` | ✅ |  |
 | `api issues list` |  | ✅ |  |
 | `api issues list` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api issues list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
@@ -938,1871 +938,1871 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api issues list` | `--pulls` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api issues list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api issues list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` |  | ✅ |  |
-| `api issues orgs-issues-list` | `--org` | ✅ |  |
-| `api issues orgs-issues-list` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` | `--labels` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues orgs-issues-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-assignees-list` |  | ✅ |  |
-| `api issues repos-assignees-list` | `--owner` | ✅ |  |
-| `api issues repos-assignees-list` | `--repo` | ✅ |  |
-| `api issues repos-assignees-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-assignees-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-assignees-get` |  | ✅ |  |
-| `api issues repos-assignees-get` | `--owner` | ✅ |  |
-| `api issues repos-assignees-get` | `--repo` | ✅ |  |
-| `api issues repos-assignees-get` | `--assignee` | ✅ |  |
-| `api issues repos-issues-list` |  | ✅ |  |
-| `api issues repos-issues-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-list` | `--milestone` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--creator` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--mentioned` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--issue-field-values` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--labels` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-comments-list-all` |  | ✅ |  |
-| `api issues repos-issues-comments-list-all` | `--owner` | ✅ |  |
-| `api issues repos-issues-comments-list-all` | `--repo` | ✅ |  |
-| `api issues repos-issues-comments-list-all` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-comments-list-all` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-comments-list-all` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-comments-list-all` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-comments-list-all` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-comments-get` |  | ✅ |  |
-| `api issues repos-issues-comments-get` | `--owner` | ✅ |  |
-| `api issues repos-issues-comments-get` | `--repo` | ✅ |  |
-| `api issues repos-issues-comments-get` | `--comment-id` | ✅ |  |
-| `api issues repos-issues-events-list-all` |  | ✅ |  |
-| `api issues repos-issues-events-list-all` | `--owner` | ✅ |  |
-| `api issues repos-issues-events-list-all` | `--repo` | ✅ |  |
-| `api issues repos-issues-events-list-all` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-events-list-all` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-events-get` |  | ✅ |  |
-| `api issues repos-issues-events-get` | `--owner` | ✅ |  |
-| `api issues repos-issues-events-get` | `--repo` | ✅ |  |
-| `api issues repos-issues-events-get` | `--event-id` | ✅ |  |
-| `api issues repos-issues-get` |  | ✅ |  |
-| `api issues repos-issues-get` | `--owner` | ✅ |  |
-| `api issues repos-issues-get` | `--repo` | ✅ |  |
-| `api issues repos-issues-get` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-artifacts-list` |  | ✅ |  |
-| `api issues repos-issues-artifacts-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-artifacts-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-artifacts-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-artifacts-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-artifacts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-artifacts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-artifacts-get` |  | ✅ |  |
-| `api issues repos-issues-artifacts-get` | `--owner` | ✅ |  |
-| `api issues repos-issues-artifacts-get` | `--repo` | ✅ |  |
-| `api issues repos-issues-artifacts-get` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-artifacts-get` | `--artifact-number` | ✅ |  |
-| `api issues repos-issues-artifacts-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-artifacts-get` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-assignees-get` |  | ✅ |  |
-| `api issues repos-issues-assignees-get` | `--owner` | ✅ |  |
-| `api issues repos-issues-assignees-get` | `--repo` | ✅ |  |
-| `api issues repos-issues-assignees-get` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-assignees-get` | `--assignee` | ✅ |  |
-| `api issues repos-issues-comments-list` |  | ✅ |  |
-| `api issues repos-issues-comments-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-comments-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-comments-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-comments-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-comments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-comments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-dependencies-blocked-by-list` |  | ✅ |  |
-| `api issues repos-issues-dependencies-blocked-by-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-dependencies-blocked-by-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-dependencies-blocked-by-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-dependencies-blocked-by-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-dependencies-blocked-by-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-dependencies-blocking-list` |  | ✅ |  |
-| `api issues repos-issues-dependencies-blocking-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-dependencies-blocking-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-dependencies-blocking-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-dependencies-blocking-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-dependencies-blocking-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-events-list` |  | ✅ |  |
-| `api issues repos-issues-events-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-events-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-events-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-events-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-events-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-issue-field-values-list` |  | ✅ |  |
-| `api issues repos-issues-issue-field-values-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-issue-field-values-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-issue-field-values-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-issue-field-values-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-issue-field-values-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-labels-list` |  | ✅ |  |
-| `api issues repos-issues-labels-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-labels-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-labels-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-labels-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-labels-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-parent-list` |  | ✅ |  |
-| `api issues repos-issues-parent-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-parent-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-parent-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-relates-to-list` |  | ✅ |  |
-| `api issues repos-issues-relates-to-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-relates-to-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-relates-to-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-relates-to-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-relates-to-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-sub-issues-list` |  | ✅ |  |
-| `api issues repos-issues-sub-issues-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-sub-issues-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-sub-issues-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-sub-issues-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-sub-issues-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-suggestions-list` |  | ✅ |  |
-| `api issues repos-issues-suggestions-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-suggestions-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-suggestions-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-suggestions-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-suggestions-list` | `--action` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-suggestions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-suggestions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-timeline-list` |  | ✅ |  |
-| `api issues repos-issues-timeline-list` | `--owner` | ✅ |  |
-| `api issues repos-issues-timeline-list` | `--repo` | ✅ |  |
-| `api issues repos-issues-timeline-list` | `--issue-number` | ✅ |  |
-| `api issues repos-issues-timeline-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-timeline-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-issues-timeline-list` | `--exclude` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-labels-list` |  | ✅ |  |
-| `api issues repos-labels-list` | `--owner` | ✅ |  |
-| `api issues repos-labels-list` | `--repo` | ✅ |  |
-| `api issues repos-labels-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-labels-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-labels-get` |  | ✅ |  |
-| `api issues repos-labels-get` | `--owner` | ✅ |  |
-| `api issues repos-labels-get` | `--repo` | ✅ |  |
-| `api issues repos-labels-get` | `--name` | ✅ |  |
-| `api issues repos-milestones-list` |  | ✅ |  |
-| `api issues repos-milestones-list` | `--owner` | ✅ |  |
-| `api issues repos-milestones-list` | `--repo` | ✅ |  |
-| `api issues repos-milestones-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-milestones-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-milestones-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-milestones-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-milestones-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-milestones-get` |  | ✅ |  |
-| `api issues repos-milestones-get` | `--owner` | ✅ |  |
-| `api issues repos-milestones-get` | `--repo` | ✅ |  |
-| `api issues repos-milestones-get` | `--milestone-number` | ✅ |  |
-| `api issues repos-milestones-labels-list` |  | ✅ |  |
-| `api issues repos-milestones-labels-list` | `--owner` | ✅ |  |
-| `api issues repos-milestones-labels-list` | `--repo` | ✅ |  |
-| `api issues repos-milestones-labels-list` | `--milestone-number` | ✅ |  |
-| `api issues repos-milestones-labels-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues repos-milestones-labels-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues user-issues-list` |  | ✅ |  |
-| `api issues user-issues-list` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues user-issues-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues user-issues-list` | `--labels` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues user-issues-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues user-issues-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues user-issues-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues user-issues-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api issues user-issues-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api licenses list` |  | ✅ |  |
-| `api licenses list` | `--featured` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api licenses list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api licenses list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` |  | ✅ |  |
+| `api issues list-for-org` | `--org` | ✅ |  |
+| `api issues list-for-org` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` | `--labels` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-assignees` |  | ✅ |  |
+| `api issues list-assignees` | `--owner` | ✅ |  |
+| `api issues list-assignees` | `--repo` | ✅ |  |
+| `api issues list-assignees` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-assignees` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues check-user-can-be-assigned` |  | ✅ |  |
+| `api issues check-user-can-be-assigned` | `--owner` | ✅ |  |
+| `api issues check-user-can-be-assigned` | `--repo` | ✅ |  |
+| `api issues check-user-can-be-assigned` | `--assignee` | ✅ |  |
+| `api issues list-for-repo` |  | ✅ |  |
+| `api issues list-for-repo` | `--owner` | ✅ |  |
+| `api issues list-for-repo` | `--repo` | ✅ |  |
+| `api issues list-for-repo` | `--milestone` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--creator` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--mentioned` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--issue-field-values` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--labels` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-comments-for-repo` |  | ✅ |  |
+| `api issues list-comments-for-repo` | `--owner` | ✅ |  |
+| `api issues list-comments-for-repo` | `--repo` | ✅ |  |
+| `api issues list-comments-for-repo` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-comments-for-repo` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-comments-for-repo` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-comments-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-comments-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues get-comment` |  | ✅ |  |
+| `api issues get-comment` | `--owner` | ✅ |  |
+| `api issues get-comment` | `--repo` | ✅ |  |
+| `api issues get-comment` | `--comment-id` | ✅ |  |
+| `api issues list-events-for-repo` |  | ✅ |  |
+| `api issues list-events-for-repo` | `--owner` | ✅ |  |
+| `api issues list-events-for-repo` | `--repo` | ✅ |  |
+| `api issues list-events-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-events-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues get-event` |  | ✅ |  |
+| `api issues get-event` | `--owner` | ✅ |  |
+| `api issues get-event` | `--repo` | ✅ |  |
+| `api issues get-event` | `--event-id` | ✅ |  |
+| `api issues get` |  | ✅ |  |
+| `api issues get` | `--owner` | ✅ |  |
+| `api issues get` | `--repo` | ✅ |  |
+| `api issues get` | `--issue-number` | ✅ |  |
+| `api issues list-issue-artifacts` |  | ✅ |  |
+| `api issues list-issue-artifacts` | `--owner` | ✅ |  |
+| `api issues list-issue-artifacts` | `--repo` | ✅ |  |
+| `api issues list-issue-artifacts` | `--issue-number` | ✅ |  |
+| `api issues list-issue-artifacts` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-issue-artifacts` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-issue-artifacts` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues get-issue-artifact` |  | ✅ |  |
+| `api issues get-issue-artifact` | `--owner` | ✅ |  |
+| `api issues get-issue-artifact` | `--repo` | ✅ |  |
+| `api issues get-issue-artifact` | `--issue-number` | ✅ |  |
+| `api issues get-issue-artifact` | `--artifact-number` | ✅ |  |
+| `api issues get-issue-artifact` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues get-issue-artifact` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues check-user-can-be-assigned-to-issue` |  | ✅ |  |
+| `api issues check-user-can-be-assigned-to-issue` | `--owner` | ✅ |  |
+| `api issues check-user-can-be-assigned-to-issue` | `--repo` | ✅ |  |
+| `api issues check-user-can-be-assigned-to-issue` | `--issue-number` | ✅ |  |
+| `api issues check-user-can-be-assigned-to-issue` | `--assignee` | ✅ |  |
+| `api issues list-comments` |  | ✅ |  |
+| `api issues list-comments` | `--owner` | ✅ |  |
+| `api issues list-comments` | `--repo` | ✅ |  |
+| `api issues list-comments` | `--issue-number` | ✅ |  |
+| `api issues list-comments` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-comments` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-comments` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-dependencies-blocked-by` |  | ✅ |  |
+| `api issues list-dependencies-blocked-by` | `--owner` | ✅ |  |
+| `api issues list-dependencies-blocked-by` | `--repo` | ✅ |  |
+| `api issues list-dependencies-blocked-by` | `--issue-number` | ✅ |  |
+| `api issues list-dependencies-blocked-by` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-dependencies-blocked-by` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-dependencies-blocking` |  | ✅ |  |
+| `api issues list-dependencies-blocking` | `--owner` | ✅ |  |
+| `api issues list-dependencies-blocking` | `--repo` | ✅ |  |
+| `api issues list-dependencies-blocking` | `--issue-number` | ✅ |  |
+| `api issues list-dependencies-blocking` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-dependencies-blocking` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-events` |  | ✅ |  |
+| `api issues list-events` | `--owner` | ✅ |  |
+| `api issues list-events` | `--repo` | ✅ |  |
+| `api issues list-events` | `--issue-number` | ✅ |  |
+| `api issues list-events` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-events` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-issue-field-values-for-issue` |  | ✅ |  |
+| `api issues list-issue-field-values-for-issue` | `--owner` | ✅ |  |
+| `api issues list-issue-field-values-for-issue` | `--repo` | ✅ |  |
+| `api issues list-issue-field-values-for-issue` | `--issue-number` | ✅ |  |
+| `api issues list-issue-field-values-for-issue` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-issue-field-values-for-issue` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-labels-on-issue` |  | ✅ |  |
+| `api issues list-labels-on-issue` | `--owner` | ✅ |  |
+| `api issues list-labels-on-issue` | `--repo` | ✅ |  |
+| `api issues list-labels-on-issue` | `--issue-number` | ✅ |  |
+| `api issues list-labels-on-issue` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-labels-on-issue` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues get-parent` |  | ✅ |  |
+| `api issues get-parent` | `--owner` | ✅ |  |
+| `api issues get-parent` | `--repo` | ✅ |  |
+| `api issues get-parent` | `--issue-number` | ✅ |  |
+| `api issues list-relates-to` |  | ✅ |  |
+| `api issues list-relates-to` | `--owner` | ✅ |  |
+| `api issues list-relates-to` | `--repo` | ✅ |  |
+| `api issues list-relates-to` | `--issue-number` | ✅ |  |
+| `api issues list-relates-to` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-relates-to` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-sub-issues` |  | ✅ |  |
+| `api issues list-sub-issues` | `--owner` | ✅ |  |
+| `api issues list-sub-issues` | `--repo` | ✅ |  |
+| `api issues list-sub-issues` | `--issue-number` | ✅ |  |
+| `api issues list-sub-issues` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-sub-issues` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-suggestions` |  | ✅ |  |
+| `api issues list-suggestions` | `--owner` | ✅ |  |
+| `api issues list-suggestions` | `--repo` | ✅ |  |
+| `api issues list-suggestions` | `--issue-number` | ✅ |  |
+| `api issues list-suggestions` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-suggestions` | `--action` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-suggestions` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-suggestions` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-events-for-timeline` |  | ✅ |  |
+| `api issues list-events-for-timeline` | `--owner` | ✅ |  |
+| `api issues list-events-for-timeline` | `--repo` | ✅ |  |
+| `api issues list-events-for-timeline` | `--issue-number` | ✅ |  |
+| `api issues list-events-for-timeline` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-events-for-timeline` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-events-for-timeline` | `--exclude` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-labels-for-repo` |  | ✅ |  |
+| `api issues list-labels-for-repo` | `--owner` | ✅ |  |
+| `api issues list-labels-for-repo` | `--repo` | ✅ |  |
+| `api issues list-labels-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-labels-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues get-label` |  | ✅ |  |
+| `api issues get-label` | `--owner` | ✅ |  |
+| `api issues get-label` | `--repo` | ✅ |  |
+| `api issues get-label` | `--name` | ✅ |  |
+| `api issues list-milestones` |  | ✅ |  |
+| `api issues list-milestones` | `--owner` | ✅ |  |
+| `api issues list-milestones` | `--repo` | ✅ |  |
+| `api issues list-milestones` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-milestones` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-milestones` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-milestones` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-milestones` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues get-milestone` |  | ✅ |  |
+| `api issues get-milestone` | `--owner` | ✅ |  |
+| `api issues get-milestone` | `--repo` | ✅ |  |
+| `api issues get-milestone` | `--milestone-number` | ✅ |  |
+| `api issues list-labels-for-milestone` |  | ✅ |  |
+| `api issues list-labels-for-milestone` | `--owner` | ✅ |  |
+| `api issues list-labels-for-milestone` | `--repo` | ✅ |  |
+| `api issues list-labels-for-milestone` | `--milestone-number` | ✅ |  |
+| `api issues list-labels-for-milestone` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-labels-for-milestone` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-authenticated-user` |  | ✅ |  |
+| `api issues list-for-authenticated-user` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-authenticated-user` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-authenticated-user` | `--labels` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-authenticated-user` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-authenticated-user` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-authenticated-user` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api issues list-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api licenses get-all-commonly-used` |  | ✅ |  |
+| `api licenses get-all-commonly-used` | `--featured` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api licenses get-all-commonly-used` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api licenses get-all-commonly-used` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api licenses get` |  | ✅ |  |
 | `api licenses get` | `--license` | ✅ |  |
-| `api orgs organizations-list` |  | ✅ |  |
-| `api orgs organizations-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs organizations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list` |  | ✅ |  |
+| `api orgs list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api orgs get` |  | ✅ |  |
 | `api orgs get` | `--org` | ✅ |  |
-| `api orgs artifacts-metadata-deployment-record-cluster-jobs-get` |  | ✅ |  |
-| `api orgs artifacts-metadata-deployment-record-cluster-jobs-get` | `--org` | ✅ |  |
-| `api orgs artifacts-metadata-deployment-record-cluster-jobs-get` | `--cluster` | ✅ |  |
-| `api orgs artifacts-metadata-deployment-record-cluster-jobs-get` | `--job-id` | ✅ |  |
-| `api orgs artifacts-metadata-deployment-records-list` |  | ✅ |  |
-| `api orgs artifacts-metadata-deployment-records-list` | `--org` | ✅ |  |
-| `api orgs artifacts-metadata-deployment-records-list` | `--subject-digest` | ✅ |  |
-| `api orgs artifacts-metadata-storage-records-list` |  | ✅ |  |
-| `api orgs artifacts-metadata-storage-records-list` | `--org` | ✅ |  |
-| `api orgs artifacts-metadata-storage-records-list` | `--subject-digest` | ✅ |  |
-| `api orgs attestations-repositories-list` |  | ✅ |  |
-| `api orgs attestations-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs attestations-repositories-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs attestations-repositories-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs attestations-repositories-list` | `--org` | ✅ |  |
-| `api orgs attestations-repositories-list` | `--predicate-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs attestations-get` |  | ✅ |  |
-| `api orgs attestations-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs attestations-get` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs attestations-get` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs attestations-get` | `--org` | ✅ |  |
-| `api orgs attestations-get` | `--subject-digest` | ✅ |  |
-| `api orgs attestations-get` | `--predicate-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs blocks-list` |  | ✅ |  |
-| `api orgs blocks-list` | `--org` | ✅ |  |
-| `api orgs blocks-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs blocks-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs blocks-get` |  | ✅ |  |
-| `api orgs blocks-get` | `--org` | ✅ |  |
-| `api orgs blocks-get` | `--username` | ✅ |  |
-| `api orgs failed-invitations-list` |  | ✅ |  |
-| `api orgs failed-invitations-list` | `--org` | ✅ |  |
-| `api orgs failed-invitations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs failed-invitations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-route-stats-get` |  | ✅ |  |
-| `api orgs insights-api-route-stats-get` | `--org` | ✅ |  |
-| `api orgs insights-api-route-stats-get` | `--actor-type` | ✅ |  |
-| `api orgs insights-api-route-stats-get` | `--actor-id` | ✅ |  |
-| `api orgs insights-api-route-stats-get` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-route-stats-get` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-route-stats-get` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-route-stats-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-route-stats-get` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-route-stats-get` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-route-stats-get` | `--api-route-substring` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-subject-stats-list` |  | ✅ |  |
-| `api orgs insights-api-subject-stats-list` | `--org` | ✅ |  |
-| `api orgs insights-api-subject-stats-list` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-subject-stats-list` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-subject-stats-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-subject-stats-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-subject-stats-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-subject-stats-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-subject-stats-list` | `--subject-name-substring` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-summary-stats-list` |  | ✅ |  |
-| `api orgs insights-api-summary-stats-list` | `--org` | ✅ |  |
-| `api orgs insights-api-summary-stats-list` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-summary-stats-list` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-summary-stats-users-get` |  | ✅ |  |
-| `api orgs insights-api-summary-stats-users-get` | `--org` | ✅ |  |
-| `api orgs insights-api-summary-stats-users-get` | `--user-id` | ✅ |  |
-| `api orgs insights-api-summary-stats-users-get` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-summary-stats-users-get` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-summary-stats-get` |  | ✅ |  |
-| `api orgs insights-api-summary-stats-get` | `--org` | ✅ |  |
-| `api orgs insights-api-summary-stats-get` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-summary-stats-get` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-summary-stats-get` | `--actor-type` | ✅ |  |
-| `api orgs insights-api-summary-stats-get` | `--actor-id` | ✅ |  |
-| `api orgs insights-api-time-stats-list` |  | ✅ |  |
-| `api orgs insights-api-time-stats-list` | `--org` | ✅ |  |
-| `api orgs insights-api-time-stats-list` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-time-stats-list` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-time-stats-list` | `--timestamp-increment` | ✅ |  |
-| `api orgs insights-api-time-stats-users-get` |  | ✅ |  |
-| `api orgs insights-api-time-stats-users-get` | `--org` | ✅ |  |
-| `api orgs insights-api-time-stats-users-get` | `--user-id` | ✅ |  |
-| `api orgs insights-api-time-stats-users-get` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-time-stats-users-get` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-time-stats-users-get` | `--timestamp-increment` | ✅ |  |
-| `api orgs insights-api-time-stats-get` |  | ✅ |  |
-| `api orgs insights-api-time-stats-get` | `--org` | ✅ |  |
-| `api orgs insights-api-time-stats-get` | `--actor-type` | ✅ |  |
-| `api orgs insights-api-time-stats-get` | `--actor-id` | ✅ |  |
-| `api orgs insights-api-time-stats-get` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-time-stats-get` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-time-stats-get` | `--timestamp-increment` | ✅ |  |
-| `api orgs insights-api-user-stats-get` |  | ✅ |  |
-| `api orgs insights-api-user-stats-get` | `--org` | ✅ |  |
-| `api orgs insights-api-user-stats-get` | `--user-id` | ✅ |  |
-| `api orgs insights-api-user-stats-get` | `--min-timestamp` | ✅ |  |
-| `api orgs insights-api-user-stats-get` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-user-stats-get` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-user-stats-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-user-stats-get` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-user-stats-get` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs insights-api-user-stats-get` | `--actor-name-substring` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs installations-list` |  | ✅ |  |
-| `api orgs installations-list` | `--org` | ✅ |  |
-| `api orgs installations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs installations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs installations-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs invitations-list` |  | ✅ |  |
-| `api orgs invitations-list` | `--org` | ✅ |  |
-| `api orgs invitations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs invitations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs invitations-list` | `--role` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs invitations-list` | `--invitation-source` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs invitations-teams-list` |  | ✅ |  |
-| `api orgs invitations-teams-list` | `--org` | ✅ |  |
-| `api orgs invitations-teams-list` | `--invitation-id` | ✅ |  |
-| `api orgs invitations-teams-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs invitations-teams-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs issue-fields-list` |  | ✅ |  |
-| `api orgs issue-fields-list` | `--org` | ✅ |  |
-| `api orgs issue-types-list` |  | ✅ |  |
-| `api orgs issue-types-list` | `--org` | ✅ |  |
-| `api orgs members-list` |  | ✅ |  |
-| `api orgs members-list` | `--org` | ✅ |  |
-| `api orgs members-list` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs members-list` | `--role` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs members-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs members-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs members-get` |  | ✅ |  |
-| `api orgs members-get` | `--org` | ✅ |  |
-| `api orgs members-get` | `--username` | ✅ |  |
-| `api orgs memberships-get` |  | ✅ |  |
-| `api orgs memberships-get` | `--org` | ✅ |  |
-| `api orgs memberships-get` | `--username` | ✅ |  |
-| `api orgs organization-roles-list` |  | ✅ |  |
-| `api orgs organization-roles-list` | `--org` | ✅ |  |
-| `api orgs organization-roles-get` |  | ✅ |  |
-| `api orgs organization-roles-get` | `--org` | ✅ |  |
-| `api orgs organization-roles-get` | `--role-id` | ✅ |  |
-| `api orgs organization-roles-teams-list` |  | ✅ |  |
-| `api orgs organization-roles-teams-list` | `--org` | ✅ |  |
-| `api orgs organization-roles-teams-list` | `--role-id` | ✅ |  |
-| `api orgs organization-roles-teams-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs organization-roles-teams-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs organization-roles-users-list` |  | ✅ |  |
-| `api orgs organization-roles-users-list` | `--org` | ✅ |  |
-| `api orgs organization-roles-users-list` | `--role-id` | ✅ |  |
-| `api orgs organization-roles-users-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs organization-roles-users-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs outside-collaborators-list` |  | ✅ |  |
-| `api orgs outside-collaborators-list` | `--org` | ✅ |  |
-| `api orgs outside-collaborators-list` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs outside-collaborators-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs outside-collaborators-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` |  | ✅ |  |
-| `api orgs personal-access-token-requests-list` | `--org` | ✅ |  |
-| `api orgs personal-access-token-requests-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--owner` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--permission` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--last-used-before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--last-used-after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-list` | `--token-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-repositories-list` |  | ✅ |  |
-| `api orgs personal-access-token-requests-repositories-list` | `--org` | ✅ |  |
-| `api orgs personal-access-token-requests-repositories-list` | `--pat-request-id` | ✅ |  |
-| `api orgs personal-access-token-requests-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-token-requests-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` |  | ✅ |  |
-| `api orgs personal-access-tokens-list` | `--org` | ✅ |  |
-| `api orgs personal-access-tokens-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--owner` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--permission` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--last-used-before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--last-used-after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-list` | `--token-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-repositories-list` |  | ✅ |  |
-| `api orgs personal-access-tokens-repositories-list` | `--org` | ✅ |  |
-| `api orgs personal-access-tokens-repositories-list` | `--pat-id` | ✅ |  |
-| `api orgs personal-access-tokens-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs personal-access-tokens-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs properties-installations-list` |  | ✅ |  |
-| `api orgs properties-installations-list` | `--org` | ✅ |  |
-| `api orgs properties-installations-schema-list` |  | ✅ |  |
-| `api orgs properties-installations-schema-list` | `--org` | ✅ |  |
-| `api orgs properties-schema-list` |  | ✅ |  |
-| `api orgs properties-schema-list` | `--org` | ✅ |  |
-| `api orgs properties-schema-get` |  | ✅ |  |
-| `api orgs properties-schema-get` | `--org` | ✅ |  |
-| `api orgs properties-schema-get` | `--custom-property-name` | ✅ |  |
-| `api orgs properties-values-list` |  | ✅ |  |
-| `api orgs properties-values-list` | `--org` | ✅ |  |
-| `api orgs properties-values-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs properties-values-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs properties-values-list` | `--repository-query` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs public-members-list` |  | ✅ |  |
-| `api orgs public-members-list` | `--org` | ✅ |  |
-| `api orgs public-members-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs public-members-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs public-members-get` |  | ✅ |  |
-| `api orgs public-members-get` | `--org` | ✅ |  |
-| `api orgs public-members-get` | `--username` | ✅ |  |
-| `api orgs rulesets-history-list` |  | ✅ |  |
-| `api orgs rulesets-history-list` | `--org` | ✅ |  |
-| `api orgs rulesets-history-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs rulesets-history-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs rulesets-history-list` | `--ruleset-id` | ✅ |  |
-| `api orgs rulesets-history-get` |  | ✅ |  |
-| `api orgs rulesets-history-get` | `--org` | ✅ |  |
-| `api orgs rulesets-history-get` | `--ruleset-id` | ✅ |  |
-| `api orgs rulesets-history-get` | `--version-id` | ✅ |  |
-| `api orgs security-managers-list` |  | ✅ |  |
-| `api orgs security-managers-list` | `--org` | ✅ |  |
-| `api orgs settings-immutable-releases-list` |  | ✅ |  |
-| `api orgs settings-immutable-releases-list` | `--org` | ✅ |  |
-| `api orgs settings-immutable-releases-repositories-list` |  | ✅ |  |
-| `api orgs settings-immutable-releases-repositories-list` | `--org` | ✅ |  |
-| `api orgs settings-immutable-releases-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs settings-immutable-releases-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs settings-immutable-releases-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs user-memberships-orgs-list` |  | ✅ |  |
-| `api orgs user-memberships-orgs-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs user-memberships-orgs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs user-memberships-orgs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs user-memberships-orgs-get` |  | ✅ |  |
-| `api orgs user-memberships-orgs-get` | `--org` | ✅ |  |
-| `api orgs user-orgs-list` |  | ✅ |  |
-| `api orgs user-orgs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs user-orgs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs users-orgs-list` |  | ✅ |  |
-| `api orgs users-orgs-list` | `--username` | ✅ |  |
-| `api orgs users-orgs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api orgs users-orgs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-ai-credit-usage-list` |  | ✅ |  |
-| `api billing organizations-settings-billing-ai-credit-usage-list` | `--org` | ✅ |  |
-| `api billing organizations-settings-billing-ai-credit-usage-list` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-ai-credit-usage-list` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-ai-credit-usage-list` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-ai-credit-usage-list` | `--user` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-ai-credit-usage-list` | `--model` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-ai-credit-usage-list` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-budgets-list` |  | ✅ |  |
-| `api billing organizations-settings-billing-budgets-list` | `--org` | ✅ |  |
-| `api billing organizations-settings-billing-budgets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-budgets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-budgets-list` | `--scope` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-budgets-list` | `--user` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-budgets-get` |  | ✅ |  |
-| `api billing organizations-settings-billing-budgets-get` | `--org` | ✅ |  |
-| `api billing organizations-settings-billing-budgets-get` | `--budget-id` | ✅ |  |
-| `api billing organizations-settings-billing-premium-request-usage-list` |  | ✅ |  |
-| `api billing organizations-settings-billing-premium-request-usage-list` | `--org` | ✅ |  |
-| `api billing organizations-settings-billing-premium-request-usage-list` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-premium-request-usage-list` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-premium-request-usage-list` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-premium-request-usage-list` | `--user` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-premium-request-usage-list` | `--model` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-premium-request-usage-list` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-list` |  | ✅ |  |
-| `api billing organizations-settings-billing-usage-list` | `--org` | ✅ |  |
-| `api billing organizations-settings-billing-usage-list` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-list` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-list` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-summary-list` |  | ✅ |  |
-| `api billing organizations-settings-billing-usage-summary-list` | `--org` | ✅ |  |
-| `api billing organizations-settings-billing-usage-summary-list` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-summary-list` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-summary-list` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-summary-list` | `--repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-summary-list` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing organizations-settings-billing-usage-summary-list` | `--sku` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-ai-credit-usage-list` |  | ✅ |  |
-| `api billing users-settings-billing-ai-credit-usage-list` | `--username` | ✅ |  |
-| `api billing users-settings-billing-ai-credit-usage-list` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-ai-credit-usage-list` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-ai-credit-usage-list` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-ai-credit-usage-list` | `--model` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-ai-credit-usage-list` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-premium-request-usage-list` |  | ✅ |  |
-| `api billing users-settings-billing-premium-request-usage-list` | `--username` | ✅ |  |
-| `api billing users-settings-billing-premium-request-usage-list` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-premium-request-usage-list` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-premium-request-usage-list` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-premium-request-usage-list` | `--model` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-premium-request-usage-list` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-list` |  | ✅ |  |
-| `api billing users-settings-billing-usage-list` | `--username` | ✅ |  |
-| `api billing users-settings-billing-usage-list` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-list` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-list` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-summary-list` |  | ✅ |  |
-| `api billing users-settings-billing-usage-summary-list` | `--username` | ✅ |  |
-| `api billing users-settings-billing-usage-summary-list` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-summary-list` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-summary-list` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-summary-list` | `--repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-summary-list` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api billing users-settings-billing-usage-summary-list` | `--sku` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents orgs-agents-secrets-list` |  | ✅ |  |
-| `api agents orgs-agents-secrets-list` | `--org` | ✅ |  |
-| `api agents orgs-agents-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents orgs-agents-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents orgs-agents-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents orgs-agents-secrets-public-key-list` |  | ✅ |  |
-| `api agents orgs-agents-secrets-public-key-list` | `--org` | ✅ |  |
-| `api agents orgs-agents-secrets-get` |  | ✅ |  |
-| `api agents orgs-agents-secrets-get` | `--org` | ✅ |  |
-| `api agents orgs-agents-secrets-get` | `--secret-name` | ✅ |  |
-| `api agents orgs-agents-secrets-repositories-list` |  | ✅ |  |
-| `api agents orgs-agents-secrets-repositories-list` | `--org` | ✅ |  |
-| `api agents orgs-agents-secrets-repositories-list` | `--secret-name` | ✅ |  |
-| `api agents orgs-agents-secrets-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents orgs-agents-secrets-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents orgs-agents-secrets-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents repos-agents-organization-secrets-list` |  | ✅ |  |
-| `api agents repos-agents-organization-secrets-list` | `--owner` | ✅ |  |
-| `api agents repos-agents-organization-secrets-list` | `--repo` | ✅ |  |
-| `api agents repos-agents-organization-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents repos-agents-organization-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents repos-agents-organization-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents repos-agents-secrets-list` |  | ✅ |  |
-| `api agents repos-agents-secrets-list` | `--owner` | ✅ |  |
-| `api agents repos-agents-secrets-list` | `--repo` | ✅ |  |
-| `api agents repos-agents-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents repos-agents-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents repos-agents-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api agents repos-agents-secrets-public-key-list` |  | ✅ |  |
-| `api agents repos-agents-secrets-public-key-list` | `--owner` | ✅ |  |
-| `api agents repos-agents-secrets-public-key-list` | `--repo` | ✅ |  |
-| `api agents repos-agents-secrets-get` |  | ✅ |  |
-| `api agents repos-agents-secrets-get` | `--owner` | ✅ |  |
-| `api agents repos-agents-secrets-get` | `--repo` | ✅ |  |
-| `api agents repos-agents-secrets-get` | `--secret-name` | ✅ |  |
-| `api campaigns orgs-campaigns-list` |  | ✅ |  |
-| `api campaigns orgs-campaigns-list` | `--org` | ✅ |  |
-| `api campaigns orgs-campaigns-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api campaigns orgs-campaigns-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api campaigns orgs-campaigns-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api campaigns orgs-campaigns-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api campaigns orgs-campaigns-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api campaigns orgs-campaigns-get` |  | ✅ |  |
-| `api campaigns orgs-campaigns-get` | `--org` | ✅ |  |
-| `api campaigns orgs-campaigns-get` | `--campaign-number` | ✅ |  |
-| `api code-scanning orgs-code-scanning-ai-scan-list` |  | ✅ |  |
-| `api code-scanning orgs-code-scanning-ai-scan-list` | `--org` | ✅ |  |
-| `api code-scanning orgs-code-scanning-alerts-list` |  | ✅ |  |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--org` | ✅ |  |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--tool-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--tool-guid` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning orgs-code-scanning-alerts-list` | `--assignees` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-ai-scan-list` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-ai-scan-list` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-ai-scan-list` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-list` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-list` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-list` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-list` | `--tool-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--tool-guid` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--pr` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-list` | `--assignees` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-get` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-get` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-get` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-get` | `--alert-number` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-autofix-list` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-autofix-list` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-autofix-list` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-autofix-list` | `--alert-number` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-instances-list` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-instances-list` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-instances-list` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-instances-list` | `--alert-number` | ✅ |  |
-| `api code-scanning repos-code-scanning-alerts-instances-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-instances-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-instances-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-alerts-instances-list` | `--pr` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-analyses-list` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-analyses-list` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-analyses-list` | `--tool-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` | `--tool-guid` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` | `--pr` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` | `--sarif-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-scanning repos-code-scanning-analyses-get` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-analyses-get` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-analyses-get` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-analyses-get` | `--analysis-id` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-databases-list` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-databases-list` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-databases-list` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-databases-get` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-databases-get` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-databases-get` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-databases-get` | `--language` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-get` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-get` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-get` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-get` | `--codeql-variant-analysis-id` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-repos-get` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-repos-get` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-repos-get` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-repos-get` | `--codeql-variant-analysis-id` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-repos-get` | `--repo-owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-codeql-variant-analyses-repos-get` | `--repo-name` | ✅ |  |
-| `api code-scanning repos-code-scanning-default-setup-list` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-default-setup-list` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-default-setup-list` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-sarifs-get` |  | ✅ |  |
-| `api code-scanning repos-code-scanning-sarifs-get` | `--owner` | ✅ |  |
-| `api code-scanning repos-code-scanning-sarifs-get` | `--repo` | ✅ |  |
-| `api code-scanning repos-code-scanning-sarifs-get` | `--sarif-id` | ✅ |  |
-| `api codespaces orgs-codespaces-list` |  | ✅ |  |
-| `api codespaces orgs-codespaces-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-codespaces-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-codespaces-list` | `--org` | ✅ |  |
-| `api codespaces orgs-codespaces-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-codespaces-secrets-list` |  | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-list` | `--org` | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-codespaces-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-codespaces-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-codespaces-secrets-public-key-list` |  | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-public-key-list` | `--org` | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-get` |  | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-get` | `--org` | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-get` | `--secret-name` | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-repositories-list` |  | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-repositories-list` | `--org` | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-repositories-list` | `--secret-name` | ✅ |  |
-| `api codespaces orgs-codespaces-secrets-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-codespaces-secrets-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-codespaces-secrets-repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-members-codespaces-list` |  | ✅ |  |
-| `api codespaces orgs-members-codespaces-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-members-codespaces-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces orgs-members-codespaces-list` | `--org` | ✅ |  |
-| `api codespaces orgs-members-codespaces-list` | `--username` | ✅ |  |
-| `api codespaces orgs-members-codespaces-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-list` |  | ✅ |  |
-| `api codespaces repos-codespaces-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-list` | `--owner` | ✅ |  |
-| `api codespaces repos-codespaces-list` | `--repo` | ✅ |  |
-| `api codespaces repos-codespaces-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-devcontainers-list` |  | ✅ |  |
-| `api codespaces repos-codespaces-devcontainers-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-devcontainers-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-devcontainers-list` | `--owner` | ✅ |  |
-| `api codespaces repos-codespaces-devcontainers-list` | `--repo` | ✅ |  |
-| `api codespaces repos-codespaces-devcontainers-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-machines-list` |  | ✅ |  |
-| `api codespaces repos-codespaces-machines-list` | `--owner` | ✅ |  |
-| `api codespaces repos-codespaces-machines-list` | `--repo` | ✅ |  |
-| `api codespaces repos-codespaces-machines-list` | `--location` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-machines-list` | `--client-ip` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-machines-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-new-list` |  | ✅ |  |
-| `api codespaces repos-codespaces-new-list` | `--owner` | ✅ |  |
-| `api codespaces repos-codespaces-new-list` | `--repo` | ✅ |  |
-| `api codespaces repos-codespaces-new-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-new-list` | `--client-ip` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-permissions-check-list` |  | ✅ |  |
-| `api codespaces repos-codespaces-permissions-check-list` | `--owner` | ✅ |  |
-| `api codespaces repos-codespaces-permissions-check-list` | `--repo` | ✅ |  |
-| `api codespaces repos-codespaces-permissions-check-list` | `--ref` | ✅ |  |
-| `api codespaces repos-codespaces-permissions-check-list` | `--devcontainer-path` | ✅ |  |
-| `api codespaces repos-codespaces-secrets-list` |  | ✅ |  |
-| `api codespaces repos-codespaces-secrets-list` | `--owner` | ✅ |  |
-| `api codespaces repos-codespaces-secrets-list` | `--repo` | ✅ |  |
-| `api codespaces repos-codespaces-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces repos-codespaces-secrets-public-key-list` |  | ✅ |  |
-| `api codespaces repos-codespaces-secrets-public-key-list` | `--owner` | ✅ |  |
-| `api codespaces repos-codespaces-secrets-public-key-list` | `--repo` | ✅ |  |
-| `api codespaces repos-codespaces-secrets-get` |  | ✅ |  |
-| `api codespaces repos-codespaces-secrets-get` | `--owner` | ✅ |  |
-| `api codespaces repos-codespaces-secrets-get` | `--repo` | ✅ |  |
-| `api codespaces repos-codespaces-secrets-get` | `--secret-name` | ✅ |  |
-| `api codespaces user-codespaces-list` |  | ✅ |  |
-| `api codespaces user-codespaces-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces user-codespaces-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces user-codespaces-list` | `--repository-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces user-codespaces-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces user-codespaces-secrets-list` |  | ✅ |  |
-| `api codespaces user-codespaces-secrets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces user-codespaces-secrets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces user-codespaces-secrets-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api codespaces user-codespaces-secrets-public-key-list` |  | ✅ |  |
-| `api codespaces user-codespaces-secrets-get` |  | ✅ |  |
-| `api codespaces user-codespaces-secrets-get` | `--secret-name` | ✅ |  |
-| `api codespaces user-codespaces-secrets-repositories-list` |  | ✅ |  |
-| `api codespaces user-codespaces-secrets-repositories-list` | `--secret-name` | ✅ |  |
-| `api codespaces user-codespaces-get` |  | ✅ |  |
-| `api codespaces user-codespaces-get` | `--codespace-name` | ✅ |  |
-| `api codespaces user-codespaces-exports-get` |  | ✅ |  |
-| `api codespaces user-codespaces-exports-get` | `--codespace-name` | ✅ |  |
-| `api codespaces user-codespaces-exports-get` | `--export-id` | ✅ |  |
-| `api codespaces user-codespaces-machines-list` |  | ✅ |  |
-| `api codespaces user-codespaces-machines-list` | `--codespace-name` | ✅ |  |
-| `api copilot-spaces orgs-copilot-spaces-list` |  | ✅ |  |
-| `api copilot-spaces orgs-copilot-spaces-list` | `--org` | ✅ |  |
-| `api copilot-spaces orgs-copilot-spaces-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot-spaces orgs-copilot-spaces-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot-spaces orgs-copilot-spaces-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot-spaces orgs-copilot-spaces-get` |  | ✅ |  |
-| `api copilot-spaces orgs-copilot-spaces-get` | `--org` | ✅ |  |
-| `api copilot-spaces orgs-copilot-spaces-get` | `--space-number` | ✅ |  |
-| `api copilot-spaces orgs-copilot-spaces-collaborators-list` |  | ✅ |  |
-| `api copilot-spaces orgs-copilot-spaces-collaborators-list` | `--org` | ✅ |  |
-| `api copilot-spaces orgs-copilot-spaces-collaborators-list` | `--space-number` | ✅ |  |
-| `api copilot-spaces users-copilot-spaces-list` |  | ✅ |  |
-| `api copilot-spaces users-copilot-spaces-list` | `--username` | ✅ |  |
-| `api copilot-spaces users-copilot-spaces-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot-spaces users-copilot-spaces-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot-spaces users-copilot-spaces-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot-spaces users-copilot-spaces-get` |  | ✅ |  |
-| `api copilot-spaces users-copilot-spaces-get` | `--username` | ✅ |  |
-| `api copilot-spaces users-copilot-spaces-get` | `--space-number` | ✅ |  |
-| `api copilot-spaces users-copilot-spaces-collaborators-list` |  | ✅ |  |
-| `api copilot-spaces users-copilot-spaces-collaborators-list` | `--username` | ✅ |  |
-| `api copilot-spaces users-copilot-spaces-collaborators-list` | `--space-number` | ✅ |  |
-| `api packages orgs-docker-conflicts-list` |  | ✅ |  |
-| `api packages orgs-docker-conflicts-list` | `--org` | ✅ |  |
-| `api packages orgs-packages-list` |  | ✅ |  |
-| `api packages orgs-packages-list` | `--package-type` | ✅ |  |
-| `api packages orgs-packages-list` | `--org` | ✅ |  |
-| `api packages orgs-packages-list` | `--visibility` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages orgs-packages-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages orgs-packages-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages orgs-packages-get` |  | ✅ |  |
-| `api packages orgs-packages-get` | `--package-type` | ✅ |  |
-| `api packages orgs-packages-get` | `--package-name` | ✅ |  |
-| `api packages orgs-packages-get` | `--org` | ✅ |  |
-| `api packages orgs-packages-versions-list` |  | ✅ |  |
-| `api packages orgs-packages-versions-list` | `--package-type` | ✅ |  |
-| `api packages orgs-packages-versions-list` | `--package-name` | ✅ |  |
-| `api packages orgs-packages-versions-list` | `--org` | ✅ |  |
-| `api packages orgs-packages-versions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages orgs-packages-versions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages orgs-packages-versions-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages orgs-packages-versions-get` |  | ✅ |  |
-| `api packages orgs-packages-versions-get` | `--package-type` | ✅ |  |
-| `api packages orgs-packages-versions-get` | `--package-name` | ✅ |  |
-| `api packages orgs-packages-versions-get` | `--org` | ✅ |  |
-| `api packages orgs-packages-versions-get` | `--package-version-id` | ✅ |  |
-| `api packages user-docker-conflicts-list` |  | ✅ |  |
-| `api packages user-packages-list` |  | ✅ |  |
-| `api packages user-packages-list` | `--package-type` | ✅ |  |
-| `api packages user-packages-list` | `--visibility` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages user-packages-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages user-packages-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages user-packages-get` |  | ✅ |  |
-| `api packages user-packages-get` | `--package-type` | ✅ |  |
-| `api packages user-packages-get` | `--package-name` | ✅ |  |
-| `api packages user-packages-versions-list` |  | ✅ |  |
-| `api packages user-packages-versions-list` | `--package-type` | ✅ |  |
-| `api packages user-packages-versions-list` | `--package-name` | ✅ |  |
-| `api packages user-packages-versions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages user-packages-versions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages user-packages-versions-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages user-packages-versions-get` |  | ✅ |  |
-| `api packages user-packages-versions-get` | `--package-type` | ✅ |  |
-| `api packages user-packages-versions-get` | `--package-name` | ✅ |  |
-| `api packages user-packages-versions-get` | `--package-version-id` | ✅ |  |
-| `api packages users-docker-conflicts-list` |  | ✅ |  |
-| `api packages users-docker-conflicts-list` | `--username` | ✅ |  |
-| `api packages users-packages-list` |  | ✅ |  |
-| `api packages users-packages-list` | `--package-type` | ✅ |  |
-| `api packages users-packages-list` | `--visibility` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages users-packages-list` | `--username` | ✅ |  |
-| `api packages users-packages-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages users-packages-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api packages users-packages-get` |  | ✅ |  |
-| `api packages users-packages-get` | `--package-type` | ✅ |  |
-| `api packages users-packages-get` | `--package-name` | ✅ |  |
-| `api packages users-packages-get` | `--username` | ✅ |  |
-| `api packages users-packages-versions-list` |  | ✅ |  |
-| `api packages users-packages-versions-list` | `--package-type` | ✅ |  |
-| `api packages users-packages-versions-list` | `--package-name` | ✅ |  |
-| `api packages users-packages-versions-list` | `--username` | ✅ |  |
-| `api packages users-packages-versions-get` |  | ✅ |  |
-| `api packages users-packages-versions-get` | `--package-type` | ✅ |  |
-| `api packages users-packages-versions-get` | `--package-name` | ✅ |  |
-| `api packages users-packages-versions-get` | `--package-version-id` | ✅ |  |
-| `api packages users-packages-versions-get` | `--username` | ✅ |  |
-| `api interactions orgs-interaction-limits-list` |  | ✅ |  |
-| `api interactions orgs-interaction-limits-list` | `--org` | ✅ |  |
-| `api interactions orgs-interaction-limits-pulls-creation-cap-list` |  | ✅ |  |
-| `api interactions orgs-interaction-limits-pulls-creation-cap-list` | `--org` | ✅ |  |
-| `api interactions repos-interaction-limits-list` |  | ✅ |  |
-| `api interactions repos-interaction-limits-list` | `--owner` | ✅ |  |
-| `api interactions repos-interaction-limits-list` | `--repo` | ✅ |  |
-| `api interactions repos-interaction-limits-pulls-bypass-list-list` |  | ✅ |  |
-| `api interactions repos-interaction-limits-pulls-bypass-list-list` | `--owner` | ✅ |  |
-| `api interactions repos-interaction-limits-pulls-bypass-list-list` | `--repo` | ✅ |  |
-| `api interactions repos-interaction-limits-pulls-creation-cap-list` |  | ✅ |  |
-| `api interactions repos-interaction-limits-pulls-creation-cap-list` | `--owner` | ✅ |  |
-| `api interactions repos-interaction-limits-pulls-creation-cap-list` | `--repo` | ✅ |  |
-| `api interactions user-interaction-limits-list` |  | ✅ |  |
-| `api migrations orgs-migrations-list` |  | ✅ |  |
-| `api migrations orgs-migrations-list` | `--org` | ✅ |  |
-| `api migrations orgs-migrations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations orgs-migrations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations orgs-migrations-list` | `--exclude` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations orgs-migrations-get` |  | ✅ |  |
-| `api migrations orgs-migrations-get` | `--org` | ✅ |  |
-| `api migrations orgs-migrations-get` | `--migration-id` | ✅ |  |
-| `api migrations orgs-migrations-get` | `--exclude` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations orgs-migrations-repositories-list` |  | ✅ |  |
-| `api migrations orgs-migrations-repositories-list` | `--org` | ✅ |  |
-| `api migrations orgs-migrations-repositories-list` | `--migration-id` | ✅ |  |
-| `api migrations orgs-migrations-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations orgs-migrations-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations repos-import-list` |  | ✅ |  |
-| `api migrations repos-import-list` | `--owner` | ✅ |  |
-| `api migrations repos-import-list` | `--repo` | ✅ |  |
-| `api migrations repos-import-authors-list` |  | ✅ |  |
-| `api migrations repos-import-authors-list` | `--owner` | ✅ |  |
-| `api migrations repos-import-authors-list` | `--repo` | ✅ |  |
-| `api migrations repos-import-authors-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations repos-import-large-files-list` |  | ✅ |  |
-| `api migrations repos-import-large-files-list` | `--owner` | ✅ |  |
-| `api migrations repos-import-large-files-list` | `--repo` | ✅ |  |
-| `api migrations user-migrations-list` |  | ✅ |  |
-| `api migrations user-migrations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations user-migrations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations user-migrations-get` |  | ✅ |  |
-| `api migrations user-migrations-get` | `--migration-id` | ✅ |  |
-| `api migrations user-migrations-get` | `--exclude` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations user-migrations-repositories-list` |  | ✅ |  |
-| `api migrations user-migrations-repositories-list` | `--migration-id` | ✅ |  |
-| `api migrations user-migrations-repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api migrations user-migrations-repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-list` |  | ✅ |  |
-| `api projects orgs-projects-v2-list` | `--org` | ✅ |  |
-| `api projects orgs-projects-v2-list` | `--q` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-get` |  | ✅ |  |
-| `api projects orgs-projects-v2-get` | `--project-number` | ✅ |  |
-| `api projects orgs-projects-v2-get` | `--org` | ✅ |  |
-| `api projects orgs-projects-v2-fields-list` |  | ✅ |  |
-| `api projects orgs-projects-v2-fields-list` | `--project-number` | ✅ |  |
-| `api projects orgs-projects-v2-fields-list` | `--org` | ✅ |  |
-| `api projects orgs-projects-v2-fields-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-fields-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-fields-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-fields-get` |  | ✅ |  |
-| `api projects orgs-projects-v2-fields-get` | `--project-number` | ✅ |  |
-| `api projects orgs-projects-v2-fields-get` | `--field-id` | ✅ |  |
-| `api projects orgs-projects-v2-fields-get` | `--org` | ✅ |  |
-| `api projects orgs-projects-v2-items-list` |  | ✅ |  |
-| `api projects orgs-projects-v2-items-list` | `--project-number` | ✅ |  |
-| `api projects orgs-projects-v2-items-list` | `--org` | ✅ |  |
-| `api projects orgs-projects-v2-items-list` | `--q` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-items-list` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-items-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-items-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-items-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-items-get` |  | ✅ |  |
-| `api projects orgs-projects-v2-items-get` | `--project-number` | ✅ |  |
-| `api projects orgs-projects-v2-items-get` | `--org` | ✅ |  |
-| `api projects orgs-projects-v2-items-get` | `--item-id` | ✅ |  |
-| `api projects orgs-projects-v2-items-get` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-views-items-list` |  | ✅ |  |
-| `api projects orgs-projects-v2-views-items-list` | `--project-number` | ✅ |  |
-| `api projects orgs-projects-v2-views-items-list` | `--org` | ✅ |  |
-| `api projects orgs-projects-v2-views-items-list` | `--view-number` | ✅ |  |
-| `api projects orgs-projects-v2-views-items-list` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-views-items-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-views-items-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects orgs-projects-v2-views-items-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-list` |  | ✅ |  |
-| `api projects users-projects-v2-list` | `--username` | ✅ |  |
-| `api projects users-projects-v2-list` | `--q` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-get` |  | ✅ |  |
-| `api projects users-projects-v2-get` | `--project-number` | ✅ |  |
-| `api projects users-projects-v2-get` | `--username` | ✅ |  |
-| `api projects users-projects-v2-fields-list` |  | ✅ |  |
-| `api projects users-projects-v2-fields-list` | `--project-number` | ✅ |  |
-| `api projects users-projects-v2-fields-list` | `--username` | ✅ |  |
-| `api projects users-projects-v2-fields-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-fields-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-fields-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-fields-get` |  | ✅ |  |
-| `api projects users-projects-v2-fields-get` | `--project-number` | ✅ |  |
-| `api projects users-projects-v2-fields-get` | `--field-id` | ✅ |  |
-| `api projects users-projects-v2-fields-get` | `--username` | ✅ |  |
-| `api projects users-projects-v2-items-list` |  | ✅ |  |
-| `api projects users-projects-v2-items-list` | `--project-number` | ✅ |  |
-| `api projects users-projects-v2-items-list` | `--username` | ✅ |  |
-| `api projects users-projects-v2-items-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-items-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-items-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-items-list` | `--q` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-items-list` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-items-get` |  | ✅ |  |
-| `api projects users-projects-v2-items-get` | `--project-number` | ✅ |  |
-| `api projects users-projects-v2-items-get` | `--username` | ✅ |  |
-| `api projects users-projects-v2-items-get` | `--item-id` | ✅ |  |
-| `api projects users-projects-v2-items-get` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-views-items-list` |  | ✅ |  |
-| `api projects users-projects-v2-views-items-list` | `--project-number` | ✅ |  |
-| `api projects users-projects-v2-views-items-list` | `--username` | ✅ |  |
-| `api projects users-projects-v2-views-items-list` | `--view-number` | ✅ |  |
-| `api projects users-projects-v2-views-items-list` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-views-items-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-views-items-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api projects users-projects-v2-views-items-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-repos-list` |  | ✅ |  |
-| `api repos orgs-repos-list` | `--org` | ✅ |  |
-| `api repos orgs-repos-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-repos-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-repos-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-repos-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-repos-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-list` |  | ✅ |  |
-| `api repos orgs-rulesets-list` | `--org` | ✅ |  |
-| `api repos orgs-rulesets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-list` | `--targets` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-list` |  | ✅ |  |
-| `api repos orgs-rulesets-rule-suites-list` | `--org` | ✅ |  |
-| `api repos orgs-rulesets-rule-suites-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-list` | `--repository-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-list` | `--time-period` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-list` | `--actor-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-list` | `--rule-suite-result` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-list` | `--evaluate-status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-rule-suites-get` |  | ✅ |  |
-| `api repos orgs-rulesets-rule-suites-get` | `--org` | ✅ |  |
-| `api repos orgs-rulesets-rule-suites-get` | `--rule-suite-id` | ✅ |  |
-| `api repos orgs-rulesets-rule-suites-get` | `--include-metadata` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos orgs-rulesets-get` |  | ✅ |  |
-| `api repos orgs-rulesets-get` | `--org` | ✅ |  |
-| `api repos orgs-rulesets-get` | `--ruleset-id` | ✅ |  |
+| `api orgs get-cluster-deployment-records-job` |  | ✅ |  |
+| `api orgs get-cluster-deployment-records-job` | `--org` | ✅ |  |
+| `api orgs get-cluster-deployment-records-job` | `--cluster` | ✅ |  |
+| `api orgs get-cluster-deployment-records-job` | `--job-id` | ✅ |  |
+| `api orgs list-artifact-deployment-records` |  | ✅ |  |
+| `api orgs list-artifact-deployment-records` | `--org` | ✅ |  |
+| `api orgs list-artifact-deployment-records` | `--subject-digest` | ✅ |  |
+| `api orgs list-artifact-storage-records` |  | ✅ |  |
+| `api orgs list-artifact-storage-records` | `--org` | ✅ |  |
+| `api orgs list-artifact-storage-records` | `--subject-digest` | ✅ |  |
+| `api orgs list-attestation-repositories` |  | ✅ |  |
+| `api orgs list-attestation-repositories` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-attestation-repositories` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-attestation-repositories` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-attestation-repositories` | `--org` | ✅ |  |
+| `api orgs list-attestation-repositories` | `--predicate-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-attestations` |  | ✅ |  |
+| `api orgs list-attestations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-attestations` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-attestations` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-attestations` | `--org` | ✅ |  |
+| `api orgs list-attestations` | `--subject-digest` | ✅ |  |
+| `api orgs list-attestations` | `--predicate-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-blocked-users` |  | ✅ |  |
+| `api orgs list-blocked-users` | `--org` | ✅ |  |
+| `api orgs list-blocked-users` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-blocked-users` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs check-blocked-user` |  | ✅ |  |
+| `api orgs check-blocked-user` | `--org` | ✅ |  |
+| `api orgs check-blocked-user` | `--username` | ✅ |  |
+| `api orgs list-failed-invitations` |  | ✅ |  |
+| `api orgs list-failed-invitations` | `--org` | ✅ |  |
+| `api orgs list-failed-invitations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-failed-invitations` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-route-stats-by-actor` |  | ✅ |  |
+| `api orgs api-insights-get-route-stats-by-actor` | `--org` | ✅ |  |
+| `api orgs api-insights-get-route-stats-by-actor` | `--actor-type` | ✅ |  |
+| `api orgs api-insights-get-route-stats-by-actor` | `--actor-id` | ✅ |  |
+| `api orgs api-insights-get-route-stats-by-actor` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-route-stats-by-actor` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-route-stats-by-actor` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-route-stats-by-actor` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-route-stats-by-actor` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-route-stats-by-actor` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-route-stats-by-actor` | `--api-route-substring` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-subject-stats` |  | ✅ |  |
+| `api orgs api-insights-get-subject-stats` | `--org` | ✅ |  |
+| `api orgs api-insights-get-subject-stats` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-subject-stats` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-subject-stats` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-subject-stats` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-subject-stats` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-subject-stats` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-subject-stats` | `--subject-name-substring` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-summary-stats` |  | ✅ |  |
+| `api orgs api-insights-get-summary-stats` | `--org` | ✅ |  |
+| `api orgs api-insights-get-summary-stats` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-summary-stats` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-summary-stats-by-user` |  | ✅ |  |
+| `api orgs api-insights-get-summary-stats-by-user` | `--org` | ✅ |  |
+| `api orgs api-insights-get-summary-stats-by-user` | `--user-id` | ✅ |  |
+| `api orgs api-insights-get-summary-stats-by-user` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-summary-stats-by-user` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-summary-stats-by-actor` |  | ✅ |  |
+| `api orgs api-insights-get-summary-stats-by-actor` | `--org` | ✅ |  |
+| `api orgs api-insights-get-summary-stats-by-actor` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-summary-stats-by-actor` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-summary-stats-by-actor` | `--actor-type` | ✅ |  |
+| `api orgs api-insights-get-summary-stats-by-actor` | `--actor-id` | ✅ |  |
+| `api orgs api-insights-get-time-stats` |  | ✅ |  |
+| `api orgs api-insights-get-time-stats` | `--org` | ✅ |  |
+| `api orgs api-insights-get-time-stats` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-time-stats` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-time-stats` | `--timestamp-increment` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-user` |  | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-user` | `--org` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-user` | `--user-id` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-user` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-user` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-time-stats-by-user` | `--timestamp-increment` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-actor` |  | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-actor` | `--org` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-actor` | `--actor-type` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-actor` | `--actor-id` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-actor` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-time-stats-by-actor` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-time-stats-by-actor` | `--timestamp-increment` | ✅ |  |
+| `api orgs api-insights-get-user-stats` |  | ✅ |  |
+| `api orgs api-insights-get-user-stats` | `--org` | ✅ |  |
+| `api orgs api-insights-get-user-stats` | `--user-id` | ✅ |  |
+| `api orgs api-insights-get-user-stats` | `--min-timestamp` | ✅ |  |
+| `api orgs api-insights-get-user-stats` | `--max-timestamp` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-user-stats` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-user-stats` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-user-stats` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-user-stats` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs api-insights-get-user-stats` | `--actor-name-substring` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-app-installations` |  | ✅ |  |
+| `api orgs list-app-installations` | `--org` | ✅ |  |
+| `api orgs list-app-installations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-app-installations` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-app-installations` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pending-invitations` |  | ✅ |  |
+| `api orgs list-pending-invitations` | `--org` | ✅ |  |
+| `api orgs list-pending-invitations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pending-invitations` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pending-invitations` | `--role` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pending-invitations` | `--invitation-source` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-invitation-teams` |  | ✅ |  |
+| `api orgs list-invitation-teams` | `--org` | ✅ |  |
+| `api orgs list-invitation-teams` | `--invitation-id` | ✅ |  |
+| `api orgs list-invitation-teams` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-invitation-teams` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-issue-fields` |  | ✅ |  |
+| `api orgs list-issue-fields` | `--org` | ✅ |  |
+| `api orgs list-issue-types` |  | ✅ |  |
+| `api orgs list-issue-types` | `--org` | ✅ |  |
+| `api orgs list-members` |  | ✅ |  |
+| `api orgs list-members` | `--org` | ✅ |  |
+| `api orgs list-members` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-members` | `--role` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-members` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-members` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs check-membership-for-user` |  | ✅ |  |
+| `api orgs check-membership-for-user` | `--org` | ✅ |  |
+| `api orgs check-membership-for-user` | `--username` | ✅ |  |
+| `api orgs get-membership-for-user` |  | ✅ |  |
+| `api orgs get-membership-for-user` | `--org` | ✅ |  |
+| `api orgs get-membership-for-user` | `--username` | ✅ |  |
+| `api orgs list-org-roles` |  | ✅ |  |
+| `api orgs list-org-roles` | `--org` | ✅ |  |
+| `api orgs get-org-role` |  | ✅ |  |
+| `api orgs get-org-role` | `--org` | ✅ |  |
+| `api orgs get-org-role` | `--role-id` | ✅ |  |
+| `api orgs list-org-role-teams` |  | ✅ |  |
+| `api orgs list-org-role-teams` | `--org` | ✅ |  |
+| `api orgs list-org-role-teams` | `--role-id` | ✅ |  |
+| `api orgs list-org-role-teams` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-org-role-teams` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-org-role-users` |  | ✅ |  |
+| `api orgs list-org-role-users` | `--org` | ✅ |  |
+| `api orgs list-org-role-users` | `--role-id` | ✅ |  |
+| `api orgs list-org-role-users` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-org-role-users` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-outside-collaborators` |  | ✅ |  |
+| `api orgs list-outside-collaborators` | `--org` | ✅ |  |
+| `api orgs list-outside-collaborators` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-outside-collaborators` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-outside-collaborators` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` |  | ✅ |  |
+| `api orgs list-pat-grant-requests` | `--org` | ✅ |  |
+| `api orgs list-pat-grant-requests` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--owner` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--permission` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--last-used-before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--last-used-after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-requests` | `--token-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-request-repositories` |  | ✅ |  |
+| `api orgs list-pat-grant-request-repositories` | `--org` | ✅ |  |
+| `api orgs list-pat-grant-request-repositories` | `--pat-request-id` | ✅ |  |
+| `api orgs list-pat-grant-request-repositories` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-request-repositories` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` |  | ✅ |  |
+| `api orgs list-pat-grants` | `--org` | ✅ |  |
+| `api orgs list-pat-grants` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--owner` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--permission` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--last-used-before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--last-used-after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grants` | `--token-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-repositories` |  | ✅ |  |
+| `api orgs list-pat-grant-repositories` | `--org` | ✅ |  |
+| `api orgs list-pat-grant-repositories` | `--pat-id` | ✅ |  |
+| `api orgs list-pat-grant-repositories` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-pat-grant-repositories` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs external-properties-for-repos-get-organization-app-installations` |  | ✅ |  |
+| `api orgs external-properties-for-repos-get-organization-app-installations` | `--org` | ✅ |  |
+| `api orgs external-properties-for-repos-get-organization-definitions` |  | ✅ |  |
+| `api orgs external-properties-for-repos-get-organization-definitions` | `--org` | ✅ |  |
+| `api orgs custom-properties-for-repos-get-organization-definitions` |  | ✅ |  |
+| `api orgs custom-properties-for-repos-get-organization-definitions` | `--org` | ✅ |  |
+| `api orgs custom-properties-for-repos-get-organization-definition` |  | ✅ |  |
+| `api orgs custom-properties-for-repos-get-organization-definition` | `--org` | ✅ |  |
+| `api orgs custom-properties-for-repos-get-organization-definition` | `--custom-property-name` | ✅ |  |
+| `api orgs custom-properties-for-repos-get-organization-values` |  | ✅ |  |
+| `api orgs custom-properties-for-repos-get-organization-values` | `--org` | ✅ |  |
+| `api orgs custom-properties-for-repos-get-organization-values` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs custom-properties-for-repos-get-organization-values` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs custom-properties-for-repos-get-organization-values` | `--repository-query` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-public-members` |  | ✅ |  |
+| `api orgs list-public-members` | `--org` | ✅ |  |
+| `api orgs list-public-members` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-public-members` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs check-public-membership-for-user` |  | ✅ |  |
+| `api orgs check-public-membership-for-user` | `--org` | ✅ |  |
+| `api orgs check-public-membership-for-user` | `--username` | ✅ |  |
+| `api orgs get-org-ruleset-history` |  | ✅ |  |
+| `api orgs get-org-ruleset-history` | `--org` | ✅ |  |
+| `api orgs get-org-ruleset-history` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs get-org-ruleset-history` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs get-org-ruleset-history` | `--ruleset-id` | ✅ |  |
+| `api orgs get-org-ruleset-version` |  | ✅ |  |
+| `api orgs get-org-ruleset-version` | `--org` | ✅ |  |
+| `api orgs get-org-ruleset-version` | `--ruleset-id` | ✅ |  |
+| `api orgs get-org-ruleset-version` | `--version-id` | ✅ |  |
+| `api orgs list-security-manager-teams` |  | ✅ |  |
+| `api orgs list-security-manager-teams` | `--org` | ✅ |  |
+| `api orgs get-immutable-releases-settings` |  | ✅ |  |
+| `api orgs get-immutable-releases-settings` | `--org` | ✅ |  |
+| `api orgs get-immutable-releases-settings-repositories` |  | ✅ |  |
+| `api orgs get-immutable-releases-settings-repositories` | `--org` | ✅ |  |
+| `api orgs get-immutable-releases-settings-repositories` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs get-immutable-releases-settings-repositories` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs get-immutable-releases-settings-repositories` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-memberships-for-authenticated-user` |  | ✅ |  |
+| `api orgs list-memberships-for-authenticated-user` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-memberships-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-memberships-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs get-membership-for-authenticated-user` |  | ✅ |  |
+| `api orgs get-membership-for-authenticated-user` | `--org` | ✅ |  |
+| `api orgs list-for-authenticated-user` |  | ✅ |  |
+| `api orgs list-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-for-user` |  | ✅ |  |
+| `api orgs list-for-user` | `--username` | ✅ |  |
+| `api orgs list-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api orgs list-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-org` |  | ✅ |  |
+| `api billing get-github-billing-ai-credit-usage-report-org` | `--org` | ✅ |  |
+| `api billing get-github-billing-ai-credit-usage-report-org` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-org` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-org` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-org` | `--user` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-org` | `--model` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-org` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-all-budgets-org` |  | ✅ |  |
+| `api billing get-all-budgets-org` | `--org` | ✅ |  |
+| `api billing get-all-budgets-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-all-budgets-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-all-budgets-org` | `--scope` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-all-budgets-org` | `--user` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-budget-org` |  | ✅ |  |
+| `api billing get-budget-org` | `--org` | ✅ |  |
+| `api billing get-budget-org` | `--budget-id` | ✅ |  |
+| `api billing get-github-billing-premium-request-usage-report-org` |  | ✅ |  |
+| `api billing get-github-billing-premium-request-usage-report-org` | `--org` | ✅ |  |
+| `api billing get-github-billing-premium-request-usage-report-org` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-org` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-org` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-org` | `--user` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-org` | `--model` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-org` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-report-org` |  | ✅ |  |
+| `api billing get-github-billing-usage-report-org` | `--org` | ✅ |  |
+| `api billing get-github-billing-usage-report-org` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-report-org` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-report-org` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-org` |  | ✅ |  |
+| `api billing get-github-billing-usage-summary-report-org` | `--org` | ✅ |  |
+| `api billing get-github-billing-usage-summary-report-org` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-org` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-org` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-org` | `--repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-org` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-org` | `--sku` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-user` |  | ✅ |  |
+| `api billing get-github-billing-ai-credit-usage-report-user` | `--username` | ✅ |  |
+| `api billing get-github-billing-ai-credit-usage-report-user` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-user` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-user` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-user` | `--model` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-ai-credit-usage-report-user` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-user` |  | ✅ |  |
+| `api billing get-github-billing-premium-request-usage-report-user` | `--username` | ✅ |  |
+| `api billing get-github-billing-premium-request-usage-report-user` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-user` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-user` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-user` | `--model` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-premium-request-usage-report-user` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-report-user` |  | ✅ |  |
+| `api billing get-github-billing-usage-report-user` | `--username` | ✅ |  |
+| `api billing get-github-billing-usage-report-user` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-report-user` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-report-user` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-user` |  | ✅ |  |
+| `api billing get-github-billing-usage-summary-report-user` | `--username` | ✅ |  |
+| `api billing get-github-billing-usage-summary-report-user` | `--year` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-user` | `--month` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-user` | `--day` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-user` | `--repository` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-user` | `--product` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api billing get-github-billing-usage-summary-report-user` | `--sku` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-org-secrets` |  | ✅ |  |
+| `api agents list-org-secrets` | `--org` | ✅ |  |
+| `api agents list-org-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-org-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-org-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents get-org-public-key` |  | ✅ |  |
+| `api agents get-org-public-key` | `--org` | ✅ |  |
+| `api agents get-org-secret` |  | ✅ |  |
+| `api agents get-org-secret` | `--org` | ✅ |  |
+| `api agents get-org-secret` | `--secret-name` | ✅ |  |
+| `api agents list-selected-repos-for-org-secret` |  | ✅ |  |
+| `api agents list-selected-repos-for-org-secret` | `--org` | ✅ |  |
+| `api agents list-selected-repos-for-org-secret` | `--secret-name` | ✅ |  |
+| `api agents list-selected-repos-for-org-secret` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-selected-repos-for-org-secret` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-selected-repos-for-org-secret` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-repo-organization-secrets` |  | ✅ |  |
+| `api agents list-repo-organization-secrets` | `--owner` | ✅ |  |
+| `api agents list-repo-organization-secrets` | `--repo` | ✅ |  |
+| `api agents list-repo-organization-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-repo-organization-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-repo-organization-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-repo-secrets` |  | ✅ |  |
+| `api agents list-repo-secrets` | `--owner` | ✅ |  |
+| `api agents list-repo-secrets` | `--repo` | ✅ |  |
+| `api agents list-repo-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-repo-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents list-repo-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api agents get-repo-public-key` |  | ✅ |  |
+| `api agents get-repo-public-key` | `--owner` | ✅ |  |
+| `api agents get-repo-public-key` | `--repo` | ✅ |  |
+| `api agents get-repo-secret` |  | ✅ |  |
+| `api agents get-repo-secret` | `--owner` | ✅ |  |
+| `api agents get-repo-secret` | `--repo` | ✅ |  |
+| `api agents get-repo-secret` | `--secret-name` | ✅ |  |
+| `api campaigns list-org-campaigns` |  | ✅ |  |
+| `api campaigns list-org-campaigns` | `--org` | ✅ |  |
+| `api campaigns list-org-campaigns` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api campaigns list-org-campaigns` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api campaigns list-org-campaigns` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api campaigns list-org-campaigns` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api campaigns list-org-campaigns` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api campaigns get-campaign-summary` |  | ✅ |  |
+| `api campaigns get-campaign-summary` | `--org` | ✅ |  |
+| `api campaigns get-campaign-summary` | `--campaign-number` | ✅ |  |
+| `api code-scanning get-ai-scan-enablement-for-org` |  | ✅ |  |
+| `api code-scanning get-ai-scan-enablement-for-org` | `--org` | ✅ |  |
+| `api code-scanning list-alerts-for-org` |  | ✅ |  |
+| `api code-scanning list-alerts-for-org` | `--org` | ✅ |  |
+| `api code-scanning list-alerts-for-org` | `--tool-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--tool-guid` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-org` | `--assignees` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning get-ai-scan-enablement` |  | ✅ |  |
+| `api code-scanning get-ai-scan-enablement` | `--owner` | ✅ |  |
+| `api code-scanning get-ai-scan-enablement` | `--repo` | ✅ |  |
+| `api code-scanning list-alerts-for-repo` |  | ✅ |  |
+| `api code-scanning list-alerts-for-repo` | `--owner` | ✅ |  |
+| `api code-scanning list-alerts-for-repo` | `--repo` | ✅ |  |
+| `api code-scanning list-alerts-for-repo` | `--tool-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--tool-guid` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--pr` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--severity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alerts-for-repo` | `--assignees` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning get-alert` |  | ✅ |  |
+| `api code-scanning get-alert` | `--owner` | ✅ |  |
+| `api code-scanning get-alert` | `--repo` | ✅ |  |
+| `api code-scanning get-alert` | `--alert-number` | ✅ |  |
+| `api code-scanning get-autofix` |  | ✅ |  |
+| `api code-scanning get-autofix` | `--owner` | ✅ |  |
+| `api code-scanning get-autofix` | `--repo` | ✅ |  |
+| `api code-scanning get-autofix` | `--alert-number` | ✅ |  |
+| `api code-scanning list-alert-instances` |  | ✅ |  |
+| `api code-scanning list-alert-instances` | `--owner` | ✅ |  |
+| `api code-scanning list-alert-instances` | `--repo` | ✅ |  |
+| `api code-scanning list-alert-instances` | `--alert-number` | ✅ |  |
+| `api code-scanning list-alert-instances` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alert-instances` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alert-instances` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-alert-instances` | `--pr` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` |  | ✅ |  |
+| `api code-scanning list-recent-analyses` | `--owner` | ✅ |  |
+| `api code-scanning list-recent-analyses` | `--repo` | ✅ |  |
+| `api code-scanning list-recent-analyses` | `--tool-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` | `--tool-guid` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` | `--pr` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` | `--sarif-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning list-recent-analyses` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-scanning get-analysis` |  | ✅ |  |
+| `api code-scanning get-analysis` | `--owner` | ✅ |  |
+| `api code-scanning get-analysis` | `--repo` | ✅ |  |
+| `api code-scanning get-analysis` | `--analysis-id` | ✅ |  |
+| `api code-scanning list-codeql-databases` |  | ✅ |  |
+| `api code-scanning list-codeql-databases` | `--owner` | ✅ |  |
+| `api code-scanning list-codeql-databases` | `--repo` | ✅ |  |
+| `api code-scanning get-codeql-database` |  | ✅ |  |
+| `api code-scanning get-codeql-database` | `--owner` | ✅ |  |
+| `api code-scanning get-codeql-database` | `--repo` | ✅ |  |
+| `api code-scanning get-codeql-database` | `--language` | ✅ |  |
+| `api code-scanning get-variant-analysis` |  | ✅ |  |
+| `api code-scanning get-variant-analysis` | `--owner` | ✅ |  |
+| `api code-scanning get-variant-analysis` | `--repo` | ✅ |  |
+| `api code-scanning get-variant-analysis` | `--codeql-variant-analysis-id` | ✅ |  |
+| `api code-scanning get-variant-analysis-repo-task` |  | ✅ |  |
+| `api code-scanning get-variant-analysis-repo-task` | `--owner` | ✅ |  |
+| `api code-scanning get-variant-analysis-repo-task` | `--repo` | ✅ |  |
+| `api code-scanning get-variant-analysis-repo-task` | `--codeql-variant-analysis-id` | ✅ |  |
+| `api code-scanning get-variant-analysis-repo-task` | `--repo-owner` | ✅ |  |
+| `api code-scanning get-variant-analysis-repo-task` | `--repo-name` | ✅ |  |
+| `api code-scanning get-default-setup` |  | ✅ |  |
+| `api code-scanning get-default-setup` | `--owner` | ✅ |  |
+| `api code-scanning get-default-setup` | `--repo` | ✅ |  |
+| `api code-scanning get-sarif` |  | ✅ |  |
+| `api code-scanning get-sarif` | `--owner` | ✅ |  |
+| `api code-scanning get-sarif` | `--repo` | ✅ |  |
+| `api code-scanning get-sarif` | `--sarif-id` | ✅ |  |
+| `api codespaces list-in-organization` |  | ✅ |  |
+| `api codespaces list-in-organization` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-in-organization` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-in-organization` | `--org` | ✅ |  |
+| `api codespaces list-in-organization` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-org-secrets` |  | ✅ |  |
+| `api codespaces list-org-secrets` | `--org` | ✅ |  |
+| `api codespaces list-org-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-org-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-org-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces get-org-public-key` |  | ✅ |  |
+| `api codespaces get-org-public-key` | `--org` | ✅ |  |
+| `api codespaces get-org-secret` |  | ✅ |  |
+| `api codespaces get-org-secret` | `--org` | ✅ |  |
+| `api codespaces get-org-secret` | `--secret-name` | ✅ |  |
+| `api codespaces list-selected-repos-for-org-secret` |  | ✅ |  |
+| `api codespaces list-selected-repos-for-org-secret` | `--org` | ✅ |  |
+| `api codespaces list-selected-repos-for-org-secret` | `--secret-name` | ✅ |  |
+| `api codespaces list-selected-repos-for-org-secret` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-selected-repos-for-org-secret` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-selected-repos-for-org-secret` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces get-codespaces-for-user-in-org` |  | ✅ |  |
+| `api codespaces get-codespaces-for-user-in-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces get-codespaces-for-user-in-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces get-codespaces-for-user-in-org` | `--org` | ✅ |  |
+| `api codespaces get-codespaces-for-user-in-org` | `--username` | ✅ |  |
+| `api codespaces get-codespaces-for-user-in-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-in-repository-for-authenticated-user` |  | ✅ |  |
+| `api codespaces list-in-repository-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-in-repository-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-in-repository-for-authenticated-user` | `--owner` | ✅ |  |
+| `api codespaces list-in-repository-for-authenticated-user` | `--repo` | ✅ |  |
+| `api codespaces list-in-repository-for-authenticated-user` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-devcontainers-in-repository-for-authenticated-user` |  | ✅ |  |
+| `api codespaces list-devcontainers-in-repository-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-devcontainers-in-repository-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-devcontainers-in-repository-for-authenticated-user` | `--owner` | ✅ |  |
+| `api codespaces list-devcontainers-in-repository-for-authenticated-user` | `--repo` | ✅ |  |
+| `api codespaces list-devcontainers-in-repository-for-authenticated-user` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces repo-machines-for-authenticated-user` |  | ✅ |  |
+| `api codespaces repo-machines-for-authenticated-user` | `--owner` | ✅ |  |
+| `api codespaces repo-machines-for-authenticated-user` | `--repo` | ✅ |  |
+| `api codespaces repo-machines-for-authenticated-user` | `--location` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces repo-machines-for-authenticated-user` | `--client-ip` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces repo-machines-for-authenticated-user` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces pre-flight-with-repo-for-authenticated-user` |  | ✅ |  |
+| `api codespaces pre-flight-with-repo-for-authenticated-user` | `--owner` | ✅ |  |
+| `api codespaces pre-flight-with-repo-for-authenticated-user` | `--repo` | ✅ |  |
+| `api codespaces pre-flight-with-repo-for-authenticated-user` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces pre-flight-with-repo-for-authenticated-user` | `--client-ip` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces check-permissions-for-devcontainer` |  | ✅ |  |
+| `api codespaces check-permissions-for-devcontainer` | `--owner` | ✅ |  |
+| `api codespaces check-permissions-for-devcontainer` | `--repo` | ✅ |  |
+| `api codespaces check-permissions-for-devcontainer` | `--ref` | ✅ |  |
+| `api codespaces check-permissions-for-devcontainer` | `--devcontainer-path` | ✅ |  |
+| `api codespaces list-repo-secrets` |  | ✅ |  |
+| `api codespaces list-repo-secrets` | `--owner` | ✅ |  |
+| `api codespaces list-repo-secrets` | `--repo` | ✅ |  |
+| `api codespaces list-repo-secrets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-repo-secrets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-repo-secrets` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces get-repo-public-key` |  | ✅ |  |
+| `api codespaces get-repo-public-key` | `--owner` | ✅ |  |
+| `api codespaces get-repo-public-key` | `--repo` | ✅ |  |
+| `api codespaces get-repo-secret` |  | ✅ |  |
+| `api codespaces get-repo-secret` | `--owner` | ✅ |  |
+| `api codespaces get-repo-secret` | `--repo` | ✅ |  |
+| `api codespaces get-repo-secret` | `--secret-name` | ✅ |  |
+| `api codespaces list-for-authenticated-user` |  | ✅ |  |
+| `api codespaces list-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-for-authenticated-user` | `--repository-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-for-authenticated-user` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-secrets-for-authenticated-user` |  | ✅ |  |
+| `api codespaces list-secrets-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-secrets-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces list-secrets-for-authenticated-user` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api codespaces get-public-key-for-authenticated-user` |  | ✅ |  |
+| `api codespaces get-secret-for-authenticated-user` |  | ✅ |  |
+| `api codespaces get-secret-for-authenticated-user` | `--secret-name` | ✅ |  |
+| `api codespaces list-repositories-for-secret-for-authenticated-user` |  | ✅ |  |
+| `api codespaces list-repositories-for-secret-for-authenticated-user` | `--secret-name` | ✅ |  |
+| `api codespaces get-for-authenticated-user` |  | ✅ |  |
+| `api codespaces get-for-authenticated-user` | `--codespace-name` | ✅ |  |
+| `api codespaces get-export-details-for-authenticated-user` |  | ✅ |  |
+| `api codespaces get-export-details-for-authenticated-user` | `--codespace-name` | ✅ |  |
+| `api codespaces get-export-details-for-authenticated-user` | `--export-id` | ✅ |  |
+| `api codespaces codespace-machines-for-authenticated-user` |  | ✅ |  |
+| `api codespaces codespace-machines-for-authenticated-user` | `--codespace-name` | ✅ |  |
+| `api copilot-spaces list-for-org` |  | ✅ |  |
+| `api copilot-spaces list-for-org` | `--org` | ✅ |  |
+| `api copilot-spaces list-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot-spaces list-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot-spaces list-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot-spaces get-for-org` |  | ✅ |  |
+| `api copilot-spaces get-for-org` | `--org` | ✅ |  |
+| `api copilot-spaces get-for-org` | `--space-number` | ✅ |  |
+| `api copilot-spaces list-collaborators-for-org` |  | ✅ |  |
+| `api copilot-spaces list-collaborators-for-org` | `--org` | ✅ |  |
+| `api copilot-spaces list-collaborators-for-org` | `--space-number` | ✅ |  |
+| `api copilot-spaces list-for-user` |  | ✅ |  |
+| `api copilot-spaces list-for-user` | `--username` | ✅ |  |
+| `api copilot-spaces list-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot-spaces list-for-user` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot-spaces list-for-user` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api copilot-spaces get-for-user` |  | ✅ |  |
+| `api copilot-spaces get-for-user` | `--username` | ✅ |  |
+| `api copilot-spaces get-for-user` | `--space-number` | ✅ |  |
+| `api copilot-spaces list-collaborators-for-user` |  | ✅ |  |
+| `api copilot-spaces list-collaborators-for-user` | `--username` | ✅ |  |
+| `api copilot-spaces list-collaborators-for-user` | `--space-number` | ✅ |  |
+| `api packages list-docker-migration-conflicting-packages-for-organization` |  | ✅ |  |
+| `api packages list-docker-migration-conflicting-packages-for-organization` | `--org` | ✅ |  |
+| `api packages list-packages-for-organization` |  | ✅ |  |
+| `api packages list-packages-for-organization` | `--package-type` | ✅ |  |
+| `api packages list-packages-for-organization` | `--org` | ✅ |  |
+| `api packages list-packages-for-organization` | `--visibility` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages list-packages-for-organization` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages list-packages-for-organization` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-package-for-organization` |  | ✅ |  |
+| `api packages get-package-for-organization` | `--package-type` | ✅ |  |
+| `api packages get-package-for-organization` | `--package-name` | ✅ |  |
+| `api packages get-package-for-organization` | `--org` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-org` |  | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-org` | `--package-type` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-org` | `--package-name` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-org` | `--org` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-all-package-versions-for-package-owned-by-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-all-package-versions-for-package-owned-by-org` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-package-version-for-organization` |  | ✅ |  |
+| `api packages get-package-version-for-organization` | `--package-type` | ✅ |  |
+| `api packages get-package-version-for-organization` | `--package-name` | ✅ |  |
+| `api packages get-package-version-for-organization` | `--org` | ✅ |  |
+| `api packages get-package-version-for-organization` | `--package-version-id` | ✅ |  |
+| `api packages list-docker-migration-conflicting-packages-for-authenticated-user` |  | ✅ |  |
+| `api packages list-packages-for-authenticated-user` |  | ✅ |  |
+| `api packages list-packages-for-authenticated-user` | `--package-type` | ✅ |  |
+| `api packages list-packages-for-authenticated-user` | `--visibility` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages list-packages-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages list-packages-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-package-for-authenticated-user` |  | ✅ |  |
+| `api packages get-package-for-authenticated-user` | `--package-type` | ✅ |  |
+| `api packages get-package-for-authenticated-user` | `--package-name` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-authenticated-user` |  | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-authenticated-user` | `--package-type` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-authenticated-user` | `--package-name` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-all-package-versions-for-package-owned-by-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-all-package-versions-for-package-owned-by-authenticated-user` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-package-version-for-authenticated-user` |  | ✅ |  |
+| `api packages get-package-version-for-authenticated-user` | `--package-type` | ✅ |  |
+| `api packages get-package-version-for-authenticated-user` | `--package-name` | ✅ |  |
+| `api packages get-package-version-for-authenticated-user` | `--package-version-id` | ✅ |  |
+| `api packages list-docker-migration-conflicting-packages-for-user` |  | ✅ |  |
+| `api packages list-docker-migration-conflicting-packages-for-user` | `--username` | ✅ |  |
+| `api packages list-packages-for-user` |  | ✅ |  |
+| `api packages list-packages-for-user` | `--package-type` | ✅ |  |
+| `api packages list-packages-for-user` | `--visibility` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages list-packages-for-user` | `--username` | ✅ |  |
+| `api packages list-packages-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages list-packages-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api packages get-package-for-user` |  | ✅ |  |
+| `api packages get-package-for-user` | `--package-type` | ✅ |  |
+| `api packages get-package-for-user` | `--package-name` | ✅ |  |
+| `api packages get-package-for-user` | `--username` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-user` |  | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-user` | `--package-type` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-user` | `--package-name` | ✅ |  |
+| `api packages get-all-package-versions-for-package-owned-by-user` | `--username` | ✅ |  |
+| `api packages get-package-version-for-user` |  | ✅ |  |
+| `api packages get-package-version-for-user` | `--package-type` | ✅ |  |
+| `api packages get-package-version-for-user` | `--package-name` | ✅ |  |
+| `api packages get-package-version-for-user` | `--package-version-id` | ✅ |  |
+| `api packages get-package-version-for-user` | `--username` | ✅ |  |
+| `api interactions get-restrictions-for-org` |  | ✅ |  |
+| `api interactions get-restrictions-for-org` | `--org` | ✅ |  |
+| `api interactions get-pull-request-creation-cap-for-org` |  | ✅ |  |
+| `api interactions get-pull-request-creation-cap-for-org` | `--org` | ✅ |  |
+| `api interactions get-restrictions-for-repo` |  | ✅ |  |
+| `api interactions get-restrictions-for-repo` | `--owner` | ✅ |  |
+| `api interactions get-restrictions-for-repo` | `--repo` | ✅ |  |
+| `api interactions get-pull-request-bypass-list-for-repo` |  | ✅ |  |
+| `api interactions get-pull-request-bypass-list-for-repo` | `--owner` | ✅ |  |
+| `api interactions get-pull-request-bypass-list-for-repo` | `--repo` | ✅ |  |
+| `api interactions get-pull-request-creation-cap-for-repo` |  | ✅ |  |
+| `api interactions get-pull-request-creation-cap-for-repo` | `--owner` | ✅ |  |
+| `api interactions get-pull-request-creation-cap-for-repo` | `--repo` | ✅ |  |
+| `api interactions get-restrictions-for-authenticated-user` |  | ✅ |  |
+| `api migrations list-for-org` |  | ✅ |  |
+| `api migrations list-for-org` | `--org` | ✅ |  |
+| `api migrations list-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations list-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations list-for-org` | `--exclude` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations get-status-for-org` |  | ✅ |  |
+| `api migrations get-status-for-org` | `--org` | ✅ |  |
+| `api migrations get-status-for-org` | `--migration-id` | ✅ |  |
+| `api migrations get-status-for-org` | `--exclude` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations list-repos-for-org` |  | ✅ |  |
+| `api migrations list-repos-for-org` | `--org` | ✅ |  |
+| `api migrations list-repos-for-org` | `--migration-id` | ✅ |  |
+| `api migrations list-repos-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations list-repos-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations get-import-status` |  | ✅ |  |
+| `api migrations get-import-status` | `--owner` | ✅ |  |
+| `api migrations get-import-status` | `--repo` | ✅ |  |
+| `api migrations get-commit-authors` |  | ✅ |  |
+| `api migrations get-commit-authors` | `--owner` | ✅ |  |
+| `api migrations get-commit-authors` | `--repo` | ✅ |  |
+| `api migrations get-commit-authors` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations get-large-files` |  | ✅ |  |
+| `api migrations get-large-files` | `--owner` | ✅ |  |
+| `api migrations get-large-files` | `--repo` | ✅ |  |
+| `api migrations list-for-authenticated-user` |  | ✅ |  |
+| `api migrations list-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations list-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations get-status-for-authenticated-user` |  | ✅ |  |
+| `api migrations get-status-for-authenticated-user` | `--migration-id` | ✅ |  |
+| `api migrations get-status-for-authenticated-user` | `--exclude` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations list-repos-for-authenticated-user` |  | ✅ |  |
+| `api migrations list-repos-for-authenticated-user` | `--migration-id` | ✅ |  |
+| `api migrations list-repos-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api migrations list-repos-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-for-org` |  | ✅ |  |
+| `api projects list-for-org` | `--org` | ✅ |  |
+| `api projects list-for-org` | `--q` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects get-for-org` |  | ✅ |  |
+| `api projects get-for-org` | `--project-number` | ✅ |  |
+| `api projects get-for-org` | `--org` | ✅ |  |
+| `api projects list-fields-for-org` |  | ✅ |  |
+| `api projects list-fields-for-org` | `--project-number` | ✅ |  |
+| `api projects list-fields-for-org` | `--org` | ✅ |  |
+| `api projects list-fields-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-fields-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-fields-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects get-field-for-org` |  | ✅ |  |
+| `api projects get-field-for-org` | `--project-number` | ✅ |  |
+| `api projects get-field-for-org` | `--field-id` | ✅ |  |
+| `api projects get-field-for-org` | `--org` | ✅ |  |
+| `api projects list-items-for-org` |  | ✅ |  |
+| `api projects list-items-for-org` | `--project-number` | ✅ |  |
+| `api projects list-items-for-org` | `--org` | ✅ |  |
+| `api projects list-items-for-org` | `--q` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-items-for-org` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-items-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-items-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-items-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects get-org-item` |  | ✅ |  |
+| `api projects get-org-item` | `--project-number` | ✅ |  |
+| `api projects get-org-item` | `--org` | ✅ |  |
+| `api projects get-org-item` | `--item-id` | ✅ |  |
+| `api projects get-org-item` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-view-items-for-org` |  | ✅ |  |
+| `api projects list-view-items-for-org` | `--project-number` | ✅ |  |
+| `api projects list-view-items-for-org` | `--org` | ✅ |  |
+| `api projects list-view-items-for-org` | `--view-number` | ✅ |  |
+| `api projects list-view-items-for-org` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-view-items-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-view-items-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-view-items-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-for-user` |  | ✅ |  |
+| `api projects list-for-user` | `--username` | ✅ |  |
+| `api projects list-for-user` | `--q` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-for-user` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-for-user` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects get-for-user` |  | ✅ |  |
+| `api projects get-for-user` | `--project-number` | ✅ |  |
+| `api projects get-for-user` | `--username` | ✅ |  |
+| `api projects list-fields-for-user` |  | ✅ |  |
+| `api projects list-fields-for-user` | `--project-number` | ✅ |  |
+| `api projects list-fields-for-user` | `--username` | ✅ |  |
+| `api projects list-fields-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-fields-for-user` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-fields-for-user` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects get-field-for-user` |  | ✅ |  |
+| `api projects get-field-for-user` | `--project-number` | ✅ |  |
+| `api projects get-field-for-user` | `--field-id` | ✅ |  |
+| `api projects get-field-for-user` | `--username` | ✅ |  |
+| `api projects list-items-for-user` |  | ✅ |  |
+| `api projects list-items-for-user` | `--project-number` | ✅ |  |
+| `api projects list-items-for-user` | `--username` | ✅ |  |
+| `api projects list-items-for-user` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-items-for-user` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-items-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-items-for-user` | `--q` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-items-for-user` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects get-user-item` |  | ✅ |  |
+| `api projects get-user-item` | `--project-number` | ✅ |  |
+| `api projects get-user-item` | `--username` | ✅ |  |
+| `api projects get-user-item` | `--item-id` | ✅ |  |
+| `api projects get-user-item` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-view-items-for-user` |  | ✅ |  |
+| `api projects list-view-items-for-user` | `--project-number` | ✅ |  |
+| `api projects list-view-items-for-user` | `--username` | ✅ |  |
+| `api projects list-view-items-for-user` | `--view-number` | ✅ |  |
+| `api projects list-view-items-for-user` | `--fields` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-view-items-for-user` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-view-items-for-user` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api projects list-view-items-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-org` |  | ✅ |  |
+| `api repos list-for-org` | `--org` | ✅ |  |
+| `api repos list-for-org` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-org` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-org` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rulesets` |  | ✅ |  |
+| `api repos get-org-rulesets` | `--org` | ✅ |  |
+| `api repos get-org-rulesets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rulesets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rulesets` | `--targets` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suites` |  | ✅ |  |
+| `api repos get-org-rule-suites` | `--org` | ✅ |  |
+| `api repos get-org-rule-suites` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suites` | `--repository-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suites` | `--time-period` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suites` | `--actor-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suites` | `--rule-suite-result` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suites` | `--evaluate-status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suites` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suites` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-rule-suite` |  | ✅ |  |
+| `api repos get-org-rule-suite` | `--org` | ✅ |  |
+| `api repos get-org-rule-suite` | `--rule-suite-id` | ✅ |  |
+| `api repos get-org-rule-suite` | `--include-metadata` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-org-ruleset` |  | ✅ |  |
+| `api repos get-org-ruleset` | `--org` | ✅ |  |
+| `api repos get-org-ruleset` | `--ruleset-id` | ✅ |  |
 | `api repos get` |  | ✅ |  |
 | `api repos get` | `--owner` | ✅ |  |
 | `api repos get` | `--repo` | ✅ |  |
-| `api repos activity-list` |  | ✅ |  |
-| `api repos activity-list` | `--owner` | ✅ |  |
-| `api repos activity-list` | `--repo` | ✅ |  |
-| `api repos activity-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos activity-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos activity-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos activity-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos activity-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos activity-list` | `--actor` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos activity-list` | `--time-period` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos activity-list` | `--activity-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos attestations-get` |  | ✅ |  |
-| `api repos attestations-get` | `--owner` | ✅ |  |
-| `api repos attestations-get` | `--repo` | ✅ |  |
-| `api repos attestations-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos attestations-get` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos attestations-get` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos attestations-get` | `--subject-digest` | ✅ |  |
-| `api repos attestations-get` | `--predicate-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos autolinks-list` |  | ✅ |  |
-| `api repos autolinks-list` | `--owner` | ✅ |  |
-| `api repos autolinks-list` | `--repo` | ✅ |  |
-| `api repos autolinks-get` |  | ✅ |  |
-| `api repos autolinks-get` | `--owner` | ✅ |  |
-| `api repos autolinks-get` | `--repo` | ✅ |  |
-| `api repos autolinks-get` | `--autolink-id` | ✅ |  |
-| `api repos automated-security-fixes-list` |  | ✅ |  |
-| `api repos automated-security-fixes-list` | `--owner` | ✅ |  |
-| `api repos automated-security-fixes-list` | `--repo` | ✅ |  |
-| `api repos branches-list` |  | ✅ |  |
-| `api repos branches-list` | `--owner` | ✅ |  |
-| `api repos branches-list` | `--repo` | ✅ |  |
-| `api repos branches-list` | `--protected` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos branches-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos branches-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos branches-get` |  | ✅ |  |
-| `api repos branches-get` | `--owner` | ✅ |  |
-| `api repos branches-get` | `--repo` | ✅ |  |
-| `api repos branches-get` | `--branch` | ✅ |  |
-| `api repos branches-protection-list` |  | ✅ |  |
-| `api repos branches-protection-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-enforce-admins-list` |  | ✅ |  |
-| `api repos branches-protection-enforce-admins-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-enforce-admins-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-enforce-admins-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-required-pull-request-reviews-list` |  | ✅ |  |
-| `api repos branches-protection-required-pull-request-reviews-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-required-pull-request-reviews-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-required-pull-request-reviews-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-required-signatures-list` |  | ✅ |  |
-| `api repos branches-protection-required-signatures-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-required-signatures-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-required-signatures-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-required-status-checks-list` |  | ✅ |  |
-| `api repos branches-protection-required-status-checks-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-required-status-checks-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-required-status-checks-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-required-status-checks-contexts-list` |  | ✅ |  |
-| `api repos branches-protection-required-status-checks-contexts-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-required-status-checks-contexts-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-required-status-checks-contexts-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-restrictions-list` |  | ✅ |  |
-| `api repos branches-protection-restrictions-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-restrictions-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-restrictions-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-restrictions-apps-list` |  | ✅ |  |
-| `api repos branches-protection-restrictions-apps-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-restrictions-apps-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-restrictions-apps-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-restrictions-teams-list` |  | ✅ |  |
-| `api repos branches-protection-restrictions-teams-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-restrictions-teams-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-restrictions-teams-list` | `--branch` | ✅ |  |
-| `api repos branches-protection-restrictions-users-list` |  | ✅ |  |
-| `api repos branches-protection-restrictions-users-list` | `--owner` | ✅ |  |
-| `api repos branches-protection-restrictions-users-list` | `--repo` | ✅ |  |
-| `api repos branches-protection-restrictions-users-list` | `--branch` | ✅ |  |
-| `api repos collaborators-list` |  | ✅ |  |
-| `api repos collaborators-list` | `--owner` | ✅ |  |
-| `api repos collaborators-list` | `--repo` | ✅ |  |
-| `api repos collaborators-list` | `--affiliation` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos collaborators-list` | `--permission` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos collaborators-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos collaborators-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos collaborators-get` |  | ✅ |  |
-| `api repos collaborators-get` | `--owner` | ✅ |  |
-| `api repos collaborators-get` | `--repo` | ✅ |  |
-| `api repos collaborators-get` | `--username` | ✅ |  |
-| `api repos collaborators-permission-list` |  | ✅ |  |
-| `api repos collaborators-permission-list` | `--owner` | ✅ |  |
-| `api repos collaborators-permission-list` | `--repo` | ✅ |  |
-| `api repos collaborators-permission-list` | `--username` | ✅ |  |
-| `api repos comments-list` |  | ✅ |  |
-| `api repos comments-list` | `--owner` | ✅ |  |
-| `api repos comments-list` | `--repo` | ✅ |  |
-| `api repos comments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos comments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos comments-get` |  | ✅ |  |
-| `api repos comments-get` | `--owner` | ✅ |  |
-| `api repos comments-get` | `--repo` | ✅ |  |
-| `api repos comments-get` | `--comment-id` | ✅ |  |
-| `api repos commits-list` |  | ✅ |  |
-| `api repos commits-list` | `--owner` | ✅ |  |
-| `api repos commits-list` | `--repo` | ✅ |  |
-| `api repos commits-list` | `--sha` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-list` | `--path` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-list` | `--author` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-list` | `--committer` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-list` | `--until` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-branches-where-head-list` |  | ✅ |  |
-| `api repos commits-branches-where-head-list` | `--owner` | ✅ |  |
-| `api repos commits-branches-where-head-list` | `--repo` | ✅ |  |
-| `api repos commits-branches-where-head-list` | `--commit-sha` | ✅ |  |
-| `api repos commits-comments-list` |  | ✅ |  |
-| `api repos commits-comments-list` | `--owner` | ✅ |  |
-| `api repos commits-comments-list` | `--repo` | ✅ |  |
-| `api repos commits-comments-list` | `--commit-sha` | ✅ |  |
-| `api repos commits-comments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-comments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-pulls-list` |  | ✅ |  |
-| `api repos commits-pulls-list` | `--owner` | ✅ |  |
-| `api repos commits-pulls-list` | `--repo` | ✅ |  |
-| `api repos commits-pulls-list` | `--commit-sha` | ✅ |  |
-| `api repos commits-pulls-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-pulls-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-get` |  | ✅ |  |
-| `api repos commits-get` | `--owner` | ✅ |  |
-| `api repos commits-get` | `--repo` | ✅ |  |
-| `api repos commits-get` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-get` | `--ref` | ✅ |  |
-| `api repos commits-status-list` |  | ✅ |  |
-| `api repos commits-status-list` | `--owner` | ✅ |  |
-| `api repos commits-status-list` | `--repo` | ✅ |  |
-| `api repos commits-status-list` | `--ref` | ✅ |  |
-| `api repos commits-status-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-status-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-statuses-list` |  | ✅ |  |
-| `api repos commits-statuses-list` | `--owner` | ✅ |  |
-| `api repos commits-statuses-list` | `--repo` | ✅ |  |
-| `api repos commits-statuses-list` | `--ref` | ✅ |  |
-| `api repos commits-statuses-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos commits-statuses-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos community-profile-list` |  | ✅ |  |
-| `api repos community-profile-list` | `--owner` | ✅ |  |
-| `api repos community-profile-list` | `--repo` | ✅ |  |
-| `api repos compare-get` |  | ✅ |  |
-| `api repos compare-get` | `--owner` | ✅ |  |
-| `api repos compare-get` | `--repo` | ✅ |  |
-| `api repos compare-get` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos compare-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos compare-get` | `--basehead` | ✅ |  |
-| `api repos contributors-list` |  | ✅ |  |
-| `api repos contributors-list` | `--owner` | ✅ |  |
-| `api repos contributors-list` | `--repo` | ✅ |  |
-| `api repos contributors-list` | `--anon` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos contributors-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos contributors-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-list` |  | ✅ |  |
-| `api repos deployments-list` | `--owner` | ✅ |  |
-| `api repos deployments-list` | `--repo` | ✅ |  |
-| `api repos deployments-list` | `--sha` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-list` | `--task` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-list` | `--environment` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-get` |  | ✅ |  |
-| `api repos deployments-get` | `--owner` | ✅ |  |
-| `api repos deployments-get` | `--repo` | ✅ |  |
-| `api repos deployments-get` | `--deployment-id` | ✅ |  |
-| `api repos deployments-statuses-list` |  | ✅ |  |
-| `api repos deployments-statuses-list` | `--owner` | ✅ |  |
-| `api repos deployments-statuses-list` | `--repo` | ✅ |  |
-| `api repos deployments-statuses-list` | `--deployment-id` | ✅ |  |
-| `api repos deployments-statuses-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-statuses-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos deployments-statuses-get` |  | ✅ |  |
-| `api repos deployments-statuses-get` | `--owner` | ✅ |  |
-| `api repos deployments-statuses-get` | `--repo` | ✅ |  |
-| `api repos deployments-statuses-get` | `--deployment-id` | ✅ |  |
-| `api repos deployments-statuses-get` | `--status-id` | ✅ |  |
-| `api repos environments-list` |  | ✅ |  |
-| `api repos environments-list` | `--owner` | ✅ |  |
-| `api repos environments-list` | `--repo` | ✅ |  |
-| `api repos environments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-get` |  | ✅ |  |
-| `api repos environments-get` | `--owner` | ✅ |  |
-| `api repos environments-get` | `--repo` | ✅ |  |
-| `api repos environments-get` | `--environment-name` | ✅ |  |
-| `api repos environments-deployment-branch-policies-list` |  | ✅ |  |
-| `api repos environments-deployment-branch-policies-list` | `--owner` | ✅ |  |
-| `api repos environments-deployment-branch-policies-list` | `--repo` | ✅ |  |
-| `api repos environments-deployment-branch-policies-list` | `--environment-name` | ✅ |  |
-| `api repos environments-deployment-branch-policies-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-deployment-branch-policies-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-deployment-branch-policies-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-deployment-branch-policies-get` |  | ✅ |  |
-| `api repos environments-deployment-branch-policies-get` | `--owner` | ✅ |  |
-| `api repos environments-deployment-branch-policies-get` | `--repo` | ✅ |  |
-| `api repos environments-deployment-branch-policies-get` | `--environment-name` | ✅ |  |
-| `api repos environments-deployment-branch-policies-get` | `--branch-policy-id` | ✅ |  |
-| `api repos environments-deployment-protection-rules-list` |  | ✅ |  |
-| `api repos environments-deployment-protection-rules-list` | `--environment-name` | ✅ |  |
-| `api repos environments-deployment-protection-rules-list` | `--repo` | ✅ |  |
-| `api repos environments-deployment-protection-rules-list` | `--owner` | ✅ |  |
-| `api repos environments-deployment-protection-rules-apps-list` |  | ✅ |  |
-| `api repos environments-deployment-protection-rules-apps-list` | `--environment-name` | ✅ |  |
-| `api repos environments-deployment-protection-rules-apps-list` | `--repo` | ✅ |  |
-| `api repos environments-deployment-protection-rules-apps-list` | `--owner` | ✅ |  |
-| `api repos environments-deployment-protection-rules-apps-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-deployment-protection-rules-apps-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-deployment-protection-rules-apps-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos environments-deployment-protection-rules-get` |  | ✅ |  |
-| `api repos environments-deployment-protection-rules-get` | `--owner` | ✅ |  |
-| `api repos environments-deployment-protection-rules-get` | `--repo` | ✅ |  |
-| `api repos environments-deployment-protection-rules-get` | `--environment-name` | ✅ |  |
-| `api repos environments-deployment-protection-rules-get` | `--protection-rule-id` | ✅ |  |
-| `api repos forks-list` |  | ✅ |  |
-| `api repos forks-list` | `--owner` | ✅ |  |
-| `api repos forks-list` | `--repo` | ✅ |  |
-| `api repos forks-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos forks-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos forks-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos hash-algorithm-list` |  | ✅ |  |
-| `api repos hash-algorithm-list` | `--owner` | ✅ |  |
-| `api repos hash-algorithm-list` | `--repo` | ✅ |  |
-| `api repos immutable-releases-list` |  | ✅ |  |
-| `api repos immutable-releases-list` | `--owner` | ✅ |  |
-| `api repos immutable-releases-list` | `--repo` | ✅ |  |
-| `api repos invitations-list` |  | ✅ |  |
-| `api repos invitations-list` | `--owner` | ✅ |  |
-| `api repos invitations-list` | `--repo` | ✅ |  |
-| `api repos invitations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos invitations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos issue-types-list` |  | ✅ |  |
-| `api repos issue-types-list` | `--owner` | ✅ |  |
-| `api repos issue-types-list` | `--repo` | ✅ |  |
-| `api repos keys-list` |  | ✅ |  |
-| `api repos keys-list` | `--owner` | ✅ |  |
-| `api repos keys-list` | `--repo` | ✅ |  |
-| `api repos keys-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos keys-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos keys-get` |  | ✅ |  |
-| `api repos keys-get` | `--owner` | ✅ |  |
-| `api repos keys-get` | `--repo` | ✅ |  |
-| `api repos keys-get` | `--key-id` | ✅ |  |
-| `api repos languages-list` |  | ✅ |  |
-| `api repos languages-list` | `--owner` | ✅ |  |
-| `api repos languages-list` | `--repo` | ✅ |  |
-| `api repos pages-list` |  | ✅ |  |
-| `api repos pages-list` | `--owner` | ✅ |  |
-| `api repos pages-list` | `--repo` | ✅ |  |
-| `api repos pages-builds-list` |  | ✅ |  |
-| `api repos pages-builds-list` | `--owner` | ✅ |  |
-| `api repos pages-builds-list` | `--repo` | ✅ |  |
-| `api repos pages-builds-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos pages-builds-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos pages-builds-latest-list` |  | ✅ |  |
-| `api repos pages-builds-latest-list` | `--owner` | ✅ |  |
-| `api repos pages-builds-latest-list` | `--repo` | ✅ |  |
-| `api repos pages-builds-get` |  | ✅ |  |
-| `api repos pages-builds-get` | `--owner` | ✅ |  |
-| `api repos pages-builds-get` | `--repo` | ✅ |  |
-| `api repos pages-builds-get` | `--build-id` | ✅ |  |
-| `api repos pages-deployments-get` |  | ✅ |  |
-| `api repos pages-deployments-get` | `--owner` | ✅ |  |
-| `api repos pages-deployments-get` | `--repo` | ✅ |  |
-| `api repos pages-deployments-get` | `--pages-deployment-id` | ✅ |  |
-| `api repos pages-health-list` |  | ✅ |  |
-| `api repos pages-health-list` | `--owner` | ✅ |  |
-| `api repos pages-health-list` | `--repo` | ✅ |  |
-| `api repos planning-statuses-list` |  | ✅ |  |
-| `api repos planning-statuses-list` | `--owner` | ✅ |  |
-| `api repos planning-statuses-list` | `--repo` | ✅ |  |
-| `api repos private-vulnerability-reporting-list` |  | ✅ |  |
-| `api repos private-vulnerability-reporting-list` | `--owner` | ✅ |  |
-| `api repos private-vulnerability-reporting-list` | `--repo` | ✅ |  |
-| `api repos properties-values-list` |  | ✅ |  |
-| `api repos properties-values-list` | `--owner` | ✅ |  |
-| `api repos properties-values-list` | `--repo` | ✅ |  |
-| `api repos releases-list` |  | ✅ |  |
-| `api repos releases-list` | `--owner` | ✅ |  |
-| `api repos releases-list` | `--repo` | ✅ |  |
-| `api repos releases-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos releases-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos releases-assets-get` |  | ✅ |  |
-| `api repos releases-assets-get` | `--owner` | ✅ |  |
-| `api repos releases-assets-get` | `--repo` | ✅ |  |
-| `api repos releases-assets-get` | `--asset-id` | ✅ |  |
-| `api repos releases-latest-list` |  | ✅ |  |
-| `api repos releases-latest-list` | `--owner` | ✅ |  |
-| `api repos releases-latest-list` | `--repo` | ✅ |  |
-| `api repos releases-tags-get` |  | ✅ |  |
-| `api repos releases-tags-get` | `--owner` | ✅ |  |
-| `api repos releases-tags-get` | `--repo` | ✅ |  |
-| `api repos releases-tags-get` | `--tag` | ✅ |  |
-| `api repos releases-get` |  | ✅ |  |
-| `api repos releases-get` | `--owner` | ✅ |  |
-| `api repos releases-get` | `--repo` | ✅ |  |
-| `api repos releases-get` | `--release-id` | ✅ |  |
-| `api repos releases-assets-list` |  | ✅ |  |
-| `api repos releases-assets-list` | `--owner` | ✅ |  |
-| `api repos releases-assets-list` | `--repo` | ✅ |  |
-| `api repos releases-assets-list` | `--release-id` | ✅ |  |
-| `api repos releases-assets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos releases-assets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rules-branches-get` |  | ✅ |  |
-| `api repos rules-branches-get` | `--owner` | ✅ |  |
-| `api repos rules-branches-get` | `--repo` | ✅ |  |
-| `api repos rules-branches-get` | `--branch` | ✅ |  |
-| `api repos rules-branches-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rules-branches-get` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-list` |  | ✅ |  |
-| `api repos rulesets-list` | `--owner` | ✅ |  |
-| `api repos rulesets-list` | `--repo` | ✅ |  |
-| `api repos rulesets-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-list` | `--includes-parents` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-list` | `--targets` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-rule-suites-list` |  | ✅ |  |
-| `api repos rulesets-rule-suites-list` | `--owner` | ✅ |  |
-| `api repos rulesets-rule-suites-list` | `--repo` | ✅ |  |
-| `api repos rulesets-rule-suites-list` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-rule-suites-list` | `--time-period` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-rule-suites-list` | `--actor-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-rule-suites-list` | `--rule-suite-result` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-rule-suites-list` | `--evaluate-status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-rule-suites-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-rule-suites-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-rule-suites-get` |  | ✅ |  |
-| `api repos rulesets-rule-suites-get` | `--owner` | ✅ |  |
-| `api repos rulesets-rule-suites-get` | `--repo` | ✅ |  |
-| `api repos rulesets-rule-suites-get` | `--rule-suite-id` | ✅ |  |
-| `api repos rulesets-rule-suites-get` | `--include-metadata` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-get` |  | ✅ |  |
-| `api repos rulesets-get` | `--owner` | ✅ |  |
-| `api repos rulesets-get` | `--repo` | ✅ |  |
-| `api repos rulesets-get` | `--ruleset-id` | ✅ |  |
-| `api repos rulesets-get` | `--includes-parents` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-history-list` |  | ✅ |  |
-| `api repos rulesets-history-list` | `--owner` | ✅ |  |
-| `api repos rulesets-history-list` | `--repo` | ✅ |  |
-| `api repos rulesets-history-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-history-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos rulesets-history-list` | `--ruleset-id` | ✅ |  |
-| `api repos rulesets-history-get` |  | ✅ |  |
-| `api repos rulesets-history-get` | `--owner` | ✅ |  |
-| `api repos rulesets-history-get` | `--repo` | ✅ |  |
-| `api repos rulesets-history-get` | `--ruleset-id` | ✅ |  |
-| `api repos rulesets-history-get` | `--version-id` | ✅ |  |
-| `api repos stats-code-frequency-list` |  | ✅ |  |
-| `api repos stats-code-frequency-list` | `--owner` | ✅ |  |
-| `api repos stats-code-frequency-list` | `--repo` | ✅ |  |
-| `api repos stats-commit-activity-list` |  | ✅ |  |
-| `api repos stats-commit-activity-list` | `--owner` | ✅ |  |
-| `api repos stats-commit-activity-list` | `--repo` | ✅ |  |
-| `api repos stats-contributors-list` |  | ✅ |  |
-| `api repos stats-contributors-list` | `--owner` | ✅ |  |
-| `api repos stats-contributors-list` | `--repo` | ✅ |  |
-| `api repos stats-participation-list` |  | ✅ |  |
-| `api repos stats-participation-list` | `--owner` | ✅ |  |
-| `api repos stats-participation-list` | `--repo` | ✅ |  |
-| `api repos stats-punch-card-list` |  | ✅ |  |
-| `api repos stats-punch-card-list` | `--owner` | ✅ |  |
-| `api repos stats-punch-card-list` | `--repo` | ✅ |  |
-| `api repos tags-list` |  | ✅ |  |
-| `api repos tags-list` | `--owner` | ✅ |  |
-| `api repos tags-list` | `--repo` | ✅ |  |
-| `api repos tags-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos tags-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos teams-list` |  | ✅ |  |
-| `api repos teams-list` | `--owner` | ✅ |  |
-| `api repos teams-list` | `--repo` | ✅ |  |
-| `api repos teams-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos teams-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos topics-list` |  | ✅ |  |
-| `api repos topics-list` | `--owner` | ✅ |  |
-| `api repos topics-list` | `--repo` | ✅ |  |
-| `api repos topics-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos topics-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos topics-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos traffic-clones-list` |  | ✅ |  |
-| `api repos traffic-clones-list` | `--owner` | ✅ |  |
-| `api repos traffic-clones-list` | `--repo` | ✅ |  |
-| `api repos traffic-clones-list` | `--per` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos traffic-popular-paths-list` |  | ✅ |  |
-| `api repos traffic-popular-paths-list` | `--owner` | ✅ |  |
-| `api repos traffic-popular-paths-list` | `--repo` | ✅ |  |
-| `api repos traffic-popular-referrers-list` |  | ✅ |  |
-| `api repos traffic-popular-referrers-list` | `--owner` | ✅ |  |
-| `api repos traffic-popular-referrers-list` | `--repo` | ✅ |  |
-| `api repos traffic-views-list` |  | ✅ |  |
-| `api repos traffic-views-list` | `--owner` | ✅ |  |
-| `api repos traffic-views-list` | `--repo` | ✅ |  |
-| `api repos traffic-views-list` | `--per` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos vulnerability-alerts-list` |  | ✅ |  |
-| `api repos vulnerability-alerts-list` | `--owner` | ✅ |  |
-| `api repos vulnerability-alerts-list` | `--repo` | ✅ |  |
-| `api repos repositories-list` |  | ✅ |  |
-| `api repos repositories-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` |  | ✅ |  |
-| `api repos user-repos-list` | `--visibility` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` | `--affiliation` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repos-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repository-invitations-list` |  | ✅ |  |
-| `api repos user-repository-invitations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos user-repository-invitations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos users-repos-list` |  | ✅ |  |
-| `api repos users-repos-list` | `--username` | ✅ |  |
-| `api repos users-repos-list` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos users-repos-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos users-repos-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos users-repos-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api repos users-repos-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` |  | ✅ |  |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--org` | ✅ |  |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--secret-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--exclude-secret-types` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--exclude-providers` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--providers` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--resolution` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--validity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--is-publicly-leaked` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--is-multi-repo` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--hide-secret` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--is-bypassed` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--included-metadata` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-alerts-list` | `--owner-email-hash` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-custom-patterns-list` |  | ✅ |  |
-| `api secret-scanning orgs-secret-scanning-custom-patterns-list` | `--org` | ✅ |  |
-| `api secret-scanning orgs-secret-scanning-custom-patterns-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-custom-patterns-list` | `--push-protection` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-custom-patterns-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-custom-patterns-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-custom-patterns-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-custom-patterns-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning orgs-secret-scanning-pattern-configurations-list` |  | ✅ |  |
-| `api secret-scanning orgs-secret-scanning-pattern-configurations-list` | `--org` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-list` |  | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--owner` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--repo` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--secret-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--exclude-secret-types` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--exclude-providers` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--providers` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--resolution` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--validity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--is-publicly-leaked` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--is-multi-repo` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--hide-secret` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--is-bypassed` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--included-metadata` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-list` | `--owner-email-hash` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-get` |  | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-get` | `--owner` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-get` | `--repo` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-get` | `--alert-number` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-get` | `--hide-secret` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-locations-list` |  | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-locations-list` | `--owner` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-locations-list` | `--repo` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-locations-list` | `--alert-number` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-alerts-locations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-alerts-locations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` |  | ✅ |  |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` | `--owner` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` | `--repo` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` | `--push-protection` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-custom-patterns-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api secret-scanning repos-secret-scanning-scan-history-list` |  | ✅ |  |
-| `api secret-scanning repos-secret-scanning-scan-history-list` | `--owner` | ✅ |  |
-| `api secret-scanning repos-secret-scanning-scan-history-list` | `--repo` | ✅ |  |
-| `api hosted-compute orgs-settings-network-configurations-list` |  | ✅ |  |
-| `api hosted-compute orgs-settings-network-configurations-list` | `--org` | ✅ |  |
-| `api hosted-compute orgs-settings-network-configurations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api hosted-compute orgs-settings-network-configurations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api hosted-compute orgs-settings-network-configurations-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api hosted-compute orgs-settings-network-configurations-get` |  | ✅ |  |
-| `api hosted-compute orgs-settings-network-configurations-get` | `--org` | ✅ |  |
-| `api hosted-compute orgs-settings-network-configurations-get` | `--network-configuration-id` | ✅ |  |
-| `api hosted-compute orgs-settings-network-settings-get` |  | ✅ |  |
-| `api hosted-compute orgs-settings-network-settings-get` | `--org` | ✅ |  |
-| `api hosted-compute orgs-settings-network-settings-get` | `--network-settings-id` | ✅ |  |
-| `api teams orgs-teams-list` |  | ✅ |  |
-| `api teams orgs-teams-list` | `--org` | ✅ |  |
-| `api teams orgs-teams-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-list` | `--team-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-get` |  | ✅ |  |
-| `api teams orgs-teams-get` | `--org` | ✅ |  |
-| `api teams orgs-teams-get` | `--team-slug` | ✅ |  |
-| `api teams orgs-teams-invitations-list` |  | ✅ |  |
-| `api teams orgs-teams-invitations-list` | `--org` | ✅ |  |
-| `api teams orgs-teams-invitations-list` | `--team-slug` | ✅ |  |
-| `api teams orgs-teams-invitations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-invitations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-members-list` |  | ✅ |  |
-| `api teams orgs-teams-members-list` | `--org` | ✅ |  |
-| `api teams orgs-teams-members-list` | `--team-slug` | ✅ |  |
-| `api teams orgs-teams-members-list` | `--role` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-members-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-members-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-memberships-get` |  | ✅ |  |
-| `api teams orgs-teams-memberships-get` | `--org` | ✅ |  |
-| `api teams orgs-teams-memberships-get` | `--team-slug` | ✅ |  |
-| `api teams orgs-teams-memberships-get` | `--username` | ✅ |  |
-| `api teams orgs-teams-repos-list` |  | ✅ |  |
-| `api teams orgs-teams-repos-list` | `--org` | ✅ |  |
-| `api teams orgs-teams-repos-list` | `--team-slug` | ✅ |  |
-| `api teams orgs-teams-repos-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-repos-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-repos-get` |  | ✅ |  |
-| `api teams orgs-teams-repos-get` | `--org` | ✅ |  |
-| `api teams orgs-teams-repos-get` | `--team-slug` | ✅ |  |
-| `api teams orgs-teams-repos-get` | `--owner` | ✅ |  |
-| `api teams orgs-teams-repos-get` | `--repo` | ✅ |  |
-| `api teams orgs-teams-teams-list` |  | ✅ |  |
-| `api teams orgs-teams-teams-list` | `--org` | ✅ |  |
-| `api teams orgs-teams-teams-list` | `--team-slug` | ✅ |  |
-| `api teams orgs-teams-teams-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams orgs-teams-teams-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams get` |  | ✅ |  |
-| `api teams get` | `--team-id` | ✅ |  |
-| `api teams invitations-list` |  | ✅ |  |
-| `api teams invitations-list` | `--team-id` | ✅ |  |
-| `api teams invitations-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams invitations-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams members-list` |  | ✅ |  |
-| `api teams members-list` | `--team-id` | ✅ |  |
-| `api teams members-list` | `--role` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams members-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams members-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams members-get` |  | ✅ |  |
-| `api teams members-get` | `--team-id` | ✅ |  |
-| `api teams members-get` | `--username` | ✅ |  |
-| `api teams memberships-get` |  | ✅ |  |
-| `api teams memberships-get` | `--team-id` | ✅ |  |
-| `api teams memberships-get` | `--username` | ✅ |  |
-| `api teams repos-list` |  | ✅ |  |
-| `api teams repos-list` | `--team-id` | ✅ |  |
-| `api teams repos-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams repos-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams repos-get` |  | ✅ |  |
-| `api teams repos-get` | `--team-id` | ✅ |  |
-| `api teams repos-get` | `--owner` | ✅ |  |
-| `api teams repos-get` | `--repo` | ✅ |  |
-| `api teams teams-list` |  | ✅ |  |
-| `api teams teams-list` | `--team-id` | ✅ |  |
-| `api teams teams-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams teams-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams user-teams-list` |  | ✅ |  |
-| `api teams user-teams-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api teams user-teams-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api rate-limit-list` |  | ✅ |  |
-| `api checks repos-check-runs-get` |  | ✅ |  |
-| `api checks repos-check-runs-get` | `--owner` | ✅ |  |
-| `api checks repos-check-runs-get` | `--repo` | ✅ |  |
-| `api checks repos-check-runs-get` | `--check-run-id` | ✅ |  |
-| `api checks repos-check-suites-get` |  | ✅ |  |
-| `api checks repos-check-suites-get` | `--owner` | ✅ |  |
-| `api checks repos-check-suites-get` | `--repo` | ✅ |  |
-| `api checks repos-check-suites-get` | `--check-suite-id` | ✅ |  |
-| `api checks repos-check-suites-check-runs-list` |  | ✅ |  |
-| `api checks repos-check-suites-check-runs-list` | `--owner` | ✅ |  |
-| `api checks repos-check-suites-check-runs-list` | `--repo` | ✅ |  |
-| `api checks repos-check-suites-check-runs-list` | `--check-suite-id` | ✅ |  |
-| `api checks repos-check-suites-check-runs-list` | `--check-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-check-suites-check-runs-list` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-check-suites-check-runs-list` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-check-suites-check-runs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-check-suites-check-runs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-check-suites-check-runs-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-runs-list` |  | ✅ |  |
-| `api checks repos-commits-check-runs-list` | `--owner` | ✅ |  |
-| `api checks repos-commits-check-runs-list` | `--repo` | ✅ |  |
-| `api checks repos-commits-check-runs-list` | `--ref` | ✅ |  |
-| `api checks repos-commits-check-runs-list` | `--check-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-runs-list` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-runs-list` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-runs-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-runs-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-runs-list` | `--app-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-runs-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-suites-list` |  | ✅ |  |
-| `api checks repos-commits-check-suites-list` | `--owner` | ✅ |  |
-| `api checks repos-commits-check-suites-list` | `--repo` | ✅ |  |
-| `api checks repos-commits-check-suites-list` | `--ref` | ✅ |  |
-| `api checks repos-commits-check-suites-list` | `--app-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-suites-list` | `--check-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-suites-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-suites-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api checks repos-commits-check-suites-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-quality repos-code-quality-findings-list` |  | ✅ |  |
-| `api code-quality repos-code-quality-findings-list` | `--owner` | ✅ |  |
-| `api code-quality repos-code-quality-findings-list` | `--repo` | ✅ |  |
-| `api code-quality repos-code-quality-findings-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-quality repos-code-quality-findings-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-quality repos-code-quality-findings-list` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-quality repos-code-quality-findings-list` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-quality repos-code-quality-findings-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api code-quality repos-code-quality-findings-get` |  | ✅ |  |
-| `api code-quality repos-code-quality-findings-get` | `--owner` | ✅ |  |
-| `api code-quality repos-code-quality-findings-get` | `--repo` | ✅ |  |
-| `api code-quality repos-code-quality-findings-get` | `--finding-number` | ✅ |  |
-| `api code-quality repos-code-quality-setup-list` |  | ✅ |  |
-| `api code-quality repos-code-quality-setup-list` | `--owner` | ✅ |  |
-| `api code-quality repos-code-quality-setup-list` | `--repo` | ✅ |  |
-| `api reactions repos-comments-reactions-list` |  | ✅ |  |
-| `api reactions repos-comments-reactions-list` | `--owner` | ✅ |  |
-| `api reactions repos-comments-reactions-list` | `--repo` | ✅ |  |
-| `api reactions repos-comments-reactions-list` | `--comment-id` | ✅ |  |
-| `api reactions repos-comments-reactions-list` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-comments-reactions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-comments-reactions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-issues-comments-reactions-list` |  | ✅ |  |
-| `api reactions repos-issues-comments-reactions-list` | `--owner` | ✅ |  |
-| `api reactions repos-issues-comments-reactions-list` | `--repo` | ✅ |  |
-| `api reactions repos-issues-comments-reactions-list` | `--comment-id` | ✅ |  |
-| `api reactions repos-issues-comments-reactions-list` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-issues-comments-reactions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-issues-comments-reactions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-issues-reactions-list` |  | ✅ |  |
-| `api reactions repos-issues-reactions-list` | `--owner` | ✅ |  |
-| `api reactions repos-issues-reactions-list` | `--repo` | ✅ |  |
-| `api reactions repos-issues-reactions-list` | `--issue-number` | ✅ |  |
-| `api reactions repos-issues-reactions-list` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-issues-reactions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-issues-reactions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-pulls-comments-reactions-list` |  | ✅ |  |
-| `api reactions repos-pulls-comments-reactions-list` | `--owner` | ✅ |  |
-| `api reactions repos-pulls-comments-reactions-list` | `--repo` | ✅ |  |
-| `api reactions repos-pulls-comments-reactions-list` | `--comment-id` | ✅ |  |
-| `api reactions repos-pulls-comments-reactions-list` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-pulls-comments-reactions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-pulls-comments-reactions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-releases-reactions-list` |  | ✅ |  |
-| `api reactions repos-releases-reactions-list` | `--owner` | ✅ |  |
-| `api reactions repos-releases-reactions-list` | `--repo` | ✅ |  |
-| `api reactions repos-releases-reactions-list` | `--release-id` | ✅ |  |
-| `api reactions repos-releases-reactions-list` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-releases-reactions-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api reactions repos-releases-reactions-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependency-graph repos-dependency-graph-compare-get` |  | ✅ |  |
-| `api dependency-graph repos-dependency-graph-compare-get` | `--owner` | ✅ |  |
-| `api dependency-graph repos-dependency-graph-compare-get` | `--repo` | ✅ |  |
-| `api dependency-graph repos-dependency-graph-compare-get` | `--basehead` | ✅ |  |
-| `api dependency-graph repos-dependency-graph-compare-get` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api dependency-graph repos-dependency-graph-sbom-list` |  | ✅ |  |
-| `api dependency-graph repos-dependency-graph-sbom-list` | `--owner` | ✅ |  |
-| `api dependency-graph repos-dependency-graph-sbom-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-list` |  | ✅ |  |
-| `api pulls repos-pulls-list` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-list` | `--head` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-list` | `--base` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list-all` |  | ✅ |  |
-| `api pulls repos-pulls-comments-list-all` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-comments-list-all` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-comments-list-all` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list-all` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list-all` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list-all` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list-all` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-get` |  | ✅ |  |
-| `api pulls repos-pulls-comments-get` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-comments-get` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-comments-get` | `--comment-id` | ✅ |  |
-| `api pulls repos-pulls-get` |  | ✅ |  |
-| `api pulls repos-pulls-get` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-get` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-get` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-comments-list` |  | ✅ |  |
-| `api pulls repos-pulls-comments-list` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-comments-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-comments-list` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-comments-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-comments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-commits-list` |  | ✅ |  |
-| `api pulls repos-pulls-commits-list` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-commits-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-commits-list` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-commits-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-commits-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-files-list` |  | ✅ |  |
-| `api pulls repos-pulls-files-list` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-files-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-files-list` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-files-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-files-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-merge-list` |  | ✅ |  |
-| `api pulls repos-pulls-merge-list` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-merge-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-merge-list` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-merge-async-get` |  | ✅ |  |
-| `api pulls repos-pulls-merge-async-get` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-merge-async-get` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-merge-async-get` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-merge-async-get` | `--uuid` | ✅ |  |
-| `api pulls repos-pulls-requested-reviewers-list` |  | ✅ |  |
-| `api pulls repos-pulls-requested-reviewers-list` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-requested-reviewers-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-requested-reviewers-list` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-reviews-list` |  | ✅ |  |
-| `api pulls repos-pulls-reviews-list` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-reviews-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-reviews-list` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-reviews-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-reviews-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-reviews-get` |  | ✅ |  |
-| `api pulls repos-pulls-reviews-get` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-reviews-get` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-reviews-get` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-reviews-get` | `--review-id` | ✅ |  |
-| `api pulls repos-pulls-reviews-comments-list` |  | ✅ |  |
-| `api pulls repos-pulls-reviews-comments-list` | `--owner` | ✅ |  |
-| `api pulls repos-pulls-reviews-comments-list` | `--repo` | ✅ |  |
-| `api pulls repos-pulls-reviews-comments-list` | `--pull-number` | ✅ |  |
-| `api pulls repos-pulls-reviews-comments-list` | `--review-id` | ✅ |  |
-| `api pulls repos-pulls-reviews-comments-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-pulls-reviews-comments-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-stacks-list` |  | ✅ |  |
-| `api pulls repos-stacks-list` | `--owner` | ✅ |  |
-| `api pulls repos-stacks-list` | `--repo` | ✅ |  |
-| `api pulls repos-stacks-list` | `--pull-request` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-stacks-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-stacks-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api pulls repos-stacks-get` |  | ✅ |  |
-| `api pulls repos-stacks-get` | `--owner` | ✅ |  |
-| `api pulls repos-stacks-get` | `--repo` | ✅ |  |
-| `api pulls repos-stacks-get` | `--stack-number` | ✅ |  |
-| `api search commits-list` |  | ✅ |  |
-| `api search commits-list` | `--q` | ✅ |  |
-| `api search commits-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search commits-list` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search commits-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search commits-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search commits-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-list` |  | ✅ |  |
-| `api search issues-list` | `--q` | ✅ |  |
-| `api search issues-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-list` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-list` | `--advanced-search` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-list` | `--search-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search labels-list` |  | ✅ |  |
-| `api search labels-list` | `--repository-id` | ✅ |  |
-| `api search labels-list` | `--q` | ✅ |  |
-| `api search labels-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search labels-list` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search labels-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search labels-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search labels-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search repositories-list` |  | ✅ |  |
-| `api search repositories-list` | `--q` | ✅ |  |
-| `api search repositories-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search repositories-list` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search repositories-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search repositories-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search repositories-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search topics-list` |  | ✅ |  |
-| `api search topics-list` | `--q` | ✅ |  |
-| `api search topics-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search topics-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search topics-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search users-list` |  | ✅ |  |
-| `api search users-list` | `--q` | ✅ |  |
-| `api search users-list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search users-list` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search users-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search users-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search users-list` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-list` |  | ✅ |  |
-| `api users user-blocks-list` |  | ✅ |  |
-| `api users user-blocks-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-blocks-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-blocks-get` |  | ✅ |  |
-| `api users user-blocks-get` | `--username` | ✅ |  |
-| `api users user-emails-list` |  | ✅ |  |
-| `api users user-emails-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-emails-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-followers-list` |  | ✅ |  |
-| `api users user-followers-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-followers-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-following-list` |  | ✅ |  |
-| `api users user-following-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-following-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-following-get` |  | ✅ |  |
-| `api users user-following-get` | `--username` | ✅ |  |
-| `api users user-gpg-keys-list` |  | ✅ |  |
-| `api users user-gpg-keys-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-gpg-keys-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-gpg-keys-get` |  | ✅ |  |
-| `api users user-gpg-keys-get` | `--gpg-key-id` | ✅ |  |
-| `api users user-issue-fields-list` |  | ✅ |  |
-| `api users user-issue-types-list` |  | ✅ |  |
-| `api users user-keys-list` |  | ✅ |  |
-| `api users user-keys-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-keys-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-keys-get` |  | ✅ |  |
-| `api users user-keys-get` | `--key-id` | ✅ |  |
-| `api users user-public-emails-list` |  | ✅ |  |
-| `api users user-public-emails-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-public-emails-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-social-accounts-list` |  | ✅ |  |
-| `api users user-social-accounts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-social-accounts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-ssh-signing-keys-list` |  | ✅ |  |
-| `api users user-ssh-signing-keys-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-ssh-signing-keys-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users user-ssh-signing-keys-get` |  | ✅ |  |
-| `api users user-ssh-signing-keys-get` | `--ssh-signing-key-id` | ✅ |  |
-| `api users user-get` |  | ✅ |  |
-| `api users user-get` | `--account-id` | ✅ |  |
+| `api repos list-activities` |  | ✅ |  |
+| `api repos list-activities` | `--owner` | ✅ |  |
+| `api repos list-activities` | `--repo` | ✅ |  |
+| `api repos list-activities` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-activities` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-activities` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-activities` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-activities` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-activities` | `--actor` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-activities` | `--time-period` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-activities` | `--activity-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-attestations` |  | ✅ |  |
+| `api repos list-attestations` | `--owner` | ✅ |  |
+| `api repos list-attestations` | `--repo` | ✅ |  |
+| `api repos list-attestations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-attestations` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-attestations` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-attestations` | `--subject-digest` | ✅ |  |
+| `api repos list-attestations` | `--predicate-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-autolinks` |  | ✅ |  |
+| `api repos list-autolinks` | `--owner` | ✅ |  |
+| `api repos list-autolinks` | `--repo` | ✅ |  |
+| `api repos get-autolink` |  | ✅ |  |
+| `api repos get-autolink` | `--owner` | ✅ |  |
+| `api repos get-autolink` | `--repo` | ✅ |  |
+| `api repos get-autolink` | `--autolink-id` | ✅ |  |
+| `api repos check-automated-security-fixes` |  | ✅ |  |
+| `api repos check-automated-security-fixes` | `--owner` | ✅ |  |
+| `api repos check-automated-security-fixes` | `--repo` | ✅ |  |
+| `api repos list-branches` |  | ✅ |  |
+| `api repos list-branches` | `--owner` | ✅ |  |
+| `api repos list-branches` | `--repo` | ✅ |  |
+| `api repos list-branches` | `--protected` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-branches` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-branches` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-branch` |  | ✅ |  |
+| `api repos get-branch` | `--owner` | ✅ |  |
+| `api repos get-branch` | `--repo` | ✅ |  |
+| `api repos get-branch` | `--branch` | ✅ |  |
+| `api repos get-branch-protection` |  | ✅ |  |
+| `api repos get-branch-protection` | `--owner` | ✅ |  |
+| `api repos get-branch-protection` | `--repo` | ✅ |  |
+| `api repos get-branch-protection` | `--branch` | ✅ |  |
+| `api repos get-admin-branch-protection` |  | ✅ |  |
+| `api repos get-admin-branch-protection` | `--owner` | ✅ |  |
+| `api repos get-admin-branch-protection` | `--repo` | ✅ |  |
+| `api repos get-admin-branch-protection` | `--branch` | ✅ |  |
+| `api repos get-pull-request-review-protection` |  | ✅ |  |
+| `api repos get-pull-request-review-protection` | `--owner` | ✅ |  |
+| `api repos get-pull-request-review-protection` | `--repo` | ✅ |  |
+| `api repos get-pull-request-review-protection` | `--branch` | ✅ |  |
+| `api repos get-commit-signature-protection` |  | ✅ |  |
+| `api repos get-commit-signature-protection` | `--owner` | ✅ |  |
+| `api repos get-commit-signature-protection` | `--repo` | ✅ |  |
+| `api repos get-commit-signature-protection` | `--branch` | ✅ |  |
+| `api repos get-status-checks-protection` |  | ✅ |  |
+| `api repos get-status-checks-protection` | `--owner` | ✅ |  |
+| `api repos get-status-checks-protection` | `--repo` | ✅ |  |
+| `api repos get-status-checks-protection` | `--branch` | ✅ |  |
+| `api repos get-all-status-check-contexts` |  | ✅ |  |
+| `api repos get-all-status-check-contexts` | `--owner` | ✅ |  |
+| `api repos get-all-status-check-contexts` | `--repo` | ✅ |  |
+| `api repos get-all-status-check-contexts` | `--branch` | ✅ |  |
+| `api repos get-access-restrictions` |  | ✅ |  |
+| `api repos get-access-restrictions` | `--owner` | ✅ |  |
+| `api repos get-access-restrictions` | `--repo` | ✅ |  |
+| `api repos get-access-restrictions` | `--branch` | ✅ |  |
+| `api repos get-apps-with-access-to-protected-branch` |  | ✅ |  |
+| `api repos get-apps-with-access-to-protected-branch` | `--owner` | ✅ |  |
+| `api repos get-apps-with-access-to-protected-branch` | `--repo` | ✅ |  |
+| `api repos get-apps-with-access-to-protected-branch` | `--branch` | ✅ |  |
+| `api repos get-teams-with-access-to-protected-branch` |  | ✅ |  |
+| `api repos get-teams-with-access-to-protected-branch` | `--owner` | ✅ |  |
+| `api repos get-teams-with-access-to-protected-branch` | `--repo` | ✅ |  |
+| `api repos get-teams-with-access-to-protected-branch` | `--branch` | ✅ |  |
+| `api repos get-users-with-access-to-protected-branch` |  | ✅ |  |
+| `api repos get-users-with-access-to-protected-branch` | `--owner` | ✅ |  |
+| `api repos get-users-with-access-to-protected-branch` | `--repo` | ✅ |  |
+| `api repos get-users-with-access-to-protected-branch` | `--branch` | ✅ |  |
+| `api repos list-collaborators` |  | ✅ |  |
+| `api repos list-collaborators` | `--owner` | ✅ |  |
+| `api repos list-collaborators` | `--repo` | ✅ |  |
+| `api repos list-collaborators` | `--affiliation` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-collaborators` | `--permission` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-collaborators` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-collaborators` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos check-collaborator` |  | ✅ |  |
+| `api repos check-collaborator` | `--owner` | ✅ |  |
+| `api repos check-collaborator` | `--repo` | ✅ |  |
+| `api repos check-collaborator` | `--username` | ✅ |  |
+| `api repos get-collaborator-permission-level` |  | ✅ |  |
+| `api repos get-collaborator-permission-level` | `--owner` | ✅ |  |
+| `api repos get-collaborator-permission-level` | `--repo` | ✅ |  |
+| `api repos get-collaborator-permission-level` | `--username` | ✅ |  |
+| `api repos list-commit-comments-for-repo` |  | ✅ |  |
+| `api repos list-commit-comments-for-repo` | `--owner` | ✅ |  |
+| `api repos list-commit-comments-for-repo` | `--repo` | ✅ |  |
+| `api repos list-commit-comments-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commit-comments-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-commit-comment` |  | ✅ |  |
+| `api repos get-commit-comment` | `--owner` | ✅ |  |
+| `api repos get-commit-comment` | `--repo` | ✅ |  |
+| `api repos get-commit-comment` | `--comment-id` | ✅ |  |
+| `api repos list-commits` |  | ✅ |  |
+| `api repos list-commits` | `--owner` | ✅ |  |
+| `api repos list-commits` | `--repo` | ✅ |  |
+| `api repos list-commits` | `--sha` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commits` | `--path` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commits` | `--author` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commits` | `--committer` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commits` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commits` | `--until` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commits` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commits` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-branches-for-head-commit` |  | ✅ |  |
+| `api repos list-branches-for-head-commit` | `--owner` | ✅ |  |
+| `api repos list-branches-for-head-commit` | `--repo` | ✅ |  |
+| `api repos list-branches-for-head-commit` | `--commit-sha` | ✅ |  |
+| `api repos list-comments-for-commit` |  | ✅ |  |
+| `api repos list-comments-for-commit` | `--owner` | ✅ |  |
+| `api repos list-comments-for-commit` | `--repo` | ✅ |  |
+| `api repos list-comments-for-commit` | `--commit-sha` | ✅ |  |
+| `api repos list-comments-for-commit` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-comments-for-commit` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-pull-requests-associated-with-commit` |  | ✅ |  |
+| `api repos list-pull-requests-associated-with-commit` | `--owner` | ✅ |  |
+| `api repos list-pull-requests-associated-with-commit` | `--repo` | ✅ |  |
+| `api repos list-pull-requests-associated-with-commit` | `--commit-sha` | ✅ |  |
+| `api repos list-pull-requests-associated-with-commit` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-pull-requests-associated-with-commit` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-commit` |  | ✅ |  |
+| `api repos get-commit` | `--owner` | ✅ |  |
+| `api repos get-commit` | `--repo` | ✅ |  |
+| `api repos get-commit` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-commit` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-commit` | `--ref` | ✅ |  |
+| `api repos get-combined-status-for-ref` |  | ✅ |  |
+| `api repos get-combined-status-for-ref` | `--owner` | ✅ |  |
+| `api repos get-combined-status-for-ref` | `--repo` | ✅ |  |
+| `api repos get-combined-status-for-ref` | `--ref` | ✅ |  |
+| `api repos get-combined-status-for-ref` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-combined-status-for-ref` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commit-statuses-for-ref` |  | ✅ |  |
+| `api repos list-commit-statuses-for-ref` | `--owner` | ✅ |  |
+| `api repos list-commit-statuses-for-ref` | `--repo` | ✅ |  |
+| `api repos list-commit-statuses-for-ref` | `--ref` | ✅ |  |
+| `api repos list-commit-statuses-for-ref` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-commit-statuses-for-ref` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-community-profile-metrics` |  | ✅ |  |
+| `api repos get-community-profile-metrics` | `--owner` | ✅ |  |
+| `api repos get-community-profile-metrics` | `--repo` | ✅ |  |
+| `api repos compare-commits` |  | ✅ |  |
+| `api repos compare-commits` | `--owner` | ✅ |  |
+| `api repos compare-commits` | `--repo` | ✅ |  |
+| `api repos compare-commits` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos compare-commits` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos compare-commits` | `--basehead` | ✅ |  |
+| `api repos list-contributors` |  | ✅ |  |
+| `api repos list-contributors` | `--owner` | ✅ |  |
+| `api repos list-contributors` | `--repo` | ✅ |  |
+| `api repos list-contributors` | `--anon` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-contributors` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-contributors` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployments` |  | ✅ |  |
+| `api repos list-deployments` | `--owner` | ✅ |  |
+| `api repos list-deployments` | `--repo` | ✅ |  |
+| `api repos list-deployments` | `--sha` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployments` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployments` | `--task` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployments` | `--environment` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployments` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployments` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-deployment` |  | ✅ |  |
+| `api repos get-deployment` | `--owner` | ✅ |  |
+| `api repos get-deployment` | `--repo` | ✅ |  |
+| `api repos get-deployment` | `--deployment-id` | ✅ |  |
+| `api repos list-deployment-statuses` |  | ✅ |  |
+| `api repos list-deployment-statuses` | `--owner` | ✅ |  |
+| `api repos list-deployment-statuses` | `--repo` | ✅ |  |
+| `api repos list-deployment-statuses` | `--deployment-id` | ✅ |  |
+| `api repos list-deployment-statuses` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployment-statuses` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-deployment-status` |  | ✅ |  |
+| `api repos get-deployment-status` | `--owner` | ✅ |  |
+| `api repos get-deployment-status` | `--repo` | ✅ |  |
+| `api repos get-deployment-status` | `--deployment-id` | ✅ |  |
+| `api repos get-deployment-status` | `--status-id` | ✅ |  |
+| `api repos get-all-environments` |  | ✅ |  |
+| `api repos get-all-environments` | `--owner` | ✅ |  |
+| `api repos get-all-environments` | `--repo` | ✅ |  |
+| `api repos get-all-environments` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-all-environments` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-all-environments` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-environment` |  | ✅ |  |
+| `api repos get-environment` | `--owner` | ✅ |  |
+| `api repos get-environment` | `--repo` | ✅ |  |
+| `api repos get-environment` | `--environment-name` | ✅ |  |
+| `api repos list-deployment-branch-policies` |  | ✅ |  |
+| `api repos list-deployment-branch-policies` | `--owner` | ✅ |  |
+| `api repos list-deployment-branch-policies` | `--repo` | ✅ |  |
+| `api repos list-deployment-branch-policies` | `--environment-name` | ✅ |  |
+| `api repos list-deployment-branch-policies` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployment-branch-policies` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deployment-branch-policies` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-deployment-branch-policy` |  | ✅ |  |
+| `api repos get-deployment-branch-policy` | `--owner` | ✅ |  |
+| `api repos get-deployment-branch-policy` | `--repo` | ✅ |  |
+| `api repos get-deployment-branch-policy` | `--environment-name` | ✅ |  |
+| `api repos get-deployment-branch-policy` | `--branch-policy-id` | ✅ |  |
+| `api repos get-all-deployment-protection-rules` |  | ✅ |  |
+| `api repos get-all-deployment-protection-rules` | `--environment-name` | ✅ |  |
+| `api repos get-all-deployment-protection-rules` | `--repo` | ✅ |  |
+| `api repos get-all-deployment-protection-rules` | `--owner` | ✅ |  |
+| `api repos list-custom-deployment-rule-integrations` |  | ✅ |  |
+| `api repos list-custom-deployment-rule-integrations` | `--environment-name` | ✅ |  |
+| `api repos list-custom-deployment-rule-integrations` | `--repo` | ✅ |  |
+| `api repos list-custom-deployment-rule-integrations` | `--owner` | ✅ |  |
+| `api repos list-custom-deployment-rule-integrations` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-custom-deployment-rule-integrations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-custom-deployment-rule-integrations` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-custom-deployment-protection-rule` |  | ✅ |  |
+| `api repos get-custom-deployment-protection-rule` | `--owner` | ✅ |  |
+| `api repos get-custom-deployment-protection-rule` | `--repo` | ✅ |  |
+| `api repos get-custom-deployment-protection-rule` | `--environment-name` | ✅ |  |
+| `api repos get-custom-deployment-protection-rule` | `--protection-rule-id` | ✅ |  |
+| `api repos list-forks` |  | ✅ |  |
+| `api repos list-forks` | `--owner` | ✅ |  |
+| `api repos list-forks` | `--repo` | ✅ |  |
+| `api repos list-forks` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-forks` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-forks` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-hash-algorithm` |  | ✅ |  |
+| `api repos get-hash-algorithm` | `--owner` | ✅ |  |
+| `api repos get-hash-algorithm` | `--repo` | ✅ |  |
+| `api repos check-immutable-releases` |  | ✅ |  |
+| `api repos check-immutable-releases` | `--owner` | ✅ |  |
+| `api repos check-immutable-releases` | `--repo` | ✅ |  |
+| `api repos list-invitations` |  | ✅ |  |
+| `api repos list-invitations` | `--owner` | ✅ |  |
+| `api repos list-invitations` | `--repo` | ✅ |  |
+| `api repos list-invitations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-invitations` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-issue-types` |  | ✅ |  |
+| `api repos list-issue-types` | `--owner` | ✅ |  |
+| `api repos list-issue-types` | `--repo` | ✅ |  |
+| `api repos list-deploy-keys` |  | ✅ |  |
+| `api repos list-deploy-keys` | `--owner` | ✅ |  |
+| `api repos list-deploy-keys` | `--repo` | ✅ |  |
+| `api repos list-deploy-keys` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-deploy-keys` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-deploy-key` |  | ✅ |  |
+| `api repos get-deploy-key` | `--owner` | ✅ |  |
+| `api repos get-deploy-key` | `--repo` | ✅ |  |
+| `api repos get-deploy-key` | `--key-id` | ✅ |  |
+| `api repos list-languages` |  | ✅ |  |
+| `api repos list-languages` | `--owner` | ✅ |  |
+| `api repos list-languages` | `--repo` | ✅ |  |
+| `api repos get-pages` |  | ✅ |  |
+| `api repos get-pages` | `--owner` | ✅ |  |
+| `api repos get-pages` | `--repo` | ✅ |  |
+| `api repos list-pages-builds` |  | ✅ |  |
+| `api repos list-pages-builds` | `--owner` | ✅ |  |
+| `api repos list-pages-builds` | `--repo` | ✅ |  |
+| `api repos list-pages-builds` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-pages-builds` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-latest-pages-build` |  | ✅ |  |
+| `api repos get-latest-pages-build` | `--owner` | ✅ |  |
+| `api repos get-latest-pages-build` | `--repo` | ✅ |  |
+| `api repos get-pages-build` |  | ✅ |  |
+| `api repos get-pages-build` | `--owner` | ✅ |  |
+| `api repos get-pages-build` | `--repo` | ✅ |  |
+| `api repos get-pages-build` | `--build-id` | ✅ |  |
+| `api repos get-pages-deployment` |  | ✅ |  |
+| `api repos get-pages-deployment` | `--owner` | ✅ |  |
+| `api repos get-pages-deployment` | `--repo` | ✅ |  |
+| `api repos get-pages-deployment` | `--pages-deployment-id` | ✅ |  |
+| `api repos get-pages-health-check` |  | ✅ |  |
+| `api repos get-pages-health-check` | `--owner` | ✅ |  |
+| `api repos get-pages-health-check` | `--repo` | ✅ |  |
+| `api repos list-planning-statuses` |  | ✅ |  |
+| `api repos list-planning-statuses` | `--owner` | ✅ |  |
+| `api repos list-planning-statuses` | `--repo` | ✅ |  |
+| `api repos check-private-vulnerability-reporting` |  | ✅ |  |
+| `api repos check-private-vulnerability-reporting` | `--owner` | ✅ |  |
+| `api repos check-private-vulnerability-reporting` | `--repo` | ✅ |  |
+| `api repos custom-properties-for-repos-get-repository-values` |  | ✅ |  |
+| `api repos custom-properties-for-repos-get-repository-values` | `--owner` | ✅ |  |
+| `api repos custom-properties-for-repos-get-repository-values` | `--repo` | ✅ |  |
+| `api repos list-releases` |  | ✅ |  |
+| `api repos list-releases` | `--owner` | ✅ |  |
+| `api repos list-releases` | `--repo` | ✅ |  |
+| `api repos list-releases` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-releases` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-release-asset` |  | ✅ |  |
+| `api repos get-release-asset` | `--owner` | ✅ |  |
+| `api repos get-release-asset` | `--repo` | ✅ |  |
+| `api repos get-release-asset` | `--asset-id` | ✅ |  |
+| `api repos get-latest-release` |  | ✅ |  |
+| `api repos get-latest-release` | `--owner` | ✅ |  |
+| `api repos get-latest-release` | `--repo` | ✅ |  |
+| `api repos get-release-by-tag` |  | ✅ |  |
+| `api repos get-release-by-tag` | `--owner` | ✅ |  |
+| `api repos get-release-by-tag` | `--repo` | ✅ |  |
+| `api repos get-release-by-tag` | `--tag` | ✅ |  |
+| `api repos get-release` |  | ✅ |  |
+| `api repos get-release` | `--owner` | ✅ |  |
+| `api repos get-release` | `--repo` | ✅ |  |
+| `api repos get-release` | `--release-id` | ✅ |  |
+| `api repos list-release-assets` |  | ✅ |  |
+| `api repos list-release-assets` | `--owner` | ✅ |  |
+| `api repos list-release-assets` | `--repo` | ✅ |  |
+| `api repos list-release-assets` | `--release-id` | ✅ |  |
+| `api repos list-release-assets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-release-assets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-branch-rules` |  | ✅ |  |
+| `api repos get-branch-rules` | `--owner` | ✅ |  |
+| `api repos get-branch-rules` | `--repo` | ✅ |  |
+| `api repos get-branch-rules` | `--branch` | ✅ |  |
+| `api repos get-branch-rules` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-branch-rules` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rulesets` |  | ✅ |  |
+| `api repos get-repo-rulesets` | `--owner` | ✅ |  |
+| `api repos get-repo-rulesets` | `--repo` | ✅ |  |
+| `api repos get-repo-rulesets` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rulesets` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rulesets` | `--includes-parents` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rulesets` | `--targets` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rule-suites` |  | ✅ |  |
+| `api repos get-repo-rule-suites` | `--owner` | ✅ |  |
+| `api repos get-repo-rule-suites` | `--repo` | ✅ |  |
+| `api repos get-repo-rule-suites` | `--ref` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rule-suites` | `--time-period` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rule-suites` | `--actor-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rule-suites` | `--rule-suite-result` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rule-suites` | `--evaluate-status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rule-suites` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rule-suites` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-rule-suite` |  | ✅ |  |
+| `api repos get-repo-rule-suite` | `--owner` | ✅ |  |
+| `api repos get-repo-rule-suite` | `--repo` | ✅ |  |
+| `api repos get-repo-rule-suite` | `--rule-suite-id` | ✅ |  |
+| `api repos get-repo-rule-suite` | `--include-metadata` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-ruleset` |  | ✅ |  |
+| `api repos get-repo-ruleset` | `--owner` | ✅ |  |
+| `api repos get-repo-ruleset` | `--repo` | ✅ |  |
+| `api repos get-repo-ruleset` | `--ruleset-id` | ✅ |  |
+| `api repos get-repo-ruleset` | `--includes-parents` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-ruleset-history` |  | ✅ |  |
+| `api repos get-repo-ruleset-history` | `--owner` | ✅ |  |
+| `api repos get-repo-ruleset-history` | `--repo` | ✅ |  |
+| `api repos get-repo-ruleset-history` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-ruleset-history` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-repo-ruleset-history` | `--ruleset-id` | ✅ |  |
+| `api repos get-repo-ruleset-version` |  | ✅ |  |
+| `api repos get-repo-ruleset-version` | `--owner` | ✅ |  |
+| `api repos get-repo-ruleset-version` | `--repo` | ✅ |  |
+| `api repos get-repo-ruleset-version` | `--ruleset-id` | ✅ |  |
+| `api repos get-repo-ruleset-version` | `--version-id` | ✅ |  |
+| `api repos get-code-frequency-stats` |  | ✅ |  |
+| `api repos get-code-frequency-stats` | `--owner` | ✅ |  |
+| `api repos get-code-frequency-stats` | `--repo` | ✅ |  |
+| `api repos get-commit-activity-stats` |  | ✅ |  |
+| `api repos get-commit-activity-stats` | `--owner` | ✅ |  |
+| `api repos get-commit-activity-stats` | `--repo` | ✅ |  |
+| `api repos get-contributors-stats` |  | ✅ |  |
+| `api repos get-contributors-stats` | `--owner` | ✅ |  |
+| `api repos get-contributors-stats` | `--repo` | ✅ |  |
+| `api repos get-participation-stats` |  | ✅ |  |
+| `api repos get-participation-stats` | `--owner` | ✅ |  |
+| `api repos get-participation-stats` | `--repo` | ✅ |  |
+| `api repos get-punch-card-stats` |  | ✅ |  |
+| `api repos get-punch-card-stats` | `--owner` | ✅ |  |
+| `api repos get-punch-card-stats` | `--repo` | ✅ |  |
+| `api repos list-tags` |  | ✅ |  |
+| `api repos list-tags` | `--owner` | ✅ |  |
+| `api repos list-tags` | `--repo` | ✅ |  |
+| `api repos list-tags` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-tags` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-teams` |  | ✅ |  |
+| `api repos list-teams` | `--owner` | ✅ |  |
+| `api repos list-teams` | `--repo` | ✅ |  |
+| `api repos list-teams` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-teams` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-all-topics` |  | ✅ |  |
+| `api repos get-all-topics` | `--owner` | ✅ |  |
+| `api repos get-all-topics` | `--repo` | ✅ |  |
+| `api repos get-all-topics` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-all-topics` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-all-topics` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-clones` |  | ✅ |  |
+| `api repos get-clones` | `--owner` | ✅ |  |
+| `api repos get-clones` | `--repo` | ✅ |  |
+| `api repos get-clones` | `--per` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos get-top-paths` |  | ✅ |  |
+| `api repos get-top-paths` | `--owner` | ✅ |  |
+| `api repos get-top-paths` | `--repo` | ✅ |  |
+| `api repos get-top-referrers` |  | ✅ |  |
+| `api repos get-top-referrers` | `--owner` | ✅ |  |
+| `api repos get-top-referrers` | `--repo` | ✅ |  |
+| `api repos get-views` |  | ✅ |  |
+| `api repos get-views` | `--owner` | ✅ |  |
+| `api repos get-views` | `--repo` | ✅ |  |
+| `api repos get-views` | `--per` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos check-vulnerability-alerts` |  | ✅ |  |
+| `api repos check-vulnerability-alerts` | `--owner` | ✅ |  |
+| `api repos check-vulnerability-alerts` | `--repo` | ✅ |  |
+| `api repos list-public` |  | ✅ |  |
+| `api repos list-public` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` |  | ✅ |  |
+| `api repos list-for-authenticated-user` | `--visibility` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` | `--affiliation` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-authenticated-user` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-invitations-for-authenticated-user` |  | ✅ |  |
+| `api repos list-invitations-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-invitations-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-user` |  | ✅ |  |
+| `api repos list-for-user` | `--username` | ✅ |  |
+| `api repos list-for-user` | `--type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-user` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-user` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api repos list-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` |  | ✅ |  |
+| `api secret-scanning list-alerts-for-org` | `--org` | ✅ |  |
+| `api secret-scanning list-alerts-for-org` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--secret-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--exclude-secret-types` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--exclude-providers` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--providers` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--resolution` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--validity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--is-publicly-leaked` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--is-multi-repo` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--hide-secret` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--is-bypassed` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--included-metadata` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-org` | `--owner-email-hash` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-org-custom-patterns` |  | ✅ |  |
+| `api secret-scanning list-org-custom-patterns` | `--org` | ✅ |  |
+| `api secret-scanning list-org-custom-patterns` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-org-custom-patterns` | `--push-protection` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-org-custom-patterns` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-org-custom-patterns` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-org-custom-patterns` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-org-custom-patterns` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-org-pattern-configs` |  | ✅ |  |
+| `api secret-scanning list-org-pattern-configs` | `--org` | ✅ |  |
+| `api secret-scanning list-alerts-for-repo` |  | ✅ |  |
+| `api secret-scanning list-alerts-for-repo` | `--owner` | ✅ |  |
+| `api secret-scanning list-alerts-for-repo` | `--repo` | ✅ |  |
+| `api secret-scanning list-alerts-for-repo` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--secret-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--exclude-secret-types` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--exclude-providers` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--providers` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--resolution` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--assignee` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--validity` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--is-publicly-leaked` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--is-multi-repo` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--hide-secret` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--is-bypassed` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--included-metadata` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-alerts-for-repo` | `--owner-email-hash` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning get-alert` |  | ✅ |  |
+| `api secret-scanning get-alert` | `--owner` | ✅ |  |
+| `api secret-scanning get-alert` | `--repo` | ✅ |  |
+| `api secret-scanning get-alert` | `--alert-number` | ✅ |  |
+| `api secret-scanning get-alert` | `--hide-secret` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-locations-for-alert` |  | ✅ |  |
+| `api secret-scanning list-locations-for-alert` | `--owner` | ✅ |  |
+| `api secret-scanning list-locations-for-alert` | `--repo` | ✅ |  |
+| `api secret-scanning list-locations-for-alert` | `--alert-number` | ✅ |  |
+| `api secret-scanning list-locations-for-alert` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-locations-for-alert` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-repo-custom-patterns` |  | ✅ |  |
+| `api secret-scanning list-repo-custom-patterns` | `--owner` | ✅ |  |
+| `api secret-scanning list-repo-custom-patterns` | `--repo` | ✅ |  |
+| `api secret-scanning list-repo-custom-patterns` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-repo-custom-patterns` | `--push-protection` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-repo-custom-patterns` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-repo-custom-patterns` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-repo-custom-patterns` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning list-repo-custom-patterns` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api secret-scanning get-scan-history` |  | ✅ |  |
+| `api secret-scanning get-scan-history` | `--owner` | ✅ |  |
+| `api secret-scanning get-scan-history` | `--repo` | ✅ |  |
+| `api hosted-compute list-network-configurations-for-org` |  | ✅ |  |
+| `api hosted-compute list-network-configurations-for-org` | `--org` | ✅ |  |
+| `api hosted-compute list-network-configurations-for-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api hosted-compute list-network-configurations-for-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api hosted-compute list-network-configurations-for-org` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api hosted-compute get-network-configuration-for-org` |  | ✅ |  |
+| `api hosted-compute get-network-configuration-for-org` | `--org` | ✅ |  |
+| `api hosted-compute get-network-configuration-for-org` | `--network-configuration-id` | ✅ |  |
+| `api hosted-compute get-network-settings-for-org` |  | ✅ |  |
+| `api hosted-compute get-network-settings-for-org` | `--org` | ✅ |  |
+| `api hosted-compute get-network-settings-for-org` | `--network-settings-id` | ✅ |  |
+| `api teams list` |  | ✅ |  |
+| `api teams list` | `--org` | ✅ |  |
+| `api teams list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list` | `--team-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams get-by-name` |  | ✅ |  |
+| `api teams get-by-name` | `--org` | ✅ |  |
+| `api teams get-by-name` | `--team-slug` | ✅ |  |
+| `api teams list-pending-invitations-in-org` |  | ✅ |  |
+| `api teams list-pending-invitations-in-org` | `--org` | ✅ |  |
+| `api teams list-pending-invitations-in-org` | `--team-slug` | ✅ |  |
+| `api teams list-pending-invitations-in-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-pending-invitations-in-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-members-in-org` |  | ✅ |  |
+| `api teams list-members-in-org` | `--org` | ✅ |  |
+| `api teams list-members-in-org` | `--team-slug` | ✅ |  |
+| `api teams list-members-in-org` | `--role` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-members-in-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-members-in-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams get-membership-for-user-in-org` |  | ✅ |  |
+| `api teams get-membership-for-user-in-org` | `--org` | ✅ |  |
+| `api teams get-membership-for-user-in-org` | `--team-slug` | ✅ |  |
+| `api teams get-membership-for-user-in-org` | `--username` | ✅ |  |
+| `api teams list-repos-in-org` |  | ✅ |  |
+| `api teams list-repos-in-org` | `--org` | ✅ |  |
+| `api teams list-repos-in-org` | `--team-slug` | ✅ |  |
+| `api teams list-repos-in-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-repos-in-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams check-permissions-for-repo-in-org` |  | ✅ |  |
+| `api teams check-permissions-for-repo-in-org` | `--org` | ✅ |  |
+| `api teams check-permissions-for-repo-in-org` | `--team-slug` | ✅ |  |
+| `api teams check-permissions-for-repo-in-org` | `--owner` | ✅ |  |
+| `api teams check-permissions-for-repo-in-org` | `--repo` | ✅ |  |
+| `api teams list-child-in-org` |  | ✅ |  |
+| `api teams list-child-in-org` | `--org` | ✅ |  |
+| `api teams list-child-in-org` | `--team-slug` | ✅ |  |
+| `api teams list-child-in-org` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-child-in-org` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams get-legacy` |  | ✅ |  |
+| `api teams get-legacy` | `--team-id` | ✅ |  |
+| `api teams list-pending-invitations-legacy` |  | ✅ |  |
+| `api teams list-pending-invitations-legacy` | `--team-id` | ✅ |  |
+| `api teams list-pending-invitations-legacy` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-pending-invitations-legacy` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-members-legacy` |  | ✅ |  |
+| `api teams list-members-legacy` | `--team-id` | ✅ |  |
+| `api teams list-members-legacy` | `--role` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-members-legacy` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-members-legacy` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams get-member-legacy` |  | ✅ |  |
+| `api teams get-member-legacy` | `--team-id` | ✅ |  |
+| `api teams get-member-legacy` | `--username` | ✅ |  |
+| `api teams get-membership-for-user-legacy` |  | ✅ |  |
+| `api teams get-membership-for-user-legacy` | `--team-id` | ✅ |  |
+| `api teams get-membership-for-user-legacy` | `--username` | ✅ |  |
+| `api teams list-repos-legacy` |  | ✅ |  |
+| `api teams list-repos-legacy` | `--team-id` | ✅ |  |
+| `api teams list-repos-legacy` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-repos-legacy` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams check-permissions-for-repo-legacy` |  | ✅ |  |
+| `api teams check-permissions-for-repo-legacy` | `--team-id` | ✅ |  |
+| `api teams check-permissions-for-repo-legacy` | `--owner` | ✅ |  |
+| `api teams check-permissions-for-repo-legacy` | `--repo` | ✅ |  |
+| `api teams list-child-legacy` |  | ✅ |  |
+| `api teams list-child-legacy` | `--team-id` | ✅ |  |
+| `api teams list-child-legacy` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-child-legacy` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-for-authenticated-user` |  | ✅ |  |
+| `api teams list-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api teams list-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api rate-limit-get` |  | ✅ |  |
+| `api checks get` |  | ✅ |  |
+| `api checks get` | `--owner` | ✅ |  |
+| `api checks get` | `--repo` | ✅ |  |
+| `api checks get` | `--check-run-id` | ✅ |  |
+| `api checks get-suite` |  | ✅ |  |
+| `api checks get-suite` | `--owner` | ✅ |  |
+| `api checks get-suite` | `--repo` | ✅ |  |
+| `api checks get-suite` | `--check-suite-id` | ✅ |  |
+| `api checks list-for-suite` |  | ✅ |  |
+| `api checks list-for-suite` | `--owner` | ✅ |  |
+| `api checks list-for-suite` | `--repo` | ✅ |  |
+| `api checks list-for-suite` | `--check-suite-id` | ✅ |  |
+| `api checks list-for-suite` | `--check-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-suite` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-suite` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-suite` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-suite` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-suite` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-ref` |  | ✅ |  |
+| `api checks list-for-ref` | `--owner` | ✅ |  |
+| `api checks list-for-ref` | `--repo` | ✅ |  |
+| `api checks list-for-ref` | `--ref` | ✅ |  |
+| `api checks list-for-ref` | `--check-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-ref` | `--status` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-ref` | `--filter` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-ref` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-ref` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-ref` | `--app-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-for-ref` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-suites-for-ref` |  | ✅ |  |
+| `api checks list-suites-for-ref` | `--owner` | ✅ |  |
+| `api checks list-suites-for-ref` | `--repo` | ✅ |  |
+| `api checks list-suites-for-ref` | `--ref` | ✅ |  |
+| `api checks list-suites-for-ref` | `--app-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-suites-for-ref` | `--check-name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-suites-for-ref` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-suites-for-ref` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api checks list-suites-for-ref` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-quality list-findings-for-repo` |  | ✅ |  |
+| `api code-quality list-findings-for-repo` | `--owner` | ✅ |  |
+| `api code-quality list-findings-for-repo` | `--repo` | ✅ |  |
+| `api code-quality list-findings-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-quality list-findings-for-repo` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-quality list-findings-for-repo` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-quality list-findings-for-repo` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-quality list-findings-for-repo` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api code-quality get-finding` |  | ✅ |  |
+| `api code-quality get-finding` | `--owner` | ✅ |  |
+| `api code-quality get-finding` | `--repo` | ✅ |  |
+| `api code-quality get-finding` | `--finding-number` | ✅ |  |
+| `api code-quality get-setup` |  | ✅ |  |
+| `api code-quality get-setup` | `--owner` | ✅ |  |
+| `api code-quality get-setup` | `--repo` | ✅ |  |
+| `api reactions list-for-commit-comment` |  | ✅ |  |
+| `api reactions list-for-commit-comment` | `--owner` | ✅ |  |
+| `api reactions list-for-commit-comment` | `--repo` | ✅ |  |
+| `api reactions list-for-commit-comment` | `--comment-id` | ✅ |  |
+| `api reactions list-for-commit-comment` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-commit-comment` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-commit-comment` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-issue-comment` |  | ✅ |  |
+| `api reactions list-for-issue-comment` | `--owner` | ✅ |  |
+| `api reactions list-for-issue-comment` | `--repo` | ✅ |  |
+| `api reactions list-for-issue-comment` | `--comment-id` | ✅ |  |
+| `api reactions list-for-issue-comment` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-issue-comment` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-issue-comment` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-issue` |  | ✅ |  |
+| `api reactions list-for-issue` | `--owner` | ✅ |  |
+| `api reactions list-for-issue` | `--repo` | ✅ |  |
+| `api reactions list-for-issue` | `--issue-number` | ✅ |  |
+| `api reactions list-for-issue` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-issue` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-issue` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-pull-request-review-comment` |  | ✅ |  |
+| `api reactions list-for-pull-request-review-comment` | `--owner` | ✅ |  |
+| `api reactions list-for-pull-request-review-comment` | `--repo` | ✅ |  |
+| `api reactions list-for-pull-request-review-comment` | `--comment-id` | ✅ |  |
+| `api reactions list-for-pull-request-review-comment` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-pull-request-review-comment` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-pull-request-review-comment` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-release` |  | ✅ |  |
+| `api reactions list-for-release` | `--owner` | ✅ |  |
+| `api reactions list-for-release` | `--repo` | ✅ |  |
+| `api reactions list-for-release` | `--release-id` | ✅ |  |
+| `api reactions list-for-release` | `--content` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-release` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api reactions list-for-release` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependency-graph diff-range` |  | ✅ |  |
+| `api dependency-graph diff-range` | `--owner` | ✅ |  |
+| `api dependency-graph diff-range` | `--repo` | ✅ |  |
+| `api dependency-graph diff-range` | `--basehead` | ✅ |  |
+| `api dependency-graph diff-range` | `--name` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api dependency-graph export-sbom` |  | ✅ |  |
+| `api dependency-graph export-sbom` | `--owner` | ✅ |  |
+| `api dependency-graph export-sbom` | `--repo` | ✅ |  |
+| `api pulls list` |  | ✅ |  |
+| `api pulls list` | `--owner` | ✅ |  |
+| `api pulls list` | `--repo` | ✅ |  |
+| `api pulls list` | `--state` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list` | `--head` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list` | `--base` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments-for-repo` |  | ✅ |  |
+| `api pulls list-review-comments-for-repo` | `--owner` | ✅ |  |
+| `api pulls list-review-comments-for-repo` | `--repo` | ✅ |  |
+| `api pulls list-review-comments-for-repo` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments-for-repo` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments-for-repo` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments-for-repo` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments-for-repo` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls get-review-comment` |  | ✅ |  |
+| `api pulls get-review-comment` | `--owner` | ✅ |  |
+| `api pulls get-review-comment` | `--repo` | ✅ |  |
+| `api pulls get-review-comment` | `--comment-id` | ✅ |  |
+| `api pulls get` |  | ✅ |  |
+| `api pulls get` | `--owner` | ✅ |  |
+| `api pulls get` | `--repo` | ✅ |  |
+| `api pulls get` | `--pull-number` | ✅ |  |
+| `api pulls list-review-comments` |  | ✅ |  |
+| `api pulls list-review-comments` | `--owner` | ✅ |  |
+| `api pulls list-review-comments` | `--repo` | ✅ |  |
+| `api pulls list-review-comments` | `--pull-number` | ✅ |  |
+| `api pulls list-review-comments` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments` | `--direction` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-review-comments` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-commits` |  | ✅ |  |
+| `api pulls list-commits` | `--owner` | ✅ |  |
+| `api pulls list-commits` | `--repo` | ✅ |  |
+| `api pulls list-commits` | `--pull-number` | ✅ |  |
+| `api pulls list-commits` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-commits` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-files` |  | ✅ |  |
+| `api pulls list-files` | `--owner` | ✅ |  |
+| `api pulls list-files` | `--repo` | ✅ |  |
+| `api pulls list-files` | `--pull-number` | ✅ |  |
+| `api pulls list-files` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-files` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls check-if-merged` |  | ✅ |  |
+| `api pulls check-if-merged` | `--owner` | ✅ |  |
+| `api pulls check-if-merged` | `--repo` | ✅ |  |
+| `api pulls check-if-merged` | `--pull-number` | ✅ |  |
+| `api pulls get-merge-async-result` |  | ✅ |  |
+| `api pulls get-merge-async-result` | `--owner` | ✅ |  |
+| `api pulls get-merge-async-result` | `--repo` | ✅ |  |
+| `api pulls get-merge-async-result` | `--pull-number` | ✅ |  |
+| `api pulls get-merge-async-result` | `--uuid` | ✅ |  |
+| `api pulls list-requested-reviewers` |  | ✅ |  |
+| `api pulls list-requested-reviewers` | `--owner` | ✅ |  |
+| `api pulls list-requested-reviewers` | `--repo` | ✅ |  |
+| `api pulls list-requested-reviewers` | `--pull-number` | ✅ |  |
+| `api pulls list-reviews` |  | ✅ |  |
+| `api pulls list-reviews` | `--owner` | ✅ |  |
+| `api pulls list-reviews` | `--repo` | ✅ |  |
+| `api pulls list-reviews` | `--pull-number` | ✅ |  |
+| `api pulls list-reviews` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-reviews` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls get-review` |  | ✅ |  |
+| `api pulls get-review` | `--owner` | ✅ |  |
+| `api pulls get-review` | `--repo` | ✅ |  |
+| `api pulls get-review` | `--pull-number` | ✅ |  |
+| `api pulls get-review` | `--review-id` | ✅ |  |
+| `api pulls list-comments-for-review` |  | ✅ |  |
+| `api pulls list-comments-for-review` | `--owner` | ✅ |  |
+| `api pulls list-comments-for-review` | `--repo` | ✅ |  |
+| `api pulls list-comments-for-review` | `--pull-number` | ✅ |  |
+| `api pulls list-comments-for-review` | `--review-id` | ✅ |  |
+| `api pulls list-comments-for-review` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls list-comments-for-review` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls pull-request-stacks-list` |  | ✅ |  |
+| `api pulls pull-request-stacks-list` | `--owner` | ✅ |  |
+| `api pulls pull-request-stacks-list` | `--repo` | ✅ |  |
+| `api pulls pull-request-stacks-list` | `--pull-request` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls pull-request-stacks-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls pull-request-stacks-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api pulls pull-request-stacks-get` |  | ✅ |  |
+| `api pulls pull-request-stacks-get` | `--owner` | ✅ |  |
+| `api pulls pull-request-stacks-get` | `--repo` | ✅ |  |
+| `api pulls pull-request-stacks-get` | `--stack-number` | ✅ |  |
+| `api search commits` |  | ✅ |  |
+| `api search commits` | `--q` | ✅ |  |
+| `api search commits` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search commits` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search commits` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search commits` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search commits` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` |  | ✅ |  |
+| `api search issues-and-pull-requests` | `--q` | ✅ |  |
+| `api search issues-and-pull-requests` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` | `--advanced-search` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` | `--search-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search labels` |  | ✅ |  |
+| `api search labels` | `--repository-id` | ✅ |  |
+| `api search labels` | `--q` | ✅ |  |
+| `api search labels` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search labels` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search labels` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search labels` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search labels` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search repos` |  | ✅ |  |
+| `api search repos` | `--q` | ✅ |  |
+| `api search repos` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search repos` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search repos` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search repos` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search repos` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search topics` |  | ✅ |  |
+| `api search topics` | `--q` | ✅ |  |
+| `api search topics` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search topics` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search topics` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search users` |  | ✅ |  |
+| `api search users` | `--q` | ✅ |  |
+| `api search users` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search users` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search users` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search users` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search users` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users get-authenticated` |  | ✅ |  |
+| `api users list-blocked-by-authenticated-user` |  | ✅ |  |
+| `api users list-blocked-by-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-blocked-by-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users check-blocked` |  | ✅ |  |
+| `api users check-blocked` | `--username` | ✅ |  |
+| `api users list-emails-for-authenticated-user` |  | ✅ |  |
+| `api users list-emails-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-emails-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-followers-for-authenticated-user` |  | ✅ |  |
+| `api users list-followers-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-followers-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-followed-by-authenticated-user` |  | ✅ |  |
+| `api users list-followed-by-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-followed-by-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users check-person-is-followed-by-authenticated` |  | ✅ |  |
+| `api users check-person-is-followed-by-authenticated` | `--username` | ✅ |  |
+| `api users list-gpg-keys-for-authenticated-user` |  | ✅ |  |
+| `api users list-gpg-keys-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-gpg-keys-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users get-gpg-key-for-authenticated-user` |  | ✅ |  |
+| `api users get-gpg-key-for-authenticated-user` | `--gpg-key-id` | ✅ |  |
+| `api users list-issue-fields-for-authenticated-user` |  | ✅ |  |
+| `api users list-issue-types-for-authenticated-user` |  | ✅ |  |
+| `api users list-public-ssh-keys-for-authenticated-user` |  | ✅ |  |
+| `api users list-public-ssh-keys-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-public-ssh-keys-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users get-public-ssh-key-for-authenticated-user` |  | ✅ |  |
+| `api users get-public-ssh-key-for-authenticated-user` | `--key-id` | ✅ |  |
+| `api users list-public-emails-for-authenticated-user` |  | ✅ |  |
+| `api users list-public-emails-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-public-emails-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-social-accounts-for-authenticated-user` |  | ✅ |  |
+| `api users list-social-accounts-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-social-accounts-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-ssh-signing-keys-for-authenticated-user` |  | ✅ |  |
+| `api users list-ssh-signing-keys-for-authenticated-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-ssh-signing-keys-for-authenticated-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users get-ssh-signing-key-for-authenticated-user` |  | ✅ |  |
+| `api users get-ssh-signing-key-for-authenticated-user` | `--ssh-signing-key-id` | ✅ |  |
+| `api users get-by-id` |  | ✅ |  |
+| `api users get-by-id` | `--account-id` | ✅ |  |
 | `api users list` |  | ✅ |  |
 | `api users list` | `--since` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api users list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users get` |  | ✅ |  |
-| `api users get` | `--username` | ✅ |  |
-| `api users attestations-get` |  | ✅ |  |
-| `api users attestations-get` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users attestations-get` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users attestations-get` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users attestations-get` | `--username` | ✅ |  |
-| `api users attestations-get` | `--subject-digest` | ✅ |  |
-| `api users attestations-get` | `--predicate-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users followers-list` |  | ✅ |  |
-| `api users followers-list` | `--username` | ✅ |  |
-| `api users followers-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users followers-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users following-list` |  | ✅ |  |
-| `api users following-list` | `--username` | ✅ |  |
-| `api users following-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users following-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users following-get` |  | ✅ |  |
-| `api users following-get` | `--username` | ✅ |  |
-| `api users following-get` | `--target-user` | ✅ |  |
-| `api users gpg-keys-list` |  | ✅ |  |
-| `api users gpg-keys-list` | `--username` | ✅ |  |
-| `api users gpg-keys-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users gpg-keys-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users hovercard-list` |  | ✅ |  |
-| `api users hovercard-list` | `--username` | ✅ |  |
-| `api users hovercard-list` | `--subject-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users hovercard-list` | `--subject-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users keys-list` |  | ✅ |  |
-| `api users keys-list` | `--username` | ✅ |  |
-| `api users keys-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users keys-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users social-accounts-list` |  | ✅ |  |
-| `api users social-accounts-list` | `--username` | ✅ |  |
-| `api users social-accounts-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users social-accounts-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users ssh-signing-keys-list` |  | ✅ |  |
-| `api users ssh-signing-keys-list` | `--username` | ✅ |  |
-| `api users ssh-signing-keys-list` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api users ssh-signing-keys-list` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users get-by-username` |  | ✅ |  |
+| `api users get-by-username` | `--username` | ✅ |  |
+| `api users list-attestations` |  | ✅ |  |
+| `api users list-attestations` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-attestations` | `--before` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-attestations` | `--after` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-attestations` | `--username` | ✅ |  |
+| `api users list-attestations` | `--subject-digest` | ✅ |  |
+| `api users list-attestations` | `--predicate-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-followers-for-user` |  | ✅ |  |
+| `api users list-followers-for-user` | `--username` | ✅ |  |
+| `api users list-followers-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-followers-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-following-for-user` |  | ✅ |  |
+| `api users list-following-for-user` | `--username` | ✅ |  |
+| `api users list-following-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-following-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users check-following-for-user` |  | ✅ |  |
+| `api users check-following-for-user` | `--username` | ✅ |  |
+| `api users check-following-for-user` | `--target-user` | ✅ |  |
+| `api users list-gpg-keys-for-user` |  | ✅ |  |
+| `api users list-gpg-keys-for-user` | `--username` | ✅ |  |
+| `api users list-gpg-keys-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-gpg-keys-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users get-context-for-user` |  | ✅ |  |
+| `api users get-context-for-user` | `--username` | ✅ |  |
+| `api users get-context-for-user` | `--subject-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users get-context-for-user` | `--subject-id` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-public-keys-for-user` |  | ✅ |  |
+| `api users list-public-keys-for-user` | `--username` | ✅ |  |
+| `api users list-public-keys-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-public-keys-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-social-accounts-for-user` |  | ✅ |  |
+| `api users list-social-accounts-for-user` | `--username` | ✅ |  |
+| `api users list-social-accounts-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-social-accounts-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-ssh-signing-keys-for-user` |  | ✅ |  |
+| `api users list-ssh-signing-keys-for-user` | `--username` | ✅ |  |
+| `api users list-ssh-signing-keys-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api users list-ssh-signing-keys-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `repos add` |  | ✅ |  |
 | `repos list` |  | ✅ |  |
 | `repos show` |  | ✅ |  |

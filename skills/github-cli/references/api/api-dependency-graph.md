@@ -2,7 +2,7 @@
 
 # GitHub API: dependency-graph
 
-## `gthb api dependency-graph repos-dependency-graph-compare-get [options]`
+## `gthb api dependency-graph diff-range [options]`
 
 - What: Get a diff of the dependencies between commits
 - Call: `GET /repos/{owner}/{repo}/dependency-graph/compare/{basehead}`, effect: read
@@ -14,7 +14,7 @@
 | `--basehead <value>` | yes | The base and head Git revisions to compare. The Git revisions will be resolved to commit SHAs. Named revisions will be resolved to their corresponding HEAD commits, and an appropriate merge base will be determined. This parameter expects the format \`{base}...{head}\`. |
 | `--name <value>` | no | The full path, relative to the repository root, of the dependency manifest file. |
 
-## `gthb api dependency-graph repos-dependency-graph-sbom-list [options]`
+## `gthb api dependency-graph export-sbom [options]`
 
 - What: Export a software bill of materials (SBOM) for a repository.
 - Call: `GET /repos/{owner}/{repo}/dependency-graph/sbom`, effect: read, deprecated
