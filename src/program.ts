@@ -65,7 +65,7 @@ const FIRST_SCREEN: FirstScreen = {
     { command: "issues list assignee:none", does: "narrow by repository, state, label or milestone" },
     { command: "issues context octo-org/app#12", does: "an issue, its newest comments, relations and gaps" },
     { command: "repos show octo-org/app", does: "description, topics, default branch and README" },
-    { command: "api repos-pulls-list --owner …", does: "pull requests and any other REST read, one command each" },
+    { command: "api pulls list --owner …", does: "pull requests and any other REST read, live" },
   ],
   start: "gthb personal session start --owner <user or organization>",
 }

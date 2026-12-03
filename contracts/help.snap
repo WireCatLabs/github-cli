@@ -12,7 +12,7 @@ What you can do:
   issues list assignee:none       narrow by repository, state, label or milestone
   issues context octo-org/app#12  an issue, its newest comments, relations and gaps
   repos show octo-org/app         description, topics, default branch and README
-  api repos-pulls-list --owner …  pull requests and any other REST read, one command each
+  api pulls list --owner …        pull requests and any other REST read, live
 
 Search everything:    wcat search all '<words>' --compact   this tool's data with mail, chats and notes
 Other WireCat tools:  wcat --help
