@@ -2074,79 +2074,79 @@
       "path": [
         "api",
         "copilot",
-        "copilot-enterprise-one-day-usage-metrics"
+        "enterprise-one-day-usage-metrics"
       ],
       "summary": "Get Copilot enterprise usage metrics for a specific day — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-enterprise-one-day-usage-metrics"
+      "permission": "api.copilot.enterprise-one-day-usage-metrics"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-enterprise-usage-metrics"
+        "enterprise-usage-metrics"
       ],
       "summary": "Get Copilot enterprise usage metrics — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-enterprise-usage-metrics"
+      "permission": "api.copilot.enterprise-usage-metrics"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-enterprise-repos-one-day-report"
+        "enterprise-repos-one-day-report"
       ],
       "summary": "Get Copilot enterprise repository report for a specific day — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-enterprise-repos-one-day-report"
+      "permission": "api.copilot.enterprise-repos-one-day-report"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-enterprise-user-teams-one-day-report"
+        "enterprise-user-teams-one-day-report"
       ],
       "summary": "Get Copilot enterprise user-teams report for a specific day — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-enterprise-user-teams-one-day-report"
+      "permission": "api.copilot.enterprise-user-teams-one-day-report"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-users-one-day-usage-metrics"
+        "users-one-day-usage-metrics"
       ],
       "summary": "Get Copilot users usage metrics for a specific day — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-users-one-day-usage-metrics"
+      "permission": "api.copilot.users-one-day-usage-metrics"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-users-usage-metrics"
+        "users-usage-metrics"
       ],
       "summary": "Get Copilot users usage metrics — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-users-usage-metrics"
+      "permission": "api.copilot.users-usage-metrics"
     },
     {
       "path": [
@@ -2243,92 +2243,92 @@
       "path": [
         "api",
         "copilot",
-        "copilot-content-exclusion-for-organization"
+        "content-exclusion-for-organization"
       ],
       "summary": "Get Copilot content exclusion rules for an organization — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-content-exclusion-for-organization"
+      "permission": "api.copilot.content-exclusion-for-organization"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-organization-one-day-usage-metrics"
+        "organization-one-day-usage-metrics"
       ],
       "summary": "Get Copilot organization usage metrics for a specific day — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-organization-one-day-usage-metrics"
+      "permission": "api.copilot.organization-one-day-usage-metrics"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-organization-usage-metrics"
+        "organization-usage-metrics"
       ],
       "summary": "Get Copilot organization usage metrics — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-organization-usage-metrics"
+      "permission": "api.copilot.organization-usage-metrics"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-organization-repos-one-day-report"
+        "organization-repos-one-day-report"
       ],
       "summary": "Get Copilot organization repository report for a specific day — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-organization-repos-one-day-report"
+      "permission": "api.copilot.organization-repos-one-day-report"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-organization-user-teams-one-day-report"
+        "organization-user-teams-one-day-report"
       ],
       "summary": "Get Copilot organization user-teams report for a specific day — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-organization-user-teams-one-day-report"
+      "permission": "api.copilot.organization-user-teams-one-day-report"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-organization-users-one-day-usage-metrics"
+        "organization-users-one-day-usage-metrics"
       ],
       "summary": "Get Copilot organization users usage metrics for a specific day — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-organization-users-one-day-usage-metrics"
+      "permission": "api.copilot.organization-users-one-day-usage-metrics"
     },
     {
       "path": [
         "api",
         "copilot",
-        "copilot-organization-users-usage-metrics"
+        "organization-users-usage-metrics"
       ],
       "summary": "Get Copilot organization users usage metrics — read (GET…",
       "effects": {
         "remote": "read",
         "local": "none"
       },
-      "permission": "api.copilot.copilot-organization-users-usage-metrics"
+      "permission": "api.copilot.organization-users-usage-metrics"
     },
     {
       "path": [

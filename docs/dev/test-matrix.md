@@ -649,22 +649,22 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api code-security get-configuration-for-repository` |  | ✅ |  |
 | `api code-security get-configuration-for-repository` | `--owner` | ✅ |  |
 | `api code-security get-configuration-for-repository` | `--repo` | ✅ |  |
-| `api copilot copilot-enterprise-one-day-usage-metrics` |  | ✅ |  |
-| `api copilot copilot-enterprise-one-day-usage-metrics` | `--enterprise` | ✅ |  |
-| `api copilot copilot-enterprise-one-day-usage-metrics` | `--day` | ✅ |  |
-| `api copilot copilot-enterprise-usage-metrics` |  | ✅ |  |
-| `api copilot copilot-enterprise-usage-metrics` | `--enterprise` | ✅ |  |
-| `api copilot copilot-enterprise-repos-one-day-report` |  | ✅ |  |
-| `api copilot copilot-enterprise-repos-one-day-report` | `--enterprise` | ✅ |  |
-| `api copilot copilot-enterprise-repos-one-day-report` | `--day` | ✅ |  |
-| `api copilot copilot-enterprise-user-teams-one-day-report` |  | ✅ |  |
-| `api copilot copilot-enterprise-user-teams-one-day-report` | `--enterprise` | ✅ |  |
-| `api copilot copilot-enterprise-user-teams-one-day-report` | `--day` | ✅ |  |
-| `api copilot copilot-users-one-day-usage-metrics` |  | ✅ |  |
-| `api copilot copilot-users-one-day-usage-metrics` | `--enterprise` | ✅ |  |
-| `api copilot copilot-users-one-day-usage-metrics` | `--day` | ✅ |  |
-| `api copilot copilot-users-usage-metrics` |  | ✅ |  |
-| `api copilot copilot-users-usage-metrics` | `--enterprise` | ✅ |  |
+| `api copilot enterprise-one-day-usage-metrics` |  | ✅ |  |
+| `api copilot enterprise-one-day-usage-metrics` | `--enterprise` | ✅ |  |
+| `api copilot enterprise-one-day-usage-metrics` | `--day` | ✅ |  |
+| `api copilot enterprise-usage-metrics` |  | ✅ |  |
+| `api copilot enterprise-usage-metrics` | `--enterprise` | ✅ |  |
+| `api copilot enterprise-repos-one-day-report` |  | ✅ |  |
+| `api copilot enterprise-repos-one-day-report` | `--enterprise` | ✅ |  |
+| `api copilot enterprise-repos-one-day-report` | `--day` | ✅ |  |
+| `api copilot enterprise-user-teams-one-day-report` |  | ✅ |  |
+| `api copilot enterprise-user-teams-one-day-report` | `--enterprise` | ✅ |  |
+| `api copilot enterprise-user-teams-one-day-report` | `--day` | ✅ |  |
+| `api copilot users-one-day-usage-metrics` |  | ✅ |  |
+| `api copilot users-one-day-usage-metrics` | `--enterprise` | ✅ |  |
+| `api copilot users-one-day-usage-metrics` | `--day` | ✅ |  |
+| `api copilot users-usage-metrics` |  | ✅ |  |
+| `api copilot users-usage-metrics` | `--enterprise` | ✅ |  |
 | `api copilot get-enterprise-code-review-policy` |  | ✅ |  |
 | `api copilot get-enterprise-code-review-policy` | `--enterprise` | ✅ |  |
 | `api copilot get-copilot-organization-details` |  | ✅ |  |
@@ -685,24 +685,24 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api copilot list-copilot-coding-agent-selected-repositories-for-organization` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api copilot list-copilot-coding-agent-selected-repositories-for-organization` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api copilot list-copilot-coding-agent-selected-repositories-for-organization` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api copilot copilot-content-exclusion-for-organization` |  | ✅ |  |
-| `api copilot copilot-content-exclusion-for-organization` | `--org` | ✅ |  |
-| `api copilot copilot-organization-one-day-usage-metrics` |  | ✅ |  |
-| `api copilot copilot-organization-one-day-usage-metrics` | `--org` | ✅ |  |
-| `api copilot copilot-organization-one-day-usage-metrics` | `--day` | ✅ |  |
-| `api copilot copilot-organization-usage-metrics` |  | ✅ |  |
-| `api copilot copilot-organization-usage-metrics` | `--org` | ✅ |  |
-| `api copilot copilot-organization-repos-one-day-report` |  | ✅ |  |
-| `api copilot copilot-organization-repos-one-day-report` | `--org` | ✅ |  |
-| `api copilot copilot-organization-repos-one-day-report` | `--day` | ✅ |  |
-| `api copilot copilot-organization-user-teams-one-day-report` |  | ✅ |  |
-| `api copilot copilot-organization-user-teams-one-day-report` | `--org` | ✅ |  |
-| `api copilot copilot-organization-user-teams-one-day-report` | `--day` | ✅ |  |
-| `api copilot copilot-organization-users-one-day-usage-metrics` |  | ✅ |  |
-| `api copilot copilot-organization-users-one-day-usage-metrics` | `--org` | ✅ |  |
-| `api copilot copilot-organization-users-one-day-usage-metrics` | `--day` | ✅ |  |
-| `api copilot copilot-organization-users-usage-metrics` |  | ✅ |  |
-| `api copilot copilot-organization-users-usage-metrics` | `--org` | ✅ |  |
+| `api copilot content-exclusion-for-organization` |  | ✅ |  |
+| `api copilot content-exclusion-for-organization` | `--org` | ✅ |  |
+| `api copilot organization-one-day-usage-metrics` |  | ✅ |  |
+| `api copilot organization-one-day-usage-metrics` | `--org` | ✅ |  |
+| `api copilot organization-one-day-usage-metrics` | `--day` | ✅ |  |
+| `api copilot organization-usage-metrics` |  | ✅ |  |
+| `api copilot organization-usage-metrics` | `--org` | ✅ |  |
+| `api copilot organization-repos-one-day-report` |  | ✅ |  |
+| `api copilot organization-repos-one-day-report` | `--org` | ✅ |  |
+| `api copilot organization-repos-one-day-report` | `--day` | ✅ |  |
+| `api copilot organization-user-teams-one-day-report` |  | ✅ |  |
+| `api copilot organization-user-teams-one-day-report` | `--org` | ✅ |  |
+| `api copilot organization-user-teams-one-day-report` | `--day` | ✅ |  |
+| `api copilot organization-users-one-day-usage-metrics` |  | ✅ |  |
+| `api copilot organization-users-one-day-usage-metrics` | `--org` | ✅ |  |
+| `api copilot organization-users-one-day-usage-metrics` | `--day` | ✅ |  |
+| `api copilot organization-users-usage-metrics` |  | ✅ |  |
+| `api copilot organization-users-usage-metrics` | `--org` | ✅ |  |
 | `api copilot get-organization-code-review-policy` |  | ✅ |  |
 | `api copilot get-organization-code-review-policy` | `--org` | ✅ |  |
 | `api copilot get-copilot-seat-details-for-user` |  | ✅ |  |

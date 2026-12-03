@@ -2611,12 +2611,12 @@ gthb api code-security get-configuration-for-repository [options]
 
 the copilot operations
 
-#### `gthb api copilot copilot-enterprise-one-day-usage-metrics`
+#### `gthb api copilot enterprise-one-day-usage-metrics`
 
 Get Copilot enterprise usage metrics for a specific day — read (GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day)
 
 ```sh
-gthb api copilot copilot-enterprise-one-day-usage-metrics [options]
+gthb api copilot enterprise-one-day-usage-metrics [options]
 ```
 
 | Option | What it does |
@@ -2624,28 +2624,28 @@ gthb api copilot copilot-enterprise-one-day-usage-metrics [options]
 | `--enterprise <value>` | The slug version of the enterprise name. |
 | `--day <value>` | The day to request data for, in `YYYY-MM-DD` format. |
 
-**Example:** `gthb personal api copilot copilot-enterprise-one-day-usage-metrics --enterprise <value> --day <value>`
+**Example:** `gthb personal api copilot enterprise-one-day-usage-metrics --enterprise <value> --day <value>`
 
-#### `gthb api copilot copilot-enterprise-usage-metrics`
+#### `gthb api copilot enterprise-usage-metrics`
 
 Get Copilot enterprise usage metrics — read (GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest)
 
 ```sh
-gthb api copilot copilot-enterprise-usage-metrics [options]
+gthb api copilot enterprise-usage-metrics [options]
 ```
 
 | Option | What it does |
 |---|---|
 | `--enterprise <value>` | The slug version of the enterprise name. |
 
-**Example:** `gthb personal api copilot copilot-enterprise-usage-metrics --enterprise <value>`
+**Example:** `gthb personal api copilot enterprise-usage-metrics --enterprise <value>`
 
-#### `gthb api copilot copilot-enterprise-repos-one-day-report`
+#### `gthb api copilot enterprise-repos-one-day-report`
 
 Get Copilot enterprise repository report for a specific day — read (GET /enterprises/{enterprise}/copilot/metrics/reports/repos-1-day)
 
 ```sh
-gthb api copilot copilot-enterprise-repos-one-day-report [options]
+gthb api copilot enterprise-repos-one-day-report [options]
 ```
 
 | Option | What it does |
@@ -2653,14 +2653,14 @@ gthb api copilot copilot-enterprise-repos-one-day-report [options]
 | `--enterprise <value>` | The slug version of the enterprise name. |
 | `--day <value>` | The day to request data for, in `YYYY-MM-DD` format. |
 
-**Example:** `gthb personal api copilot copilot-enterprise-repos-one-day-report --enterprise <value> --day <value>`
+**Example:** `gthb personal api copilot enterprise-repos-one-day-report --enterprise <value> --day <value>`
 
-#### `gthb api copilot copilot-enterprise-user-teams-one-day-report`
+#### `gthb api copilot enterprise-user-teams-one-day-report`
 
 Get Copilot enterprise user-teams report for a specific day — read (GET /enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day)
 
 ```sh
-gthb api copilot copilot-enterprise-user-teams-one-day-report [options]
+gthb api copilot enterprise-user-teams-one-day-report [options]
 ```
 
 | Option | What it does |
@@ -2668,14 +2668,14 @@ gthb api copilot copilot-enterprise-user-teams-one-day-report [options]
 | `--enterprise <value>` | The slug version of the enterprise name. |
 | `--day <value>` | The day to request data for, in `YYYY-MM-DD` format. |
 
-**Example:** `gthb personal api copilot copilot-enterprise-user-teams-one-day-report --enterprise <value> --day <value>`
+**Example:** `gthb personal api copilot enterprise-user-teams-one-day-report --enterprise <value> --day <value>`
 
-#### `gthb api copilot copilot-users-one-day-usage-metrics`
+#### `gthb api copilot users-one-day-usage-metrics`
 
 Get Copilot users usage metrics for a specific day — read (GET /enterprises/{enterprise}/copilot/metrics/reports/users-1-day)
 
 ```sh
-gthb api copilot copilot-users-one-day-usage-metrics [options]
+gthb api copilot users-one-day-usage-metrics [options]
 ```
 
 | Option | What it does |
@@ -2683,21 +2683,21 @@ gthb api copilot copilot-users-one-day-usage-metrics [options]
 | `--enterprise <value>` | The slug version of the enterprise name. |
 | `--day <value>` | The day to request data for, in `YYYY-MM-DD` format. |
 
-**Example:** `gthb personal api copilot copilot-users-one-day-usage-metrics --enterprise <value> --day <value>`
+**Example:** `gthb personal api copilot users-one-day-usage-metrics --enterprise <value> --day <value>`
 
-#### `gthb api copilot copilot-users-usage-metrics`
+#### `gthb api copilot users-usage-metrics`
 
 Get Copilot users usage metrics — read (GET /enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest)
 
 ```sh
-gthb api copilot copilot-users-usage-metrics [options]
+gthb api copilot users-usage-metrics [options]
 ```
 
 | Option | What it does |
 |---|---|
 | `--enterprise <value>` | The slug version of the enterprise name. |
 
-**Example:** `gthb personal api copilot copilot-users-usage-metrics --enterprise <value>`
+**Example:** `gthb personal api copilot users-usage-metrics --enterprise <value>`
 
 #### `gthb api copilot get-enterprise-code-review-policy`
 
@@ -2803,26 +2803,26 @@ gthb api copilot list-copilot-coding-agent-selected-repositories-for-organizatio
 
 **Example:** `gthb personal api copilot list-copilot-coding-agent-selected-repositories-for-organization --org <value>`
 
-#### `gthb api copilot copilot-content-exclusion-for-organization`
+#### `gthb api copilot content-exclusion-for-organization`
 
 Get Copilot content exclusion rules for an organization — read (GET /orgs/{org}/copilot/content_exclusion)
 
 ```sh
-gthb api copilot copilot-content-exclusion-for-organization [options]
+gthb api copilot content-exclusion-for-organization [options]
 ```
 
 | Option | What it does |
 |---|---|
 | `--org <value>` | The organization name. The name is not case sensitive. |
 
-**Example:** `gthb personal api copilot copilot-content-exclusion-for-organization --org <value>`
+**Example:** `gthb personal api copilot content-exclusion-for-organization --org <value>`
 
-#### `gthb api copilot copilot-organization-one-day-usage-metrics`
+#### `gthb api copilot organization-one-day-usage-metrics`
 
 Get Copilot organization usage metrics for a specific day — read (GET /orgs/{org}/copilot/metrics/reports/organization-1-day)
 
 ```sh
-gthb api copilot copilot-organization-one-day-usage-metrics [options]
+gthb api copilot organization-one-day-usage-metrics [options]
 ```
 
 | Option | What it does |
@@ -2830,28 +2830,28 @@ gthb api copilot copilot-organization-one-day-usage-metrics [options]
 | `--org <value>` | The organization name. The name is not case sensitive. |
 | `--day <value>` | The day to request data for, in `YYYY-MM-DD` format. |
 
-**Example:** `gthb personal api copilot copilot-organization-one-day-usage-metrics --org <value> --day <value>`
+**Example:** `gthb personal api copilot organization-one-day-usage-metrics --org <value> --day <value>`
 
-#### `gthb api copilot copilot-organization-usage-metrics`
+#### `gthb api copilot organization-usage-metrics`
 
 Get Copilot organization usage metrics — read (GET /orgs/{org}/copilot/metrics/reports/organization-28-day/latest)
 
 ```sh
-gthb api copilot copilot-organization-usage-metrics [options]
+gthb api copilot organization-usage-metrics [options]
 ```
 
 | Option | What it does |
 |---|---|
 | `--org <value>` | The organization name. The name is not case sensitive. |
 
-**Example:** `gthb personal api copilot copilot-organization-usage-metrics --org <value>`
+**Example:** `gthb personal api copilot organization-usage-metrics --org <value>`
 
-#### `gthb api copilot copilot-organization-repos-one-day-report`
+#### `gthb api copilot organization-repos-one-day-report`
 
 Get Copilot organization repository report for a specific day — read (GET /orgs/{org}/copilot/metrics/reports/repos-1-day)
 
 ```sh
-gthb api copilot copilot-organization-repos-one-day-report [options]
+gthb api copilot organization-repos-one-day-report [options]
 ```
 
 | Option | What it does |
@@ -2859,14 +2859,14 @@ gthb api copilot copilot-organization-repos-one-day-report [options]
 | `--org <value>` | The organization name. The name is not case sensitive. |
 | `--day <value>` | The day to request data for, in `YYYY-MM-DD` format. |
 
-**Example:** `gthb personal api copilot copilot-organization-repos-one-day-report --org <value> --day <value>`
+**Example:** `gthb personal api copilot organization-repos-one-day-report --org <value> --day <value>`
 
-#### `gthb api copilot copilot-organization-user-teams-one-day-report`
+#### `gthb api copilot organization-user-teams-one-day-report`
 
 Get Copilot organization user-teams report for a specific day — read (GET /orgs/{org}/copilot/metrics/reports/user-teams-1-day)
 
 ```sh
-gthb api copilot copilot-organization-user-teams-one-day-report [options]
+gthb api copilot organization-user-teams-one-day-report [options]
 ```
 
 | Option | What it does |
@@ -2874,14 +2874,14 @@ gthb api copilot copilot-organization-user-teams-one-day-report [options]
 | `--org <value>` | The organization name. The name is not case sensitive. |
 | `--day <value>` | The day to request data for, in `YYYY-MM-DD` format. |
 
-**Example:** `gthb personal api copilot copilot-organization-user-teams-one-day-report --org <value> --day <value>`
+**Example:** `gthb personal api copilot organization-user-teams-one-day-report --org <value> --day <value>`
 
-#### `gthb api copilot copilot-organization-users-one-day-usage-metrics`
+#### `gthb api copilot organization-users-one-day-usage-metrics`
 
 Get Copilot organization users usage metrics for a specific day — read (GET /orgs/{org}/copilot/metrics/reports/users-1-day)
 
 ```sh
-gthb api copilot copilot-organization-users-one-day-usage-metrics [options]
+gthb api copilot organization-users-one-day-usage-metrics [options]
 ```
 
 | Option | What it does |
@@ -2889,21 +2889,21 @@ gthb api copilot copilot-organization-users-one-day-usage-metrics [options]
 | `--org <value>` | The organization name. The name is not case sensitive. |
 | `--day <value>` | The day to request data for, in `YYYY-MM-DD` format. |
 
-**Example:** `gthb personal api copilot copilot-organization-users-one-day-usage-metrics --org <value> --day <value>`
+**Example:** `gthb personal api copilot organization-users-one-day-usage-metrics --org <value> --day <value>`
 
-#### `gthb api copilot copilot-organization-users-usage-metrics`
+#### `gthb api copilot organization-users-usage-metrics`
 
 Get Copilot organization users usage metrics — read (GET /orgs/{org}/copilot/metrics/reports/users-28-day/latest)
 
 ```sh
-gthb api copilot copilot-organization-users-usage-metrics [options]
+gthb api copilot organization-users-usage-metrics [options]
 ```
 
 | Option | What it does |
 |---|---|
 | `--org <value>` | The organization name. The name is not case sensitive. |
 
-**Example:** `gthb personal api copilot copilot-organization-users-usage-metrics --org <value>`
+**Example:** `gthb personal api copilot organization-users-usage-metrics --org <value>`
 
 #### `gthb api copilot get-organization-code-review-policy`
 
@@ -11381,7 +11381,7 @@ gthb skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot-spaces, api-copilot-2, api-copilot-1, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot, api-copilot-spaces, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
 
 | Option | What it does |
 |---|---|

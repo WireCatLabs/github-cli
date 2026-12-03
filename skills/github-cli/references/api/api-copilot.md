@@ -4,19 +4,11 @@
 
 ## Contents
 
-- `copilot-content-exclusion-for-organization`
-- `copilot-enterprise-one-day-usage-metrics`
-- `copilot-enterprise-repos-one-day-report`
-- `copilot-enterprise-usage-metrics`
-- `copilot-enterprise-user-teams-one-day-report`
-- `copilot-organization-one-day-usage-metrics`
-- `copilot-organization-repos-one-day-report`
-- `copilot-organization-usage-metrics`
-- `copilot-organization-user-teams-one-day-report`
-- `copilot-organization-users-one-day-usage-metrics`
-- `copilot-organization-users-usage-metrics`
-- `copilot-users-one-day-usage-metrics`
-- `copilot-users-usage-metrics`
+- `content-exclusion-for-organization`
+- `enterprise-one-day-usage-metrics`
+- `enterprise-repos-one-day-report`
+- `enterprise-usage-metrics`
+- `enterprise-user-teams-one-day-report`
 - `get-copilot-cloud-agent-configuration`
 - `get-copilot-coding-agent-permissions-organization`
 - `get-copilot-organization-details`
@@ -29,8 +21,16 @@
 - `get-repository-code-review-settings`
 - `list-copilot-coding-agent-selected-repositories-for-organization`
 - `list-copilot-seats`
+- `organization-one-day-usage-metrics`
+- `organization-repos-one-day-report`
+- `organization-usage-metrics`
+- `organization-user-teams-one-day-report`
+- `organization-users-one-day-usage-metrics`
+- `organization-users-usage-metrics`
+- `users-one-day-usage-metrics`
+- `users-usage-metrics`
 
-## `gthb api copilot copilot-content-exclusion-for-organization [options]`
+## `gthb api copilot content-exclusion-for-organization [options]`
 
 - What: Get Copilot content exclusion rules for an organization
 - Call: `GET /orgs/{org}/copilot/content_exclusion`, effect: read
@@ -39,7 +39,7 @@
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
-## `gthb api copilot copilot-enterprise-one-day-usage-metrics [options]`
+## `gthb api copilot enterprise-one-day-usage-metrics [options]`
 
 - What: Get Copilot enterprise usage metrics for a specific day
 - Call: `GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day`, effect: read
@@ -49,7 +49,7 @@
 | `--enterprise <value>` | yes | The slug version of the enterprise name. |
 | `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
 
-## `gthb api copilot copilot-enterprise-repos-one-day-report [options]`
+## `gthb api copilot enterprise-repos-one-day-report [options]`
 
 - What: Get Copilot enterprise repository report for a specific day
 - Call: `GET /enterprises/{enterprise}/copilot/metrics/reports/repos-1-day`, effect: read
@@ -59,7 +59,7 @@
 | `--enterprise <value>` | yes | The slug version of the enterprise name. |
 | `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
 
-## `gthb api copilot copilot-enterprise-usage-metrics [options]`
+## `gthb api copilot enterprise-usage-metrics [options]`
 
 - What: Get Copilot enterprise usage metrics
 - Call: `GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest`, effect: read
@@ -68,7 +68,7 @@
 |---|---|---|
 | `--enterprise <value>` | yes | The slug version of the enterprise name. |
 
-## `gthb api copilot copilot-enterprise-user-teams-one-day-report [options]`
+## `gthb api copilot enterprise-user-teams-one-day-report [options]`
 
 - What: Get Copilot enterprise user-teams report for a specific day
 - Call: `GET /enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day`, effect: read
@@ -77,83 +77,6 @@
 |---|---|---|
 | `--enterprise <value>` | yes | The slug version of the enterprise name. |
 | `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
-
-## `gthb api copilot copilot-organization-one-day-usage-metrics [options]`
-
-- What: Get Copilot organization usage metrics for a specific day
-- Call: `GET /orgs/{org}/copilot/metrics/reports/organization-1-day`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
-
-## `gthb api copilot copilot-organization-repos-one-day-report [options]`
-
-- What: Get Copilot organization repository report for a specific day
-- Call: `GET /orgs/{org}/copilot/metrics/reports/repos-1-day`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
-
-## `gthb api copilot copilot-organization-usage-metrics [options]`
-
-- What: Get Copilot organization usage metrics
-- Call: `GET /orgs/{org}/copilot/metrics/reports/organization-28-day/latest`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-
-## `gthb api copilot copilot-organization-user-teams-one-day-report [options]`
-
-- What: Get Copilot organization user-teams report for a specific day
-- Call: `GET /orgs/{org}/copilot/metrics/reports/user-teams-1-day`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
-
-## `gthb api copilot copilot-organization-users-one-day-usage-metrics [options]`
-
-- What: Get Copilot organization users usage metrics for a specific day
-- Call: `GET /orgs/{org}/copilot/metrics/reports/users-1-day`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
-
-## `gthb api copilot copilot-organization-users-usage-metrics [options]`
-
-- What: Get Copilot organization users usage metrics
-- Call: `GET /orgs/{org}/copilot/metrics/reports/users-28-day/latest`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--org <value>` | yes | The organization name. The name is not case sensitive. |
-
-## `gthb api copilot copilot-users-one-day-usage-metrics [options]`
-
-- What: Get Copilot users usage metrics for a specific day
-- Call: `GET /enterprises/{enterprise}/copilot/metrics/reports/users-1-day`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--enterprise <value>` | yes | The slug version of the enterprise name. |
-| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
-
-## `gthb api copilot copilot-users-usage-metrics [options]`
-
-- What: Get Copilot users usage metrics
-- Call: `GET /enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--enterprise <value>` | yes | The slug version of the enterprise name. |
 
 ## `gthb api copilot get-copilot-cloud-agent-configuration [options]`
 
@@ -274,3 +197,80 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
+
+## `gthb api copilot organization-one-day-usage-metrics [options]`
+
+- What: Get Copilot organization usage metrics for a specific day
+- Call: `GET /orgs/{org}/copilot/metrics/reports/organization-1-day`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
+
+## `gthb api copilot organization-repos-one-day-report [options]`
+
+- What: Get Copilot organization repository report for a specific day
+- Call: `GET /orgs/{org}/copilot/metrics/reports/repos-1-day`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
+
+## `gthb api copilot organization-usage-metrics [options]`
+
+- What: Get Copilot organization usage metrics
+- Call: `GET /orgs/{org}/copilot/metrics/reports/organization-28-day/latest`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+
+## `gthb api copilot organization-user-teams-one-day-report [options]`
+
+- What: Get Copilot organization user-teams report for a specific day
+- Call: `GET /orgs/{org}/copilot/metrics/reports/user-teams-1-day`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
+
+## `gthb api copilot organization-users-one-day-usage-metrics [options]`
+
+- What: Get Copilot organization users usage metrics for a specific day
+- Call: `GET /orgs/{org}/copilot/metrics/reports/users-1-day`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
+
+## `gthb api copilot organization-users-usage-metrics [options]`
+
+- What: Get Copilot organization users usage metrics
+- Call: `GET /orgs/{org}/copilot/metrics/reports/users-28-day/latest`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--org <value>` | yes | The organization name. The name is not case sensitive. |
+
+## `gthb api copilot users-one-day-usage-metrics [options]`
+
+- What: Get Copilot users usage metrics for a specific day
+- Call: `GET /enterprises/{enterprise}/copilot/metrics/reports/users-1-day`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--enterprise <value>` | yes | The slug version of the enterprise name. |
+| `--day <value>` | yes | The day to request data for, in \`YYYY-MM-DD\` format. |
+
+## `gthb api copilot users-usage-metrics [options]`
+
+- What: Get Copilot users usage metrics
+- Call: `GET /enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--enterprise <value>` | yes | The slug version of the enterprise name. |

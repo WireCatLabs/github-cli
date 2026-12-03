@@ -1985,7 +1985,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-enterprise-one-day-usage-metrics",
-    command: "copilot-copilot-enterprise-one-day-usage-metrics",
+    command: "copilot-enterprise-one-day-usage-metrics",
     group: "copilot",
     binding: {
       kind: "http",
@@ -2024,7 +2024,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-enterprise-usage-metrics",
-    command: "copilot-copilot-enterprise-usage-metrics",
+    command: "copilot-enterprise-usage-metrics",
     group: "copilot",
     binding: {
       kind: "http",
@@ -2054,7 +2054,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-enterprise-repos-one-day-report",
-    command: "copilot-copilot-enterprise-repos-one-day-report",
+    command: "copilot-enterprise-repos-one-day-report",
     group: "copilot",
     binding: {
       kind: "http",
@@ -2093,7 +2093,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-enterprise-user-teams-one-day-report",
-    command: "copilot-copilot-enterprise-user-teams-one-day-report",
+    command: "copilot-enterprise-user-teams-one-day-report",
     group: "copilot",
     binding: {
       kind: "http",
@@ -2132,7 +2132,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-users-one-day-usage-metrics",
-    command: "copilot-copilot-users-one-day-usage-metrics",
+    command: "copilot-users-one-day-usage-metrics",
     group: "copilot",
     binding: {
       kind: "http",
@@ -2171,7 +2171,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-users-usage-metrics",
-    command: "copilot-copilot-users-usage-metrics",
+    command: "copilot-users-usage-metrics",
     group: "copilot",
     binding: {
       kind: "http",
@@ -8390,7 +8390,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-content-exclusion-for-organization",
-    command: "copilot-copilot-content-exclusion-for-organization",
+    command: "copilot-content-exclusion-for-organization",
     group: "copilot",
     binding: {
       kind: "http",
@@ -8420,7 +8420,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-organization-one-day-usage-metrics",
-    command: "copilot-copilot-organization-one-day-usage-metrics",
+    command: "copilot-organization-one-day-usage-metrics",
     group: "copilot",
     binding: {
       kind: "http",
@@ -8459,7 +8459,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-organization-usage-metrics",
-    command: "copilot-copilot-organization-usage-metrics",
+    command: "copilot-organization-usage-metrics",
     group: "copilot",
     binding: {
       kind: "http",
@@ -8489,7 +8489,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-organization-repos-one-day-report",
-    command: "copilot-copilot-organization-repos-one-day-report",
+    command: "copilot-organization-repos-one-day-report",
     group: "copilot",
     binding: {
       kind: "http",
@@ -8528,7 +8528,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-organization-user-teams-one-day-report",
-    command: "copilot-copilot-organization-user-teams-one-day-report",
+    command: "copilot-organization-user-teams-one-day-report",
     group: "copilot",
     binding: {
       kind: "http",
@@ -8567,7 +8567,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-organization-users-one-day-usage-metrics",
-    command: "copilot-copilot-organization-users-one-day-usage-metrics",
+    command: "copilot-organization-users-one-day-usage-metrics",
     group: "copilot",
     binding: {
       kind: "http",
@@ -8606,7 +8606,7 @@ export const operations: readonly ManifestOperation[] = [
   },
   {
     id: "copilot/copilot-organization-users-usage-metrics",
-    command: "copilot-copilot-organization-users-usage-metrics",
+    command: "copilot-organization-users-usage-metrics",
     group: "copilot",
     binding: {
       kind: "http",

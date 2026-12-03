@@ -37,11 +37,28 @@ const artifacts = generate(
     // scripts/spec-model.ts keeps reads only, so no method misleads and no POST is offered.
     overrides: {},
     readingPosts: false,
-    // GitHub's operation ids are unique and name the action (`issues/list-for-repo`), so under its tag each command
-    // is `api issues list-for-repo`; names from the paths repeated the tag (`api issues repos-issues-get`).
+    // No `fromPath`: a name from the path repeats the group word (`api issues repos-issues-get`), and GitHub's
+    // operation ids are unique without it (`api issues list-for-repo`).
     names: {
       groups: "tags",
-      commands: {},
+      // GitHub repeats the tag in these ids (`copilot/copilot-users-usage-metrics`); WC-CMD-33 drops it.
+      commands: Object.fromEntries(
+        [
+          "content-exclusion-for-organization",
+          "enterprise-one-day-usage-metrics",
+          "enterprise-repos-one-day-report",
+          "enterprise-usage-metrics",
+          "enterprise-user-teams-one-day-report",
+          "organization-one-day-usage-metrics",
+          "organization-repos-one-day-report",
+          "organization-usage-metrics",
+          "organization-user-teams-one-day-report",
+          "organization-users-one-day-usage-metrics",
+          "organization-users-usage-metrics",
+          "users-one-day-usage-metrics",
+          "users-usage-metrics",
+        ].map((name) => [`copilot/copilot-${name}`, `copilot-${name}`]),
+      ),
     },
     permissions: { group: "gthb", deletingFlags: [] },
     pagination: true,
