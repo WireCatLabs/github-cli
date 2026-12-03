@@ -2,7 +2,7 @@
 
 # GitHub API: dependabot, part 2
 
-## `gthb api repos-dependabot-alerts-list [options]`
+## `gthb api dependabot repos-dependabot-alerts-list [options]`
 
 - What: List Dependabot alerts for a repository
 - Call: `GET /repos/{owner}/{repo}/dependabot/alerts`, effect: read
@@ -28,7 +28,7 @@
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-dependabot-runner-settings-list [options]`
+## `gthb api dependabot repos-dependabot-runner-settings-list [options]`
 
 - What: Get repository Dependabot runner settings
 - Call: `GET /repos/{owner}/{repo}/dependabot/runner-settings`, effect: read
@@ -38,7 +38,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-dependabot-secrets-get [options]`
+## `gthb api dependabot repos-dependabot-secrets-get [options]`
 
 - What: Get a repository secret
 - Call: `GET /repos/{owner}/{repo}/dependabot/secrets/{secret_name}`, effect: read
@@ -49,7 +49,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--secret-name <value>` | yes | The name of the secret. |
 
-## `gthb api repos-dependabot-secrets-list [options]`
+## `gthb api dependabot repos-dependabot-secrets-list [options]`
 
 - What: List repository secrets
 - Call: `GET /repos/{owner}/{repo}/dependabot/secrets`, effect: read
@@ -63,7 +63,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-dependabot-secrets-public-key-list [options]`
+## `gthb api dependabot repos-dependabot-secrets-public-key-list [options]`
 
 - What: Get a repository public key
 - Call: `GET /repos/{owner}/{repo}/dependabot/secrets/public-key`, effect: read

@@ -2,7 +2,7 @@
 
 # GitHub API: copilot-spaces
 
-## `gthb api orgs-copilot-spaces-collaborators-list [options]`
+## `gthb api copilot-spaces orgs-copilot-spaces-collaborators-list [options]`
 
 - What: List collaborators for an organization Copilot Space
 - Call: `GET /orgs/{org}/copilot-spaces/{space_number}/collaborators`, effect: read
@@ -12,7 +12,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--space-number <value>` | yes | The unique identifier of the Copilot Space. |
 
-## `gthb api orgs-copilot-spaces-get [options]`
+## `gthb api copilot-spaces orgs-copilot-spaces-get [options]`
 
 - What: Get an organization Copilot Space
 - Call: `GET /orgs/{org}/copilot-spaces/{space_number}`, effect: read
@@ -22,7 +22,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--space-number <value>` | yes | The unique identifier of the Copilot Space. |
 
-## `gthb api orgs-copilot-spaces-list [options]`
+## `gthb api copilot-spaces orgs-copilot-spaces-list [options]`
 
 - What: List organization Copilot Spaces
 - Call: `GET /orgs/{org}/copilot-spaces`, effect: read
@@ -34,7 +34,7 @@
 | `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. |
 
-## `gthb api users-copilot-spaces-collaborators-list [options]`
+## `gthb api copilot-spaces users-copilot-spaces-collaborators-list [options]`
 
 - What: List collaborators for a Copilot Space for a user
 - Call: `GET /users/{username}/copilot-spaces/{space_number}/collaborators`, effect: read
@@ -44,7 +44,7 @@
 | `--username <value>` | yes | The handle for the GitHub user account. |
 | `--space-number <value>` | yes | The unique identifier of the Copilot Space. |
 
-## `gthb api users-copilot-spaces-get [options]`
+## `gthb api copilot-spaces users-copilot-spaces-get [options]`
 
 - What: Get a Copilot Space for a user
 - Call: `GET /users/{username}/copilot-spaces/{space_number}`, effect: read
@@ -54,7 +54,7 @@
 | `--username <value>` | yes | The handle for the GitHub user account. |
 | `--space-number <value>` | yes | The unique identifier of the Copilot Space. |
 
-## `gthb api users-copilot-spaces-list [options]`
+## `gthb api copilot-spaces users-copilot-spaces-list [options]`
 
 - What: List Copilot Spaces for a user
 - Call: `GET /users/{username}/copilot-spaces`, effect: read

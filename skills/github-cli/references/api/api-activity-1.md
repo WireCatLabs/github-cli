@@ -20,7 +20,7 @@
 - `repos-subscription-list`
 - `user-starred-get`
 
-## `gthb api events-list [options]`
+## `gthb api activity events-list [options]`
 
 - What: List public events
 - Call: `GET /events`, effect: read
@@ -30,12 +30,12 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api feeds-list`
+## `gthb api activity feeds-list`
 
 - What: Get feeds
 - Call: `GET /feeds`, effect: read
 
-## `gthb api networks-events-list [options]`
+## `gthb api activity networks-events-list [options]`
 
 - What: List public events for a network of repositories
 - Call: `GET /networks/{owner}/{repo}/events`, effect: read
@@ -47,7 +47,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api notifications-list [options]`
+## `gthb api activity notifications-list [options]`
 
 - What: List notifications for the authenticated user
 - Call: `GET /notifications`, effect: read
@@ -62,7 +62,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 50). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api notifications-threads-get [options]`
+## `gthb api activity notifications-threads-get [options]`
 
 - What: Get a thread
 - Call: `GET /notifications/threads/{thread_id}`, effect: read
@@ -71,7 +71,7 @@
 |---|---|---|
 | `--thread-id <value>` | yes | The unique identifier of the notification thread. This corresponds to the value returned in the \`id\` field when you retrieve notifications (for example with the \[\`GET /notifications\` operation\](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)). |
 
-## `gthb api notifications-threads-subscription-list [options]`
+## `gthb api activity notifications-threads-subscription-list [options]`
 
 - What: Get a thread subscription for the authenticated user
 - Call: `GET /notifications/threads/{thread_id}/subscription`, effect: read
@@ -80,7 +80,7 @@
 |---|---|---|
 | `--thread-id <value>` | yes | The unique identifier of the notification thread. This corresponds to the value returned in the \`id\` field when you retrieve notifications (for example with the \[\`GET /notifications\` operation\](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)). |
 
-## `gthb api orgs-events-list [options]`
+## `gthb api activity orgs-events-list [options]`
 
 - What: List public organization events
 - Call: `GET /orgs/{org}/events`, effect: read
@@ -91,7 +91,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-events-list [options]`
+## `gthb api activity repos-events-list [options]`
 
 - What: List repository events
 - Call: `GET /repos/{owner}/{repo}/events`, effect: read
@@ -103,7 +103,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-notifications-list [options]`
+## `gthb api activity repos-notifications-list [options]`
 
 - What: List repository notifications for the authenticated user
 - Call: `GET /repos/{owner}/{repo}/notifications`, effect: read
@@ -120,7 +120,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-stargazers-count-list [options]`
+## `gthb api activity repos-stargazers-count-list [options]`
 
 - What: Get stargazer count
 - Call: `GET /repos/{owner}/{repo}/stargazers/count`, effect: read
@@ -130,7 +130,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-stargazers-history-list [options]`
+## `gthb api activity repos-stargazers-history-list [options]`
 
 - What: Get repository star history
 - Call: `GET /repos/{owner}/{repo}/stargazers/history`, effect: read
@@ -142,7 +142,7 @@
 | `--per-page <value>` | no | The number of results per page (max 30). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-stargazers-list [options]`
+## `gthb api activity repos-stargazers-list [options]`
 
 - What: List stargazers
 - Call: `GET /repos/{owner}/{repo}/stargazers`, effect: read
@@ -154,7 +154,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-subscribers-list [options]`
+## `gthb api activity repos-subscribers-list [options]`
 
 - What: List watchers
 - Call: `GET /repos/{owner}/{repo}/subscribers`, effect: read
@@ -166,7 +166,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-subscription-list [options]`
+## `gthb api activity repos-subscription-list [options]`
 
 - What: Get a repository subscription
 - Call: `GET /repos/{owner}/{repo}/subscription`, effect: read
@@ -176,7 +176,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api user-starred-get [options]`
+## `gthb api activity user-starred-get [options]`
 
 - What: Check if a repository is starred by the authenticated user
 - Call: `GET /user/starred/{owner}/{repo}`, effect: read

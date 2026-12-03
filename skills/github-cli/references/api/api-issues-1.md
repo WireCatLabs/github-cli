@@ -4,7 +4,7 @@
 
 ## Contents
 
-- `issues-list`
+- `list`
 - `orgs-issues-list`
 - `repos-assignees-get`
 - `repos-assignees-list`
@@ -16,7 +16,7 @@
 - `repos-issues-comments-list-all`
 - `repos-issues-dependencies-blocked-by-list`
 
-## `gthb api issues-list [options]`
+## `gthb api issues list [options]`
 
 - What: List issues assigned to the authenticated user
 - Call: `GET /issues`, effect: read
@@ -36,7 +36,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api orgs-issues-list [options]`
+## `gthb api issues orgs-issues-list [options]`
 
 - What: List organization issues assigned to the authenticated user
 - Call: `GET /orgs/{org}/issues`, effect: read
@@ -54,7 +54,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-assignees-get [options]`
+## `gthb api issues repos-assignees-get [options]`
 
 - What: Check if a user can be assigned
 - Call: `GET /repos/{owner}/{repo}/assignees/{assignee}`, effect: read
@@ -65,7 +65,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--assignee <value>` | yes | assignee |
 
-## `gthb api repos-assignees-list [options]`
+## `gthb api issues repos-assignees-list [options]`
 
 - What: List assignees
 - Call: `GET /repos/{owner}/{repo}/assignees`, effect: read
@@ -77,7 +77,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-artifacts-get [options]`
+## `gthb api issues repos-issues-artifacts-get [options]`
 
 - What: Get an issue artifact
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}`, effect: read
@@ -91,7 +91,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-artifacts-list [options]`
+## `gthb api issues repos-issues-artifacts-list [options]`
 
 - What: List issue artifacts
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts`, effect: read
@@ -105,7 +105,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-assignees-get [options]`
+## `gthb api issues repos-issues-assignees-get [options]`
 
 - What: Check if a user can be assigned to a issue
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/assignees/{assignee}`, effect: read
@@ -117,7 +117,7 @@
 | `--issue-number <value>` | yes | The number that identifies the issue. |
 | `--assignee <value>` | yes | assignee |
 
-## `gthb api repos-issues-comments-get [options]`
+## `gthb api issues repos-issues-comments-get [options]`
 
 - What: Get an issue comment
 - Call: `GET /repos/{owner}/{repo}/issues/comments/{comment_id}`, effect: read
@@ -128,7 +128,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--comment-id <value>` | yes | The unique identifier of the comment. |
 
-## `gthb api repos-issues-comments-list [options]`
+## `gthb api issues repos-issues-comments-list [options]`
 
 - What: List issue comments
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/comments`, effect: read
@@ -142,7 +142,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-comments-list-all [options]`
+## `gthb api issues repos-issues-comments-list-all [options]`
 
 - What: List issue comments for a repository
 - Call: `GET /repos/{owner}/{repo}/issues/comments`, effect: read
@@ -157,7 +157,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-dependencies-blocked-by-list [options]`
+## `gthb api issues repos-issues-dependencies-blocked-by-list [options]`
 
 - What: List dependencies an issue is blocked by
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by`, effect: read

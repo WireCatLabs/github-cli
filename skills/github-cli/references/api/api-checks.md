@@ -2,7 +2,7 @@
 
 # GitHub API: checks
 
-## `gthb api repos-check-runs-get [options]`
+## `gthb api checks repos-check-runs-get [options]`
 
 - What: Get a check run
 - Call: `GET /repos/{owner}/{repo}/check-runs/{check_run_id}`, effect: read
@@ -13,7 +13,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--check-run-id <value>` | yes | The unique identifier of the check run. |
 
-## `gthb api repos-check-suites-check-runs-list [options]`
+## `gthb api checks repos-check-suites-check-runs-list [options]`
 
 - What: List check runs in a check suite
 - Call: `GET /repos/{owner}/{repo}/check-suites/{check_suite_id}/check-runs`, effect: read
@@ -31,7 +31,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-check-suites-get [options]`
+## `gthb api checks repos-check-suites-get [options]`
 
 - What: Get a check suite
 - Call: `GET /repos/{owner}/{repo}/check-suites/{check_suite_id}`, effect: read
@@ -42,7 +42,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--check-suite-id <value>` | yes | The unique identifier of the check suite. |
 
-## `gthb api repos-commits-check-runs-list [options]`
+## `gthb api checks repos-commits-check-runs-list [options]`
 
 - What: List check runs for a Git reference
 - Call: `GET /repos/{owner}/{repo}/commits/{ref}/check-runs`, effect: read
@@ -61,7 +61,7 @@
 | `--app-id <value>` | no | app\_id |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-commits-check-suites-list [options]`
+## `gthb api checks repos-commits-check-suites-list [options]`
 
 - What: List check suites for a Git reference
 - Call: `GET /repos/{owner}/{repo}/commits/{ref}/check-suites`, effect: read

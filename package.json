@@ -1,7 +1,7 @@
 {
   "name": "@wirecat/github-cli",
   "version": "0.1.0",
-  "description": "Your GitHub issues, comments, labels and milestones in a local store for AI agents: read-only, chosen repositories, MCP server included",
+  "description": "Your chosen GitHub repositories' issues, pull requests, reviews, commits, releases and READMEs in a local store for AI agents: read-only, MCP server included",
   "license": "Apache-2.0",
   "author": "Viacheslav Ptsarev",
   "repository": {
@@ -15,7 +15,6 @@
   "packageManager": "pnpm@11.28.8",
   "bin": {
     "gthb": "dist/bin/gthb.js",
-    "wcat-github": "dist/bin/gthb.js",
     "wcat-gthb": "dist/bin/gthb.js"
   },
   "files": [

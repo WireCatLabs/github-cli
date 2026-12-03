@@ -12,7 +12,7 @@
 - `repos-security-advisories-get`
 - `repos-security-advisories-list`
 
-## `gthb api advisories-get [options]`
+## `gthb api security-advisories advisories-get [options]`
 
 - What: Get a global security advisory
 - Call: `GET /advisories/{ghsa_id}`, effect: read
@@ -21,7 +21,7 @@
 |---|---|---|
 | `--ghsa-id <value>` | yes | The GHSA (GitHub Security Advisory) identifier of the advisory. |
 
-## `gthb api advisories-list [options]`
+## `gthb api security-advisories advisories-list [options]`
 
 - What: List global security advisories
 - Call: `GET /advisories`, effect: read
@@ -47,7 +47,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--sort <value>` | no | The property to sort the results by. |
 
-## `gthb api orgs-security-advisories-list [options]`
+## `gthb api security-advisories orgs-security-advisories-list [options]`
 
 - What: List repository security advisories for an organization
 - Call: `GET /orgs/{org}/security-advisories`, effect: read
@@ -62,7 +62,7 @@
 | `--per-page <value>` | no | The number of advisories to return per page. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--state <value>` | no | Filter by the state of the repository advisories. Only advisories of this state will be returned. |
 
-## `gthb api repos-security-advisories-comments-get [options]`
+## `gthb api security-advisories repos-security-advisories-comments-get [options]`
 
 - What: Get a repository advisory comment
 - Call: `GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments/{comment_id}`, effect: read
@@ -74,7 +74,7 @@
 | `--ghsa-id <value>` | yes | The GHSA (GitHub Security Advisory) identifier of the advisory. |
 | `--comment-id <value>` | yes | The unique identifier of the comment. |
 
-## `gthb api repos-security-advisories-comments-list [options]`
+## `gthb api security-advisories repos-security-advisories-comments-list [options]`
 
 - What: List repository security advisory comments
 - Call: `GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}/comments`, effect: read
@@ -88,7 +88,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-security-advisories-get [options]`
+## `gthb api security-advisories repos-security-advisories-get [options]`
 
 - What: Get a repository security advisory
 - Call: `GET /repos/{owner}/{repo}/security-advisories/{ghsa_id}`, effect: read
@@ -99,7 +99,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--ghsa-id <value>` | yes | The GHSA (GitHub Security Advisory) identifier of the advisory. |
 
-## `gthb api repos-security-advisories-list [options]`
+## `gthb api security-advisories repos-security-advisories-list [options]`
 
 - What: List repository security advisories
 - Call: `GET /repos/{owner}/{repo}/security-advisories`, effect: read

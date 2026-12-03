@@ -13,6 +13,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "meta/root",
     command: "meta-root",
+    group: "meta",
     binding: {
       kind: "http",
       method: "GET",
@@ -31,6 +32,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "security-advisories/list-global-advisories",
     command: "advisories-list",
+    group: "security-advisories",
     binding: {
       kind: "http",
       method: "GET",
@@ -260,6 +262,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "security-advisories/get-global-advisory",
     command: "advisories-get",
+    group: "security-advisories",
     binding: {
       kind: "http",
       method: "GET",
@@ -288,6 +291,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-automations/list-automations",
     command: "agents-automations-list",
+    group: "agent-automations",
     binding: {
       kind: "http",
       method: "GET",
@@ -342,6 +346,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-automations/list-repo-automations",
     command: "agents-repos-automations-list",
+    group: "agent-automations",
     binding: {
       kind: "http",
       method: "GET",
@@ -427,6 +432,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-automations/list-available-repo-automation-tools",
     command: "agents-repos-automations-available-tools-list",
+    group: "agent-automations",
     binding: {
       kind: "http",
       method: "GET",
@@ -465,6 +471,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-automations/list-available-repo-automation-triggers",
     command: "agents-repos-automations-available-triggers-list",
+    group: "agent-automations",
     binding: {
       kind: "http",
       method: "GET",
@@ -503,6 +510,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-automations/get-repo-automation",
     command: "agents-repos-automations-get",
+    group: "agent-automations",
     binding: {
       kind: "http",
       method: "GET",
@@ -550,6 +558,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-automations/list-automation-revisions",
     command: "agents-repos-automations-revisions-list",
+    group: "agent-automations",
     binding: {
       kind: "http",
       method: "GET",
@@ -619,6 +628,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-automations/get-automation-revision",
     command: "agents-repos-automations-revisions-get",
+    group: "agent-automations",
     binding: {
       kind: "http",
       method: "GET",
@@ -675,6 +685,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-automations/list-repo-automation-tasks",
     command: "agents-repos-automations-tasks-list",
+    group: "agent-automations",
     binding: {
       kind: "http",
       method: "GET",
@@ -849,6 +860,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-tasks/list-tasks-for-repo",
     command: "agents-repos-tasks-list",
+    group: "agent-tasks",
     binding: {
       kind: "http",
       method: "GET",
@@ -986,6 +998,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-tasks/get-task-by-repo-and-id",
     command: "agents-repos-tasks-get",
+    group: "agent-tasks",
     binding: {
       kind: "http",
       method: "GET",
@@ -1033,6 +1046,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-tasks/list-tasks",
     command: "agents-tasks-list",
+    group: "agent-tasks",
     binding: {
       kind: "http",
       method: "GET",
@@ -1140,6 +1154,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agent-tasks/get-task-by-id",
     command: "agents-tasks-get",
+    group: "agent-tasks",
     binding: {
       kind: "http",
       method: "GET",
@@ -1169,6 +1184,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-authenticated",
     command: "app-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -1188,6 +1204,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-webhook-config-for-app",
     command: "app-hook-config-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -1207,6 +1224,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-webhook-deliveries",
     command: "app-hook-deliveries-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -1259,6 +1277,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-webhook-delivery",
     command: "app-hook-deliveries-get",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -1287,6 +1306,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-installation-requests-for-authenticated-app",
     command: "app-installation-requests-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -1328,6 +1348,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-installations",
     command: "app-installations-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -1388,6 +1409,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-installation",
     command: "app-installations-get",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -1417,6 +1439,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-by-slug",
     command: "apps-get",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -1445,6 +1468,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "classroom/get-an-assignment",
     command: "assignments-get",
+    group: "classroom",
     binding: {
       kind: "http",
       method: "GET",
@@ -1471,6 +1495,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "classroom/list-accepted-assignments-for-an-assignment",
     command: "assignments-accepted-assignments-list",
+    group: "classroom",
     binding: {
       kind: "http",
       method: "GET",
@@ -1497,6 +1522,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "classroom/get-assignment-grades",
     command: "assignments-grades-list",
+    group: "classroom",
     binding: {
       kind: "http",
       method: "GET",
@@ -1523,6 +1549,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "classroom/list-classrooms",
     command: "classrooms-list",
+    group: "classroom",
     binding: {
       kind: "http",
       method: "GET",
@@ -1539,6 +1566,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "classroom/get-a-classroom",
     command: "classrooms-get",
+    group: "classroom",
     binding: {
       kind: "http",
       method: "GET",
@@ -1565,6 +1593,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "classroom/list-assignments-for-a-classroom",
     command: "classrooms-assignments-list",
+    group: "classroom",
     binding: {
       kind: "http",
       method: "GET",
@@ -1591,6 +1620,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codes-of-conduct/get-all-codes-of-conduct",
     command: "codes-of-conduct-list",
+    group: "codes-of-conduct",
     binding: {
       kind: "http",
       method: "GET",
@@ -1609,6 +1639,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codes-of-conduct/get-conduct-code",
     command: "codes-of-conduct-get",
+    group: "codes-of-conduct",
     binding: {
       kind: "http",
       method: "GET",
@@ -1654,6 +1685,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-retention-limit-for-enterprise",
     command: "enterprises-actions-cache-retention-limit-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -1683,6 +1715,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-storage-limit-for-enterprise",
     command: "enterprises-actions-cache-storage-limit-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -1712,6 +1745,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "oidc/list-oidc-custom-property-inclusions-for-enterprise",
     command: "enterprises-actions-oidc-customization-properties-repo-list",
+    group: "oidc",
     binding: {
       kind: "http",
       method: "GET",
@@ -1741,6 +1775,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-configurations-for-enterprise",
     command: "enterprises-code-security-configurations-list",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -1801,6 +1836,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-default-configurations-for-enterprise",
     command: "enterprises-code-security-configurations-defaults-list",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -1830,6 +1866,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-single-configuration-for-enterprise",
     command: "enterprises-code-security-configurations-get",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -1868,6 +1905,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-repositories-for-enterprise-configuration",
     command: "enterprises-code-security-configurations-repositories-list",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -1948,6 +1986,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-enterprise-one-day-usage-metrics",
     command: "enterprises-copilot-metrics-reports-enterprise-1-day-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -1986,6 +2025,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-enterprise-usage-metrics",
     command: "enterprises-copilot-metrics-reports-enterprise-28-day-latest-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -2015,6 +2055,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-enterprise-repos-one-day-report",
     command: "enterprises-copilot-metrics-reports-repos-1-day-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -2053,6 +2094,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-enterprise-user-teams-one-day-report",
     command: "enterprises-copilot-metrics-reports-user-teams-1-day-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -2091,6 +2133,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-users-one-day-usage-metrics",
     command: "enterprises-copilot-metrics-reports-users-1-day-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -2129,6 +2172,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-users-usage-metrics",
     command: "enterprises-copilot-metrics-reports-users-28-day-latest-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -2158,6 +2202,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-enterprise-code-review-policy",
     command: "enterprises-copilot-policies-code-review-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -2187,6 +2232,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/list-alerts-for-enterprise",
     command: "enterprises-dependabot-alerts-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -2383,6 +2429,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/repository-access-for-enterprise",
     command: "enterprises-dependabot-repository-access-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -2447,6 +2494,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-public-events",
     command: "events-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -2489,6 +2537,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/get-feeds",
     command: "feeds-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -2508,6 +2557,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/list",
     command: "gists-list",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2560,6 +2610,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/list-public",
     command: "gists-public-list",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2612,6 +2663,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/list-starred",
     command: "gists-starred-list",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2663,6 +2715,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/get",
     command: "gists-list-gist-id",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2692,6 +2745,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/list-comments",
     command: "gists-comments-list",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2743,6 +2797,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/get-comment",
     command: "gists-comments-get",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2782,6 +2837,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/list-commits",
     command: "gists-commits-list",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2832,6 +2888,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/list-forks",
     command: "gists-forks-list",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2882,6 +2939,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/check-is-starred",
     command: "gists-star-list",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2906,6 +2964,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/get-revision",
     command: "gists-get",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -2943,6 +3002,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gitignore/get-all-templates",
     command: "gitignore-templates-list",
+    group: "gitignore",
     binding: {
       kind: "http",
       method: "GET",
@@ -2962,6 +3022,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gitignore/get-template",
     command: "gitignore-templates-get",
+    group: "gitignore",
     binding: {
       kind: "http",
       method: "GET",
@@ -2990,6 +3051,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-repos-accessible-to-installation",
     command: "installation-repositories-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -3044,6 +3106,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list",
     command: "issues-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -3182,6 +3245,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "licenses/get-all-commonly-used",
     command: "licenses-list",
+    group: "licenses",
     binding: {
       kind: "http",
       method: "GET",
@@ -3232,6 +3296,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "licenses/get",
     command: "licenses-get",
+    group: "licenses",
     binding: {
       kind: "http",
       method: "GET",
@@ -3260,6 +3325,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-subscription-plan-for-account",
     command: "marketplace-listing-accounts-get",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -3289,6 +3355,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-plans",
     command: "marketplace-listing-plans-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -3331,6 +3398,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-accounts-for-plan",
     command: "marketplace-listing-plans-accounts-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -3403,6 +3471,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-subscription-plan-for-account-stubbed",
     command: "marketplace-listing-stubbed-accounts-get",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -3432,6 +3501,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-plans-stubbed",
     command: "marketplace-listing-stubbed-plans-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -3474,6 +3544,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-accounts-for-plan-stubbed",
     command: "marketplace-listing-stubbed-plans-accounts-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -3546,6 +3617,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "meta/get",
     command: "meta-list",
+    group: "meta",
     binding: {
       kind: "http",
       method: "GET",
@@ -3565,6 +3637,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-public-events-for-repo-network",
     command: "networks-events-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -3625,6 +3698,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-notifications-for-authenticated-user",
     command: "notifications-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -3716,6 +3790,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/get-thread",
     command: "notifications-threads-get",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -3745,6 +3820,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/get-thread-subscription-for-authenticated-user",
     command: "notifications-threads-subscription-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -3775,6 +3851,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "meta/get-octocat",
     command: "octocat-list",
+    group: "meta",
     binding: {
       kind: "http",
       method: "GET",
@@ -3799,6 +3876,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list",
     command: "organizations-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -3839,6 +3917,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-retention-limit-for-organization",
     command: "organizations-actions-cache-retention-limit-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -3868,6 +3947,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-storage-limit-for-organization",
     command: "organizations-actions-cache-storage-limit-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -3897,6 +3977,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-github-billing-ai-credit-usage-report-org",
     command: "organizations-settings-billing-ai-credit-usage-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -3979,6 +4060,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-all-budgets-org",
     command: "organizations-settings-billing-budgets-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -4044,6 +4126,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-budget-org",
     command: "organizations-settings-billing-budgets-get",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -4077,6 +4160,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-github-billing-premium-request-usage-report-org",
     command: "organizations-settings-billing-premium-request-usage-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -4159,6 +4243,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-github-billing-usage-report-org",
     command: "organizations-settings-billing-usage-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -4214,6 +4299,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-github-billing-usage-summary-report-org",
     command: "organizations-settings-billing-usage-summary-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -4296,6 +4382,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get",
     command: "orgs-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -4325,6 +4412,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-usage-for-org",
     command: "orgs-actions-cache-usage-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4354,6 +4442,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-usage-by-repo-for-org",
     command: "orgs-actions-cache-usage-by-repository-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4418,6 +4507,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-hosted-runners-for-org",
     command: "orgs-actions-hosted-runners-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4482,6 +4572,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-custom-images-for-org",
     command: "orgs-actions-hosted-runners-images-custom-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4511,6 +4602,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-custom-image-for-org",
     command: "orgs-actions-hosted-runners-images-custom-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4549,6 +4641,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-custom-image-versions-for-org",
     command: "orgs-actions-hosted-runners-images-custom-versions-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4587,6 +4680,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-custom-image-version-for-org",
     command: "orgs-actions-hosted-runners-images-custom-versions-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4635,6 +4729,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-hosted-runners-github-owned-images-for-org",
     command: "orgs-actions-hosted-runners-images-github-owned-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4663,6 +4758,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-hosted-runners-partner-images-for-org",
     command: "orgs-actions-hosted-runners-images-partner-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4691,6 +4787,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-hosted-runners-limits-for-org",
     command: "orgs-actions-hosted-runners-limits-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4719,6 +4816,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-hosted-runners-machine-specs-for-org",
     command: "orgs-actions-hosted-runners-machine-sizes-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4747,6 +4845,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-hosted-runners-platforms-for-org",
     command: "orgs-actions-hosted-runners-platforms-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4775,6 +4874,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-hosted-runner-for-org",
     command: "orgs-actions-hosted-runners-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4813,6 +4913,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "oidc/list-oidc-custom-property-inclusions-for-org",
     command: "orgs-actions-oidc-customization-properties-repo-list",
+    group: "oidc",
     binding: {
       kind: "http",
       method: "GET",
@@ -4842,6 +4943,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "oidc/get-oidc-custom-sub-template-for-org",
     command: "orgs-actions-oidc-customization-sub-list",
+    group: "oidc",
     binding: {
       kind: "http",
       method: "GET",
@@ -4871,6 +4973,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-github-actions-permissions-organization",
     command: "orgs-actions-permissions-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4900,6 +5003,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-artifact-and-log-retention-settings-organization",
     command: "orgs-actions-permissions-artifact-and-log-retention-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4929,6 +5033,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-fork-pr-contributor-approval-permissions-organization",
     command: "orgs-actions-permissions-fork-pr-contributor-approval-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4958,6 +5063,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-private-repo-fork-pr-workflows-settings-organization",
     command: "orgs-actions-permissions-fork-pr-workflows-private-repos-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -4987,6 +5093,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-selected-repositories-enabled-github-actions-organization",
     command: "orgs-actions-permissions-repositories-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5051,6 +5158,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-allowed-actions-organization",
     command: "orgs-actions-permissions-selected-actions-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5080,6 +5188,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-self-hosted-runners-permissions-organization",
     command: "orgs-actions-permissions-self-hosted-runners-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5109,6 +5218,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-selected-repositories-self-hosted-runners-organization",
     command: "orgs-actions-permissions-self-hosted-runners-repositories-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5173,6 +5283,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-github-actions-default-workflow-permissions-organization",
     command: "orgs-actions-permissions-workflow-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5202,6 +5313,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-org-actions-policies",
     command: "orgs-actions-policies-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5275,6 +5387,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-org-actions-policy",
     command: "orgs-actions-policies-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5312,6 +5425,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-self-hosted-runner-groups-for-org",
     command: "orgs-actions-runner-groups-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5385,6 +5499,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-self-hosted-runner-group-for-org",
     command: "orgs-actions-runner-groups-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5423,6 +5538,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-github-hosted-runners-in-group-for-org",
     command: "orgs-actions-runner-groups-hosted-runners-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5496,6 +5612,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-repo-access-to-self-hosted-runner-group-in-org",
     command: "orgs-actions-runner-groups-repositories-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5569,6 +5686,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-self-hosted-runners-in-group-for-org",
     command: "orgs-actions-runner-groups-runners-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5642,6 +5760,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-self-hosted-runners-for-org",
     command: "orgs-actions-runners-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5715,6 +5834,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-runner-version-deprecation-for-org",
     command: "orgs-actions-runners-deprecations-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5753,6 +5873,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-runner-applications-for-org",
     command: "orgs-actions-runners-downloads-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5782,6 +5903,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-self-hosted-runner-for-org",
     command: "orgs-actions-runners-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5820,6 +5942,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-labels-for-self-hosted-runner-for-org",
     command: "orgs-actions-runners-labels-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5854,6 +5977,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-org-secrets",
     command: "orgs-actions-secrets-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5918,6 +6042,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-org-public-key",
     command: "orgs-actions-secrets-public-key-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5947,6 +6072,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-org-secret",
     command: "orgs-actions-secrets-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -5985,6 +6111,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-selected-repos-for-org-secret",
     command: "orgs-actions-secrets-repositories-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -6058,6 +6185,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-org-variables",
     command: "orgs-actions-variables-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -6122,6 +6250,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-org-variable",
     command: "orgs-actions-variables-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -6160,6 +6289,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-selected-repos-for-org-variable",
     command: "orgs-actions-variables-repositories-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -6233,6 +6363,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/list-org-secrets",
     command: "orgs-agents-secrets-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -6297,6 +6428,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/get-org-public-key",
     command: "orgs-agents-secrets-public-key-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -6326,6 +6458,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/get-org-secret",
     command: "orgs-agents-secrets-get",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -6364,6 +6497,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/list-selected-repos-for-org-secret",
     command: "orgs-agents-secrets-repositories-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -6437,6 +6571,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/list-org-variables",
     command: "orgs-agents-variables-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -6501,6 +6636,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/get-org-variable",
     command: "orgs-agents-variables-get",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -6539,6 +6675,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/list-selected-repos-for-org-variable",
     command: "orgs-agents-variables-repositories-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -6612,6 +6749,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-cluster-deployment-records-job",
     command: "orgs-artifacts-metadata-deployment-record-cluster-jobs-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -6661,6 +6799,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-artifact-deployment-records",
     command: "orgs-artifacts-metadata-deployment-records-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -6701,6 +6840,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-artifact-storage-records",
     command: "orgs-artifacts-metadata-storage-records-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -6743,6 +6883,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-attestation-repositories",
     command: "orgs-attestations-repositories-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -6813,6 +6954,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-attestations",
     command: "orgs-attestations-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -6893,6 +7035,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-blocked-users",
     command: "orgs-blocks-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -6943,6 +7086,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/check-blocked-user",
     command: "orgs-blocks-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -6977,6 +7121,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "campaigns/list-org-campaigns",
     command: "orgs-campaigns-list",
+    group: "campaigns",
     binding: {
       kind: "http",
       method: "GET",
@@ -7060,6 +7205,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "campaigns/get-campaign-summary",
     command: "orgs-campaigns-get",
+    group: "campaigns",
     binding: {
       kind: "http",
       method: "GET",
@@ -7098,6 +7244,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-ai-scan-enablement-for-org",
     command: "orgs-code-scanning-ai-scan-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -7127,6 +7274,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/list-alerts-for-org",
     command: "orgs-code-scanning-alerts-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -7272,6 +7420,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-configurations-for-org",
     command: "orgs-code-security-configurations-list",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -7343,6 +7492,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-default-configurations",
     command: "orgs-code-security-configurations-defaults-list",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -7372,6 +7522,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-configuration",
     command: "orgs-code-security-configurations-get",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -7410,6 +7561,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-repositories-for-configuration",
     command: "orgs-code-security-configurations-repositories-list",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -7490,6 +7642,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-in-organization",
     command: "orgs-codespaces-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7554,6 +7707,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-org-secrets",
     command: "orgs-codespaces-secrets-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7618,6 +7772,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-org-public-key",
     command: "orgs-codespaces-secrets-public-key-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7647,6 +7802,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-org-secret",
     command: "orgs-codespaces-secrets-get",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7685,6 +7841,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-selected-repos-for-org-secret",
     command: "orgs-codespaces-secrets-repositories-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7758,6 +7915,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/list-for-org",
     command: "orgs-copilot-spaces-list",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7819,6 +7977,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/get-for-org",
     command: "orgs-copilot-spaces-get",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7857,6 +8016,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/list-collaborators-for-org",
     command: "orgs-copilot-spaces-collaborators-list",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7895,6 +8055,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/list-resources-for-org",
     command: "orgs-copilot-spaces-resources-list",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7933,6 +8094,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/get-resource-for-org",
     command: "orgs-copilot-spaces-resources-get",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -7980,6 +8142,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-copilot-organization-details",
     command: "orgs-copilot-billing-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8009,6 +8172,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/list-copilot-seats",
     command: "orgs-copilot-billing-seats-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8072,6 +8236,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-organization-code-review-runner",
     command: "orgs-copilot-code-review-runner-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8101,6 +8266,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-organization-code-review-settings",
     command: "orgs-copilot-code-review-settings-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8130,6 +8296,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-copilot-coding-agent-permissions-organization",
     command: "orgs-copilot-coding-agent-permissions-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8159,6 +8326,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/list-copilot-coding-agent-selected-repositories-for-organization",
     command: "orgs-copilot-coding-agent-permissions-repositories-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8223,6 +8391,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-content-exclusion-for-organization",
     command: "orgs-copilot-content-exclusion-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8252,6 +8421,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-organization-one-day-usage-metrics",
     command: "orgs-copilot-metrics-reports-organization-1-day-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8290,6 +8460,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-organization-usage-metrics",
     command: "orgs-copilot-metrics-reports-organization-28-day-latest-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8319,6 +8490,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-organization-repos-one-day-report",
     command: "orgs-copilot-metrics-reports-repos-1-day-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8357,6 +8529,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-organization-user-teams-one-day-report",
     command: "orgs-copilot-metrics-reports-user-teams-1-day-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8395,6 +8568,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-organization-users-one-day-usage-metrics",
     command: "orgs-copilot-metrics-reports-users-1-day-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8433,6 +8607,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/copilot-organization-users-usage-metrics",
     command: "orgs-copilot-metrics-reports-users-28-day-latest-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8462,6 +8637,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-organization-code-review-policy",
     command: "orgs-copilot-policies-code-review-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8491,6 +8667,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/list-alerts-for-org",
     command: "orgs-dependabot-alerts-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8717,6 +8894,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/repository-access-for-org",
     command: "orgs-dependabot-repository-access-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8781,6 +8959,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/list-org-secrets",
     command: "orgs-dependabot-secrets-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8845,6 +9024,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/get-org-public-key",
     command: "orgs-dependabot-secrets-public-key-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8874,6 +9054,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/get-org-secret",
     command: "orgs-dependabot-secrets-get",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8912,6 +9093,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/list-selected-repos-for-org-secret",
     command: "orgs-dependabot-secrets-repositories-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -8985,6 +9167,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/list-docker-migration-conflicting-packages-for-organization",
     command: "orgs-docker-conflicts-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -9014,6 +9197,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-public-org-events",
     command: "orgs-events-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -9065,6 +9249,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-failed-invitations",
     command: "orgs-failed-invitations-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9116,6 +9301,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-webhooks",
     command: "orgs-hooks-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9167,6 +9353,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-webhook",
     command: "orgs-hooks-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9206,6 +9393,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-webhook-config-for-org",
     command: "orgs-hooks-config-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9245,6 +9433,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-webhook-deliveries",
     command: "orgs-hooks-deliveries-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9316,6 +9505,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-webhook-delivery",
     command: "orgs-hooks-deliveries-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9363,6 +9553,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-route-stats-by-actor",
     command: "orgs-insights-api-route-stats-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9495,6 +9686,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-subject-stats",
     command: "orgs-insights-api-subject-stats-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9607,6 +9799,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-summary-stats",
     command: "orgs-insights-api-summary-stats-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9656,6 +9849,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-summary-stats-by-user",
     command: "orgs-insights-api-summary-stats-users-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9714,6 +9908,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-summary-stats-by-actor",
     command: "orgs-insights-api-summary-stats-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9782,6 +9977,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-time-stats",
     command: "orgs-insights-api-time-stats-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9840,6 +10036,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-time-stats-by-user",
     command: "orgs-insights-api-time-stats-users-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9907,6 +10104,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-time-stats-by-actor",
     command: "orgs-insights-api-time-stats-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -9984,6 +10182,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "api-insights/get-user-stats",
     command: "orgs-insights-api-user-stats-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10105,6 +10304,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-org-installation",
     command: "orgs-installation-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -10134,6 +10334,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-app-installations",
     command: "orgs-installations-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10198,6 +10399,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "interactions/get-restrictions-for-org",
     command: "orgs-interaction-limits-list",
+    group: "interactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -10227,6 +10429,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "interactions/get-pull-request-creation-cap-for-org",
     command: "orgs-interaction-limits-pulls-creation-cap-list",
+    group: "interactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -10256,6 +10459,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-pending-invitations",
     command: "orgs-invitations-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10329,6 +10533,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-invitation-teams",
     command: "orgs-invitations-teams-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10389,6 +10594,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-issue-fields",
     command: "orgs-issue-fields-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10418,6 +10624,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-issue-types",
     command: "orgs-issue-types-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10447,6 +10654,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-for-org",
     command: "orgs-issues-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -10571,6 +10779,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-members",
     command: "orgs-members-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10645,6 +10854,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/check-membership-for-user",
     command: "orgs-members-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10678,6 +10888,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-codespaces-for-user-in-org",
     command: "orgs-members-codespaces-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -10751,6 +10962,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-copilot-seat-details-for-user",
     command: "orgs-members-copilot-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -10789,6 +11001,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-membership-for-user",
     command: "orgs-memberships-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -10827,6 +11040,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/list-for-org",
     command: "orgs-migrations-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -10892,6 +11106,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/get-status-for-org",
     command: "orgs-migrations-get",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -10944,6 +11159,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/download-archive-for-org",
     command: "orgs-migrations-archive-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -10977,6 +11193,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/list-repos-for-org",
     command: "orgs-migrations-repositories-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -11036,6 +11253,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-org-roles",
     command: "orgs-organization-roles-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11065,6 +11283,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-org-role",
     command: "orgs-organization-roles-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11103,6 +11322,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-org-role-teams",
     command: "orgs-organization-roles-teams-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11163,6 +11383,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-org-role-users",
     command: "orgs-organization-roles-users-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11223,6 +11444,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-outside-collaborators",
     command: "orgs-outside-collaborators-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11285,6 +11507,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/list-packages-for-organization",
     command: "orgs-packages-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -11358,6 +11581,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-package-for-organization",
     command: "orgs-packages-get",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -11407,6 +11631,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-all-package-versions-for-package-owned-by-org",
     command: "orgs-packages-versions-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -11489,6 +11714,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-package-version-for-organization",
     command: "orgs-packages-versions-get",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -11547,6 +11773,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-pat-grant-requests",
     command: "orgs-personal-access-token-requests-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11684,6 +11911,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-pat-grant-request-repositories",
     command: "orgs-personal-access-token-requests-repositories-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11744,6 +11972,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-pat-grants",
     command: "orgs-personal-access-tokens-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11881,6 +12110,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-pat-grant-repositories",
     command: "orgs-personal-access-tokens-repositories-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -11941,6 +12171,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "private-registries/list-org-private-registries",
     command: "orgs-private-registries-list",
+    group: "private-registries",
     binding: {
       kind: "http",
       method: "GET",
@@ -12005,6 +12236,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "private-registries/get-org-public-key",
     command: "orgs-private-registries-public-key-list",
+    group: "private-registries",
     binding: {
       kind: "http",
       method: "GET",
@@ -12034,6 +12266,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "private-registries/get-org-private-registry",
     command: "orgs-private-registries-get",
+    group: "private-registries",
     binding: {
       kind: "http",
       method: "GET",
@@ -12072,6 +12305,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/list-for-org",
     command: "orgs-projects-v2-list",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -12140,6 +12374,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/get-for-org",
     command: "orgs-projects-v2-get",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -12177,6 +12412,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/list-fields-for-org",
     command: "orgs-projects-v2-fields-list",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -12245,6 +12481,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/get-field-for-org",
     command: "orgs-projects-v2-fields-get",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -12291,6 +12528,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/list-items-for-org",
     command: "orgs-projects-v2-items-list",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -12391,6 +12629,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/get-org-item",
     command: "orgs-projects-v2-items-get",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -12459,6 +12698,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/list-view-items-for-org",
     command: "orgs-projects-v2-views-items-list",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -12558,6 +12798,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/external-properties-for-repos-get-organization-app-installations",
     command: "orgs-properties-installations-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -12587,6 +12828,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/external-properties-for-repos-get-organization-definitions",
     command: "orgs-properties-installations-schema-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -12616,6 +12858,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/custom-properties-for-repos-get-organization-definitions",
     command: "orgs-properties-schema-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -12645,6 +12888,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/custom-properties-for-repos-get-organization-definition",
     command: "orgs-properties-schema-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -12683,6 +12927,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/custom-properties-for-repos-get-organization-values",
     command: "orgs-properties-values-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -12744,6 +12989,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-public-members",
     command: "orgs-public-members-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -12794,6 +13040,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/check-public-membership-for-user",
     command: "orgs-public-members-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -12827,6 +13074,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-for-org",
     command: "orgs-repos-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -12911,6 +13159,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-org-rulesets",
     command: "orgs-rulesets-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -12971,6 +13220,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-org-rule-suites",
     command: "orgs-rulesets-rule-suites-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -13087,6 +13337,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-org-rule-suite",
     command: "orgs-rulesets-rule-suites-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -13137,6 +13388,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-org-ruleset",
     command: "orgs-rulesets-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -13175,6 +13427,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-org-ruleset-history",
     command: "orgs-rulesets-history-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -13234,6 +13487,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-org-ruleset-version",
     command: "orgs-rulesets-history-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -13280,6 +13534,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "secret-scanning/list-alerts-for-org",
     command: "orgs-secret-scanning-alerts-list",
+    group: "secret-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -13516,6 +13771,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "secret-scanning/list-org-custom-patterns",
     command: "orgs-secret-scanning-custom-patterns-list",
+    group: "secret-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -13608,6 +13864,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "secret-scanning/list-org-pattern-configs",
     command: "orgs-secret-scanning-pattern-configurations-list",
+    group: "secret-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -13637,6 +13894,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "security-advisories/list-org-repository-advisories",
     command: "orgs-security-advisories-list",
+    group: "security-advisories",
     binding: {
       kind: "http",
       method: "GET",
@@ -13732,6 +13990,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-security-manager-teams",
     command: "orgs-security-managers-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -13762,6 +14021,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-immutable-releases-settings",
     command: "orgs-settings-immutable-releases-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -13791,6 +14051,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-immutable-releases-settings-repositories",
     command: "orgs-settings-immutable-releases-repositories-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -13855,6 +14116,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "hosted-compute/list-network-configurations-for-org",
     command: "orgs-settings-network-configurations-list",
+    group: "hosted-compute",
     binding: {
       kind: "http",
       method: "GET",
@@ -13919,6 +14181,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "hosted-compute/get-network-configuration-for-org",
     command: "orgs-settings-network-configurations-get",
+    group: "hosted-compute",
     binding: {
       kind: "http",
       method: "GET",
@@ -13957,6 +14220,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "hosted-compute/get-network-settings-for-org",
     command: "orgs-settings-network-settings-get",
+    group: "hosted-compute",
     binding: {
       kind: "http",
       method: "GET",
@@ -13995,6 +14259,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list",
     command: "orgs-teams-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -14057,6 +14322,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/get-by-name",
     command: "orgs-teams-get",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -14095,6 +14361,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-copilot-team-customizations",
     command: "orgs-teams-copilot-customizations-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -14133,6 +14400,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-pending-invitations-in-org",
     command: "orgs-teams-invitations-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -14193,6 +14461,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-members-in-org",
     command: "orgs-teams-members-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -14264,6 +14533,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/get-membership-for-user-in-org",
     command: "orgs-teams-memberships-get",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -14311,6 +14581,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-repos-in-org",
     command: "orgs-teams-repos-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -14371,6 +14642,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/check-permissions-for-repo-in-org",
     command: "orgs-teams-repos-get",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -14427,6 +14699,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-child-in-org",
     command: "orgs-teams-teams-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -14506,6 +14779,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get",
     command: "repos-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -14544,6 +14818,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-artifacts-for-repo",
     command: "repos-actions-artifacts-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -14626,6 +14901,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-artifact",
     command: "repos-actions-artifacts-list-artifact-id",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -14673,6 +14949,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/download-artifact",
     command: "repos-actions-artifacts-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -14724,6 +15001,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-retention-limit-for-repository",
     command: "repos-actions-cache-retention-limit-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -14762,6 +15040,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-storage-limit-for-repository",
     command: "repos-actions-cache-storage-limit-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -14800,6 +15079,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-usage",
     command: "repos-actions-cache-usage-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -14838,6 +15118,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-actions-cache-list",
     command: "repos-actions-caches-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -14953,6 +15234,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-concurrency-groups-for-repository",
     command: "repos-actions-concurrency-groups-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15012,6 +15294,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-concurrency-group-for-repository",
     command: "repos-actions-concurrency-groups-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15081,6 +15364,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-job-for-workflow-run",
     command: "repos-actions-jobs-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15129,6 +15413,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/download-job-logs-for-workflow-run",
     command: "repos-actions-jobs-logs-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15173,6 +15458,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/download-step-logs-for-workflow-run-job",
     command: "repos-actions-jobs-steps-logs-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15228,6 +15514,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-custom-oidc-sub-claim-for-repo",
     command: "repos-actions-oidc-customization-sub-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15266,6 +15553,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-repo-organization-secrets",
     command: "repos-actions-organization-secrets-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15339,6 +15627,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-repo-organization-variables",
     command: "repos-actions-organization-variables-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15412,6 +15701,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-github-actions-permissions-repository",
     command: "repos-actions-permissions-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15450,6 +15740,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-workflow-access-to-repository",
     command: "repos-actions-permissions-access-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15488,6 +15779,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-artifact-and-log-retention-settings-repository",
     command: "repos-actions-permissions-artifact-and-log-retention-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15526,6 +15818,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-fork-pr-contributor-approval-permissions-repository",
     command: "repos-actions-permissions-fork-pr-contributor-approval-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15564,6 +15857,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-private-repo-fork-pr-workflows-settings-repository",
     command: "repos-actions-permissions-fork-pr-workflows-private-repos-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15602,6 +15896,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-allowed-actions-repository",
     command: "repos-actions-permissions-selected-actions-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15640,6 +15935,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-github-actions-default-workflow-permissions-repository",
     command: "repos-actions-permissions-workflow-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15678,6 +15974,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-repo-actions-policies",
     command: "repos-actions-policies-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15760,6 +16057,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-repo-actions-policy",
     command: "repos-actions-policies-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15806,6 +16104,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-self-hosted-runners-for-repo",
     command: "repos-actions-runners-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15888,6 +16187,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-runner-version-deprecation-for-repo",
     command: "repos-actions-runners-deprecations-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15935,6 +16235,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-runner-applications-for-repo",
     command: "repos-actions-runners-downloads-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -15973,6 +16274,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-self-hosted-runner-for-repo",
     command: "repos-actions-runners-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16020,6 +16322,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-labels-for-self-hosted-runner-for-repo",
     command: "repos-actions-runners-labels-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16063,6 +16366,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-workflow-runs-for-repo",
     command: "repos-actions-runs-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16230,6 +16534,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-workflow-run",
     command: "repos-actions-runs-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16287,6 +16592,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-reviews-for-run",
     command: "repos-actions-runs-approvals-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16334,6 +16640,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-workflow-run-artifacts",
     command: "repos-actions-runs-artifacts-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16436,6 +16743,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-workflow-run-attempt",
     command: "repos-actions-runs-attempts-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16502,6 +16810,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-jobs-for-workflow-run-attempt",
     command: "repos-actions-runs-attempts-jobs-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16593,6 +16902,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/download-workflow-run-attempt-logs",
     command: "repos-actions-runs-attempts-logs-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16645,6 +16955,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-concurrency-groups-for-workflow-run",
     command: "repos-actions-runs-concurrency-groups-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16723,6 +17034,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-jobs-for-workflow-run",
     command: "repos-actions-runs-jobs-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16817,6 +17129,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/download-workflow-run-logs",
     command: "repos-actions-runs-logs-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16860,6 +17173,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-pending-deployments-for-run",
     command: "repos-actions-runs-pending-deployments-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16907,6 +17221,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-workflow-run-usage",
     command: "repos-actions-runs-timing-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -16954,6 +17269,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-repo-secrets",
     command: "repos-actions-secrets-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17027,6 +17343,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-repo-public-key",
     command: "repos-actions-secrets-public-key-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17065,6 +17382,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-repo-secret",
     command: "repos-actions-secrets-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17112,6 +17430,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-repo-variables",
     command: "repos-actions-variables-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17185,6 +17504,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-repo-variable",
     command: "repos-actions-variables-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17232,6 +17552,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-repo-workflows",
     command: "repos-actions-workflows-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17305,6 +17626,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-workflow",
     command: "repos-actions-workflows-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17360,6 +17682,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-workflow-runs",
     command: "repos-actions-workflows-runs-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17544,6 +17867,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-workflow-usage",
     command: "repos-actions-workflows-timing-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -17599,6 +17923,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-activities",
     command: "repos-activity-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -17720,6 +18045,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/list-repo-organization-secrets",
     command: "repos-agents-organization-secrets-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -17793,6 +18119,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/list-repo-organization-variables",
     command: "repos-agents-organization-variables-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -17866,6 +18193,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/list-repo-secrets",
     command: "repos-agents-secrets-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -17939,6 +18267,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/get-repo-public-key",
     command: "repos-agents-secrets-public-key-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -17977,6 +18306,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/get-repo-secret",
     command: "repos-agents-secrets-get",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -18024,6 +18354,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/list-repo-variables",
     command: "repos-agents-variables-list",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -18097,6 +18428,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "agents/get-repo-variable",
     command: "repos-agents-variables-get",
+    group: "agents",
     binding: {
       kind: "http",
       method: "GET",
@@ -18144,6 +18476,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-assignees",
     command: "repos-assignees-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -18204,6 +18537,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/check-user-can-be-assigned",
     command: "repos-assignees-get",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -18246,6 +18580,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-attestations",
     command: "repos-attestations-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18335,6 +18670,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-autolinks",
     command: "repos-autolinks-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18373,6 +18709,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-autolink",
     command: "repos-autolinks-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18420,6 +18757,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/check-automated-security-fixes",
     command: "repos-automated-security-fixes-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18458,6 +18796,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-branches",
     command: "repos-branches-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18527,6 +18866,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-branch",
     command: "repos-branches-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18574,6 +18914,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-branch-protection",
     command: "repos-branches-protection-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18622,6 +18963,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-admin-branch-protection",
     command: "repos-branches-protection-enforce-admins-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18670,6 +19012,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-pull-request-review-protection",
     command: "repos-branches-protection-required-pull-request-reviews-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18718,6 +19061,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-commit-signature-protection",
     command: "repos-branches-protection-required-signatures-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18766,6 +19110,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-status-checks-protection",
     command: "repos-branches-protection-required-status-checks-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18814,6 +19159,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-all-status-check-contexts",
     command: "repos-branches-protection-required-status-checks-contexts-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18862,6 +19208,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-access-restrictions",
     command: "repos-branches-protection-restrictions-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18910,6 +19257,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-apps-with-access-to-protected-branch",
     command: "repos-branches-protection-restrictions-apps-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -18958,6 +19306,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-teams-with-access-to-protected-branch",
     command: "repos-branches-protection-restrictions-teams-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -19006,6 +19355,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-users-with-access-to-protected-branch",
     command: "repos-branches-protection-restrictions-users-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -19054,6 +19404,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "checks/get",
     command: "repos-check-runs-get",
+    group: "checks",
     binding: {
       kind: "http",
       method: "GET",
@@ -19102,6 +19453,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "checks/list-annotations",
     command: "repos-check-runs-annotations-list",
+    group: "checks",
     binding: {
       kind: "http",
       method: "GET",
@@ -19172,6 +19524,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "checks/get-suite",
     command: "repos-check-suites-get",
+    group: "checks",
     binding: {
       kind: "http",
       method: "GET",
@@ -19219,6 +19572,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "checks/list-for-suite",
     command: "repos-check-suites-check-runs-list",
+    group: "checks",
     binding: {
       kind: "http",
       method: "GET",
@@ -19332,6 +19686,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-quality/list-findings-for-repo",
     command: "repos-code-quality-findings-list",
+    group: "code-quality",
     binding: {
       kind: "http",
       method: "GET",
@@ -19422,6 +19777,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-quality/get-finding",
     command: "repos-code-quality-findings-get",
+    group: "code-quality",
     binding: {
       kind: "http",
       method: "GET",
@@ -19469,6 +19825,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-quality/get-setup",
     command: "repos-code-quality-setup-list",
+    group: "code-quality",
     binding: {
       kind: "http",
       method: "GET",
@@ -19507,6 +19864,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-ai-scan-enablement",
     command: "repos-code-scanning-ai-scan-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -19545,6 +19903,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/list-alerts-for-repo",
     command: "repos-code-scanning-alerts-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -19719,6 +20078,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-alert",
     command: "repos-code-scanning-alerts-get",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -19768,6 +20128,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-autofix",
     command: "repos-code-scanning-alerts-autofix-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -19817,6 +20178,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/list-alert-instances",
     command: "repos-code-scanning-alerts-instances-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -19908,6 +20270,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/list-recent-analyses",
     command: "repos-code-scanning-analyses-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -20042,6 +20405,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-analysis",
     command: "repos-code-scanning-analyses-get",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -20090,6 +20454,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/list-codeql-databases",
     command: "repos-code-scanning-codeql-databases-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -20128,6 +20493,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-codeql-database",
     command: "repos-code-scanning-codeql-databases-get",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -20175,6 +20541,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-variant-analysis",
     command: "repos-code-scanning-codeql-variant-analyses-get",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -20222,6 +20589,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-variant-analysis-repo-task",
     command: "repos-code-scanning-codeql-variant-analyses-repos-get",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -20287,6 +20655,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-default-setup",
     command: "repos-code-scanning-default-setup-list",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -20325,6 +20694,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-scanning/get-sarif",
     command: "repos-code-scanning-sarifs-get",
+    group: "code-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -20372,6 +20742,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "code-security/get-configuration-for-repository",
     command: "repos-code-security-configuration-list",
+    group: "code-security",
     binding: {
       kind: "http",
       method: "GET",
@@ -20410,6 +20781,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/codeowners-errors",
     command: "repos-codeowners-errors-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -20458,6 +20830,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-in-repository-for-authenticated-user",
     command: "repos-codespaces-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -20531,6 +20904,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-devcontainers-in-repository-for-authenticated-user",
     command: "repos-codespaces-devcontainers-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -20604,6 +20978,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/repo-machines-for-authenticated-user",
     command: "repos-codespaces-machines-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -20669,6 +21044,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/pre-flight-with-repo-for-authenticated-user",
     command: "repos-codespaces-new-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -20726,6 +21102,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/check-permissions-for-devcontainer",
     command: "repos-codespaces-permissions-check-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -20783,6 +21160,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-repo-secrets",
     command: "repos-codespaces-secrets-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -20856,6 +21234,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-repo-public-key",
     command: "repos-codespaces-secrets-public-key-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -20894,6 +21273,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-repo-secret",
     command: "repos-codespaces-secrets-get",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -20941,6 +21321,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-collaborators",
     command: "repos-collaborators-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21024,6 +21405,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/check-collaborator",
     command: "repos-collaborators-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21067,6 +21449,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-collaborator-permission-level",
     command: "repos-collaborators-permission-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21114,6 +21497,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-commit-comments-for-repo",
     command: "repos-comments-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21174,6 +21558,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-commit-comment",
     command: "repos-comments-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21222,6 +21607,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "reactions/list-for-commit-comment",
     command: "repos-comments-reactions-list",
+    group: "reactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -21303,6 +21689,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-commits",
     command: "repos-commits-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21420,6 +21807,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-branches-for-head-commit",
     command: "repos-commits-branches-where-head-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21467,6 +21855,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-comments-for-commit",
     command: "repos-commits-comments-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21536,6 +21925,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-pull-requests-associated-with-commit",
     command: "repos-commits-pulls-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21605,6 +21995,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-commit",
     command: "repos-commits-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21675,6 +22066,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "checks/list-for-ref",
     command: "repos-commits-check-runs-list",
+    group: "checks",
     binding: {
       kind: "http",
       method: "GET",
@@ -21797,6 +22189,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "checks/list-suites-for-ref",
     command: "repos-commits-check-suites-list",
+    group: "checks",
     binding: {
       kind: "http",
       method: "GET",
@@ -21898,6 +22291,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-combined-status-for-ref",
     command: "repos-commits-status-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -21968,6 +22362,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-commit-statuses-for-ref",
     command: "repos-commits-statuses-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -22038,6 +22433,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-community-profile-metrics",
     command: "repos-community-profile-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -22076,6 +22472,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/compare-commits",
     command: "repos-compare-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -22146,6 +22543,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-content",
     command: "repos-contents-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -22206,6 +22604,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-contributors",
     command: "repos-contributors-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -22275,6 +22674,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-copilot-cloud-agent-configuration",
     command: "repos-copilot-cloud-agent-configuration-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -22313,6 +22713,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot/get-repository-code-review-settings",
     command: "repos-copilot-code-review-settings-list",
+    group: "copilot",
     binding: {
       kind: "http",
       method: "GET",
@@ -22351,6 +22752,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/list-alerts-for-repo",
     command: "repos-dependabot-alerts-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -22566,6 +22968,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/get-alert",
     command: "repos-dependabot-alerts-get",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -22615,6 +23018,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/get-repository-runner-settings",
     command: "repos-dependabot-runner-settings-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -22653,6 +23057,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/list-repo-secrets",
     command: "repos-dependabot-secrets-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -22726,6 +23131,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/get-repo-public-key",
     command: "repos-dependabot-secrets-public-key-list",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -22764,6 +23170,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependabot/get-repo-secret",
     command: "repos-dependabot-secrets-get",
+    group: "dependabot",
     binding: {
       kind: "http",
       method: "GET",
@@ -22811,6 +23218,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependency-graph/diff-range",
     command: "repos-dependency-graph-compare-get",
+    group: "dependency-graph",
     binding: {
       kind: "http",
       method: "GET",
@@ -22868,6 +23276,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependency-graph/export-sbom",
     command: "repos-dependency-graph-sbom-list",
+    group: "dependency-graph",
     binding: {
       kind: "http",
       method: "GET",
@@ -22907,6 +23316,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependency-graph/fetch-sbom-report",
     command: "repos-dependency-graph-sbom-fetch-report-get",
+    group: "dependency-graph",
     binding: {
       kind: "http",
       method: "GET",
@@ -22950,6 +23360,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "dependency-graph/generate-sbom-report",
     command: "repos-dependency-graph-sbom-generate-report-list",
+    group: "dependency-graph",
     binding: {
       kind: "http",
       method: "GET",
@@ -22987,6 +23398,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-deployments",
     command: "repos-deployments-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23087,6 +23499,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-deployment",
     command: "repos-deployments-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23133,6 +23546,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-deployment-statuses",
     command: "repos-deployments-statuses-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23201,6 +23615,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-deployment-status",
     command: "repos-deployments-statuses-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23255,6 +23670,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-all-environments",
     command: "repos-environments-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23328,6 +23744,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-environment",
     command: "repos-environments-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23376,6 +23793,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-deployment-branch-policies",
     command: "repos-environments-deployment-branch-policies-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23459,6 +23877,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-deployment-branch-policy",
     command: "repos-environments-deployment-branch-policies-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23516,6 +23935,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-all-deployment-protection-rules",
     command: "repos-environments-deployment-protection-rules-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23564,6 +23984,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-custom-deployment-rule-integrations",
     command: "repos-environments-deployment-protection-rules-apps-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23647,6 +24068,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-custom-deployment-protection-rule",
     command: "repos-environments-deployment-protection-rules-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -23704,6 +24126,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-environment-secrets",
     command: "repos-environments-secrets-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -23787,6 +24210,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-environment-public-key",
     command: "repos-environments-secrets-public-key-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -23835,6 +24259,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-environment-secret",
     command: "repos-environments-secrets-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -23892,6 +24317,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/list-environment-variables",
     command: "repos-environments-variables-list",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -23975,6 +24401,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "actions/get-environment-variable",
     command: "repos-environments-variables-get",
+    group: "actions",
     binding: {
       kind: "http",
       method: "GET",
@@ -24032,6 +24459,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-repo-events",
     command: "repos-events-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -24092,6 +24520,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-forks",
     command: "repos-forks-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -24162,6 +24591,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "git/get-blob",
     command: "repos-git-blobs-get",
+    group: "git",
     binding: {
       kind: "http",
       method: "GET",
@@ -24208,6 +24638,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "git/get-commit",
     command: "repos-git-commits-get",
+    group: "git",
     binding: {
       kind: "http",
       method: "GET",
@@ -24255,6 +24686,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "git/list-matching-refs",
     command: "repos-git-matching-refs-get",
+    group: "git",
     binding: {
       kind: "http",
       method: "GET",
@@ -24303,6 +24735,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "git/get-ref",
     command: "repos-git-ref-get",
+    group: "git",
     binding: {
       kind: "http",
       method: "GET",
@@ -24351,6 +24784,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "git/get-tag",
     command: "repos-git-tags-get",
+    group: "git",
     binding: {
       kind: "http",
       method: "GET",
@@ -24397,6 +24831,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "git/get-tree",
     command: "repos-git-trees-get",
+    group: "git",
     binding: {
       kind: "http",
       method: "GET",
@@ -24454,6 +24889,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-hash-algorithm",
     command: "repos-hash-algorithm-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -24491,6 +24927,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-webhooks",
     command: "repos-hooks-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -24551,6 +24988,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-webhook",
     command: "repos-hooks-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -24599,6 +25037,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-webhook-config-for-repo",
     command: "repos-hooks-config-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -24647,6 +25086,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-webhook-deliveries",
     command: "repos-hooks-deliveries-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -24726,6 +25166,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-webhook-delivery",
     command: "repos-hooks-deliveries-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -24781,6 +25222,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/check-immutable-releases",
     command: "repos-immutable-releases-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -24819,6 +25261,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/get-import-status",
     command: "repos-import-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -24858,6 +25301,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/get-commit-authors",
     command: "repos-import-authors-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -24906,6 +25350,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/get-large-files",
     command: "repos-import-large-files-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -24945,6 +25390,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-repo-installation",
     command: "repos-installation-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -24983,6 +25429,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "interactions/get-restrictions-for-repo",
     command: "repos-interaction-limits-list",
+    group: "interactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -25021,6 +25468,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "interactions/get-pull-request-bypass-list-for-repo",
     command: "repos-interaction-limits-pulls-bypass-list-list",
+    group: "interactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -25059,6 +25507,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "interactions/get-pull-request-creation-cap-for-repo",
     command: "repos-interaction-limits-pulls-creation-cap-list",
+    group: "interactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -25097,6 +25546,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-invitations",
     command: "repos-invitations-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -25157,6 +25607,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-issue-types",
     command: "repos-issue-types-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -25195,6 +25646,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-for-repo",
     command: "repos-issues-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25365,6 +25817,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-comments-for-repo",
     command: "repos-issues-comments-list-all",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25456,6 +25909,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/get-comment",
     command: "repos-issues-comments-get",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25504,6 +25958,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "reactions/list-for-issue-comment",
     command: "repos-issues-comments-reactions-list",
+    group: "reactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -25585,6 +26040,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-events-for-repo",
     command: "repos-issues-events-list-all",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25644,6 +26100,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/get-event",
     command: "repos-issues-events-get",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25689,6 +26146,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/get",
     command: "repos-issues-get",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25736,6 +26194,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-issue-artifacts",
     command: "repos-issues-artifacts-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25815,6 +26274,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/get-issue-artifact",
     command: "repos-issues-artifacts-get",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25893,6 +26353,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/check-user-can-be-assigned-to-issue",
     command: "repos-issues-assignees-get",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -25944,6 +26405,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-comments",
     command: "repos-issues-comments-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26023,6 +26485,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-dependencies-blocked-by",
     command: "repos-issues-dependencies-blocked-by-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26092,6 +26555,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-dependencies-blocking",
     command: "repos-issues-dependencies-blocking-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26161,6 +26625,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-events",
     command: "repos-issues-events-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26229,6 +26694,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-issue-field-values-for-issue",
     command: "repos-issues-issue-field-values-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26297,6 +26763,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-labels-on-issue",
     command: "repos-issues-labels-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26365,6 +26832,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/get-parent",
     command: "repos-issues-parent-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26412,6 +26880,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "reactions/list-for-issue",
     command: "repos-issues-reactions-list",
+    group: "reactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -26491,6 +26960,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-relates-to",
     command: "repos-issues-relates-to-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26560,6 +27030,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-sub-issues",
     command: "repos-issues-sub-issues-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26629,6 +27100,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-suggestions",
     command: "repos-issues-suggestions-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26719,6 +27191,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-events-for-timeline",
     command: "repos-issues-timeline-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26796,6 +27269,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-deploy-keys",
     command: "repos-keys-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -26855,6 +27329,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-deploy-key",
     command: "repos-keys-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -26901,6 +27376,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-labels-for-repo",
     command: "repos-labels-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -26960,6 +27436,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/get-label",
     command: "repos-labels-get",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -27005,6 +27482,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-languages",
     command: "repos-languages-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27043,6 +27521,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "licenses/get-for-repo",
     command: "repos-license-list",
+    group: "licenses",
     binding: {
       kind: "http",
       method: "GET",
@@ -27092,6 +27571,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-milestones",
     command: "repos-milestones-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -27184,6 +27664,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/get-milestone",
     command: "repos-milestones-get",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -27230,6 +27711,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-labels-for-milestone",
     command: "repos-milestones-labels-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -27298,6 +27780,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-repo-notifications-for-authenticated-user",
     command: "repos-notifications-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -27407,6 +27890,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-pages",
     command: "repos-pages-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27445,6 +27929,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-pages-builds",
     command: "repos-pages-builds-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27505,6 +27990,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-latest-pages-build",
     command: "repos-pages-builds-latest-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27543,6 +28029,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-pages-build",
     command: "repos-pages-builds-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27589,6 +28076,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-pages-deployment",
     command: "repos-pages-deployments-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27644,6 +28132,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-pages-health-check",
     command: "repos-pages-health-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27682,6 +28171,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-planning-statuses",
     command: "repos-planning-statuses-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27720,6 +28210,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/check-private-vulnerability-reporting",
     command: "repos-private-vulnerability-reporting-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27758,6 +28249,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/custom-properties-for-repos-get-repository-values",
     command: "repos-properties-values-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -27796,6 +28288,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/list",
     command: "repos-pulls-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -27909,6 +28402,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/list-review-comments-for-repo",
     command: "repos-pulls-comments-list-all",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -27998,6 +28492,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/get-review-comment",
     command: "repos-pulls-comments-get",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28046,6 +28541,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "reactions/list-for-pull-request-review-comment",
     command: "repos-pulls-comments-reactions-list",
+    group: "reactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -28127,6 +28623,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/get",
     command: "repos-pulls-get",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28174,6 +28671,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/list-review-comments",
     command: "repos-pulls-comments-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28274,6 +28772,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/list-commits",
     command: "repos-pulls-commits-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28343,6 +28842,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/list-files",
     command: "repos-pulls-files-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28412,6 +28912,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/check-if-merged",
     command: "repos-pulls-merge-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28455,6 +28956,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/get-merge-async-result",
     command: "repos-pulls-merge-async-get",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28511,6 +29013,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/list-requested-reviewers",
     command: "repos-pulls-requested-reviewers-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28558,6 +29061,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/list-reviews",
     command: "repos-pulls-reviews-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28627,6 +29131,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/get-review",
     command: "repos-pulls-reviews-get",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28683,6 +29188,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pulls/list-comments-for-review",
     command: "repos-pulls-reviews-comments-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -28761,6 +29267,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-readme",
     command: "repos-readme-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -28808,6 +29315,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-readme-in-directory",
     command: "repos-readme-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -28864,6 +29372,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-releases",
     command: "repos-releases-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -28924,6 +29433,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-release-asset",
     command: "repos-releases-assets-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -28971,6 +29481,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-latest-release",
     command: "repos-releases-latest-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29009,6 +29520,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-release-by-tag",
     command: "repos-releases-tags-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29055,6 +29567,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-release",
     command: "repos-releases-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29102,6 +29615,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-release-assets",
     command: "repos-releases-assets-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29170,6 +29684,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "reactions/list-for-release",
     command: "repos-releases-reactions-list",
+    group: "reactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -29249,6 +29764,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-branch-rules",
     command: "repos-rules-branches-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29319,6 +29835,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-repo-rulesets",
     command: "repos-rulesets-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29398,6 +29915,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-repo-rule-suites",
     command: "repos-rulesets-rule-suites-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29514,6 +30032,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-repo-rule-suite",
     command: "repos-rulesets-rule-suites-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29573,6 +30092,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-repo-ruleset",
     command: "repos-rulesets-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29630,6 +30150,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-repo-ruleset-history",
     command: "repos-rulesets-history-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29698,6 +30219,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-repo-ruleset-version",
     command: "repos-rulesets-history-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -29753,6 +30275,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "secret-scanning/list-alerts-for-repo",
     command: "repos-secret-scanning-alerts-list",
+    group: "secret-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -29998,6 +30521,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "secret-scanning/get-alert",
     command: "repos-secret-scanning-alerts-get",
+    group: "secret-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -30057,6 +30581,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "secret-scanning/list-locations-for-alert",
     command: "repos-secret-scanning-alerts-locations-list",
+    group: "secret-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -30128,6 +30653,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "secret-scanning/list-repo-custom-patterns",
     command: "repos-secret-scanning-custom-patterns-list",
+    group: "secret-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -30229,6 +30755,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "secret-scanning/get-scan-history",
     command: "repos-secret-scanning-scan-history-list",
+    group: "secret-scanning",
     binding: {
       kind: "http",
       method: "GET",
@@ -30267,6 +30794,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "security-advisories/list-repository-advisories",
     command: "repos-security-advisories-list",
+    group: "security-advisories",
     binding: {
       kind: "http",
       method: "GET",
@@ -30370,6 +30898,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "security-advisories/get-repository-advisory",
     command: "repos-security-advisories-get",
+    group: "security-advisories",
     binding: {
       kind: "http",
       method: "GET",
@@ -30417,6 +30946,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "security-advisories/list-repository-advisory-comments",
     command: "repos-security-advisories-comments-list",
+    group: "security-advisories",
     binding: {
       kind: "http",
       method: "GET",
@@ -30496,6 +31026,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "security-advisories/get-repository-advisory-comment",
     command: "repos-security-advisories-comments-get",
+    group: "security-advisories",
     binding: {
       kind: "http",
       method: "GET",
@@ -30553,6 +31084,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pull-request-stacks/list",
     command: "repos-stacks-list",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -30621,6 +31153,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "pull-request-stacks/get",
     command: "repos-stacks-get",
+    group: "pulls",
     binding: {
       kind: "http",
       method: "GET",
@@ -30667,6 +31200,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-stargazers-for-repo",
     command: "repos-stargazers-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -30727,6 +31261,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/get-stargazer-count-for-repo",
     command: "repos-stargazers-count-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -30765,6 +31300,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/get-stargazer-history-for-repo",
     command: "repos-stargazers-history-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -30829,6 +31365,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-code-frequency-stats",
     command: "repos-stats-code-frequency-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -30867,6 +31404,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-commit-activity-stats",
     command: "repos-stats-commit-activity-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -30905,6 +31443,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-contributors-stats",
     command: "repos-stats-contributors-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -30943,6 +31482,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-participation-stats",
     command: "repos-stats-participation-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -30981,6 +31521,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-punch-card-stats",
     command: "repos-stats-punch-card-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31019,6 +31560,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-watchers-for-repo",
     command: "repos-subscribers-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -31078,6 +31620,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/get-repo-subscription",
     command: "repos-subscription-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -31115,6 +31658,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-tags",
     command: "repos-tags-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31174,6 +31718,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/download-tarball-archive",
     command: "repos-tarball-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31216,6 +31761,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-teams",
     command: "repos-teams-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31276,6 +31822,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-all-topics",
     command: "repos-topics-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31347,6 +31894,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-clones",
     command: "repos-traffic-clones-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31396,6 +31944,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-top-paths",
     command: "repos-traffic-popular-paths-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31433,6 +31982,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-top-referrers",
     command: "repos-traffic-popular-referrers-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31470,6 +32020,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/get-views",
     command: "repos-traffic-views-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31519,6 +32070,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/check-vulnerability-alerts",
     command: "repos-vulnerability-alerts-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31553,6 +32105,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/download-zipball-archive",
     command: "repos-zipball-get",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31595,6 +32148,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-public",
     command: "repositories-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -31624,6 +32178,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "search/code",
     command: "search-code-list",
+    group: "search",
     binding: {
       kind: "http",
       method: "GET",
@@ -31712,6 +32267,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "search/commits",
     command: "search-commits-list",
+    group: "search",
     binding: {
       kind: "http",
       method: "GET",
@@ -31800,6 +32356,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "search/issues-and-pull-requests",
     command: "search-issues-list",
+    group: "search",
     binding: {
       kind: "http",
       method: "GET",
@@ -31921,6 +32478,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "search/labels",
     command: "search-labels-list",
+    group: "search",
     binding: {
       kind: "http",
       method: "GET",
@@ -32018,6 +32576,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "search/repos",
     command: "search-repositories-list",
+    group: "search",
     binding: {
       kind: "http",
       method: "GET",
@@ -32106,6 +32665,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "search/topics",
     command: "search-topics-list",
+    group: "search",
     binding: {
       kind: "http",
       method: "GET",
@@ -32171,6 +32731,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "search/users",
     command: "search-users-list",
+    group: "search",
     binding: {
       kind: "http",
       method: "GET",
@@ -32259,6 +32820,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/get-legacy",
     command: "teams-get",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -32289,6 +32851,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-pending-invitations-legacy",
     command: "teams-invitations-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -32341,6 +32904,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-members-legacy",
     command: "teams-members-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -32404,6 +32968,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/get-member-legacy",
     command: "teams-members-get",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -32439,6 +33004,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/get-membership-for-user-legacy",
     command: "teams-memberships-get",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -32478,6 +33044,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-repos-legacy",
     command: "teams-repos-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -32530,6 +33097,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/check-permissions-for-repo-legacy",
     command: "teams-repos-get",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -32578,6 +33146,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-child-legacy",
     command: "teams-teams-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -32630,6 +33199,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/get-authenticated",
     command: "user-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -32649,6 +33219,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-blocked-by-authenticated-user",
     command: "user-blocks-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -32690,6 +33261,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/check-blocked",
     command: "user-blocks-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -32715,6 +33287,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-for-authenticated-user",
     command: "user-codespaces-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -32779,6 +33352,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-secrets-for-authenticated-user",
     command: "user-codespaces-secrets-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -32834,6 +33408,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-public-key-for-authenticated-user",
     command: "user-codespaces-secrets-public-key-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -32853,6 +33428,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-secret-for-authenticated-user",
     command: "user-codespaces-secrets-get",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -32882,6 +33458,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/list-repositories-for-secret-for-authenticated-user",
     command: "user-codespaces-secrets-repositories-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -32911,6 +33488,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-for-authenticated-user",
     command: "user-codespaces-get",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -32940,6 +33518,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/get-export-details-for-authenticated-user",
     command: "user-codespaces-exports-get",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -32978,6 +33557,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "codespaces/codespace-machines-for-authenticated-user",
     command: "user-codespaces-machines-list",
+    group: "codespaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -33007,6 +33587,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/list-docker-migration-conflicting-packages-for-authenticated-user",
     command: "user-docker-conflicts-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -33026,6 +33607,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-emails-for-authenticated-user",
     command: "user-emails-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33068,6 +33650,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-followers-for-authenticated-user",
     command: "user-followers-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33109,6 +33692,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-followed-by-authenticated-user",
     command: "user-following-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33150,6 +33734,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/check-person-is-followed-by-authenticated",
     command: "user-following-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33174,6 +33759,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-gpg-keys-for-authenticated-user",
     command: "user-gpg-keys-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33216,6 +33802,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/get-gpg-key-for-authenticated-user",
     command: "user-gpg-keys-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33245,6 +33832,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-installations-for-authenticated-user",
     command: "user-installations-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -33300,6 +33888,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-installation-repos-for-authenticated-user",
     command: "user-installations-repositories-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -33364,6 +33953,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "interactions/get-restrictions-for-authenticated-user",
     command: "user-interaction-limits-list",
+    group: "interactions",
     binding: {
       kind: "http",
       method: "GET",
@@ -33383,6 +33973,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-issue-fields-for-authenticated-user",
     command: "user-issue-fields-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33402,6 +33993,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-issue-types-for-authenticated-user",
     command: "user-issue-types-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33421,6 +34013,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "issues/list-for-authenticated-user",
     command: "user-issues-list",
+    group: "issues",
     binding: {
       kind: "http",
       method: "GET",
@@ -33527,6 +34120,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-public-ssh-keys-for-authenticated-user",
     command: "user-keys-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33569,6 +34163,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/get-public-ssh-key-for-authenticated-user",
     command: "user-keys-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -33598,6 +34193,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-subscriptions-for-authenticated-user",
     command: "user-marketplace-purchases-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -33639,6 +34235,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/list-subscriptions-for-authenticated-user-stubbed",
     command: "user-marketplace-purchases-stubbed-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -33680,6 +34277,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-memberships-for-authenticated-user",
     command: "user-memberships-orgs-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -33732,6 +34330,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/get-membership-for-authenticated-user",
     command: "user-memberships-orgs-get",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -33761,6 +34360,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/list-for-authenticated-user",
     command: "user-migrations-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -33802,6 +34402,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/get-status-for-authenticated-user",
     command: "user-migrations-get",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -33842,6 +34443,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/get-archive-for-authenticated-user",
     command: "user-migrations-archive-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -33867,6 +34469,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "migrations/list-repos-for-authenticated-user",
     command: "user-migrations-repositories-list",
+    group: "migrations",
     binding: {
       kind: "http",
       method: "GET",
@@ -33917,6 +34520,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-for-authenticated-user",
     command: "user-orgs-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -33959,6 +34563,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/list-packages-for-authenticated-user",
     command: "user-packages-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -34023,6 +34628,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-package-for-authenticated-user",
     command: "user-packages-get",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -34063,6 +34669,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-all-package-versions-for-package-owned-by-authenticated-user",
     command: "user-packages-versions-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -34136,6 +34743,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-package-version-for-authenticated-user",
     command: "user-packages-versions-get",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -34185,6 +34793,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-public-emails-for-authenticated-user",
     command: "user-public-emails-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -34227,6 +34836,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-for-authenticated-user",
     command: "user-repos-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -34344,6 +34954,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-invitations-for-authenticated-user",
     command: "user-repository-invitations-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -34386,6 +34997,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-social-accounts-for-authenticated-user",
     command: "user-social-accounts-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -34427,6 +35039,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-ssh-signing-keys-for-authenticated-user",
     command: "user-ssh-signing-keys-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -34469,6 +35082,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/get-ssh-signing-key-for-authenticated-user",
     command: "user-ssh-signing-keys-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -34498,6 +35112,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-repos-starred-by-authenticated-user",
     command: "user-starred-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -34563,6 +35178,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/check-repo-is-starred-by-authenticated-user",
     command: "user-starred-get",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -34596,6 +35212,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-watched-repos-for-authenticated-user",
     command: "user-subscriptions-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -34637,6 +35254,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "teams/list-for-authenticated-user",
     command: "user-teams-list",
+    group: "teams",
     binding: {
       kind: "http",
       method: "GET",
@@ -34679,6 +35297,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/get-by-id",
     command: "user-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -34708,6 +35327,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list",
     command: "users-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -34748,6 +35368,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/get-by-username",
     command: "users-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -34777,6 +35398,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-attestations",
     command: "users-attestations-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -34856,6 +35478,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/list-for-user",
     command: "users-copilot-spaces-list",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -34917,6 +35540,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/get-for-user",
     command: "users-copilot-spaces-get",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -34955,6 +35579,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/list-collaborators-for-user",
     command: "users-copilot-spaces-collaborators-list",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -34993,6 +35618,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/list-resources-for-user",
     command: "users-copilot-spaces-resources-list",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -35031,6 +35657,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "copilot-spaces/get-resource-for-user",
     command: "users-copilot-spaces-resources-get",
+    group: "copilot-spaces",
     binding: {
       kind: "http",
       method: "GET",
@@ -35078,6 +35705,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/list-docker-migration-conflicting-packages-for-user",
     command: "users-docker-conflicts-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -35107,6 +35735,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-events-for-authenticated-user",
     command: "users-events-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -35158,6 +35787,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-org-events-for-authenticated-user",
     command: "users-events-orgs-get",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -35218,6 +35848,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-public-events-for-user",
     command: "users-events-public-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -35269,6 +35900,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-followers-for-user",
     command: "users-followers-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -35320,6 +35952,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-following-for-user",
     command: "users-following-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -35371,6 +36004,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/check-following-for-user",
     command: "users-following-get",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -35403,6 +36037,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "gists/list-for-user",
     command: "users-gists-list",
+    group: "gists",
     binding: {
       kind: "http",
       method: "GET",
@@ -35463,6 +36098,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-gpg-keys-for-user",
     command: "users-gpg-keys-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -35513,6 +36149,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/get-context-for-user",
     command: "users-hovercard-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -35562,6 +36199,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "apps/get-user-installation",
     command: "users-installation-list",
+    group: "apps",
     binding: {
       kind: "http",
       method: "GET",
@@ -35591,6 +36229,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-public-keys-for-user",
     command: "users-keys-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -35641,6 +36280,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "orgs/list-for-user",
     command: "users-orgs-list",
+    group: "orgs",
     binding: {
       kind: "http",
       method: "GET",
@@ -35692,6 +36332,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/list-packages-for-user",
     command: "users-packages-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -35765,6 +36406,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-package-for-user",
     command: "users-packages-get",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -35814,6 +36456,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-all-package-versions-for-package-owned-by-user",
     command: "users-packages-versions-list",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -35863,6 +36506,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "packages/get-package-version-for-user",
     command: "users-packages-versions-get",
+    group: "packages",
     binding: {
       kind: "http",
       method: "GET",
@@ -35921,6 +36565,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/list-for-user",
     command: "users-projects-v2-list",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -35989,6 +36634,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/get-for-user",
     command: "users-projects-v2-get",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -36026,6 +36672,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/list-fields-for-user",
     command: "users-projects-v2-fields-list",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -36094,6 +36741,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/get-field-for-user",
     command: "users-projects-v2-fields-get",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -36140,6 +36788,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/list-items-for-user",
     command: "users-projects-v2-items-list",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -36240,6 +36889,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/get-user-item",
     command: "users-projects-v2-items-get",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -36308,6 +36958,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "projects/list-view-items-for-user",
     command: "users-projects-v2-views-items-list",
+    group: "projects",
     binding: {
       kind: "http",
       method: "GET",
@@ -36407,6 +37058,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-received-events-for-user",
     command: "users-received-events-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -36458,6 +37110,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-received-public-events-for-user",
     command: "users-received-events-public-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -36509,6 +37162,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "repos/list-for-user",
     command: "users-repos-list",
+    group: "repos",
     binding: {
       kind: "http",
       method: "GET",
@@ -36591,6 +37245,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-github-billing-ai-credit-usage-report-user",
     command: "users-settings-billing-ai-credit-usage-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -36664,6 +37319,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-github-billing-premium-request-usage-report-user",
     command: "users-settings-billing-premium-request-usage-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -36737,6 +37393,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-github-billing-usage-report-user",
     command: "users-settings-billing-usage-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -36792,6 +37449,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "billing/get-github-billing-usage-summary-report-user",
     command: "users-settings-billing-usage-summary-list",
+    group: "billing",
     binding: {
       kind: "http",
       method: "GET",
@@ -36874,6 +37532,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-social-accounts-for-user",
     command: "users-social-accounts-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -36924,6 +37583,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "users/list-ssh-signing-keys-for-user",
     command: "users-ssh-signing-keys-list",
+    group: "users",
     binding: {
       kind: "http",
       method: "GET",
@@ -36974,6 +37634,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-repos-starred-by-user",
     command: "users-starred-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -37048,6 +37709,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "activity/list-repos-watched-by-user",
     command: "users-subscriptions-list",
+    group: "activity",
     binding: {
       kind: "http",
       method: "GET",
@@ -37098,6 +37760,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "meta/get-all-versions",
     command: "versions-list",
+    group: "meta",
     binding: {
       kind: "http",
       method: "GET",
@@ -37116,6 +37779,7 @@ export const operations: readonly ManifestOperation[] = [
   {
     id: "meta/get-zen",
     command: "zen-list",
+    group: "meta",
     binding: {
       kind: "http",
       method: "GET",

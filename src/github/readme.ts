@@ -1,8 +1,9 @@
 import { CliError } from "@wirecat/cli-base"
 import type { ServiceApiCall } from "@wirecat/cli-core"
 import type { DocumentWarning, FeedlessDocumentSource, SourceFile } from "@wirecat/cli-core/documents"
-import type { ChosenRepo } from "../repos.js"
-import { isMoved, refusedRepo, repoPath, statusOf } from "./http.js"
+import type { ChosenRepo } from "./chosen.js"
+import { isMoved, refusedRepo, repoPath, statusOf, webPageOf } from "./http.js"
+import { cutAt, text } from "./values.js"
 import { detailsOf, type RepoDetails } from "./wire.js"
 
 export interface GitHubFile extends SourceFile {
@@ -43,12 +44,12 @@ const repoIdOf = (id: string, prefix: string) => {
   return Number.isSafeInteger(repo) && repo > 0 ? repo : undefined
 }
 
-export const repoFolder = (repo: ChosenRepo, url = `https://github.com/${repo.name}`): GitHubFile => ({
+export const repoFolder = (repo: ChosenRepo, url: string | null = null): GitHubFile => ({
   id: folderId(repo.id),
   name: repo.name,
   mime: "inode/directory",
   parents: [],
-  url,
+  url: url ?? webPageOf(repo.name),
   trashed: false,
   canDownload: false,
   providerMetadata: { kind: "repo", repo: repo.id },
@@ -64,8 +65,6 @@ interface Answer {
   content?: unknown
   encoding?: unknown
 }
-
-const text = (value: unknown) => (typeof value === "string" && value ? value : undefined)
 
 // GitHub names the branch the README was read from only in the answer's API link: `…/contents/README.md?ref=main`.
 const refOf = (url: unknown) => {
@@ -91,7 +90,7 @@ const readmeFile = (repo: ChosenRepo, answer: Answer): GitHubFile => {
     parents: [folderId(repo.id)],
     // A rename or a new default branch with the same text keeps the blob's sha, and is still a change of the README.
     version: `${sha} ${ref ?? ""} ${path}`,
-    url: text(answer.html_url) ?? `https://github.com/${repo.name}`,
+    url: text(answer.html_url) ?? webPageOf(repo.name),
     trashed: false,
     canDownload: true,
     ...(typeof answer.size === "number" ? { size: answer.size } : {}),
@@ -152,12 +151,13 @@ export const readmeSource = (options: {
     if (!refusedRepo(error)) throw error
     // An empty repository or one without a README answers 404 to the README alone; its issues still sync.
     const none = of === "readme" && statusOf(error) === 404
+    const moved = isMoved(error)
     options.warn({
       id: readmeId(repo.id),
       code: error.code,
-      reason: none ? "readme.none" : "readme.refused",
-      message: isMoved(error)
-        ? `${repo.name} moved or was renamed; run repos add with its new name`
+      reason: moved ? "repo.moved" : none ? "readme.none" : "readme.refused",
+      message: moved
+        ? `${repo.name} moved or was renamed on GitHub`
         : none
           ? `${repo.name} has no README, or this token cannot read it`
           : `GitHub refused ${of === "repository" ? repo.name : `the README of ${repo.name}`}: ${error.message}`,
@@ -186,7 +186,7 @@ export const readmeSource = (options: {
         // A refused repository stays a chosen folder as repos add saved it; its children name the refusal.
         return folder(repo).catch((error: unknown) => {
           if (!refusedRepo(error)) throw error
-          return repoFolder(repo, repo.details?.url ?? undefined)
+          return repoFolder(repo, repo.details?.url)
         })
       }
       const ofReadme = repoIdOf(id, README)
@@ -215,7 +215,7 @@ export const readmeSource = (options: {
       const answer = fresh.get(repo.id) ?? ((await options.read("repos/get-readme", input(repo))) as Answer)
       fresh.delete(repo.id)
       const markdown = decoded(repo, answer)
-      const kept = maxChars === undefined ? markdown : markdown.slice(0, maxChars)
+      const kept = maxChars === undefined ? markdown : cutAt(markdown, maxChars)
       return {
         metadata: file ?? readmeFile(repo, answer),
         markdown: kept,

@@ -17,7 +17,7 @@
 - `users-projects-v2-items-get`
 - `users-projects-v2-items-list`
 
-## `gthb api orgs-projects-v2-fields-get [options]`
+## `gthb api projects orgs-projects-v2-fields-get [options]`
 
 - What: Get project field for organization
 - Call: `GET /orgs/{org}/projectsV2/{project_number}/fields/{field_id}`, effect: read
@@ -28,7 +28,7 @@
 | `--field-id <value>` | yes | The unique identifier of the field. |
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
-## `gthb api orgs-projects-v2-fields-list [options]`
+## `gthb api projects orgs-projects-v2-fields-list [options]`
 
 - What: List project fields for organization
 - Call: `GET /orgs/{org}/projectsV2/{project_number}/fields`, effect: read
@@ -41,7 +41,7 @@
 | `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api orgs-projects-v2-get [options]`
+## `gthb api projects orgs-projects-v2-get [options]`
 
 - What: Get project for organization
 - Call: `GET /orgs/{org}/projectsV2/{project_number}`, effect: read
@@ -51,7 +51,7 @@
 | `--project-number <value>` | yes | The project's number. |
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
-## `gthb api orgs-projects-v2-items-get [options]`
+## `gthb api projects orgs-projects-v2-items-get [options]`
 
 - What: Get an item for an organization owned project
 - Call: `GET /orgs/{org}/projectsV2/{project_number}/items/{item_id}`, effect: read
@@ -63,7 +63,7 @@
 | `--item-id <value>` | yes | The unique identifier of the project item. |
 | `--fields <value>` | no | Limit results to specific fields, by their IDs. If not specified, the title field will be returned. |
 
-## `gthb api orgs-projects-v2-items-list [options]`
+## `gthb api projects orgs-projects-v2-items-list [options]`
 
 - What: List items for an organization owned project
 - Call: `GET /orgs/{org}/projectsV2/{project_number}/items`, effect: read
@@ -78,7 +78,7 @@
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api orgs-projects-v2-list [options]`
+## `gthb api projects orgs-projects-v2-list [options]`
 
 - What: List projects for organization
 - Call: `GET /orgs/{org}/projectsV2`, effect: read
@@ -91,7 +91,7 @@
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api orgs-projects-v2-views-items-list [options]`
+## `gthb api projects orgs-projects-v2-views-items-list [options]`
 
 - What: List items for an organization project view
 - Call: `GET /orgs/{org}/projectsV2/{project_number}/views/{view_number}/items`, effect: read
@@ -106,7 +106,7 @@
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api users-projects-v2-fields-get [options]`
+## `gthb api projects users-projects-v2-fields-get [options]`
 
 - What: Get project field for user
 - Call: `GET /users/{username}/projectsV2/{project_number}/fields/{field_id}`, effect: read
@@ -117,7 +117,7 @@
 | `--field-id <value>` | yes | The unique identifier of the field. |
 | `--username <value>` | yes | The handle for the GitHub user account. |
 
-## `gthb api users-projects-v2-fields-list [options]`
+## `gthb api projects users-projects-v2-fields-list [options]`
 
 - What: List project fields for user
 - Call: `GET /users/{username}/projectsV2/{project_number}/fields`, effect: read
@@ -130,7 +130,7 @@
 | `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api users-projects-v2-get [options]`
+## `gthb api projects users-projects-v2-get [options]`
 
 - What: Get project for user
 - Call: `GET /users/{username}/projectsV2/{project_number}`, effect: read
@@ -140,7 +140,7 @@
 | `--project-number <value>` | yes | The project's number. |
 | `--username <value>` | yes | The handle for the GitHub user account. |
 
-## `gthb api users-projects-v2-items-get [options]`
+## `gthb api projects users-projects-v2-items-get [options]`
 
 - What: Get an item for a user owned project
 - Call: `GET /users/{username}/projectsV2/{project_number}/items/{item_id}`, effect: read
@@ -152,7 +152,7 @@
 | `--item-id <value>` | yes | The unique identifier of the project item. |
 | `--fields <value>` | no | Limit results to specific fields, by their IDs. If not specified, the title field will be returned. |
 
-## `gthb api users-projects-v2-items-list [options]`
+## `gthb api projects users-projects-v2-items-list [options]`
 
 - What: List items for a user owned project
 - Call: `GET /users/{username}/projectsV2/{project_number}/items`, effect: read

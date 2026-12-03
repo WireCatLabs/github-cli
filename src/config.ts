@@ -19,7 +19,9 @@ import { IDENTITY, SERVICE } from "./identity.js"
  * and whose deliveries hold whole payloads; no Actions variables, which teams fill with endpoints and keys; no
  * README, which the documents sync reads through its own call, and no LICENSE file's text; no CODEOWNERS errors,
  * whose `source` and `message` quote the file's line; no Copilot Space resources, whose `metadata` holds a file's or
- * a note's text; no check-run annotations, whose `raw_details` quote what a linter read. No answer keeps a diff
+ * a note's text; no check-run annotations, whose `raw_details` quote what a linter read; no private registries,
+ * whose entries name the organization's registry secrets and their key; no SBOM `generate-report`, a GET that starts
+ * work on GitHub's side and answers with a download link. No answer keeps a diff
  * (`patch`, `diff_hunk`), a check run's `output.text` or `output.summary` (a linter's or a test's report, which can
  * quote code), a deployment's or an event's `payload` (whatever the deployer sent, keys included), a `secret`, a
  * runner download's `temp_download_token`, a repository's `temp_clone_token` (a Git credential for a private
@@ -51,6 +53,8 @@ export const API = {
       "codeowners",
       "copilot-spaces/{space_number}/resources",
       "annotations",
+      "private-registries",
+      "generate-report",
     ],
     removedFields: [
       "patch",

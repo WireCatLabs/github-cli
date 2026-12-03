@@ -16,7 +16,7 @@
 - `repos-actions-workflows-get`
 - `repos-actions-workflows-list`
 
-## `gthb api repos-actions-runs-concurrency-groups-list [options]`
+## `gthb api actions repos-actions-runs-concurrency-groups-list [options]`
 
 - What: List concurrency groups for a workflow run
 - Call: `GET /repos/{owner}/{repo}/actions/runs/{run_id}/concurrency_groups`, effect: read
@@ -30,7 +30,7 @@
 | `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-actions-runs-get [options]`
+## `gthb api actions repos-actions-runs-get [options]`
 
 - What: Get a workflow run
 - Call: `GET /repos/{owner}/{repo}/actions/runs/{run_id}`, effect: read
@@ -42,7 +42,7 @@
 | `--run-id <value>` | yes | The unique identifier of the workflow run. |
 | `--exclude-pull-requests <value>` | no | If \`true\` pull requests are omitted from the response (empty array). |
 
-## `gthb api repos-actions-runs-jobs-list [options]`
+## `gthb api actions repos-actions-runs-jobs-list [options]`
 
 - What: List jobs for a workflow run
 - Call: `GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs`, effect: read
@@ -58,7 +58,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-runs-list [options]`
+## `gthb api actions repos-actions-runs-list [options]`
 
 - What: List workflow runs for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/runs`, effect: read
@@ -80,7 +80,7 @@
 | `--head-sha <value>` | no | Only returns workflow runs that are associated with the specified \`head\_sha\`. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-runs-pending-deployments-list [options]`
+## `gthb api actions repos-actions-runs-pending-deployments-list [options]`
 
 - What: Get pending deployments for a workflow run
 - Call: `GET /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`, effect: read
@@ -91,7 +91,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--run-id <value>` | yes | The unique identifier of the workflow run. |
 
-## `gthb api repos-actions-runs-timing-list [options]`
+## `gthb api actions repos-actions-runs-timing-list [options]`
 
 - What: Get workflow run usage
 - Call: `GET /repos/{owner}/{repo}/actions/runs/{run_id}/timing`, effect: read
@@ -102,7 +102,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--run-id <value>` | yes | The unique identifier of the workflow run. |
 
-## `gthb api repos-actions-secrets-get [options]`
+## `gthb api actions repos-actions-secrets-get [options]`
 
 - What: Get a repository secret
 - Call: `GET /repos/{owner}/{repo}/actions/secrets/{secret_name}`, effect: read
@@ -113,7 +113,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--secret-name <value>` | yes | The name of the secret. |
 
-## `gthb api repos-actions-secrets-list [options]`
+## `gthb api actions repos-actions-secrets-list [options]`
 
 - What: List repository secrets
 - Call: `GET /repos/{owner}/{repo}/actions/secrets`, effect: read
@@ -127,7 +127,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-secrets-public-key-list [options]`
+## `gthb api actions repos-actions-secrets-public-key-list [options]`
 
 - What: Get a repository public key
 - Call: `GET /repos/{owner}/{repo}/actions/secrets/public-key`, effect: read
@@ -137,7 +137,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-actions-workflows-get [options]`
+## `gthb api actions repos-actions-workflows-get [options]`
 
 - What: Get a workflow
 - Call: `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}`, effect: read
@@ -148,7 +148,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--workflow-id <value>` | yes | The ID of the workflow. You can also pass the workflow file name as a string. |
 
-## `gthb api repos-actions-workflows-list [options]`
+## `gthb api actions repos-actions-workflows-list [options]`
 
 - What: List repository workflows
 - Call: `GET /repos/{owner}/{repo}/actions/workflows`, effect: read

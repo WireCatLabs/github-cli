@@ -2,7 +2,7 @@
 
 # GitHub API: secret-scanning, part 2
 
-## `gthb api repos-secret-scanning-alerts-locations-list [options]`
+## `gthb api secret-scanning repos-secret-scanning-alerts-locations-list [options]`
 
 - What: List locations for a secret scanning alert
 - Call: `GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}/locations`, effect: read
@@ -15,7 +15,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-secret-scanning-custom-patterns-list [options]`
+## `gthb api secret-scanning repos-secret-scanning-custom-patterns-list [options]`
 
 - What: List repository custom patterns
 - Call: `GET /repos/{owner}/{repo}/secret-scanning/custom-patterns`, effect: read
@@ -31,7 +31,7 @@
 | `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-secret-scanning-scan-history-list [options]`
+## `gthb api secret-scanning repos-secret-scanning-scan-history-list [options]`
 
 - What: Get secret scanning scan history for a repository
 - Call: `GET /repos/{owner}/{repo}/secret-scanning/scan-history`, effect: read

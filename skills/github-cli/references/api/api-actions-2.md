@@ -21,7 +21,7 @@
 - `orgs-actions-secrets-get`
 - `orgs-actions-secrets-list`
 
-## `gthb api orgs-actions-permissions-self-hosted-runners-repositories-list [options]`
+## `gthb api actions orgs-actions-permissions-self-hosted-runners-repositories-list [options]`
 
 - What: List repositories allowed to use self-hosted runners in an organization
 - Call: `GET /orgs/{org}/actions/permissions/self-hosted-runners/repositories`, effect: read
@@ -34,7 +34,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-actions-permissions-workflow-list [options]`
+## `gthb api actions orgs-actions-permissions-workflow-list [options]`
 
 - What: Get default workflow permissions for an organization
 - Call: `GET /orgs/{org}/actions/permissions/workflow`, effect: read
@@ -43,7 +43,7 @@
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
-## `gthb api orgs-actions-policies-get [options]`
+## `gthb api actions orgs-actions-policies-get [options]`
 
 - What: Get an organization Actions policy
 - Call: `GET /orgs/{org}/actions/policies/{policy_id}`, effect: read
@@ -53,7 +53,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--policy-id <value>` | yes | The ID of the policy. |
 
-## `gthb api orgs-actions-policies-list [options]`
+## `gthb api actions orgs-actions-policies-list [options]`
 
 - What: List organization Actions policies
 - Call: `GET /orgs/{org}/actions/policies`, effect: read
@@ -67,7 +67,7 @@
 | `--has-parents <value>` | no | Include policies configured at higher levels that apply to this organization |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-actions-runner-groups-get [options]`
+## `gthb api actions orgs-actions-runner-groups-get [options]`
 
 - What: Get a self-hosted runner group for an organization
 - Call: `GET /orgs/{org}/actions/runner-groups/{runner_group_id}`, effect: read
@@ -77,7 +77,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--runner-group-id <value>` | yes | Unique identifier of the self-hosted runner group. |
 
-## `gthb api orgs-actions-runner-groups-hosted-runners-list [options]`
+## `gthb api actions orgs-actions-runner-groups-hosted-runners-list [options]`
 
 - What: List GitHub-hosted runners in a group for an organization
 - Call: `GET /orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners`, effect: read
@@ -91,7 +91,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-actions-runner-groups-list [options]`
+## `gthb api actions orgs-actions-runner-groups-list [options]`
 
 - What: List self-hosted runner groups for an organization
 - Call: `GET /orgs/{org}/actions/runner-groups`, effect: read
@@ -105,7 +105,7 @@
 | `--visible-to-repository <value>` | no | Only return runner groups that are allowed to be used by this repository. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-actions-runner-groups-repositories-list [options]`
+## `gthb api actions orgs-actions-runner-groups-repositories-list [options]`
 
 - What: List repository access to a self-hosted runner group in an organization
 - Call: `GET /orgs/{org}/actions/runner-groups/{runner_group_id}/repositories`, effect: read
@@ -119,7 +119,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-actions-runner-groups-runners-list [options]`
+## `gthb api actions orgs-actions-runner-groups-runners-list [options]`
 
 - What: List self-hosted runners in a group for an organization
 - Call: `GET /orgs/{org}/actions/runner-groups/{runner_group_id}/runners`, effect: read
@@ -133,7 +133,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-actions-runners-deprecations-get [options]`
+## `gthb api actions orgs-actions-runners-deprecations-get [options]`
 
 - What: Get runner version end-of-life schedule for an organization
 - Call: `GET /orgs/{org}/actions/runners/deprecations/{version}`, effect: read
@@ -143,7 +143,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--version-name <value>` | yes | The runner version to look up. |
 
-## `gthb api orgs-actions-runners-downloads-list [options]`
+## `gthb api actions orgs-actions-runners-downloads-list [options]`
 
 - What: List runner applications for an organization
 - Call: `GET /orgs/{org}/actions/runners/downloads`, effect: read
@@ -152,7 +152,7 @@
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
-## `gthb api orgs-actions-runners-get [options]`
+## `gthb api actions orgs-actions-runners-get [options]`
 
 - What: Get a self-hosted runner for an organization
 - Call: `GET /orgs/{org}/actions/runners/{runner_id}`, effect: read
@@ -162,7 +162,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--runner-id <value>` | yes | Unique identifier of the self-hosted runner. |
 
-## `gthb api orgs-actions-runners-labels-list [options]`
+## `gthb api actions orgs-actions-runners-labels-list [options]`
 
 - What: List labels for a self-hosted runner for an organization
 - Call: `GET /orgs/{org}/actions/runners/{runner_id}/labels`, effect: read
@@ -172,7 +172,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--runner-id <value>` | yes | Unique identifier of the self-hosted runner. |
 
-## `gthb api orgs-actions-runners-list [options]`
+## `gthb api actions orgs-actions-runners-list [options]`
 
 - What: List self-hosted runners for an organization
 - Call: `GET /orgs/{org}/actions/runners`, effect: read
@@ -186,7 +186,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-actions-secrets-get [options]`
+## `gthb api actions orgs-actions-secrets-get [options]`
 
 - What: Get an organization secret
 - Call: `GET /orgs/{org}/actions/secrets/{secret_name}`, effect: read
@@ -196,7 +196,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--secret-name <value>` | yes | The name of the secret. |
 
-## `gthb api orgs-actions-secrets-list [options]`
+## `gthb api actions orgs-actions-secrets-list [options]`
 
 - What: List organization secrets
 - Call: `GET /orgs/{org}/actions/secrets`, effect: read

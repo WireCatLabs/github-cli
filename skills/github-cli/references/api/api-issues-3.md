@@ -2,7 +2,7 @@
 
 # GitHub API: issues, part 3
 
-## `gthb api repos-issues-timeline-list [options]`
+## `gthb api issues repos-issues-timeline-list [options]`
 
 - What: List timeline events for an issue
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/timeline`, effect: read
@@ -16,7 +16,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--exclude <value>` | no | A comma-separated list of timeline event names to exclude from the response. |
 
-## `gthb api repos-labels-get [options]`
+## `gthb api issues repos-labels-get [options]`
 
 - What: Get a label
 - Call: `GET /repos/{owner}/{repo}/labels/{name}`, effect: read
@@ -27,7 +27,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--name <value>` | yes | name |
 
-## `gthb api repos-labels-list [options]`
+## `gthb api issues repos-labels-list [options]`
 
 - What: List labels for a repository
 - Call: `GET /repos/{owner}/{repo}/labels`, effect: read
@@ -39,7 +39,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-milestones-get [options]`
+## `gthb api issues repos-milestones-get [options]`
 
 - What: Get a milestone
 - Call: `GET /repos/{owner}/{repo}/milestones/{milestone_number}`, effect: read
@@ -50,7 +50,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--milestone-number <value>` | yes | The number that identifies the milestone. |
 
-## `gthb api repos-milestones-labels-list [options]`
+## `gthb api issues repos-milestones-labels-list [options]`
 
 - What: List labels for issues in a milestone
 - Call: `GET /repos/{owner}/{repo}/milestones/{milestone_number}/labels`, effect: read
@@ -63,7 +63,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-milestones-list [options]`
+## `gthb api issues repos-milestones-list [options]`
 
 - What: List milestones
 - Call: `GET /repos/{owner}/{repo}/milestones`, effect: read
@@ -78,7 +78,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api user-issues-list [options]`
+## `gthb api issues user-issues-list [options]`
 
 - What: List user account issues assigned to the authenticated user
 - Call: `GET /user/issues`, effect: read

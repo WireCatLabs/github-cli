@@ -13,7 +13,7 @@
 - `agents-repos-automations-revisions-list`
 - `agents-repos-automations-tasks-list`
 
-## `gthb api agents-automations-list [options]`
+## `gthb api agent-automations agents-automations-list [options]`
 
 - What: List automations for user
 - Call: `GET /agents/automations`, effect: read
@@ -24,7 +24,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). |
 | `--type <value>` | no | Filter automations by type. \`personal\` returns automations owned by their creator, \`shared\` returns automations owned by the repository. Omit to return both. |
 
-## `gthb api agents-repos-automations-available-tools-list [options]`
+## `gthb api agent-automations agents-repos-automations-available-tools-list [options]`
 
 - What: List available automation tools for a repository
 - Call: `GET /agents/repos/{owner}/{repo}/automations/available-tools`, effect: read
@@ -34,7 +34,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository. The name is not case sensitive. |
 
-## `gthb api agents-repos-automations-available-triggers-list [options]`
+## `gthb api agent-automations agents-repos-automations-available-triggers-list [options]`
 
 - What: List available automation triggers for a repository
 - Call: `GET /agents/repos/{owner}/{repo}/automations/available-triggers`, effect: read
@@ -44,7 +44,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository. The name is not case sensitive. |
 
-## `gthb api agents-repos-automations-get [options]`
+## `gthb api agent-automations agents-repos-automations-get [options]`
 
 - What: Get an automation
 - Call: `GET /agents/repos/{owner}/{repo}/automations/{automation_id}`, effect: read
@@ -55,7 +55,7 @@
 | `--repo <value>` | yes | The name of the repository. The name is not case sensitive. |
 | `--automation-id <value>` | yes | The unique identifier of the automation. |
 
-## `gthb api agents-repos-automations-list [options]`
+## `gthb api agent-automations agents-repos-automations-list [options]`
 
 - What: List automations for a repository
 - Call: `GET /agents/repos/{owner}/{repo}/automations`, effect: read
@@ -70,7 +70,7 @@
 | `--type <value>` | no | Filter automations by type. \`personal\` returns automations owned by their creator, \`shared\` returns automations owned by the repository. Omit to return both. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api agents-repos-automations-revisions-get [options]`
+## `gthb api agent-automations agents-repos-automations-revisions-get [options]`
 
 - What: Get an automation revision
 - Call: `GET /agents/repos/{owner}/{repo}/automations/{automation_id}/revisions/{revision_id}`, effect: read
@@ -82,7 +82,7 @@
 | `--automation-id <value>` | yes | The unique identifier of the automation. |
 | `--revision-id <value>` | yes | The unique identifier of the automation revision. |
 
-## `gthb api agents-repos-automations-revisions-list [options]`
+## `gthb api agent-automations agents-repos-automations-revisions-list [options]`
 
 - What: List revisions for an automation
 - Call: `GET /agents/repos/{owner}/{repo}/automations/{automation_id}/revisions`, effect: read
@@ -95,7 +95,7 @@
 | `--cursor <value>` | no | Opaque cursor identifying where to continue reading revision history, |
 | `--per-page <value>` | no | The number of results per page (max 100). |
 
-## `gthb api agents-repos-automations-tasks-list [options]`
+## `gthb api agent-automations agents-repos-automations-tasks-list [options]`
 
 - What: List tasks for an automation in a repository
 - Call: `GET /agents/repos/{owner}/{repo}/automations/{automation_id}/tasks`, effect: read

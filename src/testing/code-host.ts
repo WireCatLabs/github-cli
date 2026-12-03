@@ -1,9 +1,9 @@
 import { hostsFetch, serviceApiCall } from "@wirecat/cli-core"
 import { API } from "../config.js"
+import type { ChosenRepo } from "../github/chosen.js"
 import { githubCodeSource } from "../github/code-source.js"
 import { GITHUB_HEADERS, githubFailure } from "../github/http.js"
 import { DESKTOP } from "../identity.js"
-import type { ChosenRepo } from "../repos.js"
 import { FAKE_TOKEN, type FakeGitHub, fakeGitHub } from "./fake-github.js"
 
 const MINUTE = 60_000

@@ -7,8 +7,8 @@ import type {
   TrackerRecords,
   TrackerSource,
 } from "@wirecat/cli-core"
-import type { ChosenRepo } from "../repos.js"
-import { hasNext, OVERLAP_MS, PER_PAGE, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
+import type { ChosenRepo } from "./chosen.js"
+import { hasNext, OVERLAP_MS, PER_PAGE, PROVIDER, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
 import {
   commentOf,
   isPull,
@@ -21,10 +21,11 @@ import {
   userOf,
   type WireComment,
   type WireIssue,
+  type WireLabel,
+  type WireMilestone,
   type WireRepo,
+  type WireUser,
 } from "./wire.js"
-
-export const PROVIDER = "github"
 
 const SCOPED: readonly TrackerKind[] = ["team", "state", "label", "sprint", "issue", "comment"]
 
@@ -42,25 +43,8 @@ interface Page {
   s?: string
   /** The ids already read at `s`, which the next page answers again. */
   x?: number[]
-  /** The repositories GitHub refused this round: the next round reads them from their first row again. */
-  g?: number[]
-}
-
-/** A feed's cursor: when the last round began, and the repositories it read, so one added since starts from nothing. */
-interface Round {
-  t: string
-  repos: number[]
-}
-
-const roundOf = (cursor: string | null): Round | undefined => {
-  if (!cursor) return undefined
-  let round: Partial<Round>
-  try {
-    round = JSON.parse(cursor) as Partial<Round>
-  } catch {
-    return undefined
-  }
-  return typeof round.t === "string" && Array.isArray(round.repos) ? { t: round.t, repos: round.repos } : undefined
+  /** GitHub refused a repository earlier in the round, so its end keeps the cursor the round started from. */
+  g?: true
 }
 
 const listOperation = {
@@ -81,16 +65,25 @@ const queryOf = (kind: Listed, since: string | undefined): Record<string, string
   ...(since ? { since } : {}),
 })
 
+interface Walked {
+  items: unknown[]
+  next: Page | undefined
+  t: string
+  refused: boolean
+}
+
 /**
  * The chosen repositories of one profile, read as a tracker: each repository is a team, its milestones are the
  * sprints, and its issues carry one of four states. Pull requests, which the issues list also returns, are left out:
- * they belong to the code domain.
+ * they belong to the code domain. A feed's cursor is the time its last round began, by GitHub's clock.
  */
 export const githubSource = (options: {
   call: ServiceApiCallWithHeaders
   repos: readonly ChosenRepo[]
+  now?: () => number
 }): TrackerSource => {
   const { call } = options
+  const now = options.now ?? Date.now
   /** A scoped kind reads only the repository the engine names (`context.scope`); users are read across them. */
   const reposOf = (kind: TrackerKind, context: TrackerCallContext | undefined): readonly ChosenRepo[] =>
     context?.scope !== undefined && SCOPED.includes(kind)
@@ -99,76 +92,80 @@ export const githubSource = (options: {
   const send = (operation: string, path: Record<string, string>, query: Record<string, string> = {}) =>
     call(operation, { path, query, headers: {}, fields: {} })
 
-  const rowsOf = (kind: Listed, repo: ChosenRepo, body: unknown): unknown[] => {
-    const rows = body as unknown[]
-    if (kind === "user") return rows.map((row) => userOf(row as Parameters<typeof userOf>[0]))
-    if (kind === "label") return rows.map((row) => labelOf(repo.id, row as Parameters<typeof labelOf>[1]))
-    if (kind === "sprint") return rows.map((row) => milestoneOf(repo.id, row as Parameters<typeof milestoneOf>[1]))
+  const rowsOf = (kind: Listed, repo: ChosenRepo, rows: unknown[]): unknown[] => {
+    if (kind === "user") return (rows as WireUser[]).map(userOf)
+    if (kind === "label") return (rows as WireLabel[]).map((row) => labelOf(repo.id, row))
+    if (kind === "sprint") return (rows as WireMilestone[]).map((row) => milestoneOf(repo.id, row))
     if (kind === "issue")
       return (rows as WireIssue[]).filter((issue) => !isPull(issue)).map((issue) => issueOf(repo.id, repo.name, issue))
     return (rows as WireComment[]).filter((one) => !isPullComment(one)).map((one) => commentOf(repo.id, one))
   }
 
   /**
-   * One page, from the repository the token names on: a repository that has no more pages hands over to the next one
-   * in the same call, and one GitHub refuses is a gap.
+   * One request: the page of the repository the token names. A repository with no more pages hands over to the next
+   * one by its token, never in the same call, so a run whose budget allows one request still moves on; one GitHub
+   * refuses is a gap.
    */
   const walk = async (
     repos: readonly ChosenRepo[],
     kind: Listed,
-    sinceOf: (repo: ChosenRepo) => string | undefined,
+    since: string | undefined,
     token: string | undefined,
     context: TrackerCallContext | undefined,
-  ) => {
+  ): Promise<Walked> => {
     const saved = pageOf<Page>(token)
-    const from = saved ? repos.findIndex((repo) => repo.id === saved.id) : 0
-    let at: Omit<Page, "id"> & { r: number } =
-      saved && from >= 0 ? { ...saved, r: from } : { r: 0, p: 1, t: saved?.t ?? "" }
-    const refused = [...(saved?.g ?? [])]
-    const feed = kind === "issue" || kind === "comment"
-    const items: unknown[] = []
-    for (let sent = 0; at.r < repos.length; sent++) {
-      const repo = repos[at.r] as ChosenRepo
-      if (sent > 0) context?.spend()
-      try {
-        // One second early: GitHub's docs say `since` gives rows updated after it, and rows at `s` itself may be left.
-        const since = at.s ? new Date(Date.parse(at.s) - 1000).toISOString() : sinceOf(repo)
-        const { body, headers } = await send(listOperation[kind], repoPath(repo), {
-          ...queryOf(kind, since),
-          page: String(at.p),
-        })
-        const t = at.t || roundStart(headers)
-        const seen = new Set(at.x ?? [])
-        const answered = body as { id: number; updated_at?: string }[]
-        const rows = answered.filter((row) => !seen.has(row.id))
-        for (const row of rowsOf(kind, repo, rows)) items.push(row)
-        if (hasNext(headers)) {
-          const last = answered.at(-1)?.updated_at
-          const ids = (stamp: string) => answered.filter((row) => row.updated_at === stamp).map((row) => row.id)
-          const next =
-            !feed || !last
-              ? { p: at.p + 1 }
-              : at.s && Date.parse(last) <= Date.parse(at.s)
-                ? // Never back: a page that ends at or before `s` (100 rows in the second before it) reads on by number.
-                  { p: at.p + 1, s: at.s, x: [...seen, ...ids(at.s)] }
-                : { p: 1, s: last, x: ids(last) }
-          // A page of rows already read (all at one `updated_at`) gives nothing to save: read on in this call.
-          if (rows.length === 0) {
-            at = { ...at, ...next, t }
-            continue
-          }
-          const page: Page = { id: repo.id, t, ...next, ...(refused.length ? { g: refused } : {}) }
-          return { items, next: page, t, refused }
-        }
-        at = { r: at.r + 1, p: 1, t }
-      } catch (error) {
-        if (!refusedRepo(error)) throw error
-        context?.gap({ kind, message: `${repo.name}: ${(error as Error).message}`, scope: repo.name })
-        refused.push(repo.id)
-        at = { r: at.r + 1, p: 1, t: at.t }
-      }
+    const index = saved
+      ? Math.max(
+          0,
+          repos.findIndex((repo) => repo.id === saved.id),
+        )
+      : 0
+    const repo = repos[index]
+    const at: Omit<Page, "id"> =
+      saved && repo?.id === saved.id ? saved : { p: 1, t: saved?.t ?? "", ...(saved?.g ? { g: true } : {}) }
+    const onward = (t: string, refused: boolean): Walked => {
+      const after = repos[index + 1]
+      const next = after ? { id: after.id, p: 1, t, ...(refused ? { g: true as const } : {}) } : undefined
+      return { items: [], next, t, refused }
     }
-    return { items, next: undefined, t: at.t || new Date().toISOString(), refused }
+    if (!repo) return onward(at.t || new Date(now()).toISOString(), at.g === true)
+    const feed = kind === "issue" || kind === "comment"
+    try {
+      // One second early: GitHub's docs say `since` gives rows updated after it, and rows at `s` itself may be left.
+      const from = at.s ? new Date(Date.parse(at.s) - 1000).toISOString() : since
+      const { body, headers } = await send(listOperation[kind], repoPath(repo), {
+        ...queryOf(kind, from),
+        page: String(at.p),
+      })
+      const t = at.t || roundStart(headers, now)
+      const seen = new Set(at.x ?? [])
+      const answered = body as { id: number; updated_at?: string }[]
+      const items = rowsOf(
+        kind,
+        repo,
+        answered.filter((row) => !seen.has(row.id)),
+      )
+      if (!hasNext(headers)) return { ...onward(t, at.g === true), items }
+      const last = answered.at(-1)?.updated_at
+      const ids = (stamp: string) => answered.filter((row) => row.updated_at === stamp).map((row) => row.id)
+      const next =
+        !feed || !last
+          ? { p: at.p + 1 }
+          : at.s && Date.parse(last) <= Date.parse(at.s)
+            ? // Never back: a page that ends at or before `s` (100 rows in the second before it) reads on by number.
+              { p: at.p + 1, s: at.s, x: [...seen, ...ids(at.s)] }
+            : { p: 1, s: last, x: ids(last) }
+      return {
+        items,
+        next: { id: repo.id, t, ...next, ...(at.g ? { g: true as const } : {}) },
+        t,
+        refused: at.g === true,
+      }
+    } catch (error) {
+      if (!refusedRepo(error)) throw error
+      context?.gap({ kind, message: `${repo.name}: ${error.message}`, scope: String(repo.id) })
+      return onward(at.t || new Date(now()).toISOString(), true)
+    }
   }
 
   const everyRepo = async <T>(
@@ -183,7 +180,7 @@ export const githubSource = (options: {
         for (const item of await read(repo)) items.push(item)
       } catch (error) {
         if (!refusedRepo(error)) throw error
-        context?.gap({ kind: "team", message: `${repo.name}: ${(error as Error).message}`, scope: repo.name })
+        context?.gap({ kind: "team", message: `${repo.name}: ${error.message}`, scope: String(repo.id) })
       }
     }
     return items
@@ -201,7 +198,7 @@ export const githubSource = (options: {
     scopes: async () => options.repos.map((repo) => String(repo.id)),
     self: async () => {
       const { body } = await send("users/get-authenticated", {})
-      return String((body as { id: number }).id)
+      return String((body as WireUser).id)
     },
     changes: async <K extends TrackerKind>(
       kind: K,
@@ -220,20 +217,16 @@ export const githubSource = (options: {
       if (kind === "project") return { items: [], hasMore: false, cursor: null }
       const listed = kind as Listed
       const feed = listed === "issue" || listed === "comment"
-      const round = feed ? roundOf(cursor) : undefined
-      const since = round ? new Date(Date.parse(round.t) - OVERLAP_MS).toISOString() : undefined
-      const { items, next, t, refused } = await walk(
-        repos,
-        listed,
-        (repo) => (round?.repos.includes(repo.id) ? since : undefined),
-        page,
-        context,
-      )
-      const done: Round = { t, repos: repos.map((repo) => repo.id).filter((id) => !refused.includes(id)) }
+      const after = feed && cursor ? Date.parse(cursor) : undefined
+      if (after !== undefined && Number.isNaN(after)) return { reset: true }
+      const since = after === undefined ? undefined : new Date(after - OVERLAP_MS).toISOString()
+      const { items, next, t, refused } = await walk(repos, listed, since, page, context)
+      if (next) return { items: items as TrackerRecords[K][], hasMore: true, nextCursor: JSON.stringify(next) }
+      // A refused repository keeps the cursor it had, so the next round reads what this one could not.
       return {
         items: items as TrackerRecords[K][],
-        hasMore: next !== undefined,
-        ...(next ? { nextCursor: JSON.stringify(next) } : { cursor: feed ? JSON.stringify(done) : null }),
+        hasMore: false,
+        cursor: feed ? (refused ? cursor : t) : null,
       }
     },
     ids: async (kind: TrackerKind, page?: string, context?: TrackerCallContext): Promise<TrackerIdPage> => {
@@ -242,7 +235,7 @@ export const githubSource = (options: {
       if (kind === "state")
         return { items: repos.flatMap((repo) => statesOf(repo.id).map((state) => state.externalId)), hasMore: false }
       if (kind === "project") return { items: [], hasMore: false }
-      const { items, next } = await walk(repos, kind as Listed, () => undefined, page, context)
+      const { items, next } = await walk(repos, kind as Listed, undefined, page, context)
       return {
         items: (items as { externalId: string }[]).map((item) => item.externalId),
         hasMore: next !== undefined,

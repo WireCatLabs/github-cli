@@ -17,7 +17,7 @@
 - `repos-issues-sub-issues-list`
 - `repos-issues-suggestions-list`
 
-## `gthb api repos-issues-dependencies-blocking-list [options]`
+## `gthb api issues repos-issues-dependencies-blocking-list [options]`
 
 - What: List dependencies an issue is blocking
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking`, effect: read
@@ -30,7 +30,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-events-get [options]`
+## `gthb api issues repos-issues-events-get [options]`
 
 - What: Get an issue event
 - Call: `GET /repos/{owner}/{repo}/issues/events/{event_id}`, effect: read
@@ -41,7 +41,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--event-id <value>` | yes | event\_id |
 
-## `gthb api repos-issues-events-list [options]`
+## `gthb api issues repos-issues-events-list [options]`
 
 - What: List issue events
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/events`, effect: read
@@ -54,7 +54,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-events-list-all [options]`
+## `gthb api issues repos-issues-events-list-all [options]`
 
 - What: List issue events for a repository
 - Call: `GET /repos/{owner}/{repo}/issues/events`, effect: read
@@ -66,7 +66,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-get [options]`
+## `gthb api issues repos-issues-get [options]`
 
 - What: Get an issue
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}`, effect: read
@@ -77,7 +77,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--issue-number <value>` | yes | The number that identifies the issue. |
 
-## `gthb api repos-issues-issue-field-values-list [options]`
+## `gthb api issues repos-issues-issue-field-values-list [options]`
 
 - What: List issue field values for an issue
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/issue-field-values`, effect: read
@@ -90,7 +90,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-labels-list [options]`
+## `gthb api issues repos-issues-labels-list [options]`
 
 - What: List labels for an issue
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/labels`, effect: read
@@ -103,7 +103,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-list [options]`
+## `gthb api issues repos-issues-list [options]`
 
 - What: List repository issues
 - Call: `GET /repos/{owner}/{repo}/issues`, effect: read
@@ -126,7 +126,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-parent-list [options]`
+## `gthb api issues repos-issues-parent-list [options]`
 
 - What: Get parent issue
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/parent`, effect: read
@@ -137,7 +137,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--issue-number <value>` | yes | The number that identifies the issue. |
 
-## `gthb api repos-issues-relates-to-list [options]`
+## `gthb api issues repos-issues-relates-to-list [options]`
 
 - What: List issues related to an issue
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to`, effect: read
@@ -150,7 +150,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-sub-issues-list [options]`
+## `gthb api issues repos-issues-sub-issues-list [options]`
 
 - What: List sub-issues
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues`, effect: read
@@ -163,7 +163,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-suggestions-list [options]`
+## `gthb api issues repos-issues-suggestions-list [options]`
 
 - What: List issue suggestions
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/suggestions`, effect: read

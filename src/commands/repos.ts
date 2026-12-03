@@ -1,26 +1,61 @@
-import { resolve } from "node:path"
 import { CliError } from "@wirecat/cli-base"
 import { annotate } from "@wirecat/cli-base/commands"
-import { FETCH, itemOf, LOCAL_READ, LOCAL_WRITE, listOf, outputFor, renderAnswer } from "@wirecat/cli-core"
+import {
+  answerEntity,
+  FETCH,
+  itemOf,
+  LOCAL_READ,
+  LOCAL_WRITE,
+  listOf,
+  outputFor,
+  renderAnswer,
+} from "@wirecat/cli-core"
 import { documentProfile } from "@wirecat/cli-core/documents"
 import { Command } from "commander"
+import * as v from "valibot"
 import { ownerOf } from "../account.js"
-import { contextOf, tokenOf } from "../context.js"
+import { contextOf, nowOf, tokenOf } from "../context.js"
+import type { ChosenRepo } from "../github/chosen.js"
 import { isMoved } from "../github/http.js"
 import { type GitHubFile, readmeId } from "../github/readme.js"
 import { detailsOf } from "../github/wire.js"
 import { IDENTITY } from "../identity.js"
-import { type ChosenRepo, chooseRepo, chosenRepos, splitName, unchooseRepo } from "../repos.js"
+import { chooseRepo, chosenRepos, refuseOtherOwner, splitName, unchooseRepo } from "../repos.js"
 import { githubCall } from "./api.js"
 
 const CLI = IDENTITY.command
 
-const rowOf = (repo: ChosenRepo) => ({
-  id: String(repo.id),
-  name: repo.name,
-  owner: repo.owner,
-  clone: repo.clone ?? null,
+const text = v.string()
+const nullableText = v.nullable(text)
+
+const REPO = v.strictObject({
+  id: text,
+  name: text,
+  owner: text,
+  added: v.optional(v.literal(true)),
+  removed: v.optional(v.literal(true)),
 })
+
+const REPO_DETAIL = v.strictObject({
+  id: text,
+  name: text,
+  owner: text,
+  description: v.optional(nullableText),
+  topics: v.optional(v.array(text)),
+  default_branch: v.optional(nullableText),
+  homepage: v.optional(nullableText),
+  language: v.optional(nullableText),
+  visibility: v.optional(nullableText),
+  archived: v.optional(v.boolean()),
+  url: v.optional(nullableText),
+  pushed_at: v.optional(nullableText),
+  checked_at: v.optional(text),
+  readme: v.nullable(v.strictObject({ id: text, path: text, ref: nullableText, sha: text, untrusted: v.array(text) })),
+  missing: v.array(v.strictObject({ what: text, why: text })),
+  untrusted: v.array(text),
+})
+
+const rowOf = (repo: ChosenRepo) => ({ id: String(repo.id), name: repo.name, owner: repo.owner })
 
 /** Asks GitHub for the repository, so a typo or a repository the token cannot read is refused before it is kept. */
 const lookUp = async (command: Command, owner: string, repo: string) => {
@@ -34,57 +69,50 @@ const lookUp = async (command: Command, owner: string, repo: string) => {
     if (error instanceof CliError && isMoved(error))
       throw new CliError("not_found", `${owner}/${repo} moved or was renamed on GitHub; add it by its new name`, {
         status: error.details.status,
+        reason: "repo.moved",
       })
     throw error
   }
 }
 
 const addCommand = () =>
-  annotate(new Command("add"), {
-    effects: FETCH,
-    offline: false,
-    examples: [`${CLI} work repos add octo-org/app`, `${CLI} work repos add octo-org/app --clone ~/code/app`],
-  })
+  answerEntity(
+    annotate(new Command("add"), {
+      effects: FETCH,
+      offline: false,
+      examples: [`${CLI} work repos add octo-org/app`, `${CLI} work repos add octo-org/app --json`],
+    }),
+    "github_repo",
+    REPO,
+  )
     .description("choose a repository for sync to copy; one profile reads one owner's repositories")
     .argument("<repo>", "the repository as owner/name, such as octo-org/app")
-    .option("--clone <dir>", "your clone of it on this computer, for later commit history")
     .action(async function (this: Command, name: string) {
       const { profile, env } = contextOf(this)
       const { owner, repo } = splitName(name)
-      const repos = chosenRepos(profile, env)
       const kept = ownerOf(this)
-      if (kept.toLowerCase() !== owner.toLowerCase())
-        throw new CliError(
-          "validation_error",
-          `${profile} reads ${kept}'s repositories; a GitHub token reads one owner, so add ${owner}'s to another profile: ${CLI} <profile> session start --owner ${owner}, then ${CLI} <profile> repos add ${owner}/${repo}`,
-          { reason: "input.invalid" },
-        )
+      refuseOtherOwner(profile, kept, owner, `${owner}/${repo}`)
       const found = await lookUp(this, owner, repo)
       // A moved repository answers under its new owner, which another profile signs in for.
-      if (kept.toLowerCase() !== found.owner.login.toLowerCase())
-        throw new CliError(
-          "validation_error",
-          `${found.full_name} belongs to ${found.owner.login} now; ${profile} reads ${kept}'s repositories, so add it to another profile`,
-          { reason: "input.invalid" },
-        )
-      // Adding a repository again keeps the clone it was given before.
-      const clone = this.opts<{ clone?: string }>().clone ?? repos.find((one) => one.id === found.id)?.clone
       const chosen: ChosenRepo = {
         id: found.id,
         name: found.full_name,
         owner: found.owner.login,
-        ...(clone ? { clone: resolve(clone) } : {}),
-        details: detailsOf(found, Date.now()),
+        details: detailsOf(found, nowOf(this)()),
       }
-      chooseRepo(profile, env, chosen)
-      renderAnswer(this, outputFor(this), itemOf({ ...rowOf(chosen), added: true }))
+      chooseRepo(profile, env, chosen, kept)
+      renderAnswer(this, outputFor(this), itemOf({ ...rowOf(chosen), added: true as const }))
     })
 
 const listCommand = () =>
-  annotate(new Command("list"), {
-    effects: LOCAL_READ,
-    examples: [`${CLI} work repos list`, `${CLI} work repos list --json`],
-  })
+  answerEntity(
+    annotate(new Command("list"), {
+      effects: LOCAL_READ,
+      examples: [`${CLI} work repos list`, `${CLI} work repos list --json`],
+    }),
+    "github_repo",
+    REPO,
+  )
     .description("list the repositories sync copies")
     .action(function (this: Command) {
       const { profile, env } = contextOf(this)
@@ -97,17 +125,21 @@ const listCommand = () =>
     })
 
 const removeCommand = () =>
-  annotate(new Command("remove"), {
-    effects: LOCAL_WRITE,
-    examples: [`${CLI} work repos remove octo-org/app`],
-  })
+  answerEntity(
+    annotate(new Command("remove"), {
+      effects: LOCAL_WRITE,
+      examples: [`${CLI} work repos remove octo-org/app`],
+    }),
+    "github_repo",
+    REPO,
+  )
     .description("stop copying a repository; its issues leave lists and search until added again")
     .argument("<repo>", "the repository as repos list names it")
     .action(function (this: Command, name: string) {
       const { profile, env } = contextOf(this)
       const gone = repoNamed(profile, env, name)
       unchooseRepo(profile, env, gone)
-      renderAnswer(this, outputFor(this), itemOf({ id: String(gone.id), name: gone.name, removed: true }))
+      renderAnswer(this, outputFor(this), itemOf({ ...rowOf(gone), removed: true as const }))
     })
 
 const repoNamed = (profile: string, env: NodeJS.ProcessEnv, name: string) => {
@@ -126,10 +158,14 @@ const repoNamed = (profile: string, env: NodeJS.ProcessEnv, name: string) => {
 }
 
 const showCommand = () =>
-  annotate(new Command("show"), {
-    effects: LOCAL_READ,
-    examples: [`${CLI} work repos show octo-org/app`, `${CLI} work repos show octo-org/app --json`],
-  })
+  answerEntity(
+    annotate(new Command("show"), {
+      effects: LOCAL_READ,
+      examples: [`${CLI} work repos show octo-org/app`, `${CLI} work repos show octo-org/app --json`],
+    }),
+    "github_repo_detail",
+    REPO_DETAIL,
+  )
     .description("a chosen repository as the last sync saw it, with its topics and README")
     .argument("<repo>", "the repository as repos list names it, or its id")
     .action(function (this: Command, name: string) {

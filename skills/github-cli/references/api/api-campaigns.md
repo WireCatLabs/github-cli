@@ -2,7 +2,7 @@
 
 # GitHub API: campaigns
 
-## `gthb api orgs-campaigns-get [options]`
+## `gthb api campaigns orgs-campaigns-get [options]`
 
 - What: Get a campaign for an organization
 - Call: `GET /orgs/{org}/campaigns/{campaign_number}`, effect: read
@@ -12,7 +12,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--campaign-number <value>` | yes | The campaign number. |
 
-## `gthb api orgs-campaigns-list [options]`
+## `gthb api campaigns orgs-campaigns-list [options]`
 
 - What: List campaigns for an organization
 - Call: `GET /orgs/{org}/campaigns`, effect: read

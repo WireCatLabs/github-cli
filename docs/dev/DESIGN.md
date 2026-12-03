@@ -17,8 +17,14 @@ answer, the code domain and the slices, is private (cli-private `plans/2026-12-0
 
 ## Commands on PATH
 
-Three bins run the same file: `gthb`, `wcat-github` (the name the owner chose) and `wcat-gthb` (the name WireCat's
-launcher and `cli-dev lint`'s `wcat-bin-name` rule expect). All three stay until the owner picks one.
+Two bins run the same file: `gthb` and `wcat-gthb` (the name WireCat's launcher and `cli-dev lint`'s `wcat-bin-name`
+rule expect). `wcat-github` was dropped before the first release (review round 2), so no installed name ever changes.
+
+## MCP port
+
+`gthb mcp server` listens on 8750 by default. WireCat Desktop's catalog gives the official tools 8751 to 8769, and
+cli-docs' `scripts/official-tools.ts` keeps official tools inside 8700 to 8769 (a user's own tool starts at 8770).
+8750 is the free port next to that range; no WireCat repository used it on 2026-12-03.
 
 ## Reference CLI
 
@@ -40,8 +46,13 @@ Languages: en.
   linter's or a test's report; only a check run has an `output` with `text`), `secret`, `temp_download_token` and
   download links from every other answer, so commits, compares and pull request files are offered without their
   diffs. It also removes a check run's `output.summary`, any `payload` (a deployment's or an event's, which holds
-  whatever the sender put there) and a repository's `temp_clone_token`, a Git credential. `api show` names why an
+  whatever the sender put there) and a repository's `temp_clone_token`, a Git credential. It leaves out an
+  organisation's private registries (their settings name registry hosts and users) and the SBOM report request. The
+  full list, with why each is out, is `limits` in [src/config.ts](../../src/config.ts). `api show` names why an
   operation is left out. A path parameter named `version` is `--version-name`.
+- **`api` commands are grouped by GitHub's tags** (`gthb <profile> api repos get`, `api issues repos-issues-list`), the
+  generator's `names.groups: "tags"`: about 660 reads in one flat list were too many to browse. `api list` prints
+  each as the words to type; `api show` takes them quoted.
 - **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. `session
   start` and every request refuse any other token, `GTHB_TOKEN` included, by its prefix (`github_pat_`, GitHub's token
   formats): a classic or OAuth token can write to every repository the user can. A GitHub App with device flow comes in a later slice.
@@ -115,27 +126,40 @@ Languages: en.
   link), so an unchanged README costs no rate limit; the text is read once, after a change. A README over 1 MB, which
   GitHub answers without text, is kept by name with `notRead`. The api group leaves `readme` out: its text reaches only the store.
 - **`status` is cli-core's documents status**, as in linear-cli: the README sync's last run, documents and pending
-  work. The tracker's gaps are in `sync`'s `meta.issues`, the chosen repositories in `repos list`, the sign-in in
-  `session status`. Tracker sync state inside `status` waits on cli-core: its builder owns the tracker's progress shape.
+  work, and the tracker's rounds under `tracker` (`documentLibrary({ tracker: true })`), so one status answers for the
+  one `sync`. The tracker's gaps are in `sync`'s `meta.issues`, the chosen repositories in `repos list`, the sign-in in
+  `session status`.
 - **`issues context` is built from the copy** (plan 6.3): the card, the newest 20 comments, milestone, labels and
   assignee, `missing` for what the copy does not link to the issue (closing pull requests, the timeline, commits
   that name it, reactions) and `truncated` for what it cut. No request, no model call. The card keeps `issues
-  show`'s field names, and the issue is found by id, key or `tracker:` ref as `issues show` finds it: a local copy of
-  cli-core's `trackerIssueNamed` until a release carries its export
-  ([cli-core#3585](https://github.com/WireCatLabs/cli-core/pull/3585)). The command is gthb's, inside cli-core's
+  show`'s field names, and the issue is found by id, key or `tracker:` ref through cli-core's `trackerIssueNamed`,
+  as `issues show` finds it. GitHub's ids are the same for every account, so a ref another profile printed names the
+  same issue here. The command is gthb's, inside cli-core's
   `issues` group, until cli-core owns it ([cli-core#3588](https://github.com/WireCatLabs/cli-core/issues/3588)).
 - **`repos show`** answers Q15 from what `repos add` and the last sync saved: description, topics, default branch, homepage, language, visibility, the README's path, ref and sha; the latest
   release is `missing` until releases sync.
 - **READMEs are stored in full** (owner, 2026-12-01: READMEs are required). Text people write is kept, as plan section
   1 says; only code stays out: file contents, diffs (`patch`, `diff_hunk`), a check run's report text and annotations.
   The design answer "keep only metadata" is read as "keep no code".
-- **`repos add --clone <dir>`** keeps the owner's clone (the plan's `--path`, named by cli-base 3.1.6's vocabulary).
-  Nothing reads it before the code slice.
+- **No `repos add --clone`.** It kept a path nothing read; it was dropped before the first release (review round 2).
+  The code slice reads GitHub, not a local clone.
 - **Not in slice 1 yet:** a test of a sync stopped and resumed through the CLI (the source's resume is tested through
   `trackerSourceContract`).
-- **Users come from each repository's assignees only.** An author who is not assignable has no user row, so an issue
-  shows the author's login, not a name. Collecting authors from issue and comment pages is a later change.
+- **Users come from each repository's assignees only.** An issue's and a comment's author is kept as GitHub's user
+  id (`null` for a deleted account, GitHub's ghost). An author who is not assignable has no user row, so the copy
+  knows the author by id only, with no login or name. cli-core reads users before issues and a tracker page cannot
+  name the users it references, so collecting authors would read every issue and comment list twice. A cli-core
+  change, not a gthb one.
 - **A pull request's comment is told apart by its `html_url` (`/pull/`)**, as GitHub's issue comment answers link to
-  the pull request page. Not yet checked against a live answer: the live check (`bin/live`) shows it.
+  the pull request page. The live check (`bin/live`) confirms it on a real answer before each release.
+- **The tracker cursor is a time, not a position.** Each repository keeps its own cursor (`tracker:<kind>@<id>`), the
+  round's start from GitHub's `Date` header; the next round reads from it less 5 minutes. A page token names the
+  repository by id, so a repository removed between two pages restarts the walk instead of reading the wrong one. A
+  repository GitHub refuses returns the cursor it was given, so its history is read again once it is back. One call
+  is one request: the engine counts the budget per call.
+- **The token needs read access only**: Metadata, Issues, Pull requests and Contents (for READMEs, commits and refs),
+  all read-only, on the chosen repositories. The sync needs no organisation permission. The api group can read
+  whatever else the token allows, so an organisation permission given to the token widens what `api` shows; the
+  group leaves out private registries, whose settings name registry hosts and users.
 
 ## Open questions for the owner

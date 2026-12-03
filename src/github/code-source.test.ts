@@ -72,7 +72,7 @@ describe("codeSourceContract over the GitHub fake", () => {
       },
     }
   }))
-    it(name, () => run(), 60_000)
+    it(name, () => run())
 })
 
 describe("codeSyncContract over the GitHub fake", () => {
@@ -132,6 +132,11 @@ describe("codeSyncContract over the GitHub fake", () => {
           github.touchPull(APP, 4)
           return { repository: "101", change: "101#4" }
         },
+        // Pages of two, oldest first: #1 and #2, then #1 goes, so the second page by offset holds #4, not #3.
+        removeDuring: () => {
+          github.removeDuringIds(APP, 1, 1, 2)
+          return { repository: "101", removed: "101#1", skipped: "101#3" }
+        },
         removeChange: ({ repository, change }) => {
           github.removePull(numbers[repository] as string, Number(change.split("#")[1]))
         },
@@ -149,7 +154,7 @@ describe("codeSyncContract over the GitHub fake", () => {
       },
     }
   }))
-    it(name, () => run(), 120_000)
+    it(name, () => run())
 })
 
 /** The `config` commit: above the floor, and the parent of the login branch and of main's merge. */
@@ -176,6 +181,52 @@ describe("the code source", () => {
       }),
     )
     await expect(exists).rejects.toBe(broken)
+  })
+
+  it("a pull request and a review by a deleted account (GitHub's `user: null`) come with no author", async () => {
+    const { github } = host()
+    github.branch(DOCS, "ghost", "main")
+    github.commit(DOCS, { branch: "ghost", message: "ghost work" })
+    github.openPull(DOCS, { number: 2, head: "ghost", user: null })
+    github.review(DOCS, 2, { state: "COMMENTED", user: null })
+    const source = codeSourceOver(github)
+    const changes = await source.changes(
+      "changes",
+      { repository: "102" },
+      null,
+      undefined,
+      context(() => {}),
+    )
+    if (!("items" in changes)) throw new Error("a reset")
+    expect(changes.items.find((one) => one.externalId === "102#2")).toMatchObject({ author: null })
+    const reviews = await source.part(
+      { repository: "102" },
+      "102#2",
+      "reviews",
+      undefined,
+      context(() => {}),
+    )
+    expect(reviews.items).toEqual([expect.objectContaining({ author: null })])
+  })
+
+  it("a page GitHub fails with 502 is a failure the engine retries next round, not an empty list", async () => {
+    const { github } = host()
+    const failing = {
+      ...github,
+      fetch: async (input: string | URL | Request, init?: RequestInit) =>
+        new URL(new Request(input, init).url).pathname.endsWith("/pulls")
+          ? new Response("", { status: 502 })
+          : github.fetch(input, init),
+    }
+    const source = codeSourceOver(failing as FakeGitHub)
+    const read = source.changes(
+      "changes",
+      { repository: "101" },
+      null,
+      undefined,
+      context(() => {}),
+    )
+    await expect(read).rejects.toMatchObject({ code: "provider_unavailable" })
   })
 
   it("a page token it cannot read starts the list again instead of failing the sync", async () => {

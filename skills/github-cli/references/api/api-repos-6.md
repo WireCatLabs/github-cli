@@ -4,25 +4,37 @@
 
 ## Contents
 
-- `repos-rulesets-history-list`
-- `repos-rulesets-list`
-- `repos-rulesets-rule-suites-get`
-- `repos-rulesets-rule-suites-list`
-- `repos-stats-code-frequency-list`
-- `repos-stats-commit-activity-list`
-- `repos-stats-contributors-list`
-- `repos-stats-participation-list`
-- `repos-stats-punch-card-list`
-- `repos-tags-list`
-- `repos-teams-list`
-- `repos-topics-list`
-- `repos-traffic-clones-list`
-- `repos-traffic-popular-paths-list`
-- `repos-traffic-popular-referrers-list`
-- `repos-traffic-views-list`
-- `repos-vulnerability-alerts-list`
+- `rulesets-history-get`
+- `rulesets-history-list`
+- `rulesets-list`
+- `rulesets-rule-suites-get`
+- `rulesets-rule-suites-list`
+- `stats-code-frequency-list`
+- `stats-commit-activity-list`
+- `stats-contributors-list`
+- `stats-participation-list`
+- `stats-punch-card-list`
+- `tags-list`
+- `teams-list`
+- `topics-list`
+- `traffic-clones-list`
+- `traffic-popular-paths-list`
+- `traffic-popular-referrers-list`
+- `traffic-views-list`
 
-## `gthb api repos-rulesets-history-list [options]`
+## `gthb api repos rulesets-history-get [options]`
+
+- What: Get repository ruleset version
+- Call: `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
+| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
+| `--ruleset-id <value>` | yes | The ID of the ruleset. |
+| `--version-id <value>` | yes | The ID of the version |
+
+## `gthb api repos rulesets-history-list [options]`
 
 - What: Get repository ruleset history
 - Call: `GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history`, effect: read
@@ -35,7 +47,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--ruleset-id <value>` | yes | The ID of the ruleset. |
 
-## `gthb api repos-rulesets-list [options]`
+## `gthb api repos rulesets-list [options]`
 
 - What: Get all repository rulesets
 - Call: `GET /repos/{owner}/{repo}/rulesets`, effect: read
@@ -49,7 +61,7 @@
 | `--includes-parents <value>` | no | Include rulesets configured at higher levels that apply to this repository |
 | `--targets <value>` | no | A comma-separated list of rule targets to filter by. |
 
-## `gthb api repos-rulesets-rule-suites-get [options]`
+## `gthb api repos rulesets-rule-suites-get [options]`
 
 - What: Get a repository rule suite
 - Call: `GET /repos/{owner}/{repo}/rulesets/rule-suites/{rule_suite_id}`, effect: read
@@ -61,7 +73,7 @@
 | `--rule-suite-id <value>` | yes | The unique identifier of the rule suite result. |
 | `--include-metadata <value>` | no | When set to \`true\`, the response will include additional metadata for pull request and required status check rule evaluation. |
 
-## `gthb api repos-rulesets-rule-suites-list [options]`
+## `gthb api repos rulesets-rule-suites-list [options]`
 
 - What: List repository rule suites
 - Call: `GET /repos/{owner}/{repo}/rulesets/rule-suites`, effect: read
@@ -78,7 +90,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-stats-code-frequency-list [options]`
+## `gthb api repos stats-code-frequency-list [options]`
 
 - What: Get the weekly commit activity
 - Call: `GET /repos/{owner}/{repo}/stats/code_frequency`, effect: read
@@ -88,7 +100,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-stats-commit-activity-list [options]`
+## `gthb api repos stats-commit-activity-list [options]`
 
 - What: Get the last year of commit activity
 - Call: `GET /repos/{owner}/{repo}/stats/commit_activity`, effect: read
@@ -98,7 +110,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-stats-contributors-list [options]`
+## `gthb api repos stats-contributors-list [options]`
 
 - What: Get all contributor commit activity
 - Call: `GET /repos/{owner}/{repo}/stats/contributors`, effect: read
@@ -108,7 +120,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-stats-participation-list [options]`
+## `gthb api repos stats-participation-list [options]`
 
 - What: Get the weekly commit count
 - Call: `GET /repos/{owner}/{repo}/stats/participation`, effect: read
@@ -118,7 +130,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-stats-punch-card-list [options]`
+## `gthb api repos stats-punch-card-list [options]`
 
 - What: Get the hourly commit count for each day
 - Call: `GET /repos/{owner}/{repo}/stats/punch_card`, effect: read
@@ -128,7 +140,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-tags-list [options]`
+## `gthb api repos tags-list [options]`
 
 - What: List repository tags
 - Call: `GET /repos/{owner}/{repo}/tags`, effect: read
@@ -140,7 +152,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-teams-list [options]`
+## `gthb api repos teams-list [options]`
 
 - What: List repository teams
 - Call: `GET /repos/{owner}/{repo}/teams`, effect: read
@@ -152,7 +164,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-topics-list [options]`
+## `gthb api repos topics-list [options]`
 
 - What: Get all repository topics
 - Call: `GET /repos/{owner}/{repo}/topics`, effect: read
@@ -166,7 +178,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-traffic-clones-list [options]`
+## `gthb api repos traffic-clones-list [options]`
 
 - What: Get repository clones
 - Call: `GET /repos/{owner}/{repo}/traffic/clones`, effect: read
@@ -177,7 +189,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--per <value>` | no | The time frame to display results for. |
 
-## `gthb api repos-traffic-popular-paths-list [options]`
+## `gthb api repos traffic-popular-paths-list [options]`
 
 - What: Get top referral paths
 - Call: `GET /repos/{owner}/{repo}/traffic/popular/paths`, effect: read
@@ -187,7 +199,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-traffic-popular-referrers-list [options]`
+## `gthb api repos traffic-popular-referrers-list [options]`
 
 - What: Get top referral sources
 - Call: `GET /repos/{owner}/{repo}/traffic/popular/referrers`, effect: read
@@ -197,7 +209,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-traffic-views-list [options]`
+## `gthb api repos traffic-views-list [options]`
 
 - What: Get page views
 - Call: `GET /repos/{owner}/{repo}/traffic/views`, effect: read
@@ -207,13 +219,3 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--per <value>` | no | The time frame to display results for. |
-
-## `gthb api repos-vulnerability-alerts-list [options]`
-
-- What: Check if vulnerability alerts are enabled for a repository
-- Call: `GET /repos/{owner}/{repo}/vulnerability-alerts`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
-| `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |

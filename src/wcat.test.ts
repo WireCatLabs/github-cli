@@ -12,13 +12,14 @@ describe("WCAT", () => {
       commands: describeProgram(createProgram()),
       pkg: {
         name: "@wirecat/github-cli",
-        bin: { gthb: "dist/bin/gthb.js", "wcat-github": "dist/bin/gthb.js", "wcat-gthb": "dist/bin/gthb.js" },
+        bin: { gthb: "dist/bin/gthb.js", "wcat-gthb": "dist/bin/gthb.js" },
       },
       skills: true,
     })
 
     expect(v.safeParse(manifestSchema, manifest).issues).toBeUndefined()
     expect(manifest.desktop.tagline).toBe(WCAT.tagline)
+    expect(manifest.desktop.mcpServer).toMatchObject({ port: 8750 })
     expect(manifest.desktop.signIn?.methods).toEqual(WCAT.signIn?.methods)
   })
 })

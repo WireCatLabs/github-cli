@@ -8,12 +8,13 @@ import type {
   TrackerUser,
 } from "@wirecat/cli-core"
 import type { FullRepository, Issue, IssueComment, Label, Milestone, SimpleUser } from "../generated/types.js"
+import { text, time } from "./values.js"
 
 // GitHub's answers, as much of each as the mappers read; no wire type leaves the github folder.
-type WireUser = Pick<SimpleUser, "id" | "login">
+export type WireUser = Pick<SimpleUser, "id" | "login">
 export type WireRepo = Pick<FullRepository, "id" | "full_name" | "archived" | "created_at" | "updated_at">
-type WireLabel = Pick<Label, "id" | "name">
-type WireMilestone = Pick<
+export type WireLabel = Pick<Label, "id" | "name">
+export type WireMilestone = Pick<
   Milestone,
   "id" | "number" | "title" | "description" | "state" | "due_on" | "closed_at" | "created_at" | "updated_at"
 >
@@ -49,9 +50,6 @@ export interface RepoDetails {
   pushed_at: string | null
   checked_at: string
 }
-
-const time = (value: string | null | undefined) => (value ? Date.parse(value) : null)
-const text = (value: unknown) => (typeof value === "string" && value ? value : null)
 
 export const detailsOf = (answer: Record<string, unknown>, now: number): RepoDetails => ({
   description: text(answer.description),

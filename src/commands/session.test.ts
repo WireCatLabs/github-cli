@@ -32,6 +32,7 @@ it("session start --credential-storage file keeps the token in a private file in
     ["personal", "session", "start", "--owner", "octo-org", "--credential-storage", "file", "--json"],
     {
       keyring,
+      service: fakeGitHub(),
       stdin: FAKE_TOKEN,
     },
   )
@@ -47,6 +48,7 @@ it("session start without a working keyring keeps the token in a private file, a
   const keyring = brokenKeyring()
   const started = await runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], {
     keyring,
+    service: fakeGitHub(),
     stdin: FAKE_TOKEN,
   })
   expect(started.json().item).toMatchObject({ stored_in: "file" })
@@ -90,7 +92,7 @@ it("session start refuses a classic or OAuth token before asking GitHub, and kee
 
 it("a classic token in GTHB_TOKEN is refused before any request", async () => {
   const service = fakeGitHub()
-  const refused = await runCli(["personal", "api", "repos-get", "--owner", "octo-org", "--repo", "app", "--json"], {
+  const refused = await runCli(["personal", "api", "repos", "get", "--owner", "octo-org", "--repo", "app", "--json"], {
     keyring: memoryKeyring(),
     service,
     env: { GTHB_TOKEN: "ghp_fake0classic0token", GTHB_TOKEN_OWNER: "octo-org" },
@@ -103,6 +105,7 @@ it("session start keeps nothing when the service refuses the token", async () =>
   const keyring = memoryKeyring()
   const refused = await runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], {
     keyring,
+    service: fakeGitHub(),
     stdin: "github_pat_wrong0token",
   })
   expect(refused.json()).toMatchObject({ error: { code: "authentication_error" } })

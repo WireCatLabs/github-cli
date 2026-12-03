@@ -2,56 +2,65 @@
 
 # GitHub API: users, part 2
 
-## `gthb api users-hovercard-list [options]`
+## `gthb api users user-keys-get [options]`
 
-- What: Get contextual information for a user
-- Call: `GET /users/{username}/hovercard`, effect: read
-
-| Flag | Required | What |
-|---|---|---|
-| `--username <value>` | yes | The handle for the GitHub user account. |
-| `--subject-type <value>` | no | Identifies which additional information you'd like to receive about the person's hovercard. Can be \`organization\`, \`repository\`, \`issue\`, \`pull\_request\`. \*\*Required\*\* when using \`subject\_id\`. |
-| `--subject-id <value>` | no | Uses the ID for the \`subject\_type\` you specified. \*\*Required\*\* when using \`subject\_type\`. |
-
-## `gthb api users-keys-list [options]`
-
-- What: List public keys for a user
-- Call: `GET /users/{username}/keys`, effect: read
+- What: Get a public SSH key for the authenticated user
+- Call: `GET /user/keys/{key_id}`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
-| `--username <value>` | yes | The handle for the GitHub user account. |
+| `--key-id <value>` | yes | The unique identifier of the key. |
+
+## `gthb api users user-keys-list [options]`
+
+- What: List public SSH keys for the authenticated user
+- Call: `GET /user/keys`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api users-list [options]`
+## `gthb api users user-list`
 
-- What: List users
-- Call: `GET /users`, effect: read
+- What: Get the authenticated user
+- Call: `GET /user`, effect: read
 
-| Flag | Required | What |
-|---|---|---|
-| `--since <value>` | no | A user ID. Only return users with an ID greater than this ID. |
-| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+## `gthb api users user-public-emails-list [options]`
 
-## `gthb api users-social-accounts-list [options]`
-
-- What: List social accounts for a user
-- Call: `GET /users/{username}/social_accounts`, effect: read
+- What: List public email addresses for the authenticated user
+- Call: `GET /user/public_emails`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
-| `--username <value>` | yes | The handle for the GitHub user account. |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api users-ssh-signing-keys-list [options]`
+## `gthb api users user-social-accounts-list [options]`
 
-- What: List SSH signing keys for a user
-- Call: `GET /users/{username}/ssh_signing_keys`, effect: read
+- What: List social accounts for the authenticated user
+- Call: `GET /user/social_accounts`, effect: read
 
 | Flag | Required | What |
 |---|---|---|
-| `--username <value>` | yes | The handle for the GitHub user account. |
+| `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+| `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
+
+## `gthb api users user-ssh-signing-keys-get [options]`
+
+- What: Get an SSH signing key for the authenticated user
+- Call: `GET /user/ssh_signing_keys/{ssh_signing_key_id}`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
+| `--ssh-signing-key-id <value>` | yes | The unique identifier of the SSH signing key. |
+
+## `gthb api users user-ssh-signing-keys-list [options]`
+
+- What: List SSH signing keys for the authenticated user
+- Call: `GET /user/ssh_signing_keys`, effect: read
+
+| Flag | Required | What |
+|---|---|---|
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |

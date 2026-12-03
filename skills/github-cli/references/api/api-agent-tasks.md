@@ -2,7 +2,7 @@
 
 # GitHub API: agent-tasks
 
-## `gthb api agents-repos-tasks-get [options]`
+## `gthb api agent-tasks agents-repos-tasks-get [options]`
 
 - What: Get a task by repo
 - Call: `GET /agents/repos/{owner}/{repo}/tasks/{task_id}`, effect: read
@@ -13,7 +13,7 @@
 | `--repo <value>` | yes | The name of the repository. The name is not case sensitive. |
 | `--task-id <value>` | yes | The unique identifier of the task. |
 
-## `gthb api agents-repos-tasks-list [options]`
+## `gthb api agent-tasks agents-repos-tasks-list [options]`
 
 - What: List tasks for repository
 - Call: `GET /agents/repos/{owner}/{repo}/tasks`, effect: read
@@ -33,7 +33,7 @@
 | `--creator-id <value>` | no | Filter tasks by creator user ID. Accepts one or more user IDs. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api agents-tasks-get [options]`
+## `gthb api agent-tasks agents-tasks-get [options]`
 
 - What: Get a task by ID
 - Call: `GET /agents/tasks/{task_id}`, effect: read
@@ -42,7 +42,7 @@
 |---|---|---|
 | `--task-id <value>` | yes | The unique identifier of the task. |
 
-## `gthb api agents-tasks-list [options]`
+## `gthb api agent-tasks agents-tasks-list [options]`
 
 - What: List tasks
 - Call: `GET /agents/tasks`, effect: read

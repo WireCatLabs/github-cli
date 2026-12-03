@@ -2,7 +2,7 @@
 
 # GitHub API: packages, part 2
 
-## `gthb api users-packages-versions-get [options]`
+## `gthb api packages users-packages-versions-get [options]`
 
 - What: Get a package version for a user
 - Call: `GET /users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}`, effect: read
@@ -14,7 +14,7 @@
 | `--package-version-id <value>` | yes | Unique identifier of the package version. |
 | `--username <value>` | yes | The handle for the GitHub user account. |
 
-## `gthb api users-packages-versions-list [options]`
+## `gthb api packages users-packages-versions-list [options]`
 
 - What: List package versions for a package owned by a user
 - Call: `GET /users/{username}/packages/{package_type}/{package_name}/versions`, effect: read

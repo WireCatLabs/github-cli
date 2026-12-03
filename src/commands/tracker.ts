@@ -1,29 +1,19 @@
 import { CliError } from "@wirecat/cli-base"
-import { addTrackerCommands, type MessageStore, openCrmStore, type TrackerRun } from "@wirecat/cli-core"
+import { addTrackerCommands, type MessageStore, openAppStore, openCrmStore, type TrackerRun } from "@wirecat/cli-core"
 import { Command } from "commander"
 import { accountOf } from "../account.js"
-import { contextOf } from "../context.js"
-import { githubSource, PROVIDER } from "../github/source.js"
+import { contextOf, nowOf } from "../context.js"
+import { PROVIDER } from "../github/http.js"
+import { githubSource } from "../github/source.js"
 import { IDENTITY } from "../identity.js"
 import { chosenRepos, everChosen } from "../repos.js"
 import { githubCall } from "./api.js"
 import { withCodeSync } from "./code-sync.js"
 import { contextCommand } from "./context.js"
-import { githubDocuments } from "./documents.js"
+import { githubDocuments, PROVIDER_ENTRY } from "./documents.js"
 
-// cli-core seeds github as a tracker and documents provider in its registry, so the store gets no entry from here.
-const openStore = async (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Promise<MessageStore> => {
-  const { ensureSqlite } = await import("@wirecat/cli-core/start")
-  await ensureSqlite()
-  const { openStore: open, storePath } = await import("@wirecat/cli-core")
-  return open({
-    path: storePath(env),
-    env,
-    command: IDENTITY.command,
-    version: IDENTITY.version,
-    ...(readOnly ? { readOnly } : {}),
-  })
-}
+const openStore = (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Promise<MessageStore> =>
+  openAppStore(env, { app: IDENTITY, provider: PROVIDER_ENTRY, readOnly })
 
 const callOf = (command: Command) => githubCall(command).withHeaders
 
@@ -48,7 +38,7 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
           `${profile} copies no repository yet; run ${IDENTITY.command} ${profile} repos add <owner/name>`,
           { reason: "repos.none" },
         )
-      return githubSource({ repos: chosenRepos(profile, env), call: callOf(command) })
+      return githubSource({ repos: chosenRepos(profile, env), call: callOf(command), now: nowOf(command) })
     },
     close: () => store.close(),
   }
@@ -65,7 +55,7 @@ export const trackerCommands = (): Command[] => {
     app: IDENTITY,
     open: openTracker,
     documents: withCodeSync(library.sync, { open: openTracker, call: callOf }),
-    // gthb's own `repos list` lists the chosen repositories, with their clones.
+    // A second list of repositories would answer from the synced teams, which lag behind what the owner chose.
     words: {
       team: { one: "repository", many: "repos", list: false },
       sprint: { one: "milestone", many: "milestones" },

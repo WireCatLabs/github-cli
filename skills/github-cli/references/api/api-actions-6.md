@@ -2,7 +2,7 @@
 
 # GitHub API: actions, part 6
 
-## `gthb api repos-actions-workflows-runs-list [options]`
+## `gthb api actions repos-actions-workflows-runs-list [options]`
 
 - What: List workflow runs for a workflow
 - Call: `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs`, effect: read
@@ -25,7 +25,7 @@
 | `--head-sha <value>` | no | Only returns workflow runs that are associated with the specified \`head\_sha\`. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-workflows-timing-list [options]`
+## `gthb api actions repos-actions-workflows-timing-list [options]`
 
 - What: Get workflow usage
 - Call: `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing`, effect: read
@@ -36,7 +36,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--workflow-id <value>` | yes | The ID of the workflow. You can also pass the workflow file name as a string. |
 
-## `gthb api repos-environments-secrets-get [options]`
+## `gthb api actions repos-environments-secrets-get [options]`
 
 - What: Get an environment secret
 - Call: `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}`, effect: read
@@ -48,7 +48,7 @@
 | `--environment-name <value>` | yes | The name of the environment. The name must be URL encoded. For example, any slashes in the name must be replaced with \`%2F\`. |
 | `--secret-name <value>` | yes | The name of the secret. |
 
-## `gthb api repos-environments-secrets-list [options]`
+## `gthb api actions repos-environments-secrets-list [options]`
 
 - What: List environment secrets
 - Call: `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets`, effect: read
@@ -63,7 +63,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-environments-secrets-public-key-list [options]`
+## `gthb api actions repos-environments-secrets-public-key-list [options]`
 
 - What: Get an environment public key
 - Call: `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key`, effect: read

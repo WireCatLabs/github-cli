@@ -2,7 +2,7 @@
 
 # GitHub API: projects, part 2
 
-## `gthb api users-projects-v2-list [options]`
+## `gthb api projects users-projects-v2-list [options]`
 
 - What: List projects for user
 - Call: `GET /users/{username}/projectsV2`, effect: read
@@ -15,7 +15,7 @@
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api users-projects-v2-views-items-list [options]`
+## `gthb api projects users-projects-v2-views-items-list [options]`
 
 - What: List items for a user project view
 - Call: `GET /users/{username}/projectsV2/{project_number}/views/{view_number}/items`, effect: read

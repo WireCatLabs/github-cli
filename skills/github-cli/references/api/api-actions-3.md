@@ -20,7 +20,7 @@
 - `repos-actions-permissions-access-list`
 - `repos-actions-permissions-artifact-and-log-retention-list`
 
-## `gthb api orgs-actions-secrets-public-key-list [options]`
+## `gthb api actions orgs-actions-secrets-public-key-list [options]`
 
 - What: Get an organization public key
 - Call: `GET /orgs/{org}/actions/secrets/public-key`, effect: read
@@ -29,7 +29,7 @@
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
-## `gthb api orgs-actions-secrets-repositories-list [options]`
+## `gthb api actions orgs-actions-secrets-repositories-list [options]`
 
 - What: List selected repositories for an organization secret
 - Call: `GET /orgs/{org}/actions/secrets/{secret_name}/repositories`, effect: read
@@ -43,7 +43,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-artifacts-list [options]`
+## `gthb api actions repos-actions-artifacts-list [options]`
 
 - What: List artifacts for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/artifacts`, effect: read
@@ -58,7 +58,7 @@
 | `--name <value>` | no | The name field of an artifact. When specified, only artifacts with this name will be returned. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-artifacts-list-artifact-id [options]`
+## `gthb api actions repos-actions-artifacts-list-artifact-id [options]`
 
 - What: Get an artifact
 - Call: `GET /repos/{owner}/{repo}/actions/artifacts/{artifact_id}`, effect: read
@@ -69,7 +69,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--artifact-id <value>` | yes | The unique identifier of the artifact. |
 
-## `gthb api repos-actions-cache-retention-limit-list [options]`
+## `gthb api actions repos-actions-cache-retention-limit-list [options]`
 
 - What: Get GitHub Actions cache retention limit for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/cache/retention-limit`, effect: read
@@ -79,7 +79,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-actions-cache-storage-limit-list [options]`
+## `gthb api actions repos-actions-cache-storage-limit-list [options]`
 
 - What: Get GitHub Actions cache storage limit for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/cache/storage-limit`, effect: read
@@ -89,7 +89,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-actions-cache-usage-list [options]`
+## `gthb api actions repos-actions-cache-usage-list [options]`
 
 - What: Get GitHub Actions cache usage for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/cache/usage`, effect: read
@@ -99,7 +99,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-actions-caches-list [options]`
+## `gthb api actions repos-actions-caches-list [options]`
 
 - What: List GitHub Actions caches for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/caches`, effect: read
@@ -117,7 +117,7 @@
 | `--direction <value>` | no | The direction to sort the results by. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-concurrency-groups-get [options]`
+## `gthb api actions repos-actions-concurrency-groups-get [options]`
 
 - What: Get a concurrency group for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/concurrency_groups/{concurrency_group_name}`, effect: read
@@ -130,7 +130,7 @@
 | `--ahead-of-run <value>` | no | Filter to items ahead of this workflow run ID in the queue, plus the run itself. |
 | `--ahead-of-job <value>` | no | Filter to items ahead of this job ID in the queue, plus the job itself. |
 
-## `gthb api repos-actions-concurrency-groups-list [options]`
+## `gthb api actions repos-actions-concurrency-groups-list [options]`
 
 - What: List concurrency groups for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/concurrency_groups`, effect: read
@@ -142,7 +142,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-actions-jobs-get [options]`
+## `gthb api actions repos-actions-jobs-get [options]`
 
 - What: Get a job for a workflow run
 - Call: `GET /repos/{owner}/{repo}/actions/jobs/{job_id}`, effect: read
@@ -153,7 +153,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--job-id <value>` | yes | The unique identifier of the job. |
 
-## `gthb api repos-actions-oidc-customization-sub-list [options]`
+## `gthb api actions repos-actions-oidc-customization-sub-list [options]`
 
 - What: Get the customization template for an OIDC subject claim for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/oidc/customization/sub`, effect: read
@@ -163,7 +163,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-actions-organization-secrets-list [options]`
+## `gthb api actions repos-actions-organization-secrets-list [options]`
 
 - What: List repository organization secrets
 - Call: `GET /repos/{owner}/{repo}/actions/organization-secrets`, effect: read
@@ -177,7 +177,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-actions-permissions-access-list [options]`
+## `gthb api actions repos-actions-permissions-access-list [options]`
 
 - What: Get the level of access for workflows outside of the repository
 - Call: `GET /repos/{owner}/{repo}/actions/permissions/access`, effect: read
@@ -187,7 +187,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-actions-permissions-artifact-and-log-retention-list [options]`
+## `gthb api actions repos-actions-permissions-artifact-and-log-retention-list [options]`
 
 - What: Get artifact and log retention settings for a repository
 - Call: `GET /repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention`, effect: read

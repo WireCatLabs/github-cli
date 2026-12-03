@@ -15,7 +15,7 @@ import {
   type ServiceApiCallWithHeaders,
   withoutForbiddenCodeFields,
 } from "@wirecat/cli-core"
-import type { ChosenRepo } from "../repos.js"
+import type { ChosenRepo } from "./chosen.js"
 import {
   changeOf,
   conversationCommentOf,
@@ -28,8 +28,7 @@ import {
   reviewOf,
   revisionOf,
 } from "./code-wire.js"
-import { hasNext, OVERLAP_MS, PER_PAGE, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
-import { PROVIDER } from "./source.js"
+import { hasNext, OVERLAP_MS, PER_PAGE, PROVIDER, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
 
 type Row = Record<string, unknown>
 
@@ -41,7 +40,7 @@ const COMMITS_CAP = 250
 const STREAMS = ["repositories", "refs", "revisions", "changes", "releases"] as const satisfies readonly CodeStream[]
 
 const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
-// cli-core throws its BudgetSpent from `spend()` but does not export the class (cli-core#3586).
+// cli-core throws its BudgetSpent from `spend()` but does not export the class, so only its name tells it apart.
 const budgetSpent = (error: unknown) => error instanceof Error && error.constructor.name === "BudgetSpent"
 
 /**
@@ -53,8 +52,10 @@ const budgetSpent = (error: unknown) => error instanceof Error && error.construc
 export const githubCodeSource = (options: {
   call: ServiceApiCallWithHeaders
   repos: readonly ChosenRepo[]
+  now?: () => number
 }): CodeSource => {
   const { call, repos } = options
+  const now = options.now ?? Date.now
 
   const send = async (operation: string, path: Record<string, string>, query: Record<string, string> = {}) => {
     const answer = await call(operation, { path, query, headers: {}, fields: {} })
@@ -162,7 +163,7 @@ export const githubCodeSource = (options: {
       sort: "updated",
       direction: "desc",
     })
-    const t = at?.t ?? roundStart(headers)
+    const t = at?.t ?? roundStart(headers, now)
     const kept = rows.filter((row) => Date.parse(String(row.updated_at)) >= floor)
     const items = kept.map((row) => changeOf(String(scope.repository), row))
     if (more && kept.length === rows.length)

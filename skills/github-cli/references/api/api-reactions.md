@@ -2,7 +2,7 @@
 
 # GitHub API: reactions
 
-## `gthb api repos-comments-reactions-list [options]`
+## `gthb api reactions repos-comments-reactions-list [options]`
 
 - What: List reactions for a commit comment
 - Call: `GET /repos/{owner}/{repo}/comments/{comment_id}/reactions`, effect: read
@@ -16,7 +16,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-comments-reactions-list [options]`
+## `gthb api reactions repos-issues-comments-reactions-list [options]`
 
 - What: List reactions for an issue comment
 - Call: `GET /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions`, effect: read
@@ -30,7 +30,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-issues-reactions-list [options]`
+## `gthb api reactions repos-issues-reactions-list [options]`
 
 - What: List reactions for an issue
 - Call: `GET /repos/{owner}/{repo}/issues/{issue_number}/reactions`, effect: read
@@ -44,7 +44,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-pulls-comments-reactions-list [options]`
+## `gthb api reactions repos-pulls-comments-reactions-list [options]`
 
 - What: List reactions for a pull request review comment
 - Call: `GET /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions`, effect: read
@@ -58,7 +58,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-releases-reactions-list [options]`
+## `gthb api reactions repos-releases-reactions-list [options]`
 
 - What: List reactions for a release
 - Call: `GET /repos/{owner}/{repo}/releases/{release_id}/reactions`, effect: read

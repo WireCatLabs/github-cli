@@ -2,7 +2,7 @@
 
 # GitHub API: licenses
 
-## `gthb api licenses-get [options]`
+## `gthb api licenses get [options]`
 
 - What: Get a license
 - Call: `GET /licenses/{license}`, effect: read
@@ -11,7 +11,7 @@
 |---|---|---|
 | `--license <value>` | yes | license |
 
-## `gthb api licenses-list [options]`
+## `gthb api licenses list [options]`
 
 - What: Get all commonly used licenses
 - Call: `GET /licenses`, effect: read

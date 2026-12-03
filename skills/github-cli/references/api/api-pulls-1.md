@@ -18,7 +18,7 @@
 - `repos-pulls-reviews-get`
 - `repos-pulls-reviews-list`
 
-## `gthb api repos-pulls-comments-get [options]`
+## `gthb api pulls repos-pulls-comments-get [options]`
 
 - What: Get a review comment for a pull request
 - Call: `GET /repos/{owner}/{repo}/pulls/comments/{comment_id}`, effect: read
@@ -29,7 +29,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--comment-id <value>` | yes | The unique identifier of the comment. |
 
-## `gthb api repos-pulls-comments-list [options]`
+## `gthb api pulls repos-pulls-comments-list [options]`
 
 - What: List review comments on a pull request
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/comments`, effect: read
@@ -45,7 +45,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-pulls-comments-list-all [options]`
+## `gthb api pulls repos-pulls-comments-list-all [options]`
 
 - What: List review comments in a repository
 - Call: `GET /repos/{owner}/{repo}/pulls/comments`, effect: read
@@ -60,7 +60,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-pulls-commits-list [options]`
+## `gthb api pulls repos-pulls-commits-list [options]`
 
 - What: List commits on a pull request
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/commits`, effect: read
@@ -73,7 +73,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-pulls-files-list [options]`
+## `gthb api pulls repos-pulls-files-list [options]`
 
 - What: List pull requests files
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/files`, effect: read
@@ -86,7 +86,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-pulls-get [options]`
+## `gthb api pulls repos-pulls-get [options]`
 
 - What: Get a pull request
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}`, effect: read
@@ -97,7 +97,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--pull-number <value>` | yes | The number that identifies the pull request. |
 
-## `gthb api repos-pulls-list [options]`
+## `gthb api pulls repos-pulls-list [options]`
 
 - What: List pull requests
 - Call: `GET /repos/{owner}/{repo}/pulls`, effect: read
@@ -114,7 +114,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-pulls-merge-async-get [options]`
+## `gthb api pulls repos-pulls-merge-async-get [options]`
 
 - What: Get the result of an asynchronous merge
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/merge-async/{uuid}`, effect: read
@@ -126,7 +126,7 @@
 | `--pull-number <value>` | yes | The number that identifies the pull request. |
 | `--uuid <value>` | yes | The UUID of the asynchronous merge request, as returned when the merge was requested. |
 
-## `gthb api repos-pulls-merge-list [options]`
+## `gthb api pulls repos-pulls-merge-list [options]`
 
 - What: Check if a pull request has been merged
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/merge`, effect: read
@@ -137,7 +137,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--pull-number <value>` | yes | The number that identifies the pull request. |
 
-## `gthb api repos-pulls-requested-reviewers-list [options]`
+## `gthb api pulls repos-pulls-requested-reviewers-list [options]`
 
 - What: Get all requested reviewers for a pull request
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers`, effect: read
@@ -148,7 +148,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--pull-number <value>` | yes | The number that identifies the pull request. |
 
-## `gthb api repos-pulls-reviews-comments-list [options]`
+## `gthb api pulls repos-pulls-reviews-comments-list [options]`
 
 - What: List comments for a pull request review
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/comments`, effect: read
@@ -162,7 +162,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-pulls-reviews-get [options]`
+## `gthb api pulls repos-pulls-reviews-get [options]`
 
 - What: Get a review for a pull request
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}`, effect: read
@@ -174,7 +174,7 @@
 | `--pull-number <value>` | yes | The number that identifies the pull request. |
 | `--review-id <value>` | yes | The unique identifier of the review. |
 
-## `gthb api repos-pulls-reviews-list [options]`
+## `gthb api pulls repos-pulls-reviews-list [options]`
 
 - What: List reviews for a pull request
 - Call: `GET /repos/{owner}/{repo}/pulls/{pull_number}/reviews`, effect: read

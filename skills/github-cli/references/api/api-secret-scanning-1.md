@@ -2,7 +2,7 @@
 
 # GitHub API: secret-scanning, part 1
 
-## `gthb api orgs-secret-scanning-alerts-list [options]`
+## `gthb api secret-scanning orgs-secret-scanning-alerts-list [options]`
 
 - What: List secret scanning alerts for an organization
 - Call: `GET /orgs/{org}/secret-scanning/alerts`, effect: read
@@ -31,7 +31,7 @@
 | `--included-metadata <value>` | no | A comma-separated list of metadata fields to filter alerts by. Only alerts that have all of the |
 | `--owner-email-hash <value>` | no | Filters alerts to only those whose attached \`owner\_email\` metadata field matches the |
 
-## `gthb api orgs-secret-scanning-custom-patterns-list [options]`
+## `gthb api secret-scanning orgs-secret-scanning-custom-patterns-list [options]`
 
 - What: List organization custom patterns
 - Call: `GET /orgs/{org}/secret-scanning/custom-patterns`, effect: read
@@ -46,7 +46,7 @@
 | `--before <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results before this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api orgs-secret-scanning-pattern-configurations-list [options]`
+## `gthb api secret-scanning orgs-secret-scanning-pattern-configurations-list [options]`
 
 - What: List organization pattern configurations
 - Call: `GET /orgs/{org}/secret-scanning/pattern-configurations`, effect: read
@@ -55,7 +55,7 @@
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
-## `gthb api repos-secret-scanning-alerts-get [options]`
+## `gthb api secret-scanning repos-secret-scanning-alerts-get [options]`
 
 - What: Get a secret scanning alert
 - Call: `GET /repos/{owner}/{repo}/secret-scanning/alerts/{alert_number}`, effect: read
@@ -67,7 +67,7 @@
 | `--alert-number <value>` | yes | The number that identifies an alert. You can find this at the end of the URL for a code scanning alert within GitHub, and in the \`number\` field in the response from the \`GET /repos/{owner}/{repo}/code-scanning/alerts\` operation. |
 | `--hide-secret <value>` | no | A boolean value representing whether or not to hide literal secrets in the results. |
 
-## `gthb api repos-secret-scanning-alerts-list [options]`
+## `gthb api secret-scanning repos-secret-scanning-alerts-list [options]`
 
 - What: List secret scanning alerts for a repository
 - Call: `GET /repos/{owner}/{repo}/secret-scanning/alerts`, effect: read

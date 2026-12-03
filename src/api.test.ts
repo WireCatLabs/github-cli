@@ -1,6 +1,6 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
-import { fakeApi, sampleOf } from "@wirecat/cli-base/codegen"
+import { apiCommandPath, fakeApi, sampleOf } from "@wirecat/cli-base/codegen"
 import { apiFlagOf, manifestBaseUrl, pacePathFor, type ServiceApiManifest, sendsBytes } from "@wirecat/cli-core"
 import { afterEach, expect, it } from "vitest"
 import { API } from "./config.js"
@@ -82,6 +82,15 @@ const LEFT_OUT = {
   annotations: "checks/list-annotations",
   codeowners: "repos/codeowners-errors",
   "copilot-spaces/{space_number}/resources": "copilot-spaces/get-resource-for-user",
+  "private-registries": "private-registries/list-org-private-registries",
+  "generate-report": "dependency-graph/generate-sbom-report",
+}
+
+/** The words after `api` for an operation id. */
+const pathOf = (id: string) => {
+  const operation = API.manifest.operations.find((one) => one.id === id)
+  if (!operation) throw new Error(`no operation ${id}`)
+  return apiCommandPath(operation)
 }
 
 it("the api group offers reads, and none that serves code, a secret or a signed download", () => {
@@ -98,7 +107,7 @@ it("the api group offers reads, and none that serves code, a secret or a signed 
 })
 
 it("api show names why an operation that serves code is not offered", async () => {
-  const shown = await runCli(["personal", "api", "show", "repos-contents-get", "--json"])
+  const shown = await runCli(["personal", "api", "show", pathOf("repos/get-content").join(" "), "--json"])
   expect(shown.code).not.toBe(0)
   expect(shown.err).toContain("this CLI leaves out contents")
 })
@@ -128,7 +137,18 @@ it("an answer keeps no diff: patch is taken out of a commit and named under miss
     },
   })
   const ran = await runCli(
-    ["personal", "api", "repos-commits-get", "--owner", "octo-org", "--repo", "app", "--ref", "abc", "--json"],
+    [
+      "personal",
+      "api",
+      ...pathOf("repos/get-commit"),
+      "--owner",
+      "octo-org",
+      "--repo",
+      "app",
+      "--ref",
+      "abc",
+      "--json",
+    ],
     { service },
   )
   expect(ran.code, ran.err).toBe(0)
@@ -137,26 +157,29 @@ it("an answer keeps no diff: patch is taken out of a commit and named under miss
   expect(JSON.stringify(ran.json().missing)).toContain("patch")
 })
 
-it("a repository keeps no temp_clone_token, a Git credential for a private repository", async () => {
+const REMOVED = API.limits.removedFields ?? []
+
+it("each removed field has its own test below", () => {
+  expect(REMOVED.length).toBeGreaterThan(0)
+})
+
+// One test per field, so dropping any one from `removedFields` in src/config.ts fails here.
+it.each(REMOVED.map((field) => [field]))("an answer keeps no %s, at any depth", async (field) => {
   withPermissions({ api: "allow" })
   const repo = sampleOf({ type: "ref", ref: "FullRepository" }, definitions) as Record<string, unknown>
-  const service = fakeApi({
-    operations: API.manifest.operations,
-    definitions,
-    baseUrl: manifestBaseUrl(API.manifest),
-    ...(security ? { security } : {}),
-    ...(securitySchemes ? { securitySchemes } : {}),
-    token: FAKE_TOKEN,
-    answers: {
-      "repos/get": () => ({ body: { ...repo, full_name: "octo-org/app", temp_clone_token: "fake0clone0token" } }),
-    },
-  })
-  const ran = await runCli(["personal", "api", "repos-get", "--owner", "octo-org", "--repo", "app", "--json"], {
-    service,
-  })
+  const marker = `fake0${field.replace(/\W/g, "0")}0marker`
+  const [outer, inner] = field.split(".")
+  const held = inner ? { [String(outer)]: { title: "kept title", [inner]: marker } } : { [field]: marker }
+  // The answer is GitHub's repository with the field added where no schema has it: fakeApi would refuse that.
+  const body = { ...repo, full_name: "octo-org/app", ...held, parent: { ...repo, ...held } }
+  const service = {
+    fetch: async () => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } }),
+  }
+  const argv = ["personal", "api", ...pathOf("repos/get"), "--owner", "octo-org", "--repo", "app", "--json"]
+  const ran = await runCli(argv, { service })
   expect(ran.code, ran.err).toBe(0)
   expect(ran.out).toContain("octo-org/app")
-  expect(ran.out).not.toContain("fake0clone0token")
+  expect(ran.out).not.toContain(marker)
 })
 
 it("a check run keeps its title, not its report's summary or text, which can quote code", async () => {
@@ -183,7 +206,7 @@ it("a check run keeps its title, not its report's summary or text, which can quo
       }),
     },
   })
-  const argv = ["api", "repos-check-runs-get", "--owner", "octo-org", "--repo", "app", "--check-run-id", "7"]
+  const argv = ["api", ...pathOf("checks/get"), "--owner", "octo-org", "--repo", "app", "--check-run-id", "7"]
   const json = await runCli(["personal", ...argv, "--json"], { service })
   expect(json.code, json.err).toBe(0)
   expect(json.out).not.toContain("readKey")
@@ -195,14 +218,15 @@ it("api list names the offered operations, without calling the service", async (
   const service = fake()
   const listed = await runCli(["personal", "api", "list", "--json"], { service })
   expect(listed.code, listed.err).toBe(0)
-  expect(JSON.stringify(listed.json())).toContain("repos-issues-list")
+  expect(JSON.stringify(listed.json())).toContain(pathOf("issues/list-for-repo").join(" "))
   expect(service.calls).toEqual([])
 })
 
 it("api show describes an operation from the generated files, without calling the service", async () => {
   const [operation] = offered
   const service = fake()
-  const shown = await runCli(["personal", "api", "show", String(operation?.command), "--json"], { service })
+  const name = apiCommandPath(operation ?? { command: "" }).join(" ")
+  const shown = await runCli(["personal", "api", "show", name, "--json"], { service })
   expect(shown.code, shown.err).toBe(0)
   expect(shown.json().item).toMatchObject({ operation: { id: operation?.id } })
   expect(service.calls).toEqual([])
@@ -215,26 +239,10 @@ it.each(offered.map((operation) => [operation.command, operation] as const))(
     writeFileSync(upload, new Uint8Array([0x89, 0x50, 0x4e, 0x47]))
     withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "allow"])) })
     const service = fake()
-    const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
+    const argv = ["personal", "api", ...apiCommandPath(operation), ...argsOf(operation), "--json"]
+    const ran = await runCli(argv, { service })
     expect(ran.code, ran.err).toBe(0)
     expect(service.refusals).toEqual([])
     expect(service.calls).toHaveLength(1)
-  },
-)
-
-const destructive = offered.filter((operation) => operation.effect === "destructive")
-
-// A service whose API only reads has no delete to check.
-it.runIf(destructive.length > 0)(
-  "a delete through api checks the manifest's delete key too, before anything is sent",
-  async () => {
-    expect(deleteKeys.length).toBeGreaterThan(0)
-    withPermissions({ api: "allow", ...Object.fromEntries(deleteKeys.map((key) => [key, "deny"])) })
-    const service = fake()
-    for (const operation of destructive) {
-      const ran = await runCli(["personal", "api", operation.command, ...argsOf(operation), "--json"], { service })
-      expect(ran.json()).toMatchObject({ error: { code: "permission_error" } })
-    }
-    expect(service.calls).toEqual([])
   },
 )

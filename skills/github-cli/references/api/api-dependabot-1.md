@@ -14,7 +14,7 @@
 - `orgs-dependabot-secrets-repositories-list`
 - `repos-dependabot-alerts-get`
 
-## `gthb api enterprises-dependabot-alerts-list [options]`
+## `gthb api dependabot enterprises-dependabot-alerts-list [options]`
 
 - What: List Dependabot alerts for an enterprise
 - Call: `GET /enterprises/{enterprise}/dependabot/alerts`, effect: read
@@ -38,7 +38,7 @@
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api enterprises-dependabot-repository-access-list [options]`
+## `gthb api dependabot enterprises-dependabot-repository-access-list [options]`
 
 - What: Lists the repositories Dependabot can access in an enterprise
 - Call: `GET /enterprises/{enterprise}/dependabot/repository-access`, effect: read
@@ -51,7 +51,7 @@
 | `--per-page <value>` | no | Number of results per page. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-dependabot-alerts-list [options]`
+## `gthb api dependabot orgs-dependabot-alerts-list [options]`
 
 - What: List Dependabot alerts for an organization
 - Call: `GET /orgs/{org}/dependabot/alerts`, effect: read
@@ -78,7 +78,7 @@
 | `--after <value>` | no | A cursor, as given in the \[Link header\](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers). If specified, the query only searches for results after this cursor. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api orgs-dependabot-repository-access-list [options]`
+## `gthb api dependabot orgs-dependabot-repository-access-list [options]`
 
 - What: Lists the repositories Dependabot can access in an organization
 - Call: `GET /orgs/{org}/dependabot/repository-access`, effect: read
@@ -91,7 +91,7 @@
 | `--per-page <value>` | no | Number of results per page. |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-dependabot-secrets-get [options]`
+## `gthb api dependabot orgs-dependabot-secrets-get [options]`
 
 - What: Get an organization secret
 - Call: `GET /orgs/{org}/dependabot/secrets/{secret_name}`, effect: read
@@ -101,7 +101,7 @@
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 | `--secret-name <value>` | yes | The name of the secret. |
 
-## `gthb api orgs-dependabot-secrets-list [options]`
+## `gthb api dependabot orgs-dependabot-secrets-list [options]`
 
 - What: List organization secrets
 - Call: `GET /orgs/{org}/dependabot/secrets`, effect: read
@@ -114,7 +114,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api orgs-dependabot-secrets-public-key-list [options]`
+## `gthb api dependabot orgs-dependabot-secrets-public-key-list [options]`
 
 - What: Get an organization public key
 - Call: `GET /orgs/{org}/dependabot/secrets/public-key`, effect: read
@@ -123,7 +123,7 @@
 |---|---|---|
 | `--org <value>` | yes | The organization name. The name is not case sensitive. |
 
-## `gthb api orgs-dependabot-secrets-repositories-list [options]`
+## `gthb api dependabot orgs-dependabot-secrets-repositories-list [options]`
 
 - What: List selected repositories for an organization secret
 - Call: `GET /orgs/{org}/dependabot/secrets/{secret_name}/repositories`, effect: read
@@ -137,7 +137,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--all` | no | read every page, as the API pages it |
 
-## `gthb api repos-dependabot-alerts-get [options]`
+## `gthb api dependabot repos-dependabot-alerts-get [options]`
 
 - What: Get a Dependabot alert
 - Call: `GET /repos/{owner}/{repo}/dependabot/alerts/{alert_number}`, effect: read

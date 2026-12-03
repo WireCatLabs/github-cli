@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { join, resolve } from "node:path"
 import {
+  apiCommandPath,
   coverageGenerator,
   definitionsGenerator,
   generate,
@@ -28,7 +29,7 @@ const artifacts = generate(
     coverageGenerator({
       path: "docs/dev/API_COVERAGE.md",
       title: "API coverage",
-      command: (operation) => `gthb <profile> api ${operation.command}`,
+      command: (operation) => `gthb <profile> api ${apiCommandPath(operation).join(" ")}`,
     }),
   ],
   {
@@ -41,6 +42,8 @@ const artifacts = generate(
     // `list`, which `api list` already is.
     names: {
       fromPath: true,
+      // GitHub tags each operation with its resource (`issues`, `pulls`, `actions`): `api <tag> <command>`.
+      groups: "tags",
       commands: {
         "meta/root": "meta-root",
         "issues/list-comments-for-repo": "repos-issues-comments-list-all",

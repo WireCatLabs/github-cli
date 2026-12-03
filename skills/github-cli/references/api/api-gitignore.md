@@ -2,7 +2,7 @@
 
 # GitHub API: gitignore
 
-## `gthb api gitignore-templates-get [options]`
+## `gthb api gitignore templates-get [options]`
 
 - What: Get a gitignore template
 - Call: `GET /gitignore/templates/{name}`, effect: read
@@ -11,7 +11,7 @@
 |---|---|---|
 | `--name <value>` | yes | name |
 
-## `gthb api gitignore-templates-list`
+## `gthb api gitignore templates-list`
 
 - What: Get all gitignore templates
 - Call: `GET /gitignore/templates`, effect: read

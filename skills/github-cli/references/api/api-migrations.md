@@ -2,7 +2,7 @@
 
 # GitHub API: migrations
 
-## `gthb api orgs-migrations-get [options]`
+## `gthb api migrations orgs-migrations-get [options]`
 
 - What: Get an organization migration status
 - Call: `GET /orgs/{org}/migrations/{migration_id}`, effect: read
@@ -13,7 +13,7 @@
 | `--migration-id <value>` | yes | The unique identifier of the migration. |
 | `--exclude <value>` | no | Exclude attributes from the API response to improve performance |
 
-## `gthb api orgs-migrations-list [options]`
+## `gthb api migrations orgs-migrations-list [options]`
 
 - What: List organization migrations
 - Call: `GET /orgs/{org}/migrations`, effect: read
@@ -25,7 +25,7 @@
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--exclude <value>` | no | Exclude attributes from the API response to improve performance |
 
-## `gthb api orgs-migrations-repositories-list [options]`
+## `gthb api migrations orgs-migrations-repositories-list [options]`
 
 - What: List repositories in an organization migration
 - Call: `GET /orgs/{org}/migrations/{migration_id}/repositories`, effect: read
@@ -37,7 +37,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api repos-import-authors-list [options]`
+## `gthb api migrations repos-import-authors-list [options]`
 
 - What: Get commit authors
 - Call: `GET /repos/{owner}/{repo}/import/authors`, effect: read, deprecated
@@ -48,7 +48,7 @@
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 | `--since <value>` | no | A user ID. Only return users with an ID greater than this ID. |
 
-## `gthb api repos-import-large-files-list [options]`
+## `gthb api migrations repos-import-large-files-list [options]`
 
 - What: Get large files
 - Call: `GET /repos/{owner}/{repo}/import/large_files`, effect: read, deprecated
@@ -58,7 +58,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api repos-import-list [options]`
+## `gthb api migrations repos-import-list [options]`
 
 - What: Get an import status
 - Call: `GET /repos/{owner}/{repo}/import`, effect: read, deprecated
@@ -68,7 +68,7 @@
 | `--owner <value>` | yes | The account owner of the repository. The name is not case sensitive. |
 | `--repo <value>` | yes | The name of the repository without the \`.git\` extension. The name is not case sensitive. |
 
-## `gthb api user-migrations-get [options]`
+## `gthb api migrations user-migrations-get [options]`
 
 - What: Get a user migration status
 - Call: `GET /user/migrations/{migration_id}`, effect: read
@@ -78,7 +78,7 @@
 | `--migration-id <value>` | yes | The unique identifier of the migration. |
 | `--exclude <value>` | no | exclude |
 
-## `gthb api user-migrations-list [options]`
+## `gthb api migrations user-migrations-list [options]`
 
 - What: List user migrations
 - Call: `GET /user/migrations`, effect: read
@@ -88,7 +88,7 @@
 | `--per-page <value>` | no | The number of results per page (max 100). For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 | `--page <value>` | no | The page number of the results to fetch. For more information, see "\[Using pagination in the REST API\](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." |
 
-## `gthb api user-migrations-repositories-list [options]`
+## `gthb api migrations user-migrations-repositories-list [options]`
 
 - What: List repositories for a user migration
 - Call: `GET /user/migrations/{migration_id}/repositories`, effect: read
