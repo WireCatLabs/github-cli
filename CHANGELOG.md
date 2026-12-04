@@ -44,6 +44,7 @@ Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 - **WireCat Desktop starts gthb's MCP server on port 8750.**
 - **The sign-in screen names what `sync` keeps of commits**: the names and e-mail addresses of authors and committers,
   and the paths of the files each commit changed.
+- `issues comments list` lists an issue's comments from the local copy, newest change first.
 
 ### Fixed
 
@@ -59,6 +60,10 @@ Notable changes to `@wirecat/github-cli`. One section per version, newest first.
   search with `wcat search all` first and to use `gthb`'s own search when wcat is not installed. It no longer says
   that `issues list` fields take only ids: they take a name too, as `issues list --help` says.
 - **`gthb --help` lists what you can do** with gthb, in seven lines.
+- **gthb reads and writes the store the other WireCat tools now use.** cli-core 3.12.0 moves the store to version 89
+  (notifications), and a CLI on an older cli-core cannot read a store a newer one has migrated. A sync started from
+  WireCat Desktop prints progress lines that Desktop shows. Built on @wirecat/cli-core 3.12.0 and @wirecat/cli-base
+  3.2.5 (were 3.9.0 and 3.2.1).
 
 ### Security
 
