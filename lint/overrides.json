@@ -7,6 +7,13 @@
     "review_after": "2027-01-15"
   },
   {
+    "rule": "option-role",
+    "target": "repos add --pull-requests",
+    "reason": "which pull requests a repository's first code sync reads, all or the last 90 days (gthb#18); a mode with a choice, GitHub's own. cli-base's --full-history is a switch and cannot say `recent` before the sync asks",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
+  },
+  {
     "rule": "flag-two-meanings",
     "target": "--owner",
     "reason": "cli-core's tokenSessionCommand gives `session start --owner <name>`, the GitHub user or organization a token reads (cli-core 3.8.8); cli-base's vocabulary knows --owner only as a CRM user id. The family vocabulary needs the second meaning, or cli-core a different flag",
