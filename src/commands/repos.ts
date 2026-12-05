@@ -117,10 +117,26 @@ const listCommand = () =>
     .action(function (this: Command) {
       const { profile, env } = contextOf(this)
       const items = chosenRepos(profile, env).map(rowOf)
+      // A profile that is not signed in has no list: refused as cli-core refuses a mistyped profile, not as "none".
+      const owner = items.length ? undefined : ownerOf(this)
       renderAnswer(
         this,
         outputFor(this),
-        listOf("repos list", { items, limit: Math.max(items.length, 1), has_more: false }),
+        listOf("repos list", {
+          items,
+          limit: Math.max(items.length, 1),
+          has_more: false,
+          ...(owner
+            ? {
+                missing: [
+                  {
+                    field: "items",
+                    why: `${profile} copies no repository yet; ${CLI} ${profile} repos add ${owner}/<name> chooses one`,
+                  },
+                ],
+              }
+            : {}),
+        }),
       )
     })
 

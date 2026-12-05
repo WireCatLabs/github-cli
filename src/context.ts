@@ -57,7 +57,9 @@ export const fineGrained = (token: string): string => {
   throw new CliError(
     "validation_error",
     "this is not a fine-grained personal access token (they begin with github_pat_); a classic or OAuth token " +
-      "can write to every repository you can, so gthb does not use one. Make a fine-grained, read-only token",
+      "can write to every repository you can, so gthb does not use one. Make a fine-grained token at " +
+      "https://github.com/settings/personal-access-tokens/new with Metadata, Issues, Pull requests and Contents, " +
+      "all read-only",
     { reason: "session.token-kind" },
   )
 }

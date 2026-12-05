@@ -73,14 +73,11 @@ export const UNTESTED: { command: string; option?: string; reason: string }[] = 
   { command: "memories extract", reason: MODEL },
   ...["--scope", "--tab", "--yes"].map((option) => ({ command: "memories extract", option, reason: MODEL })),
   ...apiOptions,
-  { command: "sync", option: "--allow-deletions", reason: TRACKER },
   {
     command: "sync",
     option: "--embed",
     reason: `needs a downloaded meaning model or a configured model provider; ${TRACKER}`,
   },
-  { command: "issues assign", reason: `a task on this computer only; ${TRACKER}` },
-  { command: "issues assign", option: "--due", reason: `a task on this computer only; ${TRACKER}` },
   {
     command: "",
     option: "--help-all",

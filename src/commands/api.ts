@@ -41,12 +41,12 @@ export const apiCommand = (): Command => serviceApiCommand(API_OPTIONS)
  * GitHub's REST API with the profile's token, for the sync and `repos add`: the same requests, pace and refusals as
  * the api group, without its `limits`, so the README's text reaches the store. `.withHeaders` gives the answers whole.
  */
-export const githubCall = (command: Command, fetch = API_OPTIONS.fetch(command)) =>
+export const githubCall = (command: Command, fetch = API_OPTIONS.fetch(command), token = () => tokenOf(command)) =>
   serviceApiCall({
     manifest: API.manifest,
     service: API.service,
     fetch,
-    token: () => tokenOf(command),
+    token,
     headers: API_OPTIONS.headers,
     failure: API_OPTIONS.failure,
   })

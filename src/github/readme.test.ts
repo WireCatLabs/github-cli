@@ -200,11 +200,11 @@ describe("the README source", () => {
     ])
   })
 
-  it("a repository without a README has no document and a warning, not a failure", async () => {
+  it("a repository without a README has no document and no warning: it is the repository's normal state", async () => {
     const { github } = scenario()
     const warnings: DocumentWarning[] = []
     expect(await sourceOver(github, warnings).children("repo-102")).toEqual([])
-    expect(warnings).toEqual([expect.objectContaining({ id: "readme-102", reason: "readme.none" })])
+    expect(warnings).toEqual([])
   })
 
   it("a repository GitHub refuses stays a chosen folder, and its README is a warning", async () => {

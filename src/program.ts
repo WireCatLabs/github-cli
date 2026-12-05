@@ -21,7 +21,7 @@ import {
 import type { Command } from "commander"
 import { apiCommand } from "./commands/api.js"
 import { reposCommand } from "./commands/repos.js"
-import { sessionCommand } from "./commands/session.js"
+import { onlineCheck, sessionCommand } from "./commands/session.js"
 import { trackerCommands } from "./commands/tracker.js"
 import { configuration } from "./config.js"
 import { IDENTITY, PACKAGE, SERVICE, SKILL } from "./identity.js"
@@ -57,6 +57,16 @@ const mcpCommand = () =>
     signedIn: (profile, env, keyring) => new ProfileTokenStore({ app: IDENTITY, env, keyring }).signedIn(profile),
   })
 
+/** `doctor --online` also asks GitHub whether the named profile's token reads its owner, as `session status --check`. */
+const doctorCommand = () => {
+  // cli-core hands `online` only the environment; the command carries the profile, the keyring and a test's fake.
+  const doctor: Command = appDoctorCommand(IDENTITY, configuration, {
+    packageName: PACKAGE,
+    online: () => onlineCheck(doctor),
+  })
+  return doctor
+}
+
 const FIRST_SCREEN: FirstScreen = {
   can: [
     { command: "repos add octo-org/app", does: "choose a repository to copy, with its README" },
@@ -83,7 +93,7 @@ export const definition = (): ProgramDefinition => ({
     apiCommand(),
     reposCommand(),
     ...trackerCommands(),
-    appDoctorCommand(IDENTITY, configuration, { packageName: PACKAGE }),
+    doctorCommand(),
     skillCommand(IDENTITY, SKILL),
     mcpCommand(),
     upgradeCommand(IDENTITY, PACKAGE, (command) => ({
