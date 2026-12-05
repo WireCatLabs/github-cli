@@ -20,7 +20,6 @@ import {
   type GraphqlParts,
   graphqlChangeOf,
   graphqlPartsOf,
-  onePull,
   PART_ORDER,
   pullsPage,
   repositoryRead,
@@ -181,6 +180,8 @@ export const githubCodeSource = (options: {
     const t = at?.t ?? roundStart(headers, now)
     const kept = rows.filter((row) => Date.parse(String(row.updated_at)) >= floor)
     const items = kept.map((row) => changeOf(String(scope.repository), row))
+    // A newer card read through REST: parts an earlier GraphQL page held for it are stale now.
+    for (const item of items) held.delete(item.externalId)
     if (more && kept.length === rows.length)
       return { items, hasMore: true, nextCursor: JSON.stringify({ p: (at?.p ?? 1) + 1, t }) }
     return { items, hasMore: false, cursor: t }
@@ -206,8 +207,9 @@ export const githubCodeSource = (options: {
   /**
    * Pull requests newest update first, a page of 25 with their files, commits, reviews and comments in one GraphQL
    * request (gthb#18: about 5 REST requests a pull request before). The floor and the round's time as the REST walk.
-   * A page GitHub fails to answer (its 10 s limit, a 502) is read through REST; a REST page token from an earlier
-   * run starts the GraphQL walk over, which repeats rows and skips none.
+   * A page GitHub fails to answer (its 10 s limit, a 502, a field the token may not read) hands the engine a REST page
+   * token in its place and reads nothing more: the walk goes on through REST from its first page, which repeats rows
+   * and skips none, and a run of one request still moves forward.
    */
   const changes = async (
     scope: CodeScope,
@@ -227,8 +229,7 @@ export const githubCodeSource = (options: {
       answer = await repositoryRead(graphql)(owner, name, pullsPage(at?.g ?? null))
     } catch (error) {
       if (!fallsBack(error)) throw error
-      context?.spend()
-      return restChanges(scope, cursor, at ? JSON.stringify({ p: 1, t: at.t }) : undefined)
+      return { items: [], hasMore: true, nextCursor: JSON.stringify(at ? { p: 1, t: at.t } : { p: 1 }) }
     }
     const connection = answer.body.pullRequests as Row | undefined
     const nodes = ((connection?.nodes ?? []) as Row[]).filter(Boolean)
@@ -239,7 +240,8 @@ export const githubCodeSource = (options: {
       const parts = graphqlPartsOf(card.externalId, node)
       const carried = given(parts)
       for (const part of Object.keys(carried) as CodePart[]) delete parts[part]
-      if (Object.keys(carried).length < PART_ORDER.length) hold(card.externalId, parts)
+      held.delete(card.externalId)
+      if (Object.keys(parts).length > 0) hold(card.externalId, parts)
       return Object.keys(carried).length > 0 ? ({ ...card, parts: carried } as CodeRecords["changes"]) : card
     })
     const info = (connection?.pageInfo ?? {}) as Row
@@ -249,37 +251,17 @@ export const githubCodeSource = (options: {
   }
 
   /**
-   * A part from GraphQL: one held from this run's page of cards, or one request for the whole pull request, whose
-   * other parts are then held for the drain. `undefined` when GraphQL cannot give it whole: REST reads it.
+   * A part this run's page of cards held for the drain, or `undefined`: REST reads it. No GraphQL read of one pull
+   * request: when it could not give the part whole either, the REST read after it would be a second request in one
+   * budget unit, and a run of one request would never get past it.
    */
-  const graphqlPart = async (
-    scope: CodeScope,
-    change: string,
-    part: CodePart,
-    context: CodeCallContext | undefined,
-  ): Promise<unknown[] | undefined> => {
+  const heldPart = (change: string, part: CodePart): unknown[] | undefined => {
     const known = held.get(change)
     const ready = known?.[part]
-    if (ready) {
-      delete known[part]
-      return ready
-    }
-    // This run's page already showed GraphQL cannot give this part whole: asking again would cost a request for nothing.
-    if (!graphql || known) return undefined
-    const { owner, repo: name } = repoPath(chosen(scope))
-    let items: unknown[] | undefined
-    try {
-      const { body } = await repositoryRead(graphql)(owner, name, onePull(numberOf(change)))
-      const parts = graphqlPartsOf(change, body.pullRequest as Row)
-      items = parts[part]
-      delete parts[part]
-      hold(change, parts)
-    } catch (error) {
-      if (!fallsBack(error)) throw error
-    }
-    // The REST read that follows is this call's second request.
-    if (!items) context?.spend()
-    return items
+    if (!known || !ready) return undefined
+    delete known[part]
+    if (Object.keys(known).length === 0) held.delete(change)
+    return ready
   }
 
   const releases = async (scope: CodeScope, page: string | undefined) => {
@@ -319,10 +301,8 @@ export const githubCodeSource = (options: {
     page: string | undefined,
     context: CodeCallContext | undefined,
   ): Promise<CodeListPage<CodePartRecords[P]>> => {
-    if (page === undefined) {
-      const items = await graphqlPart(scope, change, part, context)
-      if (items) return { items: items as CodePartRecords[P][], hasMore: false }
-    }
+    const ready = page === undefined ? heldPart(change, part) : undefined
+    if (ready) return { items: ready as CodePartRecords[P][], hasMore: false }
     const at = pageOf<PartToken>(page) ?? { p: 1, n: 0, ...(part === "comments" ? { k: "line" as const } : {}) }
     const path = { ...repoPath(chosen(scope)), pull_number: numberOf(change) }
     const list = async (operation: string, issue = false) => {

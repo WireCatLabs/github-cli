@@ -11,7 +11,7 @@ import type {
   ServiceApiCallWithHeaders,
 } from "@wirecat/cli-core"
 import { changeId } from "./code-wire.js"
-import { GITHUB_HOST } from "./http.js"
+import { GITHUB_HOST, githubFailure } from "./http.js"
 import { text, time } from "./values.js"
 
 type Row = Record<string, unknown>
@@ -69,11 +69,6 @@ export const pullsPage = (after: string | null) =>
   `pullRequests(first: ${PULLS_PER_PAGE}${after ? `, after: ${JSON.stringify(after)}` : ""}, ` +
   `orderBy: {field: UPDATED_AT, direction: DESC}) { pageInfo { hasNextPage endCursor } nodes { ${PULL} } }`
 
-export const onePull = (number: string) => {
-  if (!/^\d+$/.test(number)) throw new CliError("validation_error", `not a pull request number: ${number}`)
-  return `pullRequest(number: ${number}) { ${PULL} }`
-}
-
 /** The text GitHub answers in `errors[].type`, which its GraphQL API sets in place of `extensions.code`. */
 const ERROR_CODES: Record<string, ConstructorParameters<typeof CliError>[0]> = {
   NOT_FOUND: "not_found",
@@ -89,13 +84,14 @@ const ERROR_CODES: Record<string, ConstructorParameters<typeof CliError>[0]> = {
  * repeated (WC-SECR-6).
  */
 export const graphqlFailure = (status: number, answer: unknown): CliError | undefined => {
-  if (status !== 200) return undefined
+  // A refusal with an HTTP status (a secondary limit's 403, a token policy, a moved repository) is REST's.
+  if (status !== 200) return githubFailure(status, answer)
   const errors = (answer as { errors?: unknown } | null)?.errors
   if (!Array.isArray(errors) || errors.length === 0) return undefined
   const first = (errors[0] ?? {}) as { type?: unknown; path?: unknown }
   const type = first.type
   const path = Array.isArray(first.path) ? first.path : []
-  const whole = path.length === 1 || (path.length === 2 && path[1] === "pullRequest")
+  const whole = path.length === 1
   const own = typeof type === "string" ? ERROR_CODES[type] : undefined
   const known = own === "rate_limited" || whole ? own : undefined
   const named = typeof type === "string" && /^[A-Z][A-Z0-9_]{0,40}$/.test(type) ? ` (${type})` : ""
@@ -127,7 +123,10 @@ const actorOf = (author: unknown): CodeActor | null => {
   const id = one.databaseId
   // A deleted account (its ghost) or an organization has no user id; REST answers `user: null` for those too.
   if (typeof id !== "number" && typeof id !== "string") return null
-  return { externalId: String(id), kind: one.__typename === "Bot" ? "bot" : "user", login: text(one.login) }
+  if (one.__typename !== "Bot") return { externalId: String(id), kind: "user", login: text(one.login) }
+  // GraphQL names a bot `dependabot` where REST names it `dependabot[bot]` (both read live, tj/commander.js#2699).
+  const login = text(one.login)
+  return { externalId: String(id), kind: "bot", login: login && !login.endsWith("[bot]") ? `${login}[bot]` : login }
 }
 
 const count = (value: unknown) => (typeof value === "number" ? value : null)

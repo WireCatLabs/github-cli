@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from "vitest"
 import { codeHost, codeSourceOver } from "../testing/code-host.js"
 import type { FakeGitHub } from "../testing/fake-github.js"
 import { graphqlCost } from "../testing/fake-github-graphql.js"
-import { GRAPHQL_REPOSITORY, onePull, pullsPage } from "./code-graphql.js"
+import { GRAPHQL_REPOSITORY, graphqlChangeOf, graphqlFailure, pullsPage } from "./code-graphql.js"
 
 const fakes: FakeGitHub[] = []
 const stores: MessageStore[] = []
@@ -59,8 +59,31 @@ describe("the GraphQL query", () => {
     const page = graphqlCost(document(pullsPage(null)), { owner: "octo-org", name: "app" })
     expect(page).toEqual({ points: 14, nodes: expect.any(Number) })
     expect(page.nodes).toBeLessThan(500_000)
-    expect(graphqlCost(document(onePull("7")), { owner: "octo-org", name: "app" }).points).toBe(1)
-    for (const query of [pullsPage("Y3Vyc29yOnYyOjI0"), onePull("7")]) expect(query).not.toMatch(/diffHunk|patch/i)
+    for (const query of [pullsPage(null), pullsPage("Y3Vyc29yOnYyOjI0")]) expect(query).not.toMatch(/diffHunk|patch/i)
+  })
+})
+
+describe("GraphQL answers read as REST's", () => {
+  it("a bot's login keeps REST's [bot] suffix, which GraphQL leaves out (live, tj/commander.js#2699)", () => {
+    const node = {
+      fullDatabaseId: "1",
+      number: 1,
+      title: "Bump",
+      state: "OPEN",
+      createdAt: "2026-11-01T10:00:00Z",
+      updatedAt: "2026-11-01T10:00:00Z",
+      author: { __typename: "Bot", login: "dependabot", databaseId: 49699333 },
+    }
+    expect(graphqlChangeOf("101", node).author).toEqual({
+      externalId: "49699333",
+      kind: "bot",
+      login: "dependabot[bot]",
+    })
+  })
+
+  it("a refusal answered with an HTTP status, not 200, reads as REST's: a secondary limit is a rate limit", () => {
+    const failure = graphqlFailure(403, { message: "You have exceeded a secondary rate limit." })
+    expect(failure?.code).toBe("rate_limited")
   })
 })
 
@@ -138,33 +161,47 @@ describe("the code sync over GraphQL", () => {
     expect(compared).toBe(16)
   })
 
-  it("a run stopped right after the cards leaves no pull request to read one by one", async () => {
+  it("a run stopped right after the cards leaves only the pull request GraphQL could not give whole", async () => {
     const { github, now, since } = host()
     const store = await opened()
+    // 16 requests: the repositories, their refs and both pages of cards, and no part read.
     const first = await syncCode(codeSourceOver(github, undefined, { graphql: true }), store, account, {
       now: now(),
       since,
-      budget: runBudget({ requests: 8 }),
+      budget: runBudget({ requests: 16 }),
     })
     expect(first.complete).toBe(false)
     expect(called(github).parts).toEqual([])
-    const read = async () =>
-      Promise.all(
-        [
-          ["101", "1"],
-          ["101", "2"],
-          ["101", "3"],
-          ["102", "1"],
-        ].map(async ([repository, number]) => (await store.code.changeParts(account, repository, number))?.readAt),
-      )
-    expect(await read()).not.toContain(null)
-    // A new process: nothing held from the first run, and no pull request is read alone.
+    const pulls: [string, string][] = [
+      ["101", "1"],
+      ["101", "2"],
+      ["101", "3"],
+      ["102", "1"],
+    ]
+    const read = await Promise.all(
+      pulls.map(
+        async ([repository, number]) =>
+          (await store.code.changeParts(account, repository, `${repository}#${number}`))?.readAt,
+      ),
+    )
+    expect(read).toEqual([expect.any(Number), expect.any(Number), expect.any(Number), expect.any(Number)])
+    // A new process holds nothing from the first: #4, whose 150 files outgrow a GraphQL page, is read through REST.
     const second = await syncCode(codeSourceOver(github, undefined, { graphql: true }), store, account, {
       now: now() + 60_000,
       since,
     })
     expect(second.complete).toBe(true)
-    expect(called(github)).toMatchObject({ parts: ["pulls/list-files 4", "pulls/list-files 4"], singles: 0 })
+    expect(called(github)).toMatchObject({
+      parts: [
+        "pulls/list-files 4",
+        "pulls/list-files 4",
+        "pulls/list-commits 4",
+        "pulls/list-reviews 4",
+        "pulls/list-review-comments 4",
+        "issues/list-comments 4",
+      ],
+      singles: 0,
+    })
   })
 
   it("reads the file lists only of commits no pull request holds or merged as", async () => {
@@ -197,5 +234,32 @@ describe("the code sync over GraphQL", () => {
     })
     expect(report.complete).toBe(true)
     expect(github.calls.filter((call) => call.operation === "pulls/list")).not.toHaveLength(0)
+  })
+
+  it("runs of one request each, each its own process, still finish", async () => {
+    const { github, now, since } = host()
+    const store = await opened()
+    let runs = 0
+    let complete = false
+    while (!complete && runs < 400) {
+      runs += 1
+      // The CLI builds its source anew for every run: nothing held carries over.
+      const report = await syncCode(codeSourceOver(github, undefined, { graphql: true }), store, account, {
+        now: now() + runs * 60_000,
+        since,
+        budget: runBudget({ requests: 1 }),
+      })
+      complete = report.complete
+    }
+    expect(complete).toBe(true)
+  })
+
+  it("a part the sign-in may not read through GraphQL costs one GraphQL request a run, not one a page", async () => {
+    const { github, now, since } = host()
+    github.denyOperation("graphql:reviews")
+    github.denyOperation("pulls/list-reviews")
+    await syncCode(codeSourceOver(github, undefined, { graphql: true }), await opened(), account, { now: now(), since })
+    // One refused page in each of the two repositories, then REST for the rest of the run.
+    expect(github.calls.filter((call) => call.operation === "graphql")).toHaveLength(2)
   })
 })

@@ -267,7 +267,8 @@ export const graphqlFake = (
     const one = user as Row
     const type = one.type === "Bot" ? "Bot" : "User"
     return pick(field.fields, type, {
-      login: (inner) => leaf(inner, one.login),
+      // GitHub's GraphQL names a bot without REST's `[bot]` (read live, tj/commander.js#2699).
+      login: (inner) => leaf(inner, type === "Bot" ? String(one.login).replace(/\[bot\]$/, "") : one.login),
       url: (inner) => leaf(inner, one.html_url),
       databaseId: (inner) => leaf(inner, one.id),
     })

@@ -93,8 +93,13 @@ Languages: en.
   one request of the 60. The parts ride on the card (`CodeChange.parts`, cli-core 3.14.4) and the store saves them
   with it, up to the first part a page could not hold whole; the drain reads that one and the ones after it through
   REST, as before. GraphQL has no old path for a renamed file, so a pull request with a renamed or copied file takes
-  its files from REST. Ids are `fullDatabaseId`, the REST id (checked on tj/commander.js, 2026-12-05). A page GitHub
-  fails to answer in time (a 502 after 10 s) falls back to the REST page; a 403, 404 or rate limit does not.
+  its files from REST. Ids are `fullDatabaseId`, the REST id, and a bot's login gets back REST's `[bot]`, which
+  GraphQL leaves out (both checked on tj/commander.js, 2026-12-05). A page GitHub fails to answer (a 502 after its
+  10 s limit, a field the token may not read) hands the engine a REST page token and reads nothing more, so the walk
+  goes on through REST and a run of one request still moves; a 403, 404 or rate limit on the repository does not
+  fall back. Parts that came after the first one a card could not hold are kept in memory for the drain of the same
+  run only: a new run reads them through REST, never with a GraphQL read of one pull request (whose REST read after
+  it would be a second request in one budget unit).
 - **A commit's files only for commits outside pull requests** (`traits.revisionFiles: "outside-changes"`; owner,
   2026-12-05). GraphQL has no file list per commit, and a pull request's files already cover its commits: the drain
   drops, unread, a commit's files task when a stored pull request lists the commit or merged as it.
