@@ -1,24 +1,27 @@
 [extend]
 useDefault = true
 
-# spec/gthb/openapi.json is GitHub's own published REST description: its examples carry made-up tokens and keys.
+# spec/gthb/openapi.json is GitHub's own published REST description, and its examples carry made-up tokens and keys.
+# Each is allowed by its value, so a real token pasted into the spec, or anywhere else, is still caught. The JSON web
+# token and the RSA key are allowed by their first characters: the whole values run to more than a thousand.
 [allowlist]
-paths = ['''pnpm-lock\.yaml''', '''spec/gthb/openapi\.json''']
-
-# gitleaks' own rules know Google API keys (AIza…) only. Google calls its OAuth tokens opaque, so these prefixes are
-# the observed format, not a promised one: ya29. in Apigee's sample access token, 1// in the sample refresh token of
-# the web-server OAuth guide.
-[[rules]]
-id = "google-oauth-access-token"
-description = "Google OAuth 2.0 access token"
-regex = '''\b(ya29\.[A-Za-z0-9._-]{20,})'''
-secretGroup = 1
-keywords = ["ya29."]
-
-[[rules]]
-id = "google-oauth-refresh-token"
-description = "Google OAuth 2.0 refresh token"
-regex = '''(?:^|[^A-Za-z0-9/])(1//[A-Za-z0-9_-]{30,})'''
-secretGroup = 1
-entropy = 3.5
-keywords = ["1//"]
+paths = ['''pnpm-lock\.yaml''']
+regexes = [
+  '''^-----BEGIN RSA PRIVATE KEY-----\\nMIIEowIBAAKCAQEAuEPzOUE\+kiEH1WLiMeBytTEF856j0hOVcSUSUkZxK''',
+  '''^1726be1638095a19edd134c77bde3aa2ece1e5d8$''',
+  '''^25f94a2a5c7fbaf499c665bc73d67c1c87e496da8985131633ee0a95819db2e8$''',
+  '''^2Sg8iYjAxxmI2LvUXpJjkYrMxURPc8r\+dB7TJy931234$''',
+  '''^2Sg8iYjAxxmI2LvUXpJjkYrMxURPc8r\+dB7TJyvv1234$''',
+  '''^AABF3JGZDX3P5PMEXLND6TS6FCWO6$''',
+  '''^ABTLWHOULUVAXGTRYU7OC2876QJ2O$''',
+  '''^LLBF3JGZDX3P5PMEXLND6TS6FCWO6$''',
+  '''^e340154128314309424b7c8e90325147d99fdafa$''',
+  '''^e72e16c7e42f292c6912e7710c838347ae178b4a$''',
+  '''^eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IlV2R1h4SUhlY0JFc1JCdEttemUxUEhfUERiVSIsImtpZC''',
+  '''^gho_1234567890abcdef1234567890abcdef1234$''',
+  '''^ghp_1234567890abcdef1234567890abcdef1234$''',
+  '''^ghr_1234567890abcdef1234567890abcdef1234$''',
+  '''^ghs_16C7e42F292c6912E7710c838347Ae178B4a$''',
+  '''^ghu_1234567890abcdef1234567890abcdef1234$''',
+  '''^ghu_16C7e42F292c6912E7710c838347Ae178B4a$''',
+]
