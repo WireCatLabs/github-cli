@@ -49,8 +49,10 @@ describe("READMEs as documents", () => {
     const shown = await run("documents", "show", "readme-101")
     expect(shown.code, shown.err).toBe(0)
     expect(shown.out).toContain("zeppelin dashboard")
-    // octo-org/docs has no README: a warning, and its issues are still copied.
-    expect(JSON.stringify(synced.json())).toContain("octo-org/docs has no README")
+    // octo-org/docs has no README: nothing to read, not a gap, so the documents part stays complete.
+    const meta = synced.json().meta as { issues?: { source: string }[] } | undefined
+    expect((meta?.issues ?? []).filter((one) => one.source === "documents")).toEqual([])
+    expect(JSON.stringify(synced.json())).not.toContain("readme.")
     expect((await run("issues", "show", "octo-org/docs#1")).code).toBe(0)
 
     const before = github.calls.length

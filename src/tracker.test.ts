@@ -245,6 +245,9 @@ describe("the source", () => {
       if (!("items" in read)) throw new Error("a reset")
       for (const issue of read.items) keys.add(String(issue.key))
       page = read.nextCursor ?? undefined
+      // The ids already read at the stamp ride in the token: each once, or it grows with every page.
+      const held = (JSON.parse(page ?? "{}") as { x?: number[] }).x ?? []
+      expect(new Set(held).size, `call ${call}`).toBe(held.length)
       if (!read.hasMore) break
     }
     expect(page).toBeUndefined()
@@ -380,6 +383,9 @@ describe("gthb through its own run()", () => {
     expect(page.items).toHaveLength(1)
     const found = await read("issues", "search", "login", "--limit", "5", "--page", "1")
     expect((found.items as { title: string }[]).map((one) => one.title)).toEqual(["Login fails after an hour"])
+    // A word that starts with dashes is searched quoted after `--`, as the skill tells an agent.
+    const dashed = await runCli(["lists", "issues", "search", "--json", "--", '"--fails" login'], { keyring })
+    expect(dashed.code, dashed.err).toBe(0)
     const shown = await read("issues", "show", "octo-org/app#1")
     expect(shown.item).toMatchObject({ title: "Login fails after an hour" })
     const comments = await read("issues", "comments", "list", "octo-org/app#1", "--limit", "5", "--page", "1")
@@ -531,6 +537,19 @@ describe("gthb through its own run()", () => {
     const offline = await runCli(["nobody", "sync", "--offline", "--json"], { keyring, service: github })
     expect(offline.json()).toMatchObject({ error: { reason: "offline.refused" } })
     expect(github.calls.length).toBe(sent)
+  })
+
+  it("repos list of a profile that does not exist names the profiles here; an empty one says how to add", async () => {
+    const { github } = scenario()
+    const keyring = await signIn("unchosen", github)
+    const typo = await runCli(["unchsen", "repos", "list", "--json"], { keyring })
+    expect(typo.code).toBe(6)
+    expect(typo.json()).toMatchObject({ error: { code: "not_found", reason: "profile.unknown" } })
+    const empty = await runCli(["unchosen", "repos", "list", "--json"], { keyring })
+    expect(empty.json()).toMatchObject({
+      items: [],
+      missing: [{ field: "items", why: expect.stringContaining("gthb unchosen repos add octo-org/<name>") }],
+    })
   })
 
   it("sync before any repository says to add one, and sends nothing", async () => {

@@ -149,18 +149,17 @@ export const readmeSource = (options: {
    */
   const skipped = (repo: ChosenRepo, error: unknown, of: "repository" | "readme"): GitHubFile[] => {
     if (!refusedRepo(error)) throw error
-    // An empty repository or one without a README answers 404 to the README alone; its issues still sync.
-    const none = of === "readme" && statusOf(error) === 404
+    // An empty repository or one without a README answers 404 to the README alone; its issues still sync. That is the
+    // repository's normal state, not a gap: a warning would keep every sync `complete: false`. repos show names it.
+    if (of === "readme" && statusOf(error) === 404) return []
     const moved = isMoved(error)
     options.warn({
       id: readmeId(repo.id),
       code: error.code,
-      reason: moved ? "repo.moved" : none ? "readme.none" : "readme.refused",
+      reason: moved ? "repo.moved" : "readme.refused",
       message: moved
         ? `${repo.name} moved or was renamed on GitHub`
-        : none
-          ? `${repo.name} has no README, or this token cannot read it`
-          : `GitHub refused ${of === "repository" ? repo.name : `the README of ${repo.name}`}: ${error.message}`,
+        : `GitHub refused ${of === "repository" ? repo.name : `the README of ${repo.name}`}: ${error.message}`,
     })
     return []
   }

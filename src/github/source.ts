@@ -153,7 +153,7 @@ export const githubSource = (options: {
           ? { p: at.p + 1 }
           : at.s && Date.parse(last) <= Date.parse(at.s)
             ? // Never back: a page that ends at or before `s` (100 rows in the second before it) reads on by number.
-              { p: at.p + 1, s: at.s, x: [...seen, ...ids(at.s)] }
+              { p: at.p + 1, s: at.s, x: [...new Set([...seen, ...ids(at.s)])] }
             : { p: 1, s: last, x: ids(last) }
       return {
         items,
