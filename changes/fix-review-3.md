@@ -14,7 +14,8 @@
   other commands do, instead of an empty list. An empty list says how to add a repository.
 - A classic token is refused with the page that makes a fine-grained one and the four read-only permissions to give
   it. `session end --help` links the page where the token is deleted.
-- The agent skill points fuzzy or plain-language searches to GitHub's meaning search (`--search-type semantic`),
+- The agent skill points fuzzy or plain-language searches over issues to GitHub's meaning search
+  (`--search-type semantic`), says pull requests fall back to word search,
   names the force-push activity list for lost commits, says that local search reads only what `sync` copied, and
   shows how to search a word that starts with dashes.
 

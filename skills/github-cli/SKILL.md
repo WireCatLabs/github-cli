@@ -37,9 +37,10 @@ user or an organization).
    It reads only what `sync` copied: an empty answer before the first sync means nothing is copied yet, not
    nothing exists. A word that starts with dashes goes quoted after `--`:
    `gthb <profile> issues search --json -- '"--no" prefix'`.
-   Fuzzy or plain-language words, typos, or pull requests: ask GitHub by meaning,
-   `gthb <profile> api search issues-and-pull-requests --q 'repo:octo-org/app <words>' --search-type semantic --json`
-   (about 10 such calls a minute; lexical is the default).
+   Fuzzy or plain-language words, or typos, over issues: ask GitHub by meaning,
+   `gthb <profile> api search issues-and-pull-requests --q 'repo:o/r is:issue <words>' --search-type semantic --json`
+   (about 10 such calls a minute; lexical is the default). Meaning search covers issues only: for pull requests
+   GitHub falls back to word search (`lexical_fallback_reason`), so search them with a few exact words.
 4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`
    (quoted: `team:"octo-org/app"`), a milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or
    `duplicate`.
