@@ -12,5 +12,12 @@
     "reason": "cli-core's tokenSessionCommand gives `session start --owner <name>`, the GitHub user or organization a token reads (cli-core 3.8.8); cli-base's vocabulary knows --owner only as a CRM user id. The family vocabulary needs the second meaning, or cli-core a different flag",
     "owner": "@leemour",
     "review_after": "2027-01-15"
+  },
+  {
+    "rule": "reserved-shared-command",
+    "target": "session",
+    "reason": "two sign-ins share one profile (#38): cli-core's oauthSessionCommand gives the device start, tokenSessionCommand the token's, and each one's status, end and list sees only its own entry, so gthb's say which of the two the profile holds. Goes when cli-core's session commands take more than one method",
+    "owner": "@leemour",
+    "review_after": "2027-02-15"
   }
 ]

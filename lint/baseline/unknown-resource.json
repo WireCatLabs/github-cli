@@ -26,5 +26,6 @@
   "api orgs",
   "api packages",
   "api secret-scanning",
-  "api security-advisories"
+  "api security-advisories",
+  "session start"
 ]

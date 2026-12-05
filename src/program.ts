@@ -19,6 +19,7 @@ import {
   upgradeCommand,
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
+import { appSignedIn, githubClientReport } from "./app-sign-in.js"
 import { apiCommand } from "./commands/api.js"
 import { reposCommand } from "./commands/repos.js"
 import { onlineCheck, sessionCommand } from "./commands/session.js"
@@ -54,7 +55,9 @@ const mcpCommand = () =>
     ],
     permissionExample: "api.list=deny",
     skill: SKILL,
-    signedIn: (profile, env, keyring) => new ProfileTokenStore({ app: IDENTITY, env, keyring }).signedIn(profile),
+    signedIn: (profile, env, keyring) =>
+      appSignedIn({ profile, env, keyring }) ||
+      new ProfileTokenStore({ app: IDENTITY, env, keyring }).signedIn(profile),
   })
 
 /** `doctor --online` also asks GitHub whether the named profile's token reads its owner, as `session status --check`. */
@@ -63,6 +66,7 @@ const doctorCommand = () => {
   const doctor: Command = appDoctorCommand(IDENTITY, configuration, {
     packageName: PACKAGE,
     online: () => onlineCheck(doctor),
+    oauthClient: githubClientReport,
   })
   return doctor
 }
@@ -77,7 +81,7 @@ const FIRST_SCREEN: FirstScreen = {
     { command: "repos show octo-org/app", does: "description, topics, default branch and README" },
     { command: "api pulls list --owner …", does: "pull requests and any other REST read, live" },
   ],
-  start: "gthb personal session start --owner <user or organization>",
+  start: "gthb personal session start",
 }
 
 export const definition = (): ProgramDefinition => ({

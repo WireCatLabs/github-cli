@@ -14,7 +14,7 @@ const errorOf = (ran: { json: () => Record<string, unknown> }) =>
   ran.json().error as { code: string; reason?: string; message: string; details?: Record<string, unknown> }
 
 const signIn = (service: FakeGitHub, keyring = memoryKeyring(), token = FAKE_TOKEN) =>
-  runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], { keyring, service, stdin: token })
+  runCli(["personal", "session", "start", "token", "--owner", "octo-org", "--json"], { keyring, service, stdin: token })
 
 describe("sign-in", () => {
   it("refuses a classic token with the page that makes a fine-grained one and the permissions to give it", async () => {
@@ -24,7 +24,7 @@ describe("sign-in", () => {
     expect(refused.code).not.toBe(0)
     expect(errorOf(refused)).toMatchObject({ reason: "session.token-kind" })
     expect(errorOf(refused).message).toContain("https://github.com/settings/personal-access-tokens/new")
-    expect(errorOf(refused).message).toContain("Metadata, Issues, Pull requests and Contents")
+    expect(errorOf(refused).message).toContain("Metadata, Contents, Issues, Pull requests and Actions")
     expect(service.calls).toEqual([])
   })
 

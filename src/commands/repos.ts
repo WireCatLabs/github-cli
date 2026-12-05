@@ -1,4 +1,4 @@
-import { CliError } from "@wirecat/cli-base"
+import { CliError, isCliError } from "@wirecat/cli-base"
 import { annotate } from "@wirecat/cli-base/commands"
 import {
   answerEntity,
@@ -14,12 +14,13 @@ import { documentProfile } from "@wirecat/cli-core/documents"
 import { Command } from "commander"
 import * as v from "valibot"
 import { ownerOf } from "../account.js"
-import { contextOf, nowOf, tokenOf } from "../context.js"
+import { contextOf, methodOf, nowOf, tokenOf } from "../context.js"
 import type { ChosenRepo } from "../github/chosen.js"
 import { isMoved } from "../github/http.js"
 import { type GitHubFile, readmeId } from "../github/readme.js"
 import { detailsOf } from "../github/wire.js"
 import { IDENTITY } from "../identity.js"
+import { grants, installationsOf, notGranted } from "../installations.js"
 import { chooseRepo, chosenRepos, refuseOtherOwner, splitName, unchooseRepo } from "../repos.js"
 import { githubCall } from "./api.js"
 
@@ -59,18 +60,28 @@ const rowOf = (repo: ChosenRepo) => ({ id: String(repo.id), name: repo.name, own
 
 /** Asks GitHub for the repository, so a typo or a repository the token cannot read is refused before it is kept. */
 const lookUp = async (command: Command, owner: string, repo: string) => {
-  tokenOf(command)
-  const call = githubCall(command)
+  const token = await tokenOf(command)
+  const call = githubCall(command, undefined, () => token)
+  const installation = async () =>
+    (await installationsOf(command, token)).find((one) => one.owner.toLowerCase() === owner.toLowerCase())
   try {
-    return (await contextOf(command).run(() =>
+    const found = (await contextOf(command).run(() =>
       call("repos/get", { path: { owner, repo }, query: {}, headers: {}, fields: {} }),
     )) as { id: number; full_name: string; owner: { login: string } } & Record<string, unknown>
+    if (methodOf(command) !== "app") return found
+    const granted = await installation()
+    if (!granted || !(await grants(command, token, granted, found.id))) throw notGranted(`${owner}/${repo}`, granted)
+    return found
   } catch (error) {
+    if (isCliError(error) && error.details.reason === "github.repo-not-granted") throw error
     if (error instanceof CliError && isMoved(error))
       throw new CliError("not_found", `${owner}/${repo} moved or was renamed on GitHub; add it by its new name`, {
         status: error.details.status,
         reason: "repo.moved",
       })
+    // An app's token answers 404 for a repository the installation was not given, as for one that does not exist.
+    if (error instanceof CliError && error.code === "not_found" && methodOf(command) === "app")
+      throw notGranted(`${owner}/${repo}`, await installation())
     throw error
   }
 }

@@ -338,7 +338,7 @@ describe("the source", () => {
 
 describe("gthb through its own run()", () => {
   const signIn = async (profile: string, github: FakeGitHub, keyring = memoryKeyring()) => {
-    const started = await runCli([profile, "session", "start", "--owner", "octo-org", "--json"], {
+    const started = await runCli([profile, "session", "start", "token", "--owner", "octo-org", "--json"], {
       keyring,
       service: github,
       stdin: FAKE_TOKEN,

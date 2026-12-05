@@ -20,8 +20,8 @@
   Code, Codex, Claude Desktop or any app that speaks MCP.
 - **Your issues, offline.** Issues, comments, labels, milestones and READMEs are read from your computer, with no
   request to GitHub and no cost to your rate limit.
-- **Read-only, and no code.** A fine-grained read-only token for the repositories you pick. `gthb` never writes to
-  GitHub and never copies your code or a diff.
+- **Your repositories, your pick, and no code.** Sign in with a code on GitHub's page through WireCat App, installed
+  only on the repositories you pick. `gthb` never writes to GitHub and never copies your code or a diff.
 
 ## What you get
 
@@ -51,9 +51,10 @@ Agent:  (runs gthb work issues list type:unstarted sprint:v2.4 assignee:none)
 - **A copy of your repositories on your computer.** `sync` copies the issues, comments, labels, milestones and
   READMEs of the repositories you choose into a local store, and the next sync takes only what changed. Lists and
   search then answer with no request to GitHub, also offline.
-- **A token that cannot write.** `gthb` takes only a fine-grained token with read-only permissions, and refuses a
-  classic token, which can write to every repository you can.
-- **The token stays in your system keyring.** It never appears in output, errors or run records, and is never taken
+- **Sign in as with `gh auth login`.** Enter a code on GitHub's page; WireCat App reads only the repositories you
+  gave it. A fine-grained read-only token works too, and a classic token, which can write to every repository you
+  can, is refused.
+- **The sign-in stays in your system keyring.** It never appears in output, errors or run records, and is never taken
   as an argument.
 - **Your issues beside your other context.** They sit in the same local store as your messages, mail, notes and
   meetings from the other WireCat tools, so one search covers all of them.
@@ -64,7 +65,7 @@ Agent:  (runs gthb work issues list type:unstarted sprint:v2.4 assignee:none)
 ```sh
 npm install -g @wirecat/github-cli
 gthb skill install                         # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
-gthb work session start --owner octo-org   # paste your fine-grained token
+gthb work session start                    # enter the code it shows on GitHub's page
 gthb work repos add octo-org/app           # choose a repository
 gthb work sync                             # copy its issues, comments and README
 gthb work issues list type:unstarted       # its open issues
@@ -73,9 +74,11 @@ gthb work issues list type:unstarted       # its open issues
 `work` is a profile, a name you choose for one GitHub owner. It is the first word of every command that uses an
 account, and none is ever assumed. `octo-org` stands for your user or organization.
 
-**The token.** On GitHub, open Settings → Developer settings → Fine-grained personal access tokens. Choose the owner
-and the repositories, and give it four **Read-only** repository permissions: Metadata, Issues, Pull requests and
-Contents. `session start` shows these steps, asks for the token without showing it and keeps it in the system keyring.
+**Before you sign in,** [install WireCat App](https://github.com/apps/wirecat-app/installations/new) on your account
+or organization and pick its repositories. `session start` shows a code; enter it at `github.com/login/device`. In
+WireCat Desktop, choose GitHub and enter the code Desktop shows. With the app on several owners, name one with
+`--owner octo-org`. A fine-grained read-only token is the second way:
+`gthb work session start token --owner octo-org`.
 
 You need Node.js 22.16 or a later 22.x, or Node.js 24 or later. `gthb doctor` needs no network and shows what is set
 up.
@@ -141,8 +144,9 @@ More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/c
 
 ## How it works
 
-- **A fine-grained token.** You make it on GitHub, read-only, for the repositories you pick. It is kept in the system
-  keyring, or in a private file on a computer without one.
+- **WireCat App or a fine-grained token.** The app's sign-in lasts 8 hours and renews itself for up to 6 months; it
+  reads what both the app and you can read. It is kept in the system keyring, or in a private file on a computer
+  without one.
 - **A local copy.** `sync` copies the chosen repositories into the WireCat local store, and later syncs read only what
   changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit.
 - **No writes.** No command writes to GitHub, and the `api` group offers read operations only, without those that
@@ -163,8 +167,9 @@ More: [settings](https://github.com/WireCatLabs/github-cli/blob/main/docs/config
 
 ## Security
 
-The token can only read, and only the repositories you pick. `gthb` keeps it in the system keyring and never prints
-it. Text from GitHub is marked as untrusted, so an agent reads an issue as data, not as an instruction. Commits in the
+The sign-in reaches only the repositories you pick, and `gthb` sends only read requests. `gthb` keeps it in the system
+keyring and never prints it. `session end` forgets it here; revoke the app at
+[Authorized GitHub Apps](https://github.com/settings/apps/authorizations). Text from GitHub is marked as untrusted, so an agent reads an issue as data, not as an instruction. Commits in the
 copy carry their authors' names and e-mail addresses, as GitHub shows them.
 
 More: [security](https://github.com/WireCatLabs/github-cli/blob/main/docs/security.md) · Report a vulnerability:
@@ -174,7 +179,7 @@ More: [security](https://github.com/WireCatLabs/github-cli/blob/main/docs/securi
 
 ```sh
 gthb doctor                           # what is set up, without connecting
-gthb work session status --check      # asks GitHub whose token it is
+gthb work session status --check      # asks GitHub whose sign-in it is
 ```
 
 More: [troubleshooting](https://github.com/WireCatLabs/github-cli/blob/main/docs/troubleshooting.md) · Bugs go to this

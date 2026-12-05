@@ -41,7 +41,8 @@ api.list=deny` makes one key stricter for that server only.
 | Variable | What it does |
 | --- | --- |
 | `GTHB_PROFILE` | the profile, for a whole shell session |
-| `GTHB_TOKEN`, `GTHB_TOKEN_OWNER` | a token and its owner for a script or CI job, in place of `session start` |
+| `GTHB_TOKEN`, `GTHB_TOKEN_OWNER` | a fine-grained token and its owner for a script or CI job, in place of `session start` |
+| `GTHB_GITHUB_CLIENT_ID` | your own GitHub App's client ID for `session start`, in place of WireCat App's |
 | `GTHB_READ_ONLY` | `1` refuses every write |
 | `GTHB_NO_UPDATE_CHECK` | `1` turns off the daily check for a newer version |
 

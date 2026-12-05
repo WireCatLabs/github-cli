@@ -53,13 +53,13 @@ gthb commands info [path]
 
 ## `gthb session`
 
-keep this profile's GitHub fine-grained personal access token in the OS keyring
+sign in to GitHub through WireCat App or with a token, and manage the sign-in
 
 ### `gthb session start`
 
-sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token, read-only, for one owner's chosen repositories; --owner names that owner.
+sign this profile in to GitHub: enter the code this shows on GitHub's page, from any device; the account is checked before anything is kept, in the keyring or, with --credential-storage file, a private file
 
-**Changes something on this computer only.**
+**Changes something in the service.**
 
 ```sh
 gthb session start [options]
@@ -67,14 +67,34 @@ gthb session start [options]
 
 | Option | What it does |
 |---|---|
+| `--no-browser` | print the page and wait, without offering to open it. |
+| `--credential-storage <storage>` | where the sign-in is kept: keyring, which falls back to a private file by itself, or file. Default: `keyring`. |
+| `--answer-stdin` | with --json and no terminal: print each question as a `needs` line on stderr and read its answer, one line, from stdin. |
+| `--owner <name>` | the user or organization to read, when WireCat App is installed on several. |
+| `--client-id <id>` | your own GitHub App's client ID, used instead of WireCat App. |
+
+**Example:** `gthb personal session start`, `gthb personal session start --no-browser`, `gthb personal session start --json`
+
+#### `gthb session start token`
+
+sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token, read-only, for one owner's chosen repositories; --owner names that owner.
+
+**Changes something on this computer only.**
+
+```sh
+gthb session start token [options]
+```
+
+| Option | What it does |
+|---|---|
 | `--credential-storage <storage>` | where the token is kept: keyring, which falls back to a private file by itself, or file. Default: `keyring`. |
 | `--owner <name>` | the user or organization whose data the token reads, as octo-org. |
 
-**Example:** `gthb personal session start --owner octo-org`, `gthb personal session start --credential-storage file`
+**Example:** `gthb personal session start token --owner octo-org`, `gthb personal session start token --owner octo-org --credential-storage file`
 
 ### `gthb session status`
 
-show where this profile's token comes from: GTHB_TOKEN, the keyring or a file, never the token; --check asks GitHub whose token it is
+show how this profile signed in (WireCat App or a token), the owner it reads and when the sign-in ends, never a token; --check asks GitHub whose it is and how many repositories it reads
 
 ```sh
 gthb session status [options]
@@ -82,13 +102,13 @@ gthb session status [options]
 
 | Option | What it does |
 |---|---|
-| `--check` | ask GitHub whether the token still works, and whose it is. |
+| `--check` | ask GitHub whether the sign-in still works, and whose it is. |
 
 **Example:** `gthb personal session status`, `gthb personal session status --check --json`
 
 ### `gthb session end`
 
-forget this profile's token on this computer; the token itself stays valid in GitHub. Delete or shorten it at https://github.com/settings/personal-access-tokens
+forget this profile's sign-in on this computer. On GitHub it stays until you revoke it: WireCat App at https://github.com/settings/apps/authorizations (uninstall it from the owner's Applications settings), a token at https://github.com/settings/personal-access-tokens
 
 **Changes something on this computer only.**
 
@@ -100,7 +120,7 @@ gthb session end
 
 ### `gthb session list`
 
-list the profiles on this computer and whether each has a token; picks none
+list the profiles on this computer, whether each is signed in and how; picks none
 
 ```sh
 gthb session list

@@ -32,7 +32,19 @@
         "session",
         "start"
       ],
-      "summary": "sign in to GitHub with its fine-grained personal access token",
+      "summary": "sign in to GitHub: enter a code on its page",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      }
+    },
+    {
+      "path": [
+        "session",
+        "start",
+        "token"
+      ],
+      "summary": "sign in with a fine-grained personal access token instead of the app",
       "effects": {
         "remote": "read",
         "local": "write"
@@ -43,7 +55,7 @@
         "session",
         "status"
       ],
-      "summary": "show where this profile's token comes from; never the token",
+      "summary": "show this profile's sign-in; tokens are never printed",
       "effects": {
         "remote": "read",
         "local": "read"
@@ -54,7 +66,7 @@
         "session",
         "end"
       ],
-      "summary": "forget this profile's token on this computer",
+      "summary": "sign this profile out on this computer",
       "effects": {
         "remote": "none",
         "local": "write"
@@ -9023,11 +9035,11 @@
   "network": {
     "hosts": [
       "api.github.com",
+      "github.com",
       "registry.npmjs.org",
       "huggingface.co",
       "*.huggingface.co",
       "*.hf.co",
-      "github.com",
       "*.githubusercontent.com"
     ]
   },
@@ -9075,21 +9087,33 @@
       "start"
     ],
     "signIn": {
-      "gives": "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, commits with their authors' and committers' names and e-mails and the paths of the files they changed, branches, tags, releases and READMEs. Never the code itself, and it never writes.",
-      "asks": "A fine-grained personal access token with read-only access to the repositories you choose.",
+      "gives": "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, commits with their authors' and committers' names and e-mails and the paths of the files they changed, branches, tags, releases and READMEs. Never the code itself.",
+      "asks": "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code on GitHub.",
       "methods": [
         {
-          "id": "token",
-          "label": "GitHub fine-grained token",
+          "id": "app",
+          "label": "GitHub",
           "words": [
             "{profile}",
             "session",
             "start",
-            "--json"
-          ],
-          "stdin": true
+            "--json",
+            "--timeout",
+            "15m"
+          ]
         }
-      ]
+      ],
+      "links": [
+        "github.com"
+      ],
+      "identity": [
+        "{profile}",
+        "session",
+        "status",
+        "--no-record",
+        "--json"
+      ],
+      "identityCheck": "--check"
     },
     "skill": {
       "status": [

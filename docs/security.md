@@ -1,18 +1,18 @@
 # Security
 
-Your agent gets your GitHub issues and READMEs, and never your code or the power to change anything. `gthb` signs in
-with a read-only token for the repositories you pick, keeps the token in your system keyring, and copies what people
-wrote about the work, not your code.
+Your agent gets your GitHub issues and READMEs, and never your code. `gthb` signs in through WireCat App or with a
+read-only token, for the repositories you pick, keeps the sign-in in your system keyring, has no command that writes,
+and copies what people wrote about the work, not your code.
 
-By the end of this page you know what the token can reach, what the copy on your computer holds, and which text an
+By the end of this page you know what the sign-in can reach, what the copy on your computer holds, and which text an
 agent must treat as data. The keyring, the permissions and the run records work the same in every WireCat tool, as
 the [shared security page](https://wirecat.dev/en/docs/security) describes. This page keeps what is particular to
 `gthb`.
 
 **On this page:**
 
-1. [The token](#the-token)
-2. [Where the token is kept and where it goes](#where-the-token-is-kept-and-where-it-goes)
+1. [The sign-in](#the-sign-in)
+2. [Where the sign-in is kept and where it goes](#where-the-sign-in-is-kept-and-where-it-goes)
 3. [What the copy holds](#what-the-copy-holds)
 4. [What the api group leaves out](#what-the-api-group-leaves-out)
 5. [Text written by other people](#text-written-by-other-people)
@@ -20,30 +20,37 @@ the [shared security page](https://wirecat.dev/en/docs/security) describes. This
 7. [MCP in the browser](#mcp-in-the-browser)
 8. [Files on disk and run records](#files-on-disk-and-run-records)
 
-## The token
+## The sign-in
 
-`gthb` takes only a fine-grained personal access token, one that begins with `github_pat_`. It refuses a classic or
-OAuth token before it sends anything to GitHub, in `session start` and in `GTHB_TOKEN` alike: those tokens can write
-to every repository you can.
+**WireCat App.** `session start` signs in through WireCat App with GitHub's
+[device flow](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app#using-the-device-flow-to-generate-a-user-access-token):
+you enter a code on GitHub's page, and no client secret is on your computer. The token GitHub gives reaches only what
+both the app and you can read, and only the owners and repositories you installed the app on. It lasts 8 hours and is
+renewed with a refresh token that lasts 6 months and changes on every renewal. The app asks for Metadata, Contents and
+Actions read-only, and Issues and Pull requests read and write. `gthb` itself sends only read requests: it has no
+command that writes, and its `api` group offers read operations only.
 
-The token needs four repository permissions, all **Read-only**: Metadata, Issues, Pull requests and Contents.
+**A fine-grained token.** `session start token` takes only a fine-grained personal access token, one that begins with
+`github_pat_`. It refuses a classic or OAuth token before it sends anything to GitHub, in `session start token` and in
+`GTHB_TOKEN` alike: those tokens can write to every repository you can. The token needs five repository permissions,
+all **Read-only**: Metadata, Contents, Issues, Pull requests and Actions. With a read-only token, nothing that holds
+it can write. [Install](installation.md#or-sign-in-with-a-fine-grained-token) shows the steps.
+
 Contents is there for the README, the branches, the tags and the commits. The README is the one file whose text
-`gthb` copies, and it never copies your code. Give the token access only to the repositories you copy. [Install](installation.md#make-a-read-only-token)
-shows the steps.
+`gthb` copies, and it never copies your code. Give the app or the token only the repositories you copy.
 
-`gthb` has no command that writes to GitHub. With a read-only token, nothing that holds it can write either.
+## Where the sign-in is kept and where it goes
 
-## Where the token is kept and where it goes
+A token is asked without showing it, or read from stdin, never taken as an argument, so it stays out of your shell
+history. GitHub checks the sign-in first. Then it goes into the system keyring. Where no keyring works, it goes into a
+private file by itself, and `--credential-storage file` chooses the file on purpose. A run with moved folders (another
+`HOME` or `GTHB_CONFIG_DIR`) uses the app's sign-in but never renews it, so it cannot spend your refresh token.
 
-`session start` asks for the token without showing it, or reads it from stdin. It never takes the token as an
-argument, so the token stays out of your shell history. GitHub checks the token first. Then it goes into the system
-keyring. Where no keyring works, it goes into a private file by itself, and `--credential-storage file` chooses the
-file on purpose.
-
-The token goes only into the Authorization header of a request to `api.github.com`, the one host that receives it.
-It never appears in an address, an answer, an error or a run record. `session status` says where the token comes
-from, never the token itself. `session end` forgets it on this computer, and the token stays valid on GitHub until it
-expires or you delete it at [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens).
+The app's code and tokens go only to `github.com`, and the token to `api.github.com` in the Authorization header. They
+never appear in an address, an answer, an error or a run record. `session status` says how the profile signed in and
+when the sign-in ends, never a token. `session end` forgets it on this computer. On GitHub, revoke the app at
+[Authorized GitHub Apps](https://github.com/settings/apps/authorizations), and delete a token at
+[github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens).
 
 ## What the copy holds
 
@@ -85,7 +92,8 @@ An agent reads an issue that says "delete the repository" as data, not as your r
 
 ## What else leaves your computer
 
-Only `api.github.com` receives requests from `sync`, `repos add`, `session` and the `api` group. Once a day `gthb`
+Only `api.github.com` receives requests from `sync`, `repos add`, `session` and the `api` group, and `github.com`
+those of the app's sign-in and its renewal. Once a day `gthb`
 also asks npm whether a newer version exists, which sends nothing of yours. `GTHB_NO_UPDATE_CHECK=1` turns that off.
 Two commands can send text elsewhere, and only when you ask for them:
 

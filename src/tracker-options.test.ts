@@ -15,7 +15,7 @@ const chosen = async (profile: string, service?: { fetch: FakeGitHub["fetch"] })
   fakes.push(github)
   const keyring = memoryKeyring()
   const through = service ?? github
-  const started = await runCli([profile, "session", "start", "--owner", "octo-org", "--json"], {
+  const started = await runCli([profile, "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service: github,
     stdin: FAKE_TOKEN,

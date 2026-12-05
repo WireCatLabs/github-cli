@@ -8,6 +8,7 @@ import {
   refuseOffline,
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
+import { appKeeper, appSignedIn } from "./app-sign-in.js"
 import { configuration } from "./config.js"
 import { IDENTITY, SERVICE } from "./identity.js"
 
@@ -57,16 +58,41 @@ export const fineGrained = (token: string): string => {
   throw new CliError(
     "validation_error",
     "this is not a fine-grained personal access token (they begin with github_pat_); a classic or OAuth token " +
-      "can write to every repository you can, so gthb does not use one. Make a fine-grained token at " +
-      "https://github.com/settings/personal-access-tokens/new with Metadata, Issues, Pull requests and Contents, " +
-      "all read-only",
+      "reaches every repository you can, so gthb does not use one. Sign in with WireCat App, which reads only " +
+      "the repositories you give it " +
+      "(session start), or make a fine-grained token at https://github.com/settings/personal-access-tokens/new " +
+      "with Metadata, Contents, Issues, Pull requests and Actions, all read-only",
     { reason: "session.token-kind" },
   )
 }
 
-/** The profile's saved token, or an authentication error that says how to sign in. Read before any request. */
-export const tokenOf = (command: Command): string => {
+export type SignInMethod = "app" | "token"
+
+/**
+ * How the profile signed in: `GTHB_TOKEN` is always a token; otherwise the app's entry, then the token's. `session
+ * start` of one method forgets the other's entry, so both are there only when a run left one behind.
+ */
+export const methodOf = (command: Command): SignInMethod | undefined => {
+  const { env, profile, tokens, keyring, renderer } = contextOf(command)
+  if (env[tokens.variable] !== undefined) return "token"
+  if (appSignedIn({ profile, env, keyring, warn: renderer.warn })) return "app"
+  return tokens.read(profile) ? "token" : undefined
+}
+
+/** The app's sign-in for requests, refreshed when it is near its end. */
+export const appTokens = (command: Command) => {
+  const { env, profile, keyring, environment, renderer } = contextOf(command)
+  return appKeeper({ profile, env, keyring, fetch: environment.fetch, signal: environment.signal, warn: renderer.warn })
+}
+
+// A sync asks for the token before every request; the method is read once per command, not from the keyring each time.
+const methods = new WeakMap<Command, SignInMethod | undefined>()
+
+/** The profile's token, or an authentication error that says how to sign in. Read before any request. */
+export const tokenOf = async (command: Command): Promise<string> => {
   const { profile, tokens } = contextOf(command)
   refuseOffline(command, SERVICE)
+  if (!methods.has(command)) methods.set(command, methodOf(command))
+  if (methods.get(command) === "app") return appTokens(command).accessToken()
   return fineGrained(tokens.need(profile))
 }
