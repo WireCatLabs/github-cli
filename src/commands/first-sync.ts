@@ -4,6 +4,7 @@ import {
   type RunBudget,
   readSecret,
   type ServiceApiCallWithHeaders,
+  secretInputOf,
   type TrackerRun,
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
@@ -35,16 +36,23 @@ export interface PullsEstimate {
 
 /**
  * The owner's yes or no, or `undefined` when nobody can answer: under `--json`, `--jsonl`, `--no-input`, CI, an
- * agent's run over MCP, or with no terminal (WC-CMD-15). A test answers through the run's `answer`.
+ * agent's run over MCP, or with no terminal (WC-CMD-15). A test answers through the run's `answer`. A copy of
+ * cli-core's internal `answerOf` checks until cli-core exports one (cli-core#3765).
  */
 const yesOrNo = async (command: Command, question: string): Promise<boolean | undefined> => {
   const { env, environment } = contextOf(command)
   const given = command.optsWithGlobals<{ json?: unknown; jsonl?: unknown; input?: boolean }>()
   if (given.json || given.jsonl || given.input === false || env.CI || environmentOf(command).agent) return undefined
+  const terminal = secretInputOf(command)
+  const input = terminal.input ?? process.stdin
   const answer = environment.answer
     ? await environment.answer(question)
-    : process.stdin.isTTY && process.stderr.isTTY
-      ? await readSecret(question, { echo: true })
+    : input.isTTY && process.stderr.isTTY
+      ? await readSecret(question, {
+          ...terminal,
+          echo: true,
+          ...(environment.signal ? { signal: environment.signal } : {}),
+        })
       : null
   if (answer === null || answer === undefined) return undefined
   return !/^\s*n(o)?\s*$/i.test(answer)
@@ -101,14 +109,15 @@ export const firstSyncPulls = async (
       continue
     }
     const requests = Math.ceil(total / PULLS_PER_PAGE)
-    const left = budget.limit === null ? null : Math.max(1, budget.limit - budget.used)
-    const large = left === null ? requests * PAGE_MS > LARGE_MS : requests > left
+    // A whole run's limit, not what this one has left after the issues and READMEs: the next run starts fresh.
+    const limit = budget.limit === null ? null : Math.max(1, budget.limit)
+    const large = limit === null ? requests * PAGE_MS > LARGE_MS : requests > limit
     if (!large) {
       saveRepoPulls(profile, env, repo.id, "all")
       continue
     }
     const minutes = minutesOf(requests)
-    const runs = left === null ? null : Math.ceil(requests / left)
+    const runs = limit === null ? null : Math.ceil(requests / limit)
     const yes = await yesOrNo(
       command,
       `${repo.name} has about ${total} pull requests: reading them all takes about ${requests} requests and ` +

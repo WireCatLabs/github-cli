@@ -134,7 +134,7 @@ Languages: en.
 - **A large first sync asks, a small one does not** (gthb#18; owner, NEED-3012, 2026-12-05: "all by default, ask only
   when the estimate is large"). Before a repository's first code round (no `code:changes:<id>` state in the store and
   no answer kept), `src/commands/first-sync.ts` counts its pull requests with one GraphQL request (`pullRequests(first:
-  1) { totalCount }`). Large means the GraphQL pages (25 a page) do not fit what the run's budget has left, or, with no
+  1) { totalCount }`). Large means the GraphQL pages (25 a page) do not fit a whole run's request budget, or, with no
   request limit, take over 2 minutes at 5 s a page (2 to 4 s measured on tj/commander.js, plus the pace). Then a
   terminal asks: yes (or Enter) reads them all, no reads those updated in the last 90 days (`RECENT_PULLS_MS`, the
   code history's 90 days). Nobody is asked under `--json`, `--jsonl`, `--no-input`, CI or an agent's run: those read
@@ -147,11 +147,12 @@ Languages: en.
   and reads the older ones; a first round still walking just reads on. The question waits inside the run, so time
   spent answering comes out of the sync's deadline. The line reader is cli-core's `readSecret` with `echo`; cli-core
   exports no yes/no question that stays silent where nobody can answer (`answerOf` is internal), so `yesOrNo` repeats
-  its checks.
+  its checks ([cli-core#3765](https://github.com/WireCatLabs/cli-core/issues/3765)).
 - **Not built: choosing repositories in the MCP `sync` call** (NEED-3012 asked for a `repos`/`all` argument). Handing
   the sources fewer repositories than the profile chose would mark the others out of scope in the tracker and
   `inaccessible` in the code domain, and cli-core's `next` would drop such an argument. It needs a per-run scope limit
-  in cli-core's tracker and code engines first.
+  in cli-core's tracker and code engines first
+  ([cli-core#3764](https://github.com/WireCatLabs/cli-core/issues/3764)).
 - **What the code sync does not do yet.** GitHub's pull request list takes no `since`, and cli-core's floor applies to
   commit walks only (`floorOf` in cli-core's `dist/code/sync.js`). Commits are walked back 30 days on the first sync,
   then 30 days more on each later sync, to 90 days. A repository `repos remove` drops becomes
@@ -187,7 +188,9 @@ Languages: en.
 - **A run whose code part stopped says what is left** (gthb#18). cli-core's `sync` offers its one `next` only for a
   tracker or a documents step, so a code report that stopped at its budget or deadline (and moved) adds the
   documents' `sync.run` step, which cli-core turns into the same `sync` with `--max-pages` and `--timeout`, the
-  queued reads left per repository as `documents.code.left`, and a stderr line.
+  queued reads left per repository as `documents.code.left`, and a stderr line. A code part that moved nothing adds
+  neither, so an agent cannot loop on a run that gets nowhere; a run whose issues and READMEs spent the whole budget
+  first relies on the tracker's or the documents' own `next`, a case no test covers yet.
 - **A renamed or moved repository is a refused one.** Repositories are read by name, and GitHub answers a renamed
   one with a 301. cli-core sends GitHub's headers with `redirect: "manual"`, so the redirect is not followed:
   `githubFailure` reads any 3xx as `not_found` ("it moved"; a moved repository needs `repos add` with its new name),

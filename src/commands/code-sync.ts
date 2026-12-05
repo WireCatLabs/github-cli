@@ -19,13 +19,23 @@ const STOPS_EVERY_PART = new Set(["rate_limited", "authentication_error"])
  * The documents' own step for "the same sync again": cli-core's `sync` turns it into its one `next` with the run's
  * `--max-pages` and `--timeout` (WC-LIFE-16), so a run whose code part alone stopped says how to go on too.
  */
-const RESUME: DocumentSyncOutcome["next"][number] = {
+const resume = (why: string): DocumentSyncOutcome["next"][number] => ({
   kind: "command",
   step: "sync.run",
   command: "sync",
   args: {},
-  why: "the code sync stopped at its request budget; running sync again goes on from there",
+  why: `the code sync stopped at ${why}; running sync again goes on from there`,
   safe_to_auto_execute: true,
+})
+
+/** The same `sync` with the run's own limits, as cli-core writes its `next` line, for a person reading stderr. */
+const againLine = (command: Command, profile: string) => {
+  const { maxPages, timeout } = command.optsWithGlobals<{ maxPages?: unknown; timeout?: unknown }>()
+  return [
+    `${IDENTITY.command} ${profile} sync`,
+    ...(maxPages === undefined ? [] : [`--max-pages ${maxPages}`]),
+    ...(timeout === undefined ? [] : [`--timeout ${timeout}`]),
+  ].join(" ")
 }
 
 /**
@@ -43,6 +53,7 @@ const stopped = (report: CodeSyncReport, profile: string, env: NodeJS.ProcessEnv
   const why = report.stopped === "requests" ? "its request budget" : "its deadline"
   const each = unfinished.map((one) => `${one.repository} ${one.queued}`).join(", ")
   return {
+    why,
     left: { queued, repositories: unfinished },
     line:
       `the code sync stopped at ${why} with ${queued} queued ${queued === 1 ? "read" : "reads"} left` +
@@ -131,8 +142,8 @@ export const withCodeSync =
       code = { ...report, ...(stop ? { left: stop.left } : {}), ...(estimates.length ? { estimates } : {}) }
       for (const one of estimates) if (!one.asked) diagnostics.push(`${estimateLine(profile, one)}\n`)
       if (stop) {
-        diagnostics.push(`${stop.line}; run ${IDENTITY.command} ${profile} sync again\n`)
-        if (!next.some(({ step }) => step === RESUME.step)) next.push(RESUME)
+        diagnostics.push(`${stop.line}; to go on, run ${againLine(command, profile)}\n`)
+        if (!next.some(({ step }) => step === "sync.run")) next.push(resume(stop.why))
       }
     } catch (error) {
       // A failure that is not GitHub's or the store's is a bug, and reads as one rather than as a provider's.

@@ -86,11 +86,11 @@ it("a sync whose code part alone stops at its budget says what is left and how t
     expect.objectContaining({ step: "tracker.sync", args: { max_pages: 20 }, line: "gthb budget sync --max-pages 20" }),
   ])
   expect(ran.err).toMatch(
-    /the code sync stopped at its request budget with \d+ queued reads? left .*; run gthb budget sync again/,
+    /the code sync stopped at its request budget with \d+ queued reads? left .*; to go on, run gthb budget sync --max-pages 20$/m,
   )
 
   const text = await runCli(["budget", "sync", "--max-pages", "4"], { keyring, service: github })
   expect(text.code, text.err).toBe(0)
   expect(text.err).toContain(`queued reads left (${APP} `)
-  expect(text.err).toContain("run gthb budget sync again")
+  expect(text.err).toContain("to go on, run gthb budget sync --max-pages 4\n")
 })

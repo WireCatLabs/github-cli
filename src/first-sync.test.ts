@@ -13,7 +13,7 @@ afterEach(() => {
 })
 
 const DAY_MINUTES = 24 * 60
-const RECENT = 60
+const RECENT = 160
 
 interface Code {
   synced: { stream: string; repository: string | null; saved: number }[]
@@ -22,8 +22,8 @@ interface Code {
 }
 
 /**
- * `octo-org/app` with its 4 pull requests 200 days old and 60 opened in the last days: 64 in all, three GraphQL pages,
- * more than a run of `--max-pages 6` has left after the READMEs.
+ * `octo-org/app` with its 4 pull requests 200 days old and 160 opened in the last days: 164 in all, seven GraphQL
+ * pages, more than a whole run of `--max-pages 6`.
  */
 const manyPulls = async (profile: string) => {
   const { github, later } = codeHost(Date.now() - 200 * 86_400_000)
@@ -45,11 +45,11 @@ const manyPulls = async (profile: string) => {
     expect(added.code, added.err).toBe(0)
   }
   await add()
-  const sync = async (flags: string[], answer?: (question: string) => string) => {
+  const sync = async (flags: string[], answer?: (question: string) => string, more: Record<string, string> = {}) => {
     const ran = await runCli([profile, "sync", ...flags], {
       keyring,
       service: github,
-      env,
+      env: { ...env, ...more },
       ...(answer ? { answer } : {}),
     })
     expect(ran.code, ran.err).toBe(0)
@@ -74,7 +74,10 @@ const changesSaved = (code: Code) =>
 
 it("a large first sync nobody can answer reads every pull request and says how many (gthb#18)", async () => {
   const { sync, settle } = await manyPulls("quiet")
-  const first = await sync(["--max-pages", "6", "--json"])
+  const never = () => {
+    throw new Error("asked where nobody can answer")
+  }
+  const first = await sync(["--max-pages", "6", "--json"], never)
   expect(first.code.estimates).toEqual([
     expect.objectContaining({ repository: APP, pull_requests: RECENT + 4, read: "all", asked: false }),
   ])
@@ -84,6 +87,18 @@ it("a large first sync nobody can answer reads every pull request and says how m
   const again = await sync(["--max-pages", "6", "--json"])
   expect(again.code.estimates).toBeUndefined()
   expect(await settle(["--json"])).toBeGreaterThanOrEqual(RECENT)
+})
+
+it("never asks under CI, even in text", async () => {
+  const { sync } = await manyPulls("ci")
+  const first = await sync(
+    ["--max-pages", "6"],
+    () => {
+      throw new Error("asked under CI")
+    },
+    { CI: "1" },
+  )
+  expect(first.code.estimates).toEqual([expect.objectContaining({ read: "all", asked: false })])
 })
 
 it("asks at the terminal; a no reads the last 90 days until repos add --pull-requests all widens it", async () => {
@@ -97,6 +112,8 @@ it("asks at the terminal; a no reads the last 90 days until repos add --pull-req
   expect(first.code.estimates).toEqual([expect.objectContaining({ read: "recent", asked: true })])
   expect(changesSaved(first.code) + (await settle())).toBe(RECENT)
   // The old ones come once the owner asks for them: the finished round starts over from no cursor.
+  // Twice before a sync, as a person may: the second still widens.
+  await add("--pull-requests", "all")
   await add("--pull-requests", "all")
   expect(await settle()).toBeGreaterThanOrEqual(4)
 })

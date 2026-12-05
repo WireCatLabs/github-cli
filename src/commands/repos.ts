@@ -117,7 +117,8 @@ const addCommand = () =>
       refuseOtherOwner(profile, kept, owner, `${owner}/${repo}`)
       const found = await lookUp(this, owner, repo)
       const before = chosenRepos(profile, env).find((one) => one.id === found.id)?.pulls
-      const pulls = opts.pullRequests === "all" && before === "recent" ? "widen" : (opts.pullRequests ?? before)
+      const widening = opts.pullRequests === "all" && (before === "recent" || before === "widen")
+      const pulls = widening ? "widen" : (opts.pullRequests ?? before)
       // A moved repository answers under its new owner, which another profile signs in for.
       const chosen: ChosenRepo = {
         id: found.id,

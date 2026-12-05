@@ -10,7 +10,7 @@ export interface ChosenRepo {
   details?: RepoDetails
   /**
    * Which pull requests its first code sync reads, as the owner answered before it (gthb#18): `all`, or `recent`, those
-   * updated in the last 90 days; `widen` is `recent` that `sync --all-pull-requests` turned into `all`, until the round
+   * updated in the last 90 days; `widen` is `recent` that `repos add --pull-requests all` turned into `all`, until the round
    * starts over. Absent: no first sync asked, which reads them all.
    */
   pulls?: PullsChoice

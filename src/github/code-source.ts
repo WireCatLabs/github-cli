@@ -253,7 +253,7 @@ export const githubCodeSource = (options: {
     context: CodeCallContext | undefined,
   ): Promise<CodeChanges<CodeRecords["changes"]>> => {
     const repo = chosen(scope)
-    // `sync --all-pull-requests` after a first round of the recent ones: the round starts over from no cursor, once.
+    // `repos add --pull-requests all` after a first round of the recent ones: the round starts over from no cursor, once.
     if (cursor !== null && page === undefined && repo.pulls === "widen") {
       options.widened?.(repo)
       return { reset: true }
