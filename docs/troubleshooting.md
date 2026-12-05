@@ -38,6 +38,7 @@ Find what you see in the table, do what its row says, then run the command again
 | "give the owner whose data the token reads" | Add `--owner` with the user or organization you chose as the token's resource owner. |
 | "this is not a fine-grained personal access token" | You pasted a classic or OAuth token. [Make a fine-grained, read-only token](installation.md#make-a-read-only-token) and sign in again. |
 | GitHub stops taking the token after it worked before (`authentication_error`) | The token expired or was deleted, or the organization revoked it. Make a new one, then run `gthb work session start --owner octo-org` again. |
+| "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Open the token page the message links, set an earlier expiration date or make a new token, then run `gthb work session start --owner octo-org` again. |
 | "`work` reads `octo-org`'s repositories" | One profile reads one owner. Sign another profile in for the other owner, as the message shows. |
 | `repos add` says the repository is not found | The repository name has a typo, or the token has no access to it. Add the repository to the token's **Repository access** on GitHub. |
 | "moved or was renamed on GitHub" | Run `repos add` with the repository's new name. |
@@ -47,7 +48,7 @@ Find what you see in the table, do what its row says, then run the command again
 | The `sync` answer lists a repository under `gaps` | GitHub refused that repository: the token cannot read it, or it is gone or moved. The other repositories are synced. Fix the token's access, then sync again. |
 | The `sync` answer says `complete: false` and lists an issue with `source: "code"` | The part that copies pull requests, commits and releases failed, and the issue's `reason` says why. The issues and READMEs of that run are saved. Run `sync` again. |
 | `repos show` says the README is missing | The repository has no README, or the token lacks the **Contents** permission. |
-| "GitHub's rate limit for this token is spent" (`rate_limited`) | GitHub's limit for this token is spent. Your own `gh` and other tools share it. Wait, then run the command again. |
+| "GitHub's rate limit for this token is spent" or "GitHub asked to slow down" (`rate_limited`) | GitHub's limit for this token is spent. Your own `gh` and other tools share it. Wait as long as `retry_after_ms` in the error says, then run the command again. |
 | A command is refused although GitHub would allow it (`permission_error`) | The profile's permissions stop the command, and the message names the key. See [settings](configuration.md#permissions). |
 | `doctor` lists `config.issues` | The settings file has a mistake. Run the `config unset` each issue gives, `gthb config repair`, or fix the file by hand. |
 | `doctor` lists `files.problems` | Other users of the computer can read the settings. Run each `chmod` that `doctor` prints after "to make it private:". `doctor` never changes a file mode itself. |

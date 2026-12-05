@@ -83,9 +83,32 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       (repo) => `${repo.owner}/${repo.name}`.toLowerCase() === `${call.path.owner}/${call.path.repo}`.toLowerCase(),
     )
 
+  const longTokensForbidden = new Set<string>()
+  /**
+   * An organization whose token policy refuses this token's lifetime, in GitHub's words for it: every call on its
+   * resources answers 403
+   * (https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization).
+   */
+  const lifetimeRefused = (owner: string | undefined): FakeAnswer | undefined =>
+    owner && longTokensForbidden.has(owner.toLowerCase())
+      ? {
+          status: 403,
+          body: {
+            message:
+              `The '${owner}' organization forbids access via a fine-grained personal access tokens if the token's ` +
+              "lifetime is greater than 366 days. Please adjust your token's lifetime at the following URL: " +
+              "https://github.com/settings/personal-access-tokens/4242",
+            documentation_url: "https://docs.github.com/rest",
+          },
+          headers: headers(null),
+        }
+      : undefined
+
   // A spent limit answers first, as GitHub counts it before it looks at the repository.
   const refused = (repo: FakeRepo | undefined, issues = false): FakeAnswer | undefined => {
     if (remaining <= 0) return spent()
+    const policy = lifetimeRefused(repo?.owner)
+    if (policy) return policy
     if (!repo || repo.refuses === 404)
       return { status: 404, body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" } }
     if (repo.refuses === 403)
@@ -246,6 +269,26 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     answers: {
       ...deniable(code.answers),
       "users/get-authenticated": (call) => answer(call, user),
+      // Only organizations answer here; a user's name is a 404, as on GitHub.
+      "repos/list-for-org": (call) => {
+        const org = String(call.path.org).toLowerCase()
+        const owned = repos.filter((repo) => repo.owner.toLowerCase() === org)
+        if (!owned.length && !longTokensForbidden.has(org))
+          return { status: 404, body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" } }
+        return (
+          lifetimeRefused(String(call.path.org)) ??
+          paged(
+            call,
+            owned.map((repo) =>
+              sample("MinimalRepository", {
+                id: repo.id,
+                name: repo.name,
+                full_name: `${repo.owner}/${repo.name}`,
+              }),
+            ),
+          )
+        )
+      },
       "repos/get": (call) => {
         const repo = repoOf(call)
         return (
@@ -335,6 +378,10 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     denyOperation: (operation: string) => {
       if (!(operation in code.answers)) throw new Error(`the code fake has no operation ${operation}`)
       denied.add(operation)
+    },
+    /** The organization's token policy refuses this token's lifetime from now on: every call on its resources is a 403. */
+    forbidLongTokens: (owner: string) => {
+      longTokensForbidden.add(owner.toLowerCase())
     },
     /** The next `calls` calls meet GitHub's secondary rate limit. */
     secondaryLimit: (calls: number, retryAfter = 60, status: 403 | 429 = 403) => {

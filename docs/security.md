@@ -43,7 +43,7 @@ file on purpose.
 The token goes only into the Authorization header of a request to `api.github.com`, the one host that receives it.
 It never appears in an address, an answer, an error or a run record. `session status` says where the token comes
 from, never the token itself. `session end` forgets it on this computer, and the token stays valid on GitHub until it
-expires or you delete it there.
+expires or you delete it at [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens).
 
 ## What the copy holds
 

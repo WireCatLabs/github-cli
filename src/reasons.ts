@@ -8,7 +8,7 @@ const CORE = new Set(CORE_REASONS.map((one) => one.reason))
 const OWN: [reason: string, code: string, message: string][] = [
   ["repos.none", "configuration_error", "the profile copies no repository yet; repos add chooses one"],
   ["session.token-kind", "validation_error", "gthb takes only a fine-grained personal access token"],
-  ["readme.none", "not_found", "the repository has no README, or the token cannot read it"],
+  ["token.lifetime", "permission_error", "the organization refuses fine-grained tokens valid longer than it allows"],
   ["readme.refused", "permission_error", "GitHub refused the README's repository: gone, moved or out of reach"],
   ["code.sync", "provider_error", "the code sync failed; the issues and READMEs of the run stand"],
   ["repo.moved", "not_found", "the repository moved or was renamed on GitHub; repos add takes it by its new name"],

@@ -21,32 +21,49 @@ export const GITHUB_HEADERS = { accept: "application/vnd.github+json", "x-github
 const MOVED = new Set([301, 302, 307, 308])
 
 /**
- * GitHub answers a secondary rate limit with 403 or 429 and a `retry-after` to wait
- * (https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits).
- * cli-base's `retrying` waits on 408, 429 and 5xx, never on a 403, so this 403 is handed on as a 429.
+ * GitHub answers a rate limit with 403 or 429, and says when to try again in `retry-after` (a secondary limit) or
+ * `x-ratelimit-reset` with `x-ratelimit-remaining: 0` (the hourly one):
+ * https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#exceeding-the-rate-limit
+ * cli-base's `retrying` waits on 408, 429 and 5xx, never on a 403, and cli-core's refusal of a 429 keeps the wait as
+ * `retry_after_ms`, so this 403 is handed on as a 429.
  */
 export const secondaryLimitWaits =
   (send: FetchLike): FetchLike =>
   async (input, init) => {
     const answer = await send(input, init)
-    if (answer.status !== 403 || !answer.headers.has("retry-after")) return answer
+    const limited = answer.headers.has("retry-after") || answer.headers.get("x-ratelimit-remaining") === "0"
+    if (answer.status !== 403 || !limited) return answer
     return new Response(answer.body, { status: 429, statusText: answer.statusText, headers: answer.headers })
   }
+
+// https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization
+const LIFETIME_POLICY = /forbids access via a fine-grained personal access tokens? if the token's lifetime/i
+// The owner's own token page, which GitHub's refusal names; nothing else of its text is repeated.
+const TOKEN_PAGE = /https:\/\/github\.com\/settings\/personal-access-tokens\/\d+/
+export const TOKENS_PAGE = "https://github.com/settings/personal-access-tokens"
 
 /**
  * GitHub answers a spent rate limit with 403, not only 429, and says so in the message:
  * https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#exceeding-the-rate-limit
- * Read as a refused permission it would hide a repository from the sync instead of waiting. GitHub's own message is
- * never repeated: what it says about a repository is not ours to show.
+ * Read as a refused permission it would hide a repository from the sync instead of waiting. A 429 is left to
+ * cli-core, which keeps the wait GitHub asked for. GitHub's own message is never repeated (WC-SECR-6): what it says
+ * about a repository is not ours to show, so a refusal it explains is told in fixed words.
  */
 export const githubFailure = (status: number, answer: unknown): CliError | undefined => {
   const message = (answer as { message?: unknown } | null)?.message
-  if (status === 429 || (status === 403 && typeof message === "string" && /rate limit/i.test(message)))
+  if (status === 403 && typeof message === "string" && /rate limit/i.test(message))
     return new CliError("rate_limited", "GitHub's rate limit for this token is spent; run the command again later", {
       status,
       retryable: true,
       reason: "provider.rate-limited",
     })
+  if (status === 403 && typeof message === "string" && LIFETIME_POLICY.test(message))
+    return new CliError(
+      "permission_error",
+      "the organization refuses fine-grained tokens that stay valid longer than its policy allows; give the token " +
+        `a shorter expiration at ${TOKEN_PAGE.exec(message)?.[0] ?? TOKENS_PAGE}, or make a new one, and sign in again`,
+      { status, reason: "token.lifetime" },
+    )
   if (MOVED.has(status))
     return new CliError("not_found", `GitHub answered ${status}: the repository moved or was renamed`, {
       status,
