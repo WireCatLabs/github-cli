@@ -34,6 +34,12 @@ user or an organization).
 1. See what is copied: `gthb <profile> repos list --json`.
 2. Bring it up to date: `gthb <profile> sync --json`. Run it again until `complete` is true; read `gaps`.
 3. Find: `wcat search all '<a few words>' --compact`. Without wcat: `gthb <profile> issues search <key words> --json`.
+   It reads only what `sync` copied: an empty answer before the first sync means nothing is copied yet, not
+   nothing exists. A word that starts with dashes goes quoted after `--`:
+   `gthb <profile> issues search --json -- '"--no" prefix'`.
+   Fuzzy or plain-language words, typos, or pull requests: ask GitHub by meaning,
+   `gthb <profile> api search issues-and-pull-requests --q 'repo:octo-org/app <words>' --search-type semantic --json`
+   (about 10 such calls a minute; lexical is the default).
 4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`
    (quoted: `team:"octo-org/app"`), a milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or
    `duplicate`.
@@ -57,6 +63,9 @@ user or an organization).
   is a gap, not an empty repository.
 - Answering about pull requests or commits from `issues context`: it names them under `missing`; use the `api`
   group.
+- Looking for commits lost to a force push in events: list the force pushes with
+  `gthb <profile> api repos list-activities --owner <o> --repo <r> --activity-type force_push --json`, then
+  `api repos compare-commits --owner <o> --repo <r> --basehead <after>...<before>` shows what each one dropped.
 - Reading `gthb commands` or `gthb api --help` whole, or inventing a flag: read `gthb skill show api` for the group,
   then one command's `--help`.
 
