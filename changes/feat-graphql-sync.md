@@ -1,4 +1,4 @@
-### Changed
+### Fixed
 
 - `sync` reads pull requests 25 to a request through GitHub's GraphQL API, with their files, commits, reviews and
   comments in the same request. Before, every pull request cost five REST requests and every commit one more, and
