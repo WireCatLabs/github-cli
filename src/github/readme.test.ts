@@ -10,9 +10,9 @@ import { API } from "../config.js"
 import { DESKTOP, IDENTITY } from "../identity.js"
 import { FAKE_TOKEN, type FakeGitHub } from "../testing/fake-github.js"
 import { CHOSEN, octoOrg } from "../testing/github-scenario.js"
-import { type EtagCache, etagFetch } from "./etag.js"
+import { type EtagCache, etagFetch, syncKept } from "./etag.js"
 import { GITHUB_HEADERS, githubFailure } from "./http.js"
-import { type GitHubFile, isFolder, KEPT, readmeSource } from "./readme.js"
+import { type GitHubFile, isFolder, readmeSource } from "./readme.js"
 
 const fakes: FakeGitHub[] = []
 
@@ -21,9 +21,17 @@ afterEach(() => {
 })
 
 const memoryCache = (): EtagCache => {
-  const held = new Map<string, { etag: string; answer: Record<string, unknown> }>()
+  const held = new Map<string, Parameters<EtagCache["set"]>[1]>()
   return { get: (url) => held.get(url), set: (url, one) => held.set(url, one), forget: (url) => held.delete(url) }
 }
+
+const recordOf = (call: ReturnType<typeof serviceApiCall>) => (repo: (typeof CHOSEN)[number]) =>
+  call("repos/get", {
+    path: { owner: repo.owner, repo: repo.name.slice(repo.owner.length + 1) },
+    query: {},
+    headers: {},
+    fields: {},
+  }) as Promise<Record<string, unknown>>
 
 const sourceOver = (github: FakeGitHub, warnings: DocumentWarning[] = [], cache = memoryCache()) => {
   const fetch = hostsFetch(DESKTOP.hosts, github.fetch)
@@ -36,10 +44,12 @@ const sourceOver = (github: FakeGitHub, warnings: DocumentWarning[] = [], cache 
       headers: () => GITHUB_HEADERS,
       failure: githubFailure,
     })
+  const listing = call(etagFetch(fetch, cache, syncKept))
   return readmeSource({
     account: "github.com/9001/octo-org",
     repos: () => CHOSEN,
-    listing: call(etagFetch(fetch, cache, KEPT)),
+    listing,
+    repository: recordOf(listing),
     read: call(fetch),
     saveDetails: () => {},
     warn: (one) => warnings.push(one),
@@ -68,6 +78,7 @@ const readmeSourceFailing = (github: FakeGitHub, warnings: DocumentWarning[], st
     account: "github.com/9001/octo-org",
     repos: () => CHOSEN,
     listing: call,
+    repository: recordOf(call),
     read: call,
     saveDetails: () => {},
     warn: (one) => warnings.push(one),

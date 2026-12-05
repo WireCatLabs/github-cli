@@ -33,16 +33,20 @@ trap '"${cli[@]}" live session end --json >/dev/null 2>&1 || true; rm -rf "$work
 
 "${cli[@]}" live repos add "$repo" --json >/dev/null
 "${cli[@]}" live sync --json >"$work/sync.json"
+# A second sync with nothing new asks with the ETags the first one kept: GitHub, not the fake, must answer 304 (gthb#33).
+"${cli[@]}" live sync --json >"$work/again.json"
 "${cli[@]}" live issues list --json >"$work/list.json"
 node -e '
-  const sync = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))
-  const failed = sync.item.synced.filter((kind) => kind.error)
-  if (failed.length) throw new Error(`kinds failed: ${JSON.stringify(failed).slice(0, 300)}`)
+  for (const file of [process.argv[1], process.argv[3]]) {
+    const sync = JSON.parse(require("fs").readFileSync(file, "utf8"))
+    const failed = sync.item.synced.filter((kind) => kind.error)
+    if (failed.length) throw new Error(`kinds failed: ${JSON.stringify(failed).slice(0, 300)}`)
+  }
   const list = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"))
   if (!Array.isArray(list.items) || list.items.length === 0) throw new Error(`no issues: ${JSON.stringify(list).slice(0, 200)}`)' \
-  "$work/sync.json" "$work/list.json"
+  "$work/sync.json" "$work/list.json" "$work/again.json"
 "${cli[@]}" live status --json >/dev/null
 "${cli[@]}" live doctor --json >/dev/null
 
 "${cli[@]}" live session end --json >/dev/null
-echo "live check passed: describe format 2, sign-in, repos add, sync, issues list, status, doctor, sign-out"
+echo "live check passed: describe format 2, sign-in, repos add, sync twice, issues list, status, doctor, sign-out"

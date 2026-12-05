@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1813 ✅ · 1184 ⛔ · 0 ❌** — 693 commands, 2304 options.
+**1814 ✅ · 1184 ⛔ · 0 ❌** — 693 commands, 2305 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2810,6 +2810,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api users list-ssh-signing-keys-for-user` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api users list-ssh-signing-keys-for-user` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `repos add` |  | ✅ |  |
+| `repos add` | `--pull-requests` | ✅ |  |
 | `repos list` |  | ✅ |  |
 | `repos show` |  | ✅ |  |
 | `repos remove` |  | ✅ |  |

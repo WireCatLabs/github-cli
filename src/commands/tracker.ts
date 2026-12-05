@@ -7,15 +7,13 @@ import { PROVIDER } from "../github/http.js"
 import { githubSource } from "../github/source.js"
 import { IDENTITY } from "../identity.js"
 import { chosenRepos, everChosen } from "../repos.js"
-import { githubCall, githubGraphql } from "./api.js"
+import { githubGraphql, syncReads } from "./api.js"
 import { withCodeSync } from "./code-sync.js"
 import { contextCommand } from "./context.js"
 import { githubDocuments, PROVIDER_ENTRY } from "./documents.js"
 
 const openStore = (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Promise<MessageStore> =>
   openAppStore(env, { app: IDENTITY, provider: PROVIDER_ENTRY, readOnly })
-
-const callOf = (command: Command) => githubCall(command).withHeaders
 
 export const openTracker = async (command: Command, { readOnly }: { readOnly: boolean }): Promise<TrackerRun> => {
   const { env, profile } = contextOf(command)
@@ -38,7 +36,13 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
           `${profile} copies no repository yet; run ${IDENTITY.command} ${profile} repos add <owner/name>`,
           { reason: "repos.none" },
         )
-      return githubSource({ repos: chosenRepos(profile, env), call: callOf(command), now: nowOf(command) })
+      const reads = syncReads(command)
+      return githubSource({
+        repos: chosenRepos(profile, env),
+        call: reads.call.withHeaders,
+        repository: reads.repository,
+        now: nowOf(command),
+      })
     },
     close: () => store.close(),
   }
@@ -56,7 +60,7 @@ export const trackerCommands = (): Command[] => {
     open: openTracker,
     documents: withCodeSync(library.sync, {
       open: openTracker,
-      call: callOf,
+      reads: syncReads,
       graphql: (command) => githubGraphql(command).withHeaders,
     }),
     // A second list of repositories would answer from the synced teams, which lag behind what the owner chose.

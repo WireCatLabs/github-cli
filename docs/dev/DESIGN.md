@@ -131,15 +131,66 @@ Languages: en.
   [cli-core#3586](https://github.com/WireCatLabs/cli-core/issues/3586)). Two limits follow from that:
   `--allow-deletions` does not reach the code sync (its deletion cap is cli-core's default), and a documents step that
   throws skips the code sync for the run.
-- **What the code sync does not do yet.** The first sync reads every pull request a repository ever had: GitHub's
-  list takes no `since`, and cli-core's floor applies to commit walks only (`floorOf` in cli-core's
-  `dist/code/sync.js`). Commits are walked back 30 days on the first sync, then 30 days more on each later sync, to
-  90 days. A repository `repos remove` drops becomes
+- **A large first sync asks, a small one does not** (gthb#18; owner, NEED-3012, 2026-12-05: "all by default, ask only
+  when the estimate is large"). Before a repository's first code round (no `code:changes:<id>` state in the store and
+  no answer kept), `src/commands/first-sync.ts` counts its pull requests with one GraphQL request (`pullRequests(first:
+  1) { totalCount }`). Large means the GraphQL pages (25 a page) do not fit a whole run's request budget, or, with no
+  request limit, take over 2 minutes at 5 s a page (2 to 4 s measured on tj/commander.js, plus the pace). Then a
+  terminal asks: yes (or Enter) reads them all, no reads those updated in the last 90 days (`RECENT_PULLS_MS`, the
+  code history's 90 days). Nobody is asked under `--json`, `--jsonl`, `--no-input`, CI or an agent's run: those read
+  them all, and the answer names the count under `documents.code.estimates` and in a stderr line. The answer is kept
+  as `pulls` with the chosen repository, so a first round that takes several runs asks once; a repository synced before
+  this is never asked. `repos add <repo> --pull-requests all|recent` answers before the question, for a person, a
+  script or an agent. The flag is on `repos add`, not on `sync`: `sync` is cli-core's shared command, and
+  `documentCommandsContract` holds that no CLI overrides it. `all` on a repository that read the recent ones keeps
+  `widen` until the source hands the engine `{ reset: true }` once, so the finished round starts over from no cursor
+  and reads the older ones; a first round still walking just reads on. The question waits inside the run, so time
+  spent answering comes out of the sync's deadline. The line reader is cli-core's `readSecret` with `echo`; cli-core
+  exports no yes/no question that stays silent where nobody can answer (`answerOf` is internal), so `yesOrNo` repeats
+  its checks ([cli-core#3765](https://github.com/WireCatLabs/cli-core/issues/3765)).
+- **Not built: choosing repositories in the MCP `sync` call** (NEED-3012 asked for a `repos`/`all` argument). Handing
+  the sources fewer repositories than the profile chose would mark the others out of scope in the tracker and
+  `inaccessible` in the code domain, and cli-core's `next` would drop such an argument. It needs a per-run scope limit
+  in cli-core's tracker and code engines first
+  ([cli-core#3764](https://github.com/WireCatLabs/cli-core/issues/3764)).
+- **What the code sync does not do yet.** GitHub's pull request list takes no `since`, and cli-core's floor applies to
+  commit walks only (`floorOf` in cli-core's `dist/code/sync.js`). Commits are walked back 30 days on the first sync,
+  then 30 days more on each later sync, to 90 days. A repository `repos remove` drops becomes
   `inaccessible` in the code domain, not out of scope: `store.code` has no out-of-scope mark yet. A refused list read
   holds the whole repository for the run (cli-core's gap has no stream level), and only a 404 marks a pull request or
   release deleted; a 403 keeps it. A pull request's 3,000-file and 250-commit caps are flagged when a read ends at or
   past the cap, a guess GitHub does not confirm. cli-core's `BudgetSpent` is not exported, so `lost()` knows it by
   its class name (cli-core#3586).
+- **A sync with nothing new costs almost no rate limit** (gthb#33). Measured on the fake (`src/sync-cost.test.ts`,
+  two repositories): 25 counted REST requests and 2 GraphQL pages before, 1 counted request (the 404 of a repository
+  with no README) and no GraphQL after; 26 requests still go out, 25 of them answered 304, and each still waits for the
+  60-a-minute pace, so the wall time barely drops.
+  - The repository's record is read once a run (`syncReads` in `src/commands/api.ts`, one per `Command`, which
+    cli-core builds anew for every run, an MCP call's included) and shared by the tracker's teams, the README folder
+    and the code repositories round. `lost()` and `exists()` still ask GitHub live.
+  - `etagFetch` asks with the last answer's ETag where `syncKept` (`src/github/etag.ts`) keeps one: the repository's
+    fields, the README's sha and path, the whole lists of labels, milestones, assignees, branches, tags and releases,
+    the probe below, and a feed page only when empty. A 304 reads as the kept answer with its `Link` and the 304's
+    `Date`, so a list of several pages reads on and a round's start is GitHub's time. One private file per URL under
+    `state/etags/<profile>/`, a feed's named without `since`, so the cache stays the size of the chosen repositories.
+  - A feed round (issues, comments) whose one page was empty keeps the cursor it was given: the next round asks the
+    same URL and gets a 304. Status' `updated_at` is when the state was saved, which every round does, so a quiet
+    repository does not look stale. After a change it takes two rounds to settle: the overlap answers the new rows
+    once more, then the new URL's empty page is kept.
+  - Before the GraphQL page of a round with a cursor, the code source asks the newest pull request change
+    (`pulls/list?per_page=1&sort=updated`, ETag): older than the floor, the round ends with no page. When it changed,
+    the page is a second request in the call and spends a budget unit of its own; with none left, the call hands back a
+    page token and the next call reads it.
+  - Not built: conversation and line comments from the repository-wide feeds (#33, item 3). A pull request that
+    changed comes back through GraphQL with its comments; a REST read per pull request is left only for a part longer
+    than one GraphQL page and for cli-core's reviews clock (`pulls/list-reviews` of open pull requests every 6 hours).
+    A `since` feed gives what changed, and a part read replaces the stored list, so it cannot stand in for one.
+- **A run whose code part stopped says what is left** (gthb#18). cli-core's `sync` offers its one `next` only for a
+  tracker or a documents step, so a code report that stopped at its budget or deadline (and moved) adds the
+  documents' `sync.run` step, which cli-core turns into the same `sync` with `--max-pages` and `--timeout`, the
+  queued reads left per repository as `documents.code.left`, and a stderr line. A code part that moved nothing adds
+  neither, so an agent cannot loop on a run that gets nowhere; a run whose issues and READMEs spent the whole budget
+  first relies on the tracker's or the documents' own `next`, a case no test covers yet.
 - **A renamed or moved repository is a refused one.** Repositories are read by name, and GitHub answers a renamed
   one with a 301. cli-core sends GitHub's headers with `redirect: "manual"`, so the redirect is not followed:
   `githubFailure` reads any 3xx as `not_found` ("it moved"; a moved repository needs `repos add` with its new name),
@@ -170,9 +221,8 @@ Languages: en.
   repository a folder (`repo-<id>`) and `repos remove` drops it, so `folders add|remove` are not mounted. The README
   keeps one id per repository (`readme-<id>`) across renames and branch changes; its version is the blob sha, the ref
   and the path, so a rename or a new default branch reads it again. The tracker's `sync` runs the documents sync as
-  its second part. The listing reads of the README and of the repository go with the last answer's ETag, kept in a
-  private file under the state folder (sha, path, ref and the repository's fields, never the text or a download
-  link), so an unchanged README costs no rate limit; the text is read once, after a change. A README over 1 MB, which
+  its second part. The listing read of the README goes with the last answer's ETag (sha, path and ref kept, never the
+  text or a download link), so an unchanged README costs no rate limit; the text is read once, after a change. A README over 1 MB, which
   GitHub answers without text, is kept by name with `notRead`. The api group leaves `readme` out: its text reaches only the store.
 - **`status` is cli-core's documents status**, as in linear-cli: the README sync's last run, documents and pending
   work, and the tracker's rounds under `tracker` (`documentLibrary({ tracker: true })`), so one status answers for the

@@ -40,6 +40,9 @@ import { hasNext, OVERLAP_MS, PER_PAGE, PROVIDER, pageOf, refusedRepo, repoPath,
 
 type Row = Record<string, unknown>
 
+/** How far back a first round reads when the owner chose the recent pull requests: the code history's 90 days. */
+export const RECENT_PULLS_MS = 90 * 86_400_000
+
 /** https://docs.github.com/rest/pulls/pulls#list-pull-requests-files: at most 3,000 files. */
 const FILES_CAP = 3000
 /** https://docs.github.com/rest/pulls/pulls#list-commits-on-a-pull-request: at most 250 commits. */
@@ -65,6 +68,10 @@ export const githubCodeSource = (options: {
   call: ServiceApiCallWithHeaders
   /** GitHub's GraphQL API, for pull requests with their parts a page at a time; without it, REST alone. */
   graphql?: ServiceApiCallWithHeaders
+  /** The run's one read of a repository's record, shared with the tracker and the READMEs (gthb#33). */
+  repository?: (repo: ChosenRepo) => Promise<unknown>
+  /** A repository whose `widen` round started over: from now on it reads `all`. */
+  widened?: (repo: ChosenRepo) => void
   repos: readonly ChosenRepo[]
   now?: () => number
 }): CodeSource => {
@@ -132,6 +139,15 @@ export const githubCodeSource = (options: {
     return { rows: body as Row[], headers, more: hasNext(headers) }
   }
 
+  /**
+   * The oldest update a round of pull requests reaches: the cursor less an overlap, and in a first round every pull
+   * request, or those of the last 90 days when the owner chose the recent ones (gthb#18).
+   */
+  const floorOf = (scope: CodeScope, cursor: string | null) => {
+    if (cursor !== null) return Date.parse(cursor) - OVERLAP_MS
+    return chosen(scope).pulls === "recent" ? now() - RECENT_PULLS_MS : Number.NEGATIVE_INFINITY
+  }
+
   /** One repository a page: each page is one request, so a run of one request still moves on. */
   const repositories = async (page: string | undefined, context: CodeCallContext | undefined) => {
     const at = pageOf<{ i: number }>(page)?.i ?? 0
@@ -141,7 +157,10 @@ export const githubCodeSource = (options: {
     const scope = { repository: String(repo.id) }
     let items: CodeRecords["repositories"][] = []
     try {
-      items = [repositoryOf((await send("repos/get", repoPath(repo))).body as Row)]
+      const record = options.repository
+        ? withoutForbiddenCodeFields(await options.repository(repo))
+        : (await send("repos/get", repoPath(repo))).body
+      items = [repositoryOf(record as Row)]
     } catch (error) {
       if (!refusedRepo(error)) throw error
       context?.gap({ stream: "repositories", scope, message: `${repo.name}: ${messageOf(error)}` })
@@ -169,7 +188,7 @@ export const githubCodeSource = (options: {
     cursor: string | null,
     page: string | undefined,
   ): Promise<CodeChanges<CodeRecords["changes"]>> => {
-    const floor = cursor === null ? Number.NEGATIVE_INFINITY : Date.parse(cursor) - OVERLAP_MS
+    const floor = floorOf(scope, cursor)
     if (Number.isNaN(floor)) return { reset: true }
     const at = pageOf<{ p: number; t: string }>(page)
     const { rows, headers, more } = await listPage("pulls/list", scope, at?.p ?? 1, {
@@ -205,6 +224,22 @@ export const githubCodeSource = (options: {
   }
 
   /**
+   * Whether a pull request changed at or after `floor`: the repository's newest change, one row asked with the last
+   * answer's ETag. An unchanged repository answers 304, free against the rate limit, where the GraphQL page of 25
+   * with their parts costs a request and 14 points (gthb#33).
+   */
+  const changedSince = async (scope: CodeScope, floor: number) => {
+    const { rows, headers } = await listPage("pulls/list", scope, 1, {
+      state: "all",
+      sort: "updated",
+      direction: "desc",
+      per_page: "1",
+    })
+    const newest = rows[0]?.updated_at
+    return { changed: newest !== undefined && Date.parse(String(newest)) >= floor, headers }
+  }
+
+  /**
    * Pull requests newest update first, a page of 25 with their files, commits, reviews and comments in one GraphQL
    * request (gthb#18: about 5 REST requests a pull request before). The floor and the round's time as the REST walk.
    * A page GitHub fails to answer (its 10 s limit, a 502, a field the token may not read) hands the engine a REST page
@@ -217,12 +252,28 @@ export const githubCodeSource = (options: {
     page: string | undefined,
     context: CodeCallContext | undefined,
   ): Promise<CodeChanges<CodeRecords["changes"]>> => {
+    const repo = chosen(scope)
+    // `repos add --pull-requests all` after a first round of the recent ones: the round starts over from no cursor, once.
+    if (cursor !== null && page === undefined && repo.pulls === "widen") {
+      options.widened?.(repo)
+      return { reset: true }
+    }
     if (!graphql) return restChanges(scope, cursor, page)
-    const floor = cursor === null ? Number.NEGATIVE_INFINITY : Date.parse(cursor) - OVERLAP_MS
+    const floor = floorOf(scope, cursor)
     if (Number.isNaN(floor)) return { reset: true }
     const at = pageOf<{ g?: string | null; p?: number; t: string }>(page)
     if (at?.p !== undefined) return restChanges(scope, cursor, page)
-    const repo = chosen(scope)
+    if (cursor !== null && at === undefined) {
+      const { changed, headers } = await changedSince(scope, floor)
+      if (!changed) return { items: [], hasMore: false, cursor }
+      // The page is a second request in this call: with none left in the budget, the next call reads it.
+      try {
+        context?.spend()
+      } catch (error) {
+        if (!budgetSpent(error)) throw error
+        return { items: [], hasMore: true, nextCursor: JSON.stringify({ g: null, t: roundStart(headers, now) }) }
+      }
+    }
     const { owner, repo: name } = repoPath(repo)
     let answer: Awaited<ReturnType<ReturnType<typeof repositoryRead>>>
     try {

@@ -10229,16 +10229,20 @@ choose a repository for sync to copy; one profile reads one owner's repositories
 **Changes something on this computer only.**
 
 ```sh
-gthb repos add <repo>
+gthb repos add <repo> [options]
 ```
 
 | Argument | | What it is |
 |---|---|---|
 | `repo` | required | the repository as owner/name, such as octo-org/app. |
 
+| Option | What it does |
+|---|---|
+| `--pull-requests <which>` | which pull requests its first code sync reads, all or those updated in the last 90 days (recent); without it, a terminal asks when there are many, and a script or an agent reads them all. all on a repository that read the recent ones reads the older ones too. One of: `all`, `recent`. |
+
 **Returns:** github repo — id, name, owner, added, removed; every field: gthb commands info repos add
 
-**Example:** `gthb work repos add octo-org/app`, `gthb work repos add octo-org/app --json`
+**Example:** `gthb work repos add octo-org/app`, `gthb work repos add octo-org/app --pull-requests recent`, `gthb work repos add octo-org/app --json`
 
 ### `gthb repos list`
 

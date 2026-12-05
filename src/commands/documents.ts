@@ -4,12 +4,11 @@ import type { Command } from "commander"
 import { accountOf } from "../account.js"
 import { configuration } from "../config.js"
 import { contextOf, nowOf } from "../context.js"
-import { etagCache, etagFetch } from "../github/etag.js"
 import { PROVIDER } from "../github/http.js"
-import { type GitHubFile, isFolder, KEPT, readmeSource } from "../github/readme.js"
+import { type GitHubFile, isFolder, readmeSource } from "../github/readme.js"
 import { IDENTITY, SERVICE } from "../identity.js"
 import { chosenRepos, saveRepoDetails } from "../repos.js"
-import { API_OPTIONS, githubCall } from "./api.js"
+import { githubCall, syncReads } from "./api.js"
 
 // cli-core's registry holds github with both kinds, so search all lists one account for issues and READMEs.
 export const PROVIDER_ENTRY = (() => {
@@ -52,12 +51,13 @@ export const githubDocuments = () =>
     service: SERVICE,
     source: (command: Command, _events, { warn }) => {
       const { env, profile } = contextOf(command)
-      const fetch = API_OPTIONS.fetch(command)
+      const reads = syncReads(command)
       return readmeSource({
         account: accountOf(command).account,
         repos: () => chosenRepos(profile, env),
-        listing: githubCall(command, etagFetch(fetch, etagCache(profile, env), KEPT)),
-        read: githubCall(command, fetch),
+        listing: reads.call,
+        repository: reads.repository,
+        read: githubCall(command),
         saveDetails: (repo, details) => saveRepoDetails(profile, env, repo, details),
         warn,
         now: nowOf(command),

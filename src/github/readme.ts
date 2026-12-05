@@ -12,26 +12,6 @@ export interface GitHubFile extends SourceFile {
     | { kind: "readme"; repo: number; path: string; ref: string | null; sha: string }
 }
 
-/** The README answer's fields the ETag cache keeps, beside the repository's: never `content` or `download_url`. */
-export const KEPT = [
-  "id",
-  "full_name",
-  "description",
-  "topics",
-  "default_branch",
-  "homepage",
-  "language",
-  "visibility",
-  "archived",
-  "html_url",
-  "pushed_at",
-  "name",
-  "path",
-  "sha",
-  "size",
-  "url",
-] as const
-
 const FOLDER = "repo-"
 const README = "readme-"
 
@@ -114,12 +94,14 @@ const decoded = (repo: ChosenRepo, answer: Answer) => {
 /**
  * Each chosen repository as a folder that holds its README, the one document this slice syncs (plan, section 7). A
  * README keeps its id across renames and branch changes. `listing` is the call with the ETag cache, so a sync whose
- * READMEs did not change costs no rate limit; `read` fetches the text when the version changed.
+ * READMEs did not change costs no rate limit; `read` fetches the text when the version changed. `repository` is the
+ * run's one read of the repository's record, which the tracker and the code sync share.
  */
 export const readmeSource = (options: {
   account: string
   repos: () => readonly ChosenRepo[]
   listing: ServiceApiCall
+  repository: (repo: ChosenRepo) => Promise<Record<string, unknown>>
   read: ServiceApiCall
   saveDetails: (repo: number, details: RepoDetails) => void
   warn: (warning: DocumentWarning) => void
@@ -171,7 +153,7 @@ export const readmeSource = (options: {
   }
 
   const folder = async (repo: ChosenRepo) => {
-    const answer = (await options.listing("repos/get", input(repo))) as Record<string, unknown>
+    const answer = await options.repository(repo)
     options.saveDetails(repo.id, detailsOf(answer, now()))
     return repoFolder(repo, text(answer.html_url))
   }

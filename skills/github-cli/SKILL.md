@@ -32,7 +32,8 @@ user or an organization).
 ## Typical flow
 
 1. See what is copied: `gthb <profile> repos list --json`.
-2. Bring it up to date: `gthb <profile> sync --json`. Run it again until `complete` is true; read `gaps`.
+2. Bring it up to date: `gthb <profile> sync --json`. Run it again until `complete` is true; read `gaps`. A run that
+   stopped at its budget offers the same command in `next`; `documents.code.left` says what is still queued.
 3. Find: `wcat search all '<a few words>' --compact`. Without wcat: `gthb <profile> issues search <key words> --json`.
    It reads only what `sync` copied: an empty answer before the first sync means nothing is copied yet, not
    nothing exists. A word that starts with dashes goes quoted after `--`:
