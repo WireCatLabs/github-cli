@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { CliError, resolvePaths, writeSecurely } from "@wirecat/cli-base"
 import { documentProfile } from "@wirecat/cli-core/documents"
-import type { ChosenRepo } from "./github/chosen.js"
+import type { ChosenRepo, PullsChoice } from "./github/chosen.js"
 import { folderId, type GitHubFile, repoFolder } from "./github/readme.js"
 import type { RepoDetails } from "./github/wire.js"
 import { IDENTITY } from "./identity.js"
@@ -91,6 +91,17 @@ export const saveRepoDetails = (profile: string, env: NodeJS.ProcessEnv, id: num
     profile,
     env,
     repos.map((one) => (one.id === id ? { ...one, details } : one)),
+  )
+}
+
+/** Keeps which pull requests a repository's code sync reads (`ChosenRepo.pulls`). */
+export const saveRepoPulls = (profile: string, env: NodeJS.ProcessEnv, id: number, pulls: PullsChoice): void => {
+  const repos = chosenRepos(profile, env)
+  if (!repos.some((one) => one.id === id)) return
+  saveRepos(
+    profile,
+    env,
+    repos.map((one) => (one.id === id ? { ...one, pulls } : one)),
   )
 }
 

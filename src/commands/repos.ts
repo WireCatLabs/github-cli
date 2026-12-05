@@ -11,7 +11,7 @@ import {
   renderAnswer,
 } from "@wirecat/cli-core"
 import { documentProfile } from "@wirecat/cli-core/documents"
-import { Command } from "commander"
+import { Command, Option } from "commander"
 import * as v from "valibot"
 import { ownerOf } from "../account.js"
 import { contextOf, methodOf, nowOf, tokenOf } from "../context.js"
@@ -91,25 +91,40 @@ const addCommand = () =>
     annotate(new Command("add"), {
       effects: FETCH,
       offline: false,
-      examples: [`${CLI} work repos add octo-org/app`, `${CLI} work repos add octo-org/app --json`],
+      examples: [
+        `${CLI} work repos add octo-org/app`,
+        `${CLI} work repos add octo-org/app --pull-requests recent`,
+        `${CLI} work repos add octo-org/app --json`,
+      ],
     }),
     "github_repo",
     REPO,
   )
     .description("choose a repository for sync to copy; one profile reads one owner's repositories")
     .argument("<repo>", "the repository as owner/name, such as octo-org/app")
-    .action(async function (this: Command, name: string) {
+    .addOption(
+      new Option(
+        "--pull-requests <which>",
+        "which pull requests its first code sync reads, all or those updated in the last 90 days (recent); without " +
+          "it, a terminal asks when there are many, and a script or an agent reads them all. all on a repository " +
+          "that read the recent ones reads the older ones too",
+      ).choices(["all", "recent"]),
+    )
+    .action(async function (this: Command, name: string, opts: { pullRequests?: "all" | "recent" }) {
       const { profile, env } = contextOf(this)
       const { owner, repo } = splitName(name)
       const kept = ownerOf(this)
       refuseOtherOwner(profile, kept, owner, `${owner}/${repo}`)
       const found = await lookUp(this, owner, repo)
+      const before = chosenRepos(profile, env).find((one) => one.id === found.id)?.pulls
+      const pulls = opts.pullRequests === "all" && before === "recent" ? "widen" : (opts.pullRequests ?? before)
       // A moved repository answers under its new owner, which another profile signs in for.
       const chosen: ChosenRepo = {
         id: found.id,
         name: found.full_name,
         owner: found.owner.login,
         details: detailsOf(found, nowOf(this)()),
+        ...(pulls ? { pulls } : {}),
       }
       chooseRepo(profile, env, chosen, kept)
       renderAnswer(this, outputFor(this), itemOf({ ...rowOf(chosen), added: true as const }))

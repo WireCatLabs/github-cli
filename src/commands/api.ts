@@ -4,8 +4,10 @@ import { hostsFetch, Pacer, pacePathFor, serviceApiCall, serviceApiCommand } fro
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
 import { contextOf, PACE, type ServiceEnvironment, tokenOf } from "../context.js"
+import type { ChosenRepo } from "../github/chosen.js"
 import { GRAPHQL_REPOSITORY, GRAPHQL_URL, graphqlFailure } from "../github/code-graphql.js"
-import { GITHUB_HEADERS, githubFailure, secondaryLimitWaits } from "../github/http.js"
+import { etagCache, etagFetch, syncKept } from "../github/etag.js"
+import { GITHUB_HEADERS, githubFailure, repoPath, secondaryLimitWaits } from "../github/http.js"
 import { DESKTOP, IDENTITY } from "../identity.js"
 
 /** The service's hosts and nothing else (WC-CMD-32), over the test's fake when it gives one. */
@@ -62,6 +64,40 @@ export const githubCall = (
     headers: API_OPTIONS.headers,
     failure: API_OPTIONS.failure,
   })
+
+export interface SyncReads {
+  /** GitHub's REST API asked with the last answer's ETag where `syncKept` keeps one: a 304 costs no rate limit. */
+  call: ReturnType<typeof githubCall>
+  /** The repository's record, read once in a run and shared by the tracker, the READMEs and the code sync. */
+  repository: (repo: ChosenRepo) => Promise<Record<string, unknown>>
+}
+
+// cli-core's run() builds a new program for every command, an MCP server's included, so a command is one run.
+const runs = new WeakMap<Command, SyncReads>()
+
+/** The reads a `sync` shares between its parts (gthb#33). */
+export const syncReads = (command: Command): SyncReads => {
+  const known = runs.get(command)
+  if (known) return known
+  const { env, profile } = contextOf(command)
+  const call = githubCall(command, etagFetch(API_OPTIONS.fetch(command), etagCache(profile, env), syncKept))
+  const records = new Map<number, Promise<Record<string, unknown>>>()
+  const reads: SyncReads = {
+    call,
+    repository: (repo) => {
+      let record = records.get(repo.id)
+      if (!record) {
+        record = call("repos/get", { path: repoPath(repo), query: {}, headers: {}, fields: {} }) as Promise<
+          Record<string, unknown>
+        >
+        records.set(repo.id, record)
+      }
+      return record
+    },
+  }
+  runs.set(command, reads)
+  return reads
+}
 
 /**
  * GitHub's GraphQL API with the same token, pace, host check and run record, for the code sync's pull requests: one

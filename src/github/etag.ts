@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { resolvePaths, writeSecurely } from "@wirecat/cli-base"
 import type { FetchLike } from "@wirecat/cli-base/http"
@@ -6,10 +7,12 @@ import { IDENTITY } from "../identity.js"
 
 interface Held {
   etag: string
-  answer: Record<string, unknown>
+  answer: unknown
+  /** GitHub's `Link` header of the answer: without it a list kept whole would end after its first page. */
+  link?: string
 }
 
-/** The answers the ETag cache keeps, by URL, each cut to the fields `keep` names. */
+/** The answers the ETag cache keeps, by URL. */
 export interface EtagCache {
   get(url: string): Held | undefined
   set(url: string, held: Held): void
@@ -17,34 +20,102 @@ export interface EtagCache {
 }
 
 /**
- * The profile's cache in a private file under the state folder. It keeps what the sync needs to tell a README changed
- * (sha, path, ref) and never its text or a download link, which for a private repository carries a token.
+ * The profile's cache, one private file per URL under the state folder: a sync keeps a few dozen answers, and one
+ * file for all of them would be written whole after each. What it keeps is `syncKept`'s choice, never a README's text
+ * or a download link, which for a private repository carries a token.
  */
 export const etagCache = (profile: string, env: NodeJS.ProcessEnv): EtagCache => {
-  const path = join(
+  const folder = join(
     resolvePaths({ appName: IDENTITY.appName, prefix: IDENTITY.envPrefix, env }).state,
     "etags",
-    `${profile}.json`,
+    profile,
   )
-  let held: Record<string, Held> = {}
-  try {
-    held = JSON.parse(readFileSync(path, "utf8")) as Record<string, Held>
-  } catch {
-    // A missing or broken cache costs one full answer per URL, never a wrong one.
+  // A feed's URL moves with its cursor: named without `since`, its next answer takes the old one's place.
+  const fileOf = (url: string) => {
+    const named = new URL(url)
+    named.searchParams.delete("since")
+    return join(folder, `${createHash("sha256").update(named.toString()).digest("hex").slice(0, 32)}.json`)
   }
-  const save = () => writeSecurely(path, `${JSON.stringify(held)}\n`, 0o600)
   return {
-    get: (url) => held[url],
-    set: (url, one) => {
-      held[url] = one
-      save()
+    get: (url) => {
+      try {
+        const held = JSON.parse(readFileSync(fileOf(url), "utf8")) as Held & { url?: string }
+        return held.url === url ? held : undefined
+      } catch {
+        // A missing or broken entry costs one full answer, never a wrong one.
+        return undefined
+      }
     },
-    forget: (url) => {
-      if (!(url in held)) return
-      delete held[url]
-      save()
-    },
+    set: (url, held) => writeSecurely(fileOf(url), `${JSON.stringify({ url, ...held })}\n`, 0o600),
+    forget: (url) => rmSync(fileOf(url), { force: true }),
   }
+}
+
+type Row = Record<string, unknown>
+
+const pick = (answer: unknown, keys: readonly string[]) => {
+  const row = (answer ?? {}) as Row
+  return Object.fromEntries(keys.filter((key) => key in row).map((key) => [key, row[key]]))
+}
+
+/** The repository's fields the tracker, the README folder and the code sync read: `repoOf`, `detailsOf`, `repositoryOf`. */
+const REPOSITORY = [
+  "id",
+  "node_id",
+  "name",
+  "full_name",
+  "description",
+  "topics",
+  "default_branch",
+  "homepage",
+  "language",
+  "visibility",
+  "archived",
+  "html_url",
+  "created_at",
+  "updated_at",
+  "pushed_at",
+] as const
+
+/** The README answer's fields: never `content` or `download_url`. */
+const README = ["name", "path", "sha", "size", "url", "html_url"] as const
+
+const repository = (answer: unknown) => {
+  const row = (answer ?? {}) as Row
+  const parent = row.parent as Row | undefined
+  const license = row.license as Row | null | undefined
+  return {
+    ...pick(row, REPOSITORY),
+    ...(parent ? { parent: { id: parent.id } } : {}),
+    ...(license ? { license: { spdx_id: license.spdx_id } } : license === null ? { license: null } : {}),
+  }
+}
+
+// Lists a sync reads whole every round, the same URL each time.
+const WHOLE = new Set(["labels", "milestones", "assignees", "branches", "tags", "releases"])
+// Feeds read from a cursor: their URL repeats only while nothing changed, so only an empty page is worth keeping.
+const FEEDS = new Set(["issues", "issues/comments"])
+
+/** What the cache keeps of one answer, or `undefined` for an answer it does not keep. */
+export type Keeper = (answer: unknown) => unknown
+
+const whole: Keeper = (answer) => (Array.isArray(answer) ? answer : undefined)
+
+/**
+ * What the sync's ETag cache keeps of the answers from `url`, or `undefined` for a URL it never keeps. Only reads the
+ * next sync sends again with the same URL are kept, so the cache stays the size of the chosen repositories.
+ */
+export const syncKept = (url: URL): Keeper | undefined => {
+  const match = /^\/repos\/[^/]+\/[^/]+(?:\/(.+))?$/.exec(url.pathname)
+  if (!match) return undefined
+  const rest = match[1]
+  if (rest === undefined) return repository
+  if (rest === "readme") return (answer) => pick(answer, README)
+  if (WHOLE.has(rest)) return whole
+  // The probe of a repository's newest pull request change (`code-source.ts`).
+  if (rest === "pulls" && url.searchParams.get("per_page") === "1") return whole
+  if (FEEDS.has(rest)) return (answer) => (Array.isArray(answer) && answer.length === 0 ? answer : undefined)
+  return undefined
 }
 
 const urlOf = (input: string | URL | Request) => (input instanceof Request ? input.url : String(input))
@@ -52,31 +123,38 @@ const urlOf = (input: string | URL | Request) => (input instanceof Request ? inp
 /**
  * A fetch that asks GitHub with the last answer's ETag: a 304 costs no rate limit
  * (https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests-if-appropriate)
- * and reads as the kept answer, so cli-core's request path, which takes only a 2xx, sees an answer.
+ * and reads as the kept answer, with its `Link` and the 304's `Date`, so cli-core's request path, which takes only a
+ * 2xx, sees the same answer as before and a list reads on to its next page.
  */
 export const etagFetch =
-  (fetch: FetchLike, cache: EtagCache, keep: readonly string[]): FetchLike =>
+  (fetch: FetchLike, cache: EtagCache, keep: (url: URL) => Keeper | undefined): FetchLike =>
   async (input, init) => {
     if ((init?.method ?? "GET").toUpperCase() !== "GET") return fetch(input, init)
     const url = urlOf(input)
+    const keeper = keep(new URL(url))
+    if (!keeper) return fetch(input, init)
     const held = cache.get(url)
     const headers = new Headers(init?.headers)
     if (held) headers.set("if-none-match", held.etag)
     const response = await fetch(input, { ...init, headers })
-    if (response.status === 304 && held)
-      return new Response(JSON.stringify(held.answer), {
-        status: 200,
-        headers: { "content-type": "application/json" },
-      })
+    if (response.status === 304 && held) {
+      const replayed = new Headers({ "content-type": "application/json", etag: held.etag })
+      const date = response.headers.get("date")
+      if (date) replayed.set("date", date)
+      if (held.link) replayed.set("link", held.link)
+      return new Response(JSON.stringify(held.answer), { status: 200, headers: replayed })
+    }
     const etag = response.headers.get("etag")
     if (!response.ok || !etag) {
-      cache.forget(url)
+      if (held) cache.forget(url)
       return response
     }
-    const answer = (await response.clone().json()) as Record<string, unknown>
-    cache.set(url, {
-      etag,
-      answer: Object.fromEntries(keep.filter((key) => key in answer).map((key) => [key, answer[key]])),
-    })
+    const kept = keeper(await response.clone().json())
+    if (kept === undefined) {
+      if (held) cache.forget(url)
+      return response
+    }
+    const link = response.headers.get("link")
+    cache.set(url, { etag, answer: kept, ...(link ? { link } : {}) })
     return response
   }

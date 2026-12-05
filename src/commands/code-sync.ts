@@ -1,16 +1,54 @@
 import { isCliError } from "@wirecat/cli-base"
-import type { ServiceApiCallWithHeaders, TrackerRun } from "@wirecat/cli-core"
+import type { CodeSyncReport, ServiceApiCallWithHeaders, TrackerRun } from "@wirecat/cli-core"
 import { syncCode } from "@wirecat/cli-core"
 import type { DocumentSyncOutcome, DocumentSyncStep } from "@wirecat/cli-core/documents"
 import type { Command } from "commander"
 import { contextOf, nowOf } from "../context.js"
 import { githubCodeSource } from "../github/code-source.js"
-import { chosenRepos } from "../repos.js"
+import { IDENTITY } from "../identity.js"
+import { chosenRepos, saveRepoPulls } from "../repos.js"
+import type { SyncReads } from "./api.js"
+import { estimateLine, firstSyncPulls } from "./first-sync.js"
 
 type Issue = NonNullable<DocumentSyncOutcome["meta"]["issues"]>[number]
 
 // A spent limit or a refused sign-in fails the code's requests too, each after its own wait.
 const STOPS_EVERY_PART = new Set(["rate_limited", "authentication_error"])
+
+/**
+ * The documents' own step for "the same sync again": cli-core's `sync` turns it into its one `next` with the run's
+ * `--max-pages` and `--timeout` (WC-LIFE-16), so a run whose code part alone stopped says how to go on too.
+ */
+const RESUME: DocumentSyncOutcome["next"][number] = {
+  kind: "command",
+  step: "sync.run",
+  command: "sync",
+  args: {},
+  why: "the code sync stopped at its request budget; running sync again goes on from there",
+  safe_to_auto_execute: true,
+}
+
+/**
+ * What a code sync its budget or deadline stopped left for the next run, per repository: the queued reads (a pull
+ * request's parts, a commit walk, a commit's files) beside the rounds, which go on where they stopped. A run that
+ * moved nothing offers no step, so an agent cannot loop on it (WC-LIFE-16).
+ */
+const stopped = (report: CodeSyncReport, profile: string, env: NodeJS.ProcessEnv) => {
+  if (!report.stopped || report.stopped === "cancelled" || report.progress.steps === 0) return undefined
+  const names = new Map(chosenRepos(profile, env).map((repo) => [String(repo.id), repo.name]))
+  const unfinished = report.repositories
+    .filter((one) => (one.progress.remaining ?? 0) > 0 || !one.backfillDone)
+    .map((one) => ({ repository: names.get(one.repository) ?? one.repository, queued: one.progress.remaining ?? 0 }))
+  const queued = unfinished.reduce((sum, one) => sum + one.queued, 0)
+  const why = report.stopped === "requests" ? "its request budget" : "its deadline"
+  const each = unfinished.map((one) => `${one.repository} ${one.queued}`).join(", ")
+  return {
+    left: { queued, repositories: unfinished },
+    line:
+      `the code sync stopped at ${why} with ${queued} queued ${queued === 1 ? "read" : "reads"} left` +
+      `${each ? ` (${each})` : ""}, and its rounds go on where they stopped`,
+  }
+}
 
 /**
  * The documents step of `sync`, then the code domain's (pull requests, their files, commits, reviews and comments,
@@ -23,7 +61,7 @@ export const withCodeSync =
     documents: DocumentSyncStep,
     gthb: {
       open: (command: Command, access: { readOnly: boolean }) => Promise<TrackerRun>
-      call: (command: Command) => ServiceApiCallWithHeaders
+      reads: (command: Command) => SyncReads
       graphql: (command: Command) => ServiceApiCallWithHeaders
     },
   ): DocumentSyncStep =>
@@ -33,12 +71,24 @@ export const withCodeSync =
     const { allowDeletions } = command.opts<{ allowDeletions?: number }>()
     const codeSync = async () => {
       const run = await gthb.open(command, { readOnly: false })
+      const reads = gthb.reads(command)
+      const graphql = gthb.graphql(command)
       try {
-        return await syncCode(
+        const estimates = await firstSyncPulls(command, {
+          run,
+          repos: chosenRepos(profile, env),
+          graphql,
+          budget: args.budget,
+          profile,
+          env,
+        })
+        const report = await syncCode(
           githubCodeSource({
             repos: chosenRepos(profile, env),
-            call: gthb.call(command),
-            graphql: gthb.graphql(command),
+            call: reads.call.withHeaders,
+            repository: reads.repository,
+            graphql,
+            widened: (repo) => saveRepoPulls(profile, env, repo.id, "all"),
             now: nowOf(command),
           }),
           run.store,
@@ -50,6 +100,7 @@ export const withCodeSync =
             ...(signal ? { signal } : {}),
           },
         )
+        return { report, estimates }
       } finally {
         await run.close?.()
       }
@@ -71,10 +122,18 @@ export const withCodeSync =
     const issues: Issue[] = [...(outcome.meta.issues ?? [])]
     let complete = outcome.meta.complete !== false
     let code: unknown
+    const next = [...outcome.next]
+    const diagnostics = [...outcome.diagnostics]
     try {
-      const report = await codeSync()
+      const { report, estimates } = await codeSync()
       if (!report.complete) complete = false
-      code = report
+      const stop = stopped(report, profile, env)
+      code = { ...report, ...(stop ? { left: stop.left } : {}), ...(estimates.length ? { estimates } : {}) }
+      for (const one of estimates) if (!one.asked) diagnostics.push(`${estimateLine(profile, one)}\n`)
+      if (stop) {
+        diagnostics.push(`${stop.line}; run ${IDENTITY.command} ${profile} sync again\n`)
+        if (!next.some(({ step }) => step === RESUME.step)) next.push(RESUME)
+      }
     } catch (error) {
       // A failure that is not GitHub's or the store's is a bug, and reads as one rather than as a provider's.
       if (!isCliError(error)) throw error
@@ -88,6 +147,8 @@ export const withCodeSync =
     }
     return {
       ...outcome,
+      next,
+      diagnostics,
       item: { ...outcome.item, code } as unknown as DocumentSyncOutcome["item"],
       meta: {
         ...outcome.meta,

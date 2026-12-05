@@ -1,0 +1,112 @@
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { memoryKeyring } from "@wirecat/cli-base"
+import { afterEach, expect, it } from "vitest"
+import { APP, codeHost } from "./testing/code-host.js"
+import { FAKE_TOKEN, type FakeGitHub } from "./testing/fake-github.js"
+import { runCli } from "./testing/harness.js"
+
+const fakes: FakeGitHub[] = []
+
+afterEach(() => {
+  expect(fakes.splice(0).flatMap((fake) => fake.refusals)).toEqual([])
+})
+
+const DAY_MINUTES = 24 * 60
+const RECENT = 60
+
+interface Code {
+  synced: { stream: string; repository: string | null; saved: number }[]
+  estimates?: { repository: string; pull_requests: number; read: string; asked: boolean }[]
+  complete: boolean
+}
+
+/**
+ * `octo-org/app` with its 4 pull requests 200 days old and 60 opened in the last days: 64 in all, three GraphQL pages,
+ * more than a run of `--max-pages 6` has left after the READMEs.
+ */
+const manyPulls = async (profile: string) => {
+  const { github, later } = codeHost(Date.now() - 200 * 86_400_000)
+  fakes.push(github)
+  later(195 * DAY_MINUTES)
+  for (let number = 100; number < 100 + RECENT; number++) github.openPull(APP, { number, head: "spike" })
+  later(60)
+  const keyring = memoryKeyring()
+  // Every profile signs in to the same synthetic account, whose copy would hold the code sync of the test before.
+  const env = { MESSAGING_STORE: join(tmpdir(), `first-sync-${profile}.db`) }
+  await runCli([profile, "session", "start", "--owner", "octo-org", "--json"], {
+    keyring,
+    service: github,
+    stdin: FAKE_TOKEN,
+    env,
+  })
+  const add = async (...flags: string[]) => {
+    const added = await runCli([profile, "repos", "add", APP, ...flags, "--json"], { keyring, service: github, env })
+    expect(added.code, added.err).toBe(0)
+  }
+  await add()
+  const sync = async (flags: string[], answer?: (question: string) => string) => {
+    const ran = await runCli([profile, "sync", ...flags], {
+      keyring,
+      service: github,
+      env,
+      ...(answer ? { answer } : {}),
+    })
+    expect(ran.code, ran.err).toBe(0)
+    const code = (ran.json().item as { documents: { code: Code } }).documents.code
+    return { code, err: ran.err }
+  }
+  /** Syncs until the code part is complete; the pull requests each run saved, summed. */
+  const settle = async (flags: string[] = []) => {
+    let pulls = 0
+    for (let run = 0; run < 10; run++) {
+      const { code } = await sync(flags)
+      pulls += changesSaved(code)
+      if (code.complete) return pulls
+    }
+    throw new Error("the code sync did not finish in 10 runs")
+  }
+  return { add, sync, settle }
+}
+
+const changesSaved = (code: Code) =>
+  code.synced.filter((one) => one.stream === "changes").reduce((sum, one) => sum + one.saved, 0)
+
+it("a large first sync nobody can answer reads every pull request and says how many (gthb#18)", async () => {
+  const { sync, settle } = await manyPulls("quiet")
+  const first = await sync(["--max-pages", "6", "--json"])
+  expect(first.code.estimates).toEqual([
+    expect.objectContaining({ repository: APP, pull_requests: RECENT + 4, read: "all", asked: false }),
+  ])
+  expect(first.err).toContain(`${APP}: about ${RECENT + 4} pull requests`)
+  expect(first.err).toContain("reading them all")
+  // The answer is kept with the repository: the runs that finish the first round do not count again.
+  const again = await sync(["--max-pages", "6", "--json"])
+  expect(again.code.estimates).toBeUndefined()
+  expect(await settle(["--json"])).toBeGreaterThanOrEqual(RECENT)
+})
+
+it("asks at the terminal; a no reads the last 90 days until repos add --pull-requests all widens it", async () => {
+  const { add, sync, settle } = await manyPulls("asked")
+  const questions: string[] = []
+  const first = await sync(["--max-pages", "6"], (question) => {
+    questions.push(question)
+    return "n"
+  })
+  expect(questions).toEqual([expect.stringContaining(`${APP} has about ${RECENT + 4} pull requests`)])
+  expect(first.code.estimates).toEqual([expect.objectContaining({ read: "recent", asked: true })])
+  expect(changesSaved(first.code) + (await settle())).toBe(RECENT)
+  // The old ones come once the owner asks for them: the finished round starts over from no cursor.
+  await add("--pull-requests", "all")
+  expect(await settle()).toBeGreaterThanOrEqual(4)
+})
+
+it("repos add --pull-requests answers before the question is asked", async () => {
+  const { add, sync, settle } = await manyPulls("chosen")
+  await add("--pull-requests", "recent")
+  const first = await sync(["--max-pages", "6"], () => {
+    throw new Error("asked although repos add answered")
+  })
+  expect(first.code.estimates).toBeUndefined()
+  expect(changesSaved(first.code) + (await settle())).toBe(RECENT)
+})

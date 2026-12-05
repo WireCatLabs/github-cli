@@ -61,3 +61,36 @@ it("sync copies the chosen repositories' pull requests, refs, commits and releas
   later(1)
   expect((await sync()).progress.saved).toBe(0)
 })
+
+it("a sync whose code part alone stops at its budget says what is left and how to go on (gthb#18)", async () => {
+  const { github } = codeHost(Date.now() - 7 * 86_400_000)
+  fakes.push(github)
+  const keyring = memoryKeyring()
+  await runCli(["budget", "session", "start", "--owner", "octo-org", "--json"], {
+    keyring,
+    service: github,
+    stdin: FAKE_TOKEN,
+  })
+  await runCli(["budget", "repos", "add", APP, "--json"], { keyring, service: github })
+  const ran = await runCli(["budget", "sync", "--max-pages", "20", "--json"], { keyring, service: github })
+  expect(ran.code, ran.err).toBe(0)
+  const answer = ran.json()
+  const item = answer.item as { state: string; documents: { complete: boolean; code: Record<string, unknown> } }
+  expect(item.state).toBe("complete")
+  expect(item.documents.complete).toBe(true)
+  expect(item.documents.code).toMatchObject({
+    stopped: "requests",
+    left: { queued: expect.any(Number), repositories: [expect.objectContaining({ repository: APP })] },
+  })
+  expect(answer.next).toEqual([
+    expect.objectContaining({ step: "tracker.sync", args: { max_pages: 20 }, line: "gthb budget sync --max-pages 20" }),
+  ])
+  expect(ran.err).toMatch(
+    /the code sync stopped at its request budget with \d+ queued reads? left .*; run gthb budget sync again/,
+  )
+
+  const text = await runCli(["budget", "sync", "--max-pages", "4"], { keyring, service: github })
+  expect(text.code, text.err).toBe(0)
+  expect(text.err).toContain(`queued reads left (${APP} `)
+  expect(text.err).toContain("run gthb budget sync again")
+})

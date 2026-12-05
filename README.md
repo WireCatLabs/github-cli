@@ -140,6 +140,12 @@ gthb skill show api                             # the operations by group, with 
 `sync` copies pull requests with their reviews and comments, commits, branches, tags and releases into the store too.
 `gthb` has no command that lists them from there, so an agent reads them through the `api` group.
 
+Before the first sync of a repository with many pull requests, `sync` in a terminal says how many and how long, and
+asks whether to read them all or those updated in the last 90 days. A script or an agent is not asked: it reads them
+all, over several runs when they do not fit one, and the answer says how many. To answer before the question, choose
+the repository with `--pull-requests all` or `--pull-requests recent` on `repos add`; `all` later reads the older ones
+of a repository that read the last 90 days.
+
 More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/commands.md)
 
 ## How it works

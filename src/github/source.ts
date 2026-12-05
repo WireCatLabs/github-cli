@@ -70,6 +70,8 @@ interface Walked {
   next: Page | undefined
   t: string
   refused: boolean
+  /** Rows GitHub answered on this page, pull requests included. */
+  read: number
 }
 
 /**
@@ -79,6 +81,8 @@ interface Walked {
  */
 export const githubSource = (options: {
   call: ServiceApiCallWithHeaders
+  /** The run's one read of a repository's record, shared with the READMEs and the code sync (gthb#33). */
+  repository?: (repo: ChosenRepo) => Promise<unknown>
   repos: readonly ChosenRepo[]
   now?: () => number
 }): TrackerSource => {
@@ -126,7 +130,7 @@ export const githubSource = (options: {
     const onward = (t: string, refused: boolean): Walked => {
       const after = repos[index + 1]
       const next = after ? { id: after.id, p: 1, t, ...(refused ? { g: true as const } : {}) } : undefined
-      return { items: [], next, t, refused }
+      return { items: [], next, t, refused, read: 0 }
     }
     if (!repo) return onward(at.t || new Date(now()).toISOString(), at.g === true)
     const feed = kind === "issue" || kind === "comment"
@@ -145,7 +149,7 @@ export const githubSource = (options: {
         repo,
         answered.filter((row) => !seen.has(row.id)),
       )
-      if (!hasNext(headers)) return { ...onward(t, at.g === true), items }
+      if (!hasNext(headers)) return { ...onward(t, at.g === true), items, read: answered.length }
       const last = answered.at(-1)?.updated_at
       const ids = (stamp: string) => answered.filter((row) => row.updated_at === stamp).map((row) => row.id)
       const next =
@@ -160,6 +164,7 @@ export const githubSource = (options: {
         next: { id: repo.id, t, ...next, ...(at.g ? { g: true as const } : {}) },
         t,
         refused: at.g === true,
+        read: answered.length,
       }
     } catch (error) {
       if (!refusedRepo(error)) throw error
@@ -188,7 +193,7 @@ export const githubSource = (options: {
 
   const teams = (context: TrackerCallContext | undefined) =>
     everyRepo(reposOf("team", context), context, async (repo) => {
-      const { body } = await send("repos/get", repoPath(repo))
+      const body = options.repository ? await options.repository(repo) : (await send("repos/get", repoPath(repo))).body
       return [repoOf(body as WireRepo)]
     })
 
@@ -220,13 +225,16 @@ export const githubSource = (options: {
       const after = feed && cursor ? Date.parse(cursor) : undefined
       if (after !== undefined && Number.isNaN(after)) return { reset: true }
       const since = after === undefined ? undefined : new Date(after - OVERLAP_MS).toISOString()
-      const { items, next, t, refused } = await walk(repos, listed, since, page, context)
+      const { items, next, t, refused, read } = await walk(repos, listed, since, page, context)
       if (next) return { items: items as TrackerRecords[K][], hasMore: true, nextCursor: JSON.stringify(next) }
-      // A refused repository keeps the cursor it had, so the next round reads what this one could not.
+      // A refused repository keeps the cursor it had, so the next round reads what this one could not. So does a round
+      // whose one page was empty: the next round then asks the same URL, and GitHub answers its ETag with a free 304
+      // (gthb#33). Reading from an older point repeats rows and never skips one.
+      const kept = refused || (page === undefined && read === 0 && cursor !== null)
       return {
         items: items as TrackerRecords[K][],
         hasMore: false,
-        cursor: feed ? (refused ? cursor : t) : null,
+        cursor: feed ? (kept ? cursor : t) : null,
       }
     },
     ids: async (kind: TrackerKind, page?: string, context?: TrackerCallContext): Promise<TrackerIdPage> => {

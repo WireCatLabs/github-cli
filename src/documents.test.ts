@@ -84,11 +84,12 @@ describe("READMEs as documents", () => {
     const dir = join(
       resolvePaths({ appName: IDENTITY.appName, prefix: IDENTITY.envPrefix, env: process.env }).state,
       "etags",
+      "cache",
     )
-    const file = join(dir, "cache.json")
-    expect(readdirSync(dir)).toContain("cache.json")
-    if (process.platform !== "win32") expect(statSync(file).mode & 0o777).toBe(0o600)
-    const held = readFileSync(file, "utf8")
+    const files = readdirSync(dir).map((name) => join(dir, name))
+    expect(files.length).toBeGreaterThan(0)
+    if (process.platform !== "win32") for (const file of files) expect(statSync(file).mode & 0o777).toBe(0o600)
+    const held = files.map((file) => readFileSync(file, "utf8")).join("\n")
     expect(held).toContain('"sha"')
     expect(held).not.toContain('"content"')
     expect(held).not.toContain("FAKETOKEN")
