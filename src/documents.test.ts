@@ -87,7 +87,7 @@ describe("READMEs as documents", () => {
     )
     const file = join(dir, "cache.json")
     expect(readdirSync(dir)).toContain("cache.json")
-    expect(statSync(file).mode & 0o777).toBe(0o600)
+    if (process.platform !== "win32") expect(statSync(file).mode & 0o777).toBe(0o600)
     const held = readFileSync(file, "utf8")
     expect(held).toContain('"sha"')
     expect(held).not.toContain('"content"')
