@@ -28,7 +28,7 @@ mkdir -p "$HOME"
   const answer = JSON.parse(require("fs").readFileSync(0, "utf8"))
   if (answer.wcat_describe !== 2 || !/^[0-9a-f]{64}$/.test(answer.manifest_sha256)) throw new Error("not format 2")'
 
-"${cli[@]}" live session start --owner "${repo%%/*}" --credential-storage file --json >/dev/null
+"${cli[@]}" live session start token --owner "${repo%%/*}" --credential-storage file --json >/dev/null
 trap '"${cli[@]}" live session end --json >/dev/null 2>&1 || true; rm -rf "$work"' EXIT
 
 "${cli[@]}" live repos add "$repo" --json >/dev/null
