@@ -17,7 +17,7 @@ What you can do:
 Search everything:    wcat search all '<words>' --compact   this tool's data with mail, chats and notes
 Other WireCat tools:  wcat --help
 
-Start here:   gthb personal session start --owner <user or organization>  (any profile name works)
-              gthb session list                                           your profiles and their logged-in accounts
-Next:         gthb commands                                               every command, by section
-              gthb help options                                           output, offline, timeouts, dry run
+Start here:   gthb personal session start  (any profile name works)
+              gthb session list            your profiles and their logged-in accounts
+Next:         gthb commands                every command, by section
+              gthb help options            output, offline, timeouts, dry run

@@ -5,7 +5,7 @@ to fix, and the error message names that step. This page helps you find your cas
 again.
 
 `gthb doctor` shows what is set up without connecting to GitHub, and `gthb work session status --check` asks GitHub
-whose token the profile has. Start there when you do not know what is wrong.
+whose sign-in the profile has. Start there when you do not know what is wrong.
 
 **On this page:**
 
@@ -16,10 +16,11 @@ whose token the profile has. Start there when you do not know what is wrong.
 
 ## What happened
 
-- **The token is the wrong kind, or it ended.** `gthb` takes only a fine-grained token, and GitHub stops one on its
-  expiry date or when you delete it.
-- **The token cannot see a repository.** It was made for other repositories, or another owner, or without one of
-  the four read permissions.
+- **The sign-in is missing, ended, or the wrong kind.** WireCat App is not installed where you sign in, the code
+  expired, or the sign-in ran out. A token must be fine-grained, and GitHub stops one on its expiry date or when you
+  delete it.
+- **The sign-in cannot see a repository.** The app was not given it, or the token was made for other repositories,
+  another owner, or without one of the five read permissions.
 - **The command has no profile.** A profile is a name you choose for one GitHub owner, and a command that uses an
   account never guesses one.
 - **The copy is not complete yet.** A large first sync stops before its time limit and goes on at the next run.
@@ -32,13 +33,18 @@ Find what you see in the table, do what its row says, then run the command again
 | What you see | What to do |
 | --- | --- |
 | `gthb` is not found | Open a new terminal, and check that npm's global folder is on `PATH`. |
-| "name a profile" | Put the profile first, as in `gthb work issues list`, or set `GTHB_PROFILE=work`. A new profile starts with `gthb work session start --owner octo-org`. |
-| "no profile named work on this computer" | That profile has never signed in. Run `gthb work session start --owner octo-org`, or use a profile from the list the error prints. |
-| "work is not signed in" | Run `gthb work session start --owner octo-org` and paste the token. |
-| "give the owner whose data the token reads" | Add `--owner` with the user or organization you chose as the token's resource owner. |
-| "this is not a fine-grained personal access token" | You pasted a classic or OAuth token. [Make a fine-grained, read-only token](installation.md#make-a-read-only-token) and sign in again. |
-| GitHub stops taking the token after it worked before (`authentication_error`) | The token expired or was deleted, or the organization revoked it. Make a new one, then run `gthb work session start --owner octo-org` again. |
-| "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Open the token page the message links, set an earlier expiration date or make a new token, then run `gthb work session start --owner octo-org` again. |
+| "name a profile" | Put the profile first, as in `gthb work issues list`, or set `GTHB_PROFILE=work`. A new profile starts with `gthb work session start`. |
+| "no profile named work on this computer" | That profile has never signed in. Run `gthb work session start`, or use a profile from the list the error prints. |
+| "work is not signed in" | Run `gthb work session start` and enter the code it shows on GitHub's page. |
+| "WireCat App is not installed on …" (`github.app-not-installed`) | [Install the app](https://github.com/apps/wirecat-app/installations/new) on that account or organization, pick its repositories, then run `session start` again. `details.owners` lists where it is installed. |
+| "WireCat App reads …; a profile reads one owner" (`github.owner-choice`) | The app is installed on several owners. Run `gthb work session start --owner octo-org` with the one this profile reads. |
+| "WireCat App cannot read `octo-org/app`" (`github.repo-not-granted`) | The app was not given that repository. Add it on the page in `details.configure_url`, then run `repos add` again. |
+| The code expired, or "the run's time limit ended before the GitHub code was entered" (`oauth.timeout`) | Run `session start` again and enter the new code within 15 minutes. |
+| The sign-in ended after it worked before (`oauth.expired`) | The refresh token ran out (6 months), or the app was revoked or uninstalled. Run `gthb work session start` again. |
+| "give the owner whose data the token reads" | With `session start token`, add `--owner` with the user or organization you chose as the token's resource owner. |
+| "this is not a fine-grained personal access token" | You pasted a classic or OAuth token. Sign in with `gthb work session start`, or [make a fine-grained, read-only token](installation.md#or-sign-in-with-a-fine-grained-token) and run `session start token` again. |
+| GitHub stops taking the token after it worked before (`authentication_error`) | The token expired or was deleted, or the organization revoked it. Make a new one, then run `gthb work session start token --owner octo-org` again. |
+| "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Open the token page the message links, set an earlier expiration date or make a new token, then run `gthb work session start token --owner octo-org` again. |
 | "`work` reads `octo-org`'s repositories" | One profile reads one owner. Sign another profile in for the other owner, as the message shows. |
 | `repos add` says the repository is not found | The repository name has a typo, or the token has no access to it. Add the repository to the token's **Repository access** on GitHub. |
 | "moved or was renamed on GitHub" | Run `repos add` with the repository's new name. |

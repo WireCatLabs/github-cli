@@ -58,16 +58,33 @@ Languages: en.
   list were too many to browse, and names from the paths repeated the group word (`api issues repos-issues-get`,
   WC-CMD-33). GitHub's ids are unique; only the 13 that repeat their tag (`copilot/copilot-…`) get a name of their
   own. `api list` prints each as the words to type; `api show` takes them quoted.
-- **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. `session
-  start` and every request refuse any other token, `GTHB_TOKEN` included, by its prefix (`github_pat_`, GitHub's token
-  formats): a classic or OAuth token can write to every repository the user can. There is no GitHub App sign-in
-  with device flow. `session start` and `doctor --online` also read one page of the owner's repositories
-  (`GET /orgs/{owner}/repos`), so an organization's token policy refuses the token at sign-in, not at the first sync.
-- **The account is the host, the GitHub user id and the owner** (plan, section 4). `session start --owner <name>`
-  keeps `github.com/<user id>/<owner>` from sign-in on (cli-core's `tokenSessionCommand({ owner })`); `GTHB_TOKEN`
-  takes `GTHB_TOKEN_OWNER` beside it. A fine-grained token covers one owner, so a profile reads one owner: `repos add`
-  refuses a repository of another owner and names another profile. Two profiles on the same login with different
-  owners are two accounts, and one's deletion pass never touches the other's issues.
+- **Sign-in: WireCat App by device flow first, a fine-grained token second** (owner, 2026-12-05, #38). `session start`
+  is cli-core's `oauthSessionCommand({ signIn: "device" })` with `devicePreset` on GitHub's device and token URLs, no
+  scopes and `rotating: true` (GitHub rotates the refresh token; a run with moved folders then never refreshes,
+  WC-SECR-24). The client id is public, `github.app.client_id` in `constants.json` (WC-ARCH-23), overridden by
+  `--client-id` or `GTHB_GITHUB_CLIENT_ID` (WC-SECR-25); no secret ships. User tokens expire after 8 h, refresh tokens
+  after 6 months; cli-core refreshes on the request path under its lock, and a refused refresh is `oauth.expired`
+  (cli-core's reason, not a gthb `session.expired`). The keyring entry is `oauth:github:<profile>`.
+  `session start token` is cli-core's `tokenSessionCommand` start, mounted under the device start
+  (`enablePositionalOptions`, so `start token --owner x` gives `--owner` to the token's start). It and every request
+  refuse any token other than `github_pat_`, `GTHB_TOKEN` included (a classic or OAuth token can write to every
+  repository the user can), and read one page of the owner's repositories (`GET /orgs/{owner}/repos`), so an
+  organization's token policy refuses the token at sign-in. Starting one method forgets the other's entry; `GTHB_TOKEN`
+  wins, then the app's entry, then the token's (`methodOf`). `session status`, `end` and `list` are gthb's own,
+  since cli-core's each see one entry (lint override `reserved-shared-command`).
+- **The owner comes from the app's installations** (NEED-1 A). After the code, `verify` reads `GET /user` and
+  `GET /user/installations`: exactly one installation is the owner; several without `--owner` is
+  `github.owner-choice` with `details.owners`; none, or an `--owner` it is not on, is `github.app-not-installed` with
+  `details.install_url`. Never the first. The installation's repository count is in the answer and in
+  `status --check`. A repository `repos add` cannot read through the app is `github.repo-not-granted` with the
+  installation's `configure_url`. At a terminal the install link is printed before the code; under `--json` only the
+  refusal carries it, since a second `open_url` would open two pages in Desktop.
+- **The account is the host, the GitHub user id and the owner** (plan, section 4): `github.com/<user id>/<owner>`,
+  the same for both methods, so a profile that moves from a token to the app stays one account. The token keeps
+  `--owner` beside it (cli-core's `tokenSessionCommand({ owner })`; `GTHB_TOKEN` takes `GTHB_TOKEN_OWNER`); the app's
+  owner is read back from the remembered account, lower-cased. A profile reads one owner: `repos add` refuses a
+  repository of another owner and names another profile. Two profiles on the same login with different owners are two
+  accounts, and one's deletion pass never touches the other's issues.
 - **Repositories are chosen** with `repos add|list|remove`, kept per profile in the configuration folder
   (`repos/<profile>.json`).
 - **Issues stay in the tracker** (NEED-2953 D). A repository is a tracker team, a milestone a sprint, and each
@@ -143,8 +160,10 @@ Languages: en.
   marked `out_of_scope_at`, and leave lists and search until `repos add` chooses it again. A repository GitHub refuses
   (403, 404) is named in `scopes.refused` and its pass marks nothing deleted. `issues show` still answers an
   out-of-scope issue but does not print the mark (cli-core's show has no such field yet).
-- **Desktop's sign-in has no owner yet.** The manifest's sign-in method takes no `--owner` slot (cli-base), so a
-  Desktop sign-in fails until it does; the terminal's `session start --owner` works.
+- **Desktop signs in through the app only.** The manifest's one method is `app`, with `--timeout 15m` so the code's
+  15 minutes fit (the headless default is 5). The token method waits for an `owner` field in the manifest
+  (cli-base#828, then a Desktop release), since its sign-in needs `--owner`; with the app on several owners, Desktop
+  cannot name one yet either.
 - **`docs/dev/API_COVERAGE.md` lists every generated read**, those `limits` leaves out too: the coverage page is
   written before `limits` applies (`api show` names why each is left out).
 - **READMEs are documents** through cli-core's `documentLibrary` with `sourceFolders`: `repos add` makes the
@@ -187,8 +206,9 @@ Languages: en.
   repository by id, so a repository removed between two pages restarts the walk instead of reading the wrong one. A
   repository GitHub refuses returns the cursor it was given, so its history is read again once it is back. One call
   is one request: the engine counts the budget per call.
-- **The token needs read access only**: Metadata, Issues, Pull requests and Contents (for READMEs, commits and refs),
-  all read-only, on the chosen repositories. The sync needs no organisation permission. The api group can read
+- **The token needs read access only**: Metadata, Contents (for READMEs, commits and refs), Issues, Pull requests and
+  Actions, all read-only, on the chosen repositories. WireCat App asks for the same five, with Issues and Pull requests
+  read and write today (SEC-1: to be cut to read-only), so no text says the app's token cannot write. The sync needs no organisation permission. The api group can read
   whatever else the token allows, so an organisation permission given to the token widens what `api` shows; the
   group leaves out private registries, whose settings name registry hosts and users.
 

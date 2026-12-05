@@ -5,8 +5,8 @@ terminal or by a request in your own words. The agent runs the same commands, so
 you can make.
 
 Issues, comments and READMEs come from a copy on your computer, so lists and search answer at once, even offline.
-Pull requests, commits and releases are read from GitHub when you ask. You need a profile signed in with your token,
-as [install](installation.md) shows.
+Pull requests, commits and releases are read from GitHub when you ask. You need a signed-in profile, as
+[install](installation.md) shows.
 
 **On this page:**
 
@@ -31,8 +31,9 @@ gthb work issues list
 `GTHB_PROFILE=work` does the same for one shell session. No profile is ever assumed, not even the only one: a command
 without one stops with exit code 2 and lists the profiles on this computer.
 
-One profile reads one owner, a user or an organization, because a fine-grained token reads one owner's repositories.
-For your personal repositories and your company's, sign in two profiles.
+One profile reads one owner, a user or an organization: the one WireCat App is installed on, or the one a
+fine-grained token was made for. For your personal repositories and your company's, sign in two profiles, with
+`session start --owner <name>` when the app is installed on both.
 
 ## Choose repositories and copy them
 
@@ -45,7 +46,7 @@ gthb work repos list
 gthb work sync
 ```
 
-`repos add` checks with GitHub that the token can read the repository before it keeps it. `repos remove` stops copying
+`repos add` checks with GitHub that the profile can read the repository before it keeps it. `repos remove` stops copying
 one: its issues leave lists and search, and come back when you add it again.
 
 `sync` copies the issues with their comments, labels, milestones and assignees, and each repository's README. Then it

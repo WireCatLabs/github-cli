@@ -31,7 +31,7 @@ const chosen = async (profile: string) => {
   const { github } = codeHost(Date.now() - 7 * 86_400_000)
   fakes.push(github)
   const keyring = memoryKeyring()
-  const started = await runCli([profile, "session", "start", "--owner", "octo-org", "--json"], {
+  const started = await runCli([profile, "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service: github,
     stdin: FAKE_TOKEN,

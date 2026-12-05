@@ -25,8 +25,8 @@ export const IDENTITY: AppIdentity = {
 export const DESKTOP = {
   ...IDENTITY,
   docs: "https://github.com/WireCatLabs/github-cli#readme",
-  // Every host the CLI contacts (WC-CMD-32): GitHub's REST API, and nothing else.
-  hosts: ["api.github.com"],
+  // Every host the CLI contacts (WC-CMD-32): GitHub's REST API, and github.com for the app's sign-in and refresh.
+  hosts: ["api.github.com", "github.com"],
   tagline: "GitHub issues and pull requests in your WireCat store",
   syncs: "issues, PRs, commits and READMEs",
   mcpPort: 8750,
@@ -34,17 +34,22 @@ export const DESKTOP = {
     gives:
       "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, " +
       "commits with their authors' and committers' names and e-mails and the paths of the files they changed, " +
-      "branches, tags, releases and READMEs. Never the code itself, and it never writes.",
-    asks: "A fine-grained personal access token with read-only access to the repositories you choose.",
-    // Desktop signs in from this alone: it asks for the token in its window and sends it on stdin.
+      "branches, tags, releases and READMEs. Never the code itself.",
+    asks:
+      "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code " +
+      "on GitHub.",
+    // The code lives 15 minutes; without --timeout a run under --json ends at the 5-minute headless deadline. The token
+    // method waits for an owner field in the manifest (cli-base#828): its sign-in needs --owner, which Desktop cannot
+    // pass yet.
     methods: [
       {
-        id: "token",
-        label: "GitHub fine-grained token",
-        words: ["{profile}", "session", "start", "--json"],
-        stdin: true,
+        id: "app",
+        label: "GitHub",
+        words: ["{profile}", "session", "start", "--json", "--timeout", "15m"],
       },
     ],
+    links: ["github.com"],
+    checksAccount: true,
   },
 } satisfies ManifestIdentity
 

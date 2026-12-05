@@ -8,7 +8,7 @@ import { runCli } from "../testing/harness.js"
 it("session start reads the token from stdin and checks it before keeping it; status, list and end", async () => {
   const keyring = memoryKeyring()
   const service = fakeGitHub()
-  const started = await runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], {
+  const started = await runCli(["personal", "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service,
     stdin: FAKE_TOKEN,
@@ -29,7 +29,7 @@ it("session start reads the token from stdin and checks it before keeping it; st
 it("session start --credential-storage file keeps the token in a private file instead of the keyring", async () => {
   const keyring = memoryKeyring()
   const started = await runCli(
-    ["personal", "session", "start", "--owner", "octo-org", "--credential-storage", "file", "--json"],
+    ["personal", "session", "start", "token", "--owner", "octo-org", "--credential-storage", "file", "--json"],
     {
       keyring,
       service: fakeGitHub(),
@@ -40,13 +40,14 @@ it("session start --credential-storage file keeps the token in a private file in
   const status = await runCli(["personal", "session", "status", "--json"], { keyring })
   expect(status.json().item).toMatchObject({ token_from: "file" })
   expect((await runCli(["personal", "session", "end", "--json"], { keyring })).json().item).toMatchObject({
-    ended: expect.arrayContaining(["file"]),
+    ended: true,
+    removed: expect.arrayContaining(["file"]),
   })
 })
 
 it("session start without a working keyring keeps the token in a private file, and says so on stderr", async () => {
   const keyring = brokenKeyring()
-  const started = await runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], {
+  const started = await runCli(["personal", "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service: fakeGitHub(),
     stdin: FAKE_TOKEN,
@@ -63,6 +64,7 @@ it("session start refuses a storage it does not know, before asking for the toke
     "personal",
     "session",
     "start",
+    "token",
     "--owner",
     "octo-org",
     "--credential-storage",
@@ -77,7 +79,7 @@ it("session start refuses a classic or OAuth token before asking GitHub, and kee
   const keyring = memoryKeyring()
   const service = fakeGitHub()
   for (const token of ["ghp_fake0classic0token", "gho_fake0oauth0token"]) {
-    const refused = await runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], {
+    const refused = await runCli(["personal", "session", "start", "token", "--owner", "octo-org", "--json"], {
       keyring,
       service,
       stdin: token,
@@ -103,7 +105,7 @@ it("a classic token in GTHB_TOKEN is refused before any request", async () => {
 
 it("session start keeps nothing when the service refuses the token", async () => {
   const keyring = memoryKeyring()
-  const refused = await runCli(["personal", "session", "start", "--owner", "octo-org", "--json"], {
+  const refused = await runCli(["personal", "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service: fakeGitHub(),
     stdin: "github_pat_wrong0token",

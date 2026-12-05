@@ -7,15 +7,21 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1807 ✅ · 1184 ⛔ · 0 ❌** — 692 commands, 2299 options.
+**1813 ✅ · 1184 ⛔ · 0 ❌** — 693 commands, 2304 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
 | `commands` |  | ✅ |  |
 | `commands info` |  | ✅ |  |
 | `session start` |  | ✅ |  |
+| `session start` | `--no-browser` | ✅ |  |
 | `session start` | `--credential-storage` | ✅ |  |
+| `session start` | `--answer-stdin` | ✅ |  |
 | `session start` | `--owner` | ✅ |  |
+| `session start` | `--client-id` | ✅ |  |
+| `session start token` |  | ✅ |  |
+| `session start token` | `--credential-storage` | ✅ |  |
+| `session start token` | `--owner` | ✅ |  |
 | `session status` |  | ✅ |  |
 | `session status` | `--check` | ✅ |  |
 | `session end` |  | ✅ |  |

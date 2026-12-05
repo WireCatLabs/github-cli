@@ -1,6 +1,20 @@
 [extend]
 useDefault = true
 
+# WireCat App's sign-in keeps a GitHub App user token (ghu_, 8 hours) and its refresh token (ghr_, 6 months) in the
+# keyring. The default rules match a fixed length; these take any length GitHub may move to (WC-SECR-17).
+[[rules]]
+id = "gthb-app-user-token"
+description = "GitHub App user access token, from WireCat App's sign-in"
+regex = '''\bghu_[0-9A-Za-z]{30,255}\b'''
+keywords = ["ghu_"]
+
+[[rules]]
+id = "gthb-app-refresh-token"
+description = "GitHub App refresh token, from WireCat App's sign-in"
+regex = '''\bghr_[0-9A-Za-z]{30,255}\b'''
+keywords = ["ghr_"]
+
 # spec/gthb/openapi.json is GitHub's own published REST description, and its examples carry made-up tokens and keys.
 # Each is allowed by its value, so a real token pasted into the spec, or anywhere else, is still caught. The JSON web
 # token and the RSA key are allowed by their first characters: the whole values run to more than a thousand.
@@ -21,7 +35,9 @@ regexes = [
   '''^gho_1234567890abcdef1234567890abcdef1234$''',
   '''^ghp_1234567890abcdef1234567890abcdef1234$''',
   '''^ghr_1234567890abcdef1234567890abcdef1234$''',
+  '''^ghr_1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890ab$''',
   '''^ghs_16C7e42F292c6912E7710c838347Ae178B4a$''',
   '''^ghu_1234567890abcdef1234567890abcdef1234$''',
+  '''^ghu_1234567890abcdef1234567890abcdef12345678$''',
   '''^ghu_16C7e42F292c6912E7710c838347Ae178B4a$''',
 ]

@@ -5,7 +5,20 @@ import { CORE_REASONS } from "@wirecat/cli-core"
 const CORE = new Set(CORE_REASONS.map((one) => one.reason))
 
 /** gthb's own reasons; the shared ones (`session.missing`, `folder.not-chosen`, `item.not-found`) are cli-core's. */
-const OWN: [reason: string, code: string, message: string][] = [
+const OWN: [reason: string, code: string, message: string, details?: string[]][] = [
+  [
+    "github.app-not-installed",
+    "permission_error",
+    "WireCat App is not installed on that owner",
+    ["install_url", "owners"],
+  ],
+  [
+    "github.owner-choice",
+    "validation_error",
+    "WireCat App reads several owners; session start --owner names one",
+    ["owners"],
+  ],
+  ["github.repo-not-granted", "permission_error", "WireCat App was not given this repository", ["configure_url"]],
   ["repos.none", "configuration_error", "the profile copies no repository yet; repos add chooses one"],
   ["session.token-kind", "validation_error", "gthb takes only a fine-grained personal access token"],
   ["token.lifetime", "permission_error", "the organization refuses fine-grained tokens valid longer than it allows"],
@@ -16,10 +29,10 @@ const OWN: [reason: string, code: string, message: string][] = [
 ]
 
 export const REASONS = defineReasons(
-  OWN.filter(([reason]) => !CORE.has(reason)).map(([reason, code, message]) => ({
+  OWN.filter(([reason]) => !CORE.has(reason)).map(([reason, code, message, details = []]) => ({
     reason,
     code,
     message,
-    details: [],
+    details,
   })),
 )
