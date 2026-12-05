@@ -232,6 +232,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     repoNamed,
     addIssue,
     token,
+    denied: (operation) => denied.has(operation),
     record: (call, refusal) => {
       fake.calls.push(call)
       if (refusal) fake.refusals.push(refusal)
@@ -343,6 +344,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
   })
 
   let secondary = { calls: 0, retryAfter: 60, status: 403 }
+  let graphqlDown = 0
 
   /**
    * GitHub's REST fake with GraphQL and the secondary rate limit in front of it: a limit GitHub applies to a burst of
@@ -352,6 +354,22 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
   const fetch = async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {
     const request = new Request(input, init)
     const url = new URL(request.url)
+    if (graphqlDown > 0 && url.origin === "https://api.github.com" && url.pathname === "/graphql") {
+      graphqlDown--
+      fake.calls.push({
+        method: request.method,
+        url,
+        operation: "graphql",
+        path: {},
+        query: {},
+        headers: request.headers,
+      })
+      // GitHub ends a query at its 10 s limit with a 502 (https://docs.github.com/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api#timeouts).
+      return new Response(JSON.stringify({ message: "Server Error" }), {
+        status: 502,
+        headers: { "content-type": "application/json" },
+      })
+    }
     if (secondary.calls > 0 && url.origin === "https://api.github.com") {
       secondary.calls--
       fake.calls.push({ method: request.method, url, path: {}, query: {}, headers: request.headers })
@@ -376,7 +394,8 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     ...code.builders,
     /** Every call of `operation` answers 403 from now on, as for a token without the permission it needs. */
     denyOperation: (operation: string) => {
-      if (!(operation in code.answers)) throw new Error(`the code fake has no operation ${operation}`)
+      if (!(operation in code.answers) && !operation.startsWith("graphql:"))
+        throw new Error(`the code fake has no operation ${operation}`)
       denied.add(operation)
     },
     /** The organization's token policy refuses this token's lifetime from now on: every call on its resources is a 403. */
@@ -384,6 +403,10 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       longTokensForbidden.add(owner.toLowerCase())
     },
     /** The next `calls` calls meet GitHub's secondary rate limit. */
+    /** The next `calls` GraphQL queries end at GitHub's time limit, a 502. */
+    graphqlTimesOut: (calls: number) => {
+      graphqlDown = calls
+    },
     secondaryLimit: (calls: number, retryAfter = 60, status: 403 | 429 = 403) => {
       secondary = { calls, retryAfter, status }
     },

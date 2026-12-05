@@ -29,133 +29,146 @@ const headOf = async (github: FakeGitHub, name: string, branch: string) => {
   return ((await response.json()) as { commit: { sha: string } }).commit.sha
 }
 
-describe("codeSourceContract over the GitHub fake", () => {
-  for (const { name, run } of codeSourceContract(() => {
-    const { github, later } = host()
-    const app = { repository: "101" }
-    return {
-      source: codeSourceOver(github),
-      held: {
-        repositories: { "": ["101", "102"] },
-        changes: { "101": ["101#1", "101#2", "101#3", "101#4"], "102": ["102#1"] },
-        refs: { "101": ["branch:idea", "branch:main", "branch:spike", "branch:theme", "branch:bulk", "tag:v1.0.0"] },
-      },
-      deadCursor: { stream: "changes", scope: app, cursor: "not a time" },
-      faults: {
-        // The adapter reads time from GitHub's `Date` header, never from this computer's clock.
-        skewed: () => codeSourceOver(github),
-        change: () => {
-          later(1)
-          github.touchPull(APP, 3)
-          return { stream: "changes", scope: app, id: "101#3" }
-        },
-        remove: () => {
-          github.removePull(APP, 3)
-          return { stream: "changes", scope: app, id: "101#3" }
-        },
-        cap: () => {
-          github.branch(APP, "long", "main")
-          for (let at = 0; at < 251; at++) github.commit(APP, { branch: "long", message: `Long ${at}` })
-          github.openPull(APP, { number: 9, head: "long" })
-          return { scope: app, change: "101#9", part: "revisions" }
-        },
-        denyPart: () => {
-          github.denyOperation("pulls/list-reviews")
-          return { scope: app, change: "101#1", part: "reviews" }
-        },
-        deny: async () => {
-          const head = await headOf(github, DOCS, "main")
-          const docs = github.repos[1]
-          if (docs) docs.refuses = 404
-          return { repository: "102", head, change: "102#1" }
-        },
-      },
-    }
-  }))
-    it(name, () => run())
-})
+/** Both ways the source reads pull requests: REST alone, and GraphQL with REST where GraphQL cannot answer whole. */
+const READS = [
+  { label: "REST", graphql: false },
+  { label: "GraphQL", graphql: true },
+]
+/** A token without the pull request reviews permission: REST's 403 and GraphQL's FORBIDDEN alike. */
+const denyReviews = (github: FakeGitHub) => {
+  github.denyOperation("pulls/list-reviews")
+  github.denyOperation("graphql:reviews")
+}
 
-describe("codeSyncContract over the GitHub fake", () => {
-  for (const { name, run } of codeSyncContract(async () => {
-    const { github, later, since, now, spike } = host()
-    const store = await openStore({ path: join(mkdtempSync(join(tmpdir(), "code-sync-")), "store.db") })
-    stores.push(store)
-    const numbers = { "101": APP, "102": DOCS } as Record<string, string>
-    return {
-      source: codeSourceOver(github),
-      store,
-      account: { provider: "github", account: "github.com/9001/octo-org" },
-      now: now(),
-      since,
-      faults: {
-        review: () => {
-          const review = github.review(APP, 3, { state: "APPROVED", user: "octo-friend" })
-          return { repository: "101", change: "101#3", review: String(review.id) }
+for (const { label, graphql } of READS)
+  describe(`codeSourceContract over the GitHub fake, ${label}`, () => {
+    for (const { name, run } of codeSourceContract(() => {
+      const { github, later } = host()
+      const app = { repository: "101" }
+      return {
+        source: codeSourceOver(github, undefined, { graphql }),
+        held: {
+          repositories: { "": ["101", "102"] },
+          changes: { "101": ["101#1", "101#2", "101#3", "101#4"], "102": ["102#1"] },
+          refs: { "101": ["branch:idea", "branch:main", "branch:spike", "branch:theme", "branch:bulk", "tag:v1.0.0"] },
         },
-        gc: async () => {
-          const config = await configOf(github)
-          github.gc(APP, config, { lost: true })
-          return { repository: "101", revision: config }
+        deadCursor: { stream: "changes", scope: app, cursor: "not a time" },
+        faults: {
+          // The adapter reads time from GitHub's `Date` header, never from this computer's clock.
+          skewed: () => codeSourceOver(github, undefined, { graphql }),
+          change: () => {
+            later(1)
+            github.touchPull(APP, 3)
+            return { stream: "changes", scope: app, id: "101#3" }
+          },
+          remove: () => {
+            github.removePull(APP, 3)
+            return { stream: "changes", scope: app, id: "101#3" }
+          },
+          cap: () => {
+            github.branch(APP, "long", "main")
+            for (let at = 0; at < 251; at++) github.commit(APP, { branch: "long", message: `Long ${at}` })
+            github.openPull(APP, { number: 9, head: "long" })
+            return { scope: app, change: "101#9", part: "revisions" }
+          },
+          denyPart: () => {
+            denyReviews(github)
+            return { scope: app, change: "101#1", part: "reviews" }
+          },
+          deny: async () => {
+            const head = await headOf(github, DOCS, "main")
+            const docs = github.repos[1]
+            if (docs) docs.refuses = 404
+            return { repository: "102", head, change: "102#1" }
+          },
         },
-        forcePush: async () => {
-          later(1)
-          const main = await headOf(github, APP, "main")
-          const redo = github.commit(APP, { parents: [main], message: "Spike redone" })
-          github.forcePush(APP, "spike", redo)
-          return {
-            repository: "101",
-            ref: "branch:spike",
-            dropped: spike,
-            reach: () => {
-              github.branch(APP, "spike-kept", spike.at(-1) as string)
-            },
-          }
+      }
+    }))
+      it(name, () => run())
+  })
+
+for (const { label, graphql } of READS)
+  describe(`codeSyncContract over the GitHub fake, ${label}`, () => {
+    for (const { name, run } of codeSyncContract(async () => {
+      const { github, later, since, now, spike } = host()
+      const store = await openStore({ path: join(mkdtempSync(join(tmpdir(), "code-sync-")), "store.db") })
+      stores.push(store)
+      const numbers = { "101": APP, "102": DOCS } as Record<string, string>
+      return {
+        source: codeSourceOver(github, undefined, { graphql }),
+        store,
+        account: { provider: "github", account: "github.com/9001/octo-org" },
+        now: now(),
+        since,
+        faults: {
+          review: () => {
+            const review = github.review(APP, 3, { state: "APPROVED", user: "octo-friend" })
+            return { repository: "101", change: "101#3", review: String(review.id) }
+          },
+          gc: async () => {
+            const config = await configOf(github)
+            github.gc(APP, config, { lost: true })
+            return { repository: "101", revision: config }
+          },
+          forcePush: async () => {
+            later(1)
+            const main = await headOf(github, APP, "main")
+            const redo = github.commit(APP, { parents: [main], message: "Spike redone" })
+            github.forcePush(APP, "spike", redo)
+            return {
+              repository: "101",
+              ref: "branch:spike",
+              dropped: spike,
+              reach: () => {
+                github.branch(APP, "spike-kept", spike.at(-1) as string)
+              },
+            }
+          },
+          deleteRef: () => {
+            github.deleteBranch(APP, "idea")
+            return { repository: "101", ref: "branch:idea" }
+          },
+          lateMerge: async () => {
+            const main = await headOf(github, APP, "main")
+            const base = Date.parse(new Date(now()).toISOString())
+            const late = github.commit(APP, {
+              parents: [main],
+              message: "Late work",
+              at: new Date(base - 30 * 60_000).toISOString(),
+            })
+            later(1)
+            github.commit(APP, { branch: "main", parents: [main, late], message: "Merge the late work" })
+            return { repository: "101", revisions: [late] }
+          },
+          touchChange: () => {
+            later(1)
+            github.touchPull(APP, 4)
+            return { repository: "101", change: "101#4" }
+          },
+          // Pages of two, oldest first: #1 and #2, then #1 goes, so the second page by offset holds #4, not #3.
+          removeDuring: () => {
+            github.removeDuringIds(APP, 1, 1, 2)
+            return { repository: "101", removed: "101#1", skipped: "101#3" }
+          },
+          removeChange: ({ repository, change }) => {
+            github.removePull(numbers[repository] as string, Number(change.split("#")[1]))
+          },
+          denyPart: () => {
+            denyReviews(github)
+            later(1)
+            github.touchPull(APP, 3)
+            return { repository: "101", change: "101#3", part: "reviews" }
+          },
+          deny: () => {
+            const docs = github.repos[1]
+            if (docs) docs.refuses = 404
+            return { repository: "102" }
+          },
         },
-        deleteRef: () => {
-          github.deleteBranch(APP, "idea")
-          return { repository: "101", ref: "branch:idea" }
-        },
-        lateMerge: async () => {
-          const main = await headOf(github, APP, "main")
-          const base = Date.parse(new Date(now()).toISOString())
-          const late = github.commit(APP, {
-            parents: [main],
-            message: "Late work",
-            at: new Date(base - 30 * 60_000).toISOString(),
-          })
-          later(1)
-          github.commit(APP, { branch: "main", parents: [main, late], message: "Merge the late work" })
-          return { repository: "101", revisions: [late] }
-        },
-        touchChange: () => {
-          later(1)
-          github.touchPull(APP, 4)
-          return { repository: "101", change: "101#4" }
-        },
-        // Pages of two, oldest first: #1 and #2, then #1 goes, so the second page by offset holds #4, not #3.
-        removeDuring: () => {
-          github.removeDuringIds(APP, 1, 1, 2)
-          return { repository: "101", removed: "101#1", skipped: "101#3" }
-        },
-        removeChange: ({ repository, change }) => {
-          github.removePull(numbers[repository] as string, Number(change.split("#")[1]))
-        },
-        denyPart: () => {
-          github.denyOperation("pulls/list-reviews")
-          later(1)
-          github.touchPull(APP, 3)
-          return { repository: "101", change: "101#3", part: "reviews" }
-        },
-        deny: () => {
-          const docs = github.repos[1]
-          if (docs) docs.refuses = 404
-          return { repository: "102" }
-        },
-      },
-    }
-  }))
-    it(name, () => run())
-})
+      }
+    }))
+      it(name, () => run())
+  })
 
 /** The `config` commit: above the floor, and the parent of the login branch and of main's merge. */
 const configOf = async (github: FakeGitHub) => {

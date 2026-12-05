@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import type { FakeAnswer, FakeCall } from "@wirecat/cli-base/codegen"
 import type { FakeRepo } from "./fake-github.js"
-import { graphqlFake, notModelled } from "./fake-github-graphql.js"
+import { type FakePullRows, graphqlFake, notModelled } from "./fake-github-graphql.js"
 
 type Row = Record<string, unknown>
 
@@ -18,6 +18,8 @@ export interface FakeKit {
   repoNamed: (name: string) => FakeRepo
   addIssue: (name: string, number: number, values: Row, pull: boolean) => Row
   token: string
+  /** Whether `denyOperation` refused an operation, `graphql:<field>` for a GraphQL field. */
+  denied: (operation: string) => boolean
   /** Puts a call the REST fake never saw, and why it was refused, into the fake's `calls` and `refusals`. */
   record: (call: FakeCall, refusal?: string) => void
 }
@@ -375,6 +377,7 @@ export const codeFake = (kit: FakeKit) => {
   })
 
   const byDate = (field: string) => (a: Row, b: Row) => Date.parse(String(a[field])) - Date.parse(String(b[field]))
+  const byId = (a: Row, b: Row) => Number(a.id) - Number(b.id)
   const sinceOf = (call: FakeCall) =>
     call.query.since ? Date.parse(String(call.query.since)) : Number.NEGATIVE_INFINITY
 
@@ -967,11 +970,27 @@ export const codeFake = (kit: FakeKit) => {
     },
   }
 
-  const graphql = graphqlFake(kit, (name, number) => {
-    const repo = kit.repoNamed(name)
-    const pull = stateOf(repo).pulls.find((one) => one.number === number)
-    return pull?.closes.map((issue) => repo.issues.find((row) => row.number === issue) as Row)
-  })
+  const graphql = graphqlFake(
+    kit,
+    (repo): FakePullRows[] => {
+      const state = stateOf(repo)
+      return state.pulls.map((pull) => {
+        const [url, issueUrl] = [`${apiOf(repo)}/pulls/${pull.number}`, `${apiOf(repo)}/issues/${pull.number}`]
+        const commits = pullCommits(state, pull)
+        const files = netFiles(commits).slice(0, 3000)
+        return {
+          row: pullRow(repo, pull, false),
+          files: files.map((file) => diffRow(repo, headOf(state, pull) as string, file)),
+          commits: commits.slice(0, 250).map((commit) => commitRow(repo, commit)),
+          reviews: state.reviews.filter((row) => row.pull_request_url === url).sort(byDate("submitted_at")),
+          lineComments: state.reviewComments.filter((row) => row.pull_request_url === url).sort(byId),
+          comments: repo.comments.filter((row) => row.issue_url === issueUrl).sort(byId),
+          closes: pull.closes.map((issue) => repo.issues.find((row) => row.number === issue) as Row),
+        }
+      })
+    },
+    (field) => kit.denied(`graphql:${field}`),
+  )
 
   const faults = {
     /** A pull request deleted outright, with its issue, reviews and line comments (GitHub Support can do it). */

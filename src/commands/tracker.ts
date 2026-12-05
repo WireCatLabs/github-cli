@@ -7,7 +7,7 @@ import { PROVIDER } from "../github/http.js"
 import { githubSource } from "../github/source.js"
 import { IDENTITY } from "../identity.js"
 import { chosenRepos, everChosen } from "../repos.js"
-import { githubCall } from "./api.js"
+import { githubCall, githubGraphql } from "./api.js"
 import { withCodeSync } from "./code-sync.js"
 import { contextCommand } from "./context.js"
 import { githubDocuments, PROVIDER_ENTRY } from "./documents.js"
@@ -54,7 +54,11 @@ export const trackerCommands = (): Command[] => {
   addTrackerCommands(holder, {
     app: IDENTITY,
     open: openTracker,
-    documents: withCodeSync(library.sync, { open: openTracker, call: callOf }),
+    documents: withCodeSync(library.sync, {
+      open: openTracker,
+      call: callOf,
+      graphql: (command) => githubGraphql(command).withHeaders,
+    }),
     // A second list of repositories would answer from the synced teams, which lag behind what the owner chose.
     words: {
       team: { one: "repository", many: "repos", list: false },

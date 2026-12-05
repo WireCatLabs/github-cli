@@ -4,6 +4,7 @@ import { hostsFetch, Pacer, pacePathFor, serviceApiCall, serviceApiCommand } fro
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
 import { contextOf, PACE, type ServiceEnvironment, tokenOf } from "../context.js"
+import { GRAPHQL_REPOSITORY, GRAPHQL_URL, graphqlFailure } from "../github/code-graphql.js"
 import { GITHUB_HEADERS, githubFailure, secondaryLimitWaits } from "../github/http.js"
 import { DESKTOP, IDENTITY } from "../identity.js"
 
@@ -37,6 +38,13 @@ export const API_OPTIONS = {
 
 export const apiCommand = (): Command => serviceApiCommand(API_OPTIONS)
 
+export const GRAPHQL_MANIFEST = {
+  operations: [GRAPHQL_REPOSITORY],
+  servers: [{ url: GRAPHQL_URL }],
+  securitySchemes: API.manifest.securitySchemes,
+  security: API.manifest.security,
+}
+
 /**
  * GitHub's REST API with the profile's token, for the sync and `repos add`: the same requests, pace and refusals as
  * the api group, without its `limits`, so the README's text reaches the store. `.withHeaders` gives the answers whole.
@@ -50,3 +58,13 @@ export const githubCall = (command: Command, fetch = API_OPTIONS.fetch(command),
     headers: API_OPTIONS.headers,
     failure: API_OPTIONS.failure,
   })
+
+/**
+ * GitHub's GraphQL API with the same token, pace, host check and run record, for the code sync's pull requests: one
+ * request a page of 25 with their parts. Its answers keep the code domain's rule: the query asks for no diff.
+ */
+export const githubGraphql = (
+  command: Command,
+  fetch = API_OPTIONS.fetch(command),
+  token: () => string | Promise<string> = () => tokenOf(command),
+) => serviceApiCall({ manifest: GRAPHQL_MANIFEST, service: API.service, fetch, token, failure: graphqlFailure })
