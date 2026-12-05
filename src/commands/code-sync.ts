@@ -24,6 +24,7 @@ export const withCodeSync =
     gthb: {
       open: (command: Command, access: { readOnly: boolean }) => Promise<TrackerRun>
       call: (command: Command) => ServiceApiCallWithHeaders
+      graphql: (command: Command) => ServiceApiCallWithHeaders
     },
   ): DocumentSyncStep =>
   async (command, args) => {
@@ -34,7 +35,12 @@ export const withCodeSync =
       const run = await gthb.open(command, { readOnly: false })
       try {
         return await syncCode(
-          githubCodeSource({ repos: chosenRepos(profile, env), call: gthb.call(command), now: nowOf(command) }),
+          githubCodeSource({
+            repos: chosenRepos(profile, env),
+            call: gthb.call(command),
+            graphql: gthb.graphql(command),
+            now: nowOf(command),
+          }),
           run.store,
           run.account,
           {

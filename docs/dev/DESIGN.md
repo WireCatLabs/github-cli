@@ -81,13 +81,27 @@ Languages: en.
 - **Three bins, not one** (owner, NEED-2961 C, 2026-12-01): `gthb`, `wcat-github` and `wcat-gthb` all ship; review
   round 2 asked to drop `wcat-github`, and the ruling stands. See [Commands on PATH](#commands-on-path).
 - **Code is its own domain** (NEED-2953, cli-core's code domain): `src/github/code-source.ts` is the `CodeSource`
-  for GitHub, REST only. Repositories one a page; branches and tags in full each round (refs are cheap and their pass
-  runs every round); pull requests by `updated_at`, newest first, down to the cursor less 5 minutes (GitHub's list
-  takes no `since`); a pull request's files, commits, reviews, line comments and conversation comments read per pull
-  request; commits walked from each head with `since`; a commit's files from `commits/<sha>`; releases in full. Every
-  answer goes through `withoutForbiddenCodeFields`: `patch`, `diff_hunk` and contents never reach the store. A
-  change's id is its repository's id and number (`101#12`), as an issue's: the store keeps a change id unique in the
-  account, and a part is read by number. `codeSourceContract` and `codeSyncContract` run over the strict REST fake
+  for GitHub. Repositories one a page; branches and tags in full each round (refs are cheap and their pass
+  runs every round); pull requests by `updatedAt`, newest first, down to the cursor less 5 minutes (GitHub's list
+  takes no `since`); commits walked from each head with `since`; releases in full.
+- **Pull requests come through GraphQL, 25 to a request** (gthb#18; owner, 2026-12-05). Over REST a pull request
+  cost five requests (its files, commits, reviews, line comments and conversation comments) and a commit one more for
+  its files: 107 pull requests took hours at 60 requests a minute. `src/github/code-graphql.ts` asks
+  `repository.pullRequests(first: 25)` with each pull request's first 100 files, 100 commits, 50 reviews, 50 review
+  threads of 30 comments and 50 comments (`PART_PAGE`): 14 points
+  ([GitHub's formula](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api)),
+  one request of the 60. The parts ride on the card (`CodeChange.parts`, cli-core 3.14.4) and the store saves them
+  with it, up to the first part a page could not hold whole; the drain reads that one and the ones after it through
+  REST, as before. GraphQL has no old path for a renamed file, so a pull request with a renamed or copied file takes
+  its files from REST. Ids are `fullDatabaseId`, the REST id (checked on tj/commander.js, 2026-12-05). A page GitHub
+  fails to answer in time (a 502 after 10 s) falls back to the REST page; a 403, 404 or rate limit does not.
+- **A commit's files only for commits outside pull requests** (`traits.revisionFiles: "outside-changes"`; owner,
+  2026-12-05). GraphQL has no file list per commit, and a pull request's files already cover its commits: the drain
+  drops, unread, a commit's files task when a stored pull request lists the commit or merged as it.
+- **No code in the store.** `withoutForbiddenCodeFields` strips `patch`, `diff_hunk` and contents from every REST
+  answer, and the GraphQL query asks for no `patch` and no `diffHunk`. A change's id is its repository's id and number
+  (`101#12`), as an issue's: the store keeps a change id unique in the account, and a part is read by number.
+  `codeSourceContract` and `codeSyncContract` run over the strict fake twice, REST and GraphQL
   (`src/github/code-source.test.ts`).
 - **`sync` runs the code sync after the READMEs**, in the same budget. cli-core's `addTrackerCommands` has no code
   step yet, so the code report rides on the documents answer as `documents.code`, and a code failure is named in

@@ -1,6 +1,8 @@
 import { hostsFetch, serviceApiCall } from "@wirecat/cli-core"
+import { GRAPHQL_MANIFEST } from "../commands/api.js"
 import { API } from "../config.js"
 import type { ChosenRepo } from "../github/chosen.js"
+import { graphqlFailure } from "../github/code-graphql.js"
 import { githubCodeSource } from "../github/code-source.js"
 import { GITHUB_HEADERS, githubFailure } from "../github/http.js"
 import { DESKTOP } from "../identity.js"
@@ -14,19 +16,39 @@ export const CODE_REPOS: ChosenRepo[] = [
   { id: 102, name: DOCS, owner: "octo-org" },
 ]
 
-/** The code source over the fake, through the same request path the CLI uses. */
-export const codeSourceOver = (github: FakeGitHub, repos: readonly ChosenRepo[] = CODE_REPOS) =>
-  githubCodeSource({
+/**
+ * The code source over the fake, through the same request path the CLI uses: REST alone, as before gthb#18, or with
+ * GraphQL for the pull requests, as the CLI reads them.
+ */
+export const codeSourceOver = (
+  github: FakeGitHub,
+  repos: readonly ChosenRepo[] = CODE_REPOS,
+  { graphql = false }: { graphql?: boolean } = {},
+) => {
+  const fetch = hostsFetch(DESKTOP.hosts, github.fetch)
+  return githubCodeSource({
     repos,
     call: serviceApiCall({
       manifest: API.manifest,
       service: API.service,
-      fetch: hostsFetch(DESKTOP.hosts, github.fetch),
+      fetch,
       token: () => FAKE_TOKEN,
       headers: () => GITHUB_HEADERS,
       failure: githubFailure,
     }).withHeaders,
+    ...(graphql
+      ? {
+          graphql: serviceApiCall({
+            manifest: GRAPHQL_MANIFEST,
+            service: API.service,
+            fetch,
+            token: () => FAKE_TOKEN,
+            failure: graphqlFailure,
+          }).withHeaders,
+        }
+      : {}),
   })
+}
 
 /**
  * A synthetic code host: in `octo-org/app` two old commits below the floor, then a history with a merge-commit
