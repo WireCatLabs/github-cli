@@ -35,7 +35,7 @@ const manyPulls = async (profile: string) => {
   // Every profile signs in to the same synthetic account, whose copy would hold the code sync of the test before.
   // CI is cleared: the runner's own CI would keep the question from being asked at all.
   const env = { MESSAGING_STORE: join(tmpdir(), `first-sync-${profile}.db`), CI: "" }
-  await runCli([profile, "session", "start", "--owner", "octo-org", "--json"], {
+  await runCli([profile, "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service: github,
     stdin: FAKE_TOKEN,

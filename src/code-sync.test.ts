@@ -66,7 +66,7 @@ it("a sync whose code part alone stops at its budget says what is left and how t
   const { github } = codeHost(Date.now() - 7 * 86_400_000)
   fakes.push(github)
   const keyring = memoryKeyring()
-  await runCli(["budget", "session", "start", "--owner", "octo-org", "--json"], {
+  await runCli(["budget", "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service: github,
     stdin: FAKE_TOKEN,

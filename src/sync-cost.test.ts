@@ -27,7 +27,7 @@ const twoRepos = async () => {
       return response
     },
   }
-  const started = await runCli(["cost", "session", "start", "--owner", "octo-org", "--json"], {
+  const started = await runCli(["cost", "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service,
     stdin: FAKE_TOKEN,
