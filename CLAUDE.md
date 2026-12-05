@@ -12,7 +12,7 @@ permissions. A gap in cli-core is fixed in cli-core.
   `changes/<branch>.md` (lower case, `/` as `-`) with one or more of the changelog's `###` headings and the entries
   under them, links relative to `changes/`. Every open pull request edits the same lines under `## Unreleased` and
   conflicts at each merge. `pnpm docs:check` checks the fragments; `bin/release` collects them into the version's
-  section, so a fragment with `Added` needs a minor release.
+  section. A fragment with `Added` is a patch release (WC-REL-7): only a breaking change raises the minor.
 
 Add a rule here only when it holds for `gthb` alone, and link the handbook rule it narrows.
 

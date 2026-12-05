@@ -60,7 +60,9 @@ Languages: en.
   own. `api list` prints each as the words to type; `api show` takes them quoted.
 - **Sign-in: a fine-grained personal access token** (NEED-2955 A), read-only, checked with `GET /user`. `session
   start` and every request refuse any other token, `GTHB_TOKEN` included, by its prefix (`github_pat_`, GitHub's token
-  formats): a classic or OAuth token can write to every repository the user can. A GitHub App with device flow comes in a later slice.
+  formats): a classic or OAuth token can write to every repository the user can. There is no GitHub App sign-in
+  with device flow. `session start` and `doctor --online` also read one page of the owner's repositories
+  (`GET /orgs/{owner}/repos`), so an organization's token policy refuses the token at sign-in, not at the first sync.
 - **The account is the host, the GitHub user id and the owner** (plan, section 4). `session start --owner <name>`
   keeps `github.com/<user id>/<owner>` from sign-in on (cli-core's `tokenSessionCommand({ owner })`); `GTHB_TOKEN`
   takes `GTHB_TOKEN_OWNER` beside it. A fine-grained token covers one owner, so a profile reads one owner: `repos add`
@@ -145,15 +147,15 @@ Languages: en.
   as `issues show` finds it. GitHub's ids are the same for every account, so a ref another profile printed names the
   same issue here. The command is gthb's, inside cli-core's
   `issues` group, until cli-core owns it ([cli-core#3588](https://github.com/WireCatLabs/cli-core/issues/3588)).
-- **`repos show`** answers Q15 from what `repos add` and the last sync saved: description, topics, default branch, homepage, language, visibility, the README's path, ref and sha; the latest
-  release is `missing` until releases sync.
+- **`repos show`** answers Q15 from what `repos add` and the last sync saved: description, topics, default branch, homepage, language, visibility, the README's path, ref and sha. The latest
+  release is `missing`: sync copies releases into the code store, and `repos show` does not read them yet.
 - **READMEs are stored in full** (owner, 2026-12-01: READMEs are required). Text people write is kept, as plan section
   1 says; only code stays out: file contents, diffs (`patch`, `diff_hunk`), a check run's report text and annotations.
   The design answer "keep only metadata" is read as "keep no code".
 - **No `repos add --clone`.** It kept a path nothing read; it was dropped before the first release.
   The code slice reads GitHub, not a local clone.
-- **Not in slice 1 yet:** a test of a sync stopped and resumed through the CLI (the source's resume is tested through
-  `trackerSourceContract`).
+- **No test stops a sync and resumes it through the CLI.** The source's resume is tested through
+  `trackerSourceContract`.
 - **Users come from each repository's assignees only.** An issue's and a comment's author is kept as GitHub's user
   id (`null` when GitHub's answer names no user). An author who is not assignable has no user row, so the copy
   knows the author by id only, with no login or name. cli-core reads users before issues and a tracker page cannot
