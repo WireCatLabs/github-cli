@@ -11501,6 +11501,27 @@ gthb pulls search <words> [options]
 
 **Example:** `gthb work pulls search login form`, `gthb work pulls search "why was the cache limited?"`
 
+### `gthb pulls list`
+
+pull requests in the copy, newest change first; run sync to bring them up to date
+
+```sh
+gthb pulls list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code change — kind, ref; every field: gthb commands info pulls list
+
+**Example:** `gthb work pulls list state:open author:octocat`, `gthb work pulls list 'repo:"octo-org/app"' merged>=7d`
+
 ### `gthb pulls show`
 
 one pull request with its reviews and comments as last synced (no diff: the copy keeps none), or a release by its ref
@@ -11516,6 +11537,56 @@ gthb pulls show <pull-request>
 **Returns:** code change detail — kind, ref; every field: gthb commands info pulls show
 
 **Example:** `gthb work pulls show octo-org/app#431`
+
+## `gthb commits`
+
+commits synced to this computer, read offline
+
+### `gthb commits list`
+
+commits in the copy, newest first; run sync to bring them up to date
+
+```sh
+gthb commits list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code revision — kind, ref; every field: gthb commands info commits list
+
+**Example:** `gthb work commits list repo:app date>=2026-11-01`, `gthb work commits list author:octocat 'path:"src/auth/"'`
+
+## `gthb releases`
+
+releases synced to this computer, read offline
+
+### `gthb releases list`
+
+releases in the copy, newest first; drafts last
+
+```sh
+gthb releases list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code release — kind, ref; every field: gthb commands info releases list
+
+**Example:** `gthb work releases list 'repo:"octo-org/app"'`, `gthb work releases list date>=2026-01-01`
 
 ## `gthb doctor`
 

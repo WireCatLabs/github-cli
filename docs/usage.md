@@ -133,8 +133,8 @@ with no request to GitHub:
 
 ```sh
 gthb work pulls list state:open author:octocat         # repo:, state:, author:, created:, updated:, merged:
-gthb work pulls list merged>=7d
-gthb work commits list repo:app date>=2026-11-01       # repo:, author:, date:, path:
+gthb work pulls list 'merged>=7d'
+gthb work commits list repo:app 'date>=2026-11-01'       # repo:, author:, date:, path:
 gthb work releases list 'repo:"octo-org/app"'          # repo:, date:
 ```
 

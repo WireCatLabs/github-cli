@@ -2,9 +2,8 @@
 name: github-cli
 description: >-
   The owner's GitHub through gthb, read-only: sync the chosen repositories' issues, READMEs and pull requests, list
-  issues, pull requests, commits and releases by state, author and date (`gthb <profile> pulls list`), find pull
-  requests by their words with `pulls search`. To find what an issue or comment says, start with `wcat search all`;
-  gthb's own search is the fallback without wcat.
+  issues and pull requests, find pull requests with `gthb <profile> pulls search`. To find what an issue or comment
+  says, start with `wcat search all`; gthb's own search is the fallback without wcat.
 metadata:
   openclaw:
     requires:
@@ -52,16 +51,10 @@ user or an organization).
 4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`
    (quoted: `team:"octo-org/app"`), a milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or
    `duplicate`.
-   Pull requests, commits and releases by state, author or date: `list`, not `search` (search matches words, a list
-   matches fields, offline). `gthb <profile> pulls list state:open author:<login> --json`, `pulls list merged>=7d`,
-   `pulls list 'repo:"o/r"' created>=2026-11-01`; `state:` is `open`, `closed` (closed without merging) or `merged`,
-   repeat it for several. `gthb <profile> commits list repo:<name> date>=2026-11-01 --json` (also `author:` and
-   `'path:"src/auth/"'`; read `missing` for history the copy does not reach). `gthb <profile> releases list
-   repo:<name> --json`. `owner/name` and paths go in quote marks; a name alone does not. Page with `--page`.
+   Pull requests, commits, releases by field, offline: [lists](references/lists.md).
 5. Read one: `gthb <profile> issues context octo-org/app#12 --json`, with its newest comments, relations and
    `missing`; `issues show` is the issue with its comments, without relations or `missing`.
-6. Anything else GitHub's API reads (a branch's commits, checks, a pull request's live diff stats):
-   `gthb skill show api` names the command, then its `--help`. These ask GitHub live.
+6. Anything else GitHub's API reads, live: `gthb skill show api` names the command, then its `--help`.
 7. Summaries, live, one or two requests each; each names its scope and window, and `missing` what it left out:
    - `repos branches <owner/name> --unmerged --before-time 90d`: stale branches whose work never landed.
    - `repos force-pushes <owner/name> --since 30d`: force pushes and the commits each one dropped.
@@ -86,9 +79,7 @@ user or an organization).
 - "Not found" from a partial copy: a sync can exit 0 with `complete: false`, and a repository the sign-in cannot read
   is a gap, not an empty repository.
 - Answering about pull requests or commits from `issues context`: it names them under `missing`; find a pull
-  request with `pulls search` or `pulls list`, and commits with `commits list`.
-- Counting pull requests by state or author with `pulls search` or the `api` group: `pulls list` answers from the copy
-  and pages through all of them.
+  request with `pulls search`, commits with `commits list`.
 - Searching pull requests with `issues search` or `gthb search`: those read issues and READMEs only.
 - Looking for commits lost to a force push in events or one compare per push: `repos force-pushes` answers it in
   two requests.

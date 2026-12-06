@@ -138,8 +138,8 @@ gthb work search "release checklist"
 
 ```sh
 gthb work pulls list state:open author:octocat  # pull requests by state, author, repository or date, offline
-gthb work pulls list merged>=7d                 # merged in the last 7 days
-gthb work commits list repo:app date>=2026-11-01  # a repository's commits since a date; also author: and path:
+gthb work pulls list 'merged>=7d'               # merged in the last 7 days
+gthb work commits list repo:app 'date>=2026-11-01' # a repository's commits since a date; also author: and path:
 gthb work releases list 'repo:"octo-org/app"'   # releases, newest first
 gthb work pulls search cache limit              # pull requests, reviews, comments and releases, by words, offline
 gthb work pulls show octo-org/app#431           # one pull request with its reviews and comments, no diff
