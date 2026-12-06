@@ -19,7 +19,9 @@
     "wcat-gthb": "dist/bin/gthb.js"
   },
   "files": [
-    "dist",
+    "dist/bin",
+    "dist/bundle",
+    "dist/program.js",
     "skills",
     "contracts/wirecat.json",
     "constants.json",
