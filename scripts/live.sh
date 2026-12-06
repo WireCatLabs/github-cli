@@ -48,11 +48,11 @@ node -e '
 # Writes are off by default: a comment is refused by the profile's level before any request. With the key at `ask`,
 # a --dry-run resolves the issue against the real copy and still sends nothing; no step here writes to GitHub.
 issue=$(node -e 'const list = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); console.log(list.items[0].key)' "$work/list.json")
-if "${cli[@]}" live issues comments create "$issue" --text "gthb live check" --yes --json 2>"$work/refused.json"; then
+if "${cli[@]}" live issues comments create "$issue" --text "gthb live check" --yes --json >/dev/null 2>"$work/refused.json"; then
   echo "a write went through at the built-in levels" >&2
   exit 1
 fi
-grep -q '"permission_error"' "$work/refused.json"
+grep -q '"permission_error"' "$work/refused.json" || { cat "$work/refused.json" >&2; exit 1; }
 "${cli[@]}" live config set permissions.issues.comments.create ask --json >/dev/null
 "${cli[@]}" live issues comments create "$issue" --text "gthb live check" --dry-run --json >/dev/null
 "${cli[@]}" live status --json >/dev/null
