@@ -32,7 +32,7 @@
 - **READMEs beside the issues.** Each repository's README, description and topics are in the copy too.
 - **Pull requests by their words.** Synced pull requests, their reviews and comments, and releases are found by
   their words offline, and each opens with its reviews and comments.
-- **The rest of GitHub when you need it.** Commits, diffs and anything else through the `api` group, which asks GitHub
+- **The rest of GitHub when you need it.** Commits and anything else through the `api` group, which asks GitHub
   live, read operations only.
 - **Your open issues as your tasks.** Issues assigned to you become tasks in WireCat, and close when the issue does.
 
@@ -143,7 +143,7 @@ gthb skill show api                             # the operations by group, with 
 
 `sync` copies pull requests with their reviews and comments, commits, branches, tags and releases into the store too.
 `pulls search` finds pull requests, their reviews and comments, and releases there by their words, and `pulls show`
-opens one with what search printed. Commits, diffs and pull request lists by state or author come through the `api`
+opens one with what search printed. Commits and pull request lists by state or author come through the `api`
 group.
 
 Before the first sync of a repository with many pull requests, `sync` in a terminal says how many and how long, and

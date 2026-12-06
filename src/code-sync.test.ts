@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { memoryKeyring } from "@wirecat/cli-base"
 import { storePath } from "@wirecat/cli-core"
 import { afterEach, expect, it } from "vitest"
+import { PROVIDER_ENTRY } from "./commands/documents.js"
 import { APP, codeHost } from "./testing/code-host.js"
 import { FAKE_TOKEN, type FakeGitHub } from "./testing/fake-github.js"
 import { runCli } from "./testing/harness.js"
@@ -94,6 +95,22 @@ it("pulls search finds synced pull requests and their comments by words, and pul
       reviews: expect.arrayContaining([expect.objectContaining({ status: "approved" })]),
       comments: [expect.objectContaining({ kind: "line", body: "Name this field after the form." })],
     })
+
+  const review = ((await read("search", "looks", "close")).items as Record<string, unknown>[])[0]
+  expect(review).toMatchObject({ kind: "review", number: 3 })
+  expect((await read("show", review?.ref as string)).item).toMatchObject({ kind: "change", number: 3 })
+  const release = ((await read("search", "release")).items as Record<string, unknown>[]).find(
+    (hit) => hit.kind === "release",
+  )
+  expect((await read("show", release?.ref as string)).item).toMatchObject({ kind: "release", tag_name: "v1.0.0" })
+
+  const first = await read("search", "the", "--limit", "1", "--page", "1")
+  const second = await read("search", "the", "--limit", "1", "--page", "2")
+  expect(first.items).toHaveLength(1)
+  expect(second.items).toHaveLength(1)
+  expect(second.items).not.toEqual(first.items)
+  // wcat's search all opens a code hit with the command cli-core's github entry names.
+  expect(PROVIDER_ENTRY.opens?.code).toBe("pulls show")
 
   const missing = await runCli(["code", "pulls", "show", `${APP}#99`, "--json"], { keyring })
   expect(missing.code).not.toBe(0)

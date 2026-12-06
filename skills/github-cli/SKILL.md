@@ -44,13 +44,13 @@ user or an organization).
    GitHub falls back to word search (`lexical_fallback_reason`), so search them with a few exact words.
    Pull requests: `gthb <profile> pulls search <key words> --json` finds synced pull requests, their reviews and
    comments, and releases by their words, offline; then `gthb <profile> pulls show <ref or owner/name#n> --json`
-   opens a hit with its reviews and comments (no diff). It reads words only, not meaning.
+   opens a hit: a pull request with its reviews and comments (no diff), or a release. It reads words only, not meaning.
 4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`
    (quoted: `team:"octo-org/app"`), a milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or
    `duplicate`.
 5. Read one: `gthb <profile> issues context octo-org/app#12 --json`, with its newest comments, relations and
    `missing`; `issues show` is the issue with its comments, without relations or `missing`.
-6. Commits, diffs, pull request lists by state or author, and anything else GitHub's API reads: `gthb skill show api`
+6. Commits, pull request lists by state or author, and anything else GitHub's API reads: `gthb skill show api`
    names the command, then its `--help`. These ask GitHub live.
 
 ## Boundaries

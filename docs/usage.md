@@ -119,9 +119,17 @@ keep what you learned from it, as `gthb commands` lists under `tags`, `notes` an
 
 ## Pull requests, commits and releases
 
-`sync` keeps pull requests, reviews, commits and releases in the WireCat store on your computer, but `gthb` has no
-command that lists them from there. To read one, use the `api` group: it asks GitHub live, one command for each of
-GitHub's read operations, and needs the network.
+`sync` keeps pull requests, reviews, commits and releases in the WireCat store on your computer. `pulls search` finds
+pull requests, their reviews and comments, and releases there by their words, with no request to GitHub, and
+`pulls show` opens one hit with its reviews and comments (no diff):
+
+```sh
+gthb work pulls search cache limit
+gthb work pulls show octo-org/app#431                  # or the ref a search hit printed
+```
+
+Commits, and pull request lists by state or author, come through the `api` group: it asks GitHub live, one command
+for each of GitHub's read operations, and needs the network.
 
 ```sh
 gthb work api list                                     # every operation, without calling GitHub
