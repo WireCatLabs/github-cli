@@ -162,6 +162,23 @@ sync: code octo-org/app: pull requests 150/260, commits 40/150, 85 reads queued,
 `gthb work status` shows each repository's pull requests held of GitHub's count, the commits held and the reads
 queued, under `code`, while a sync runs and after it.
 
+### Summaries and GraphQL, live
+
+```sh
+gthb work repos branches octo-org/app --unmerged --before-time 90d   # stale branches whose work never landed
+gthb work repos force-pushes octo-org/app --since 30d              # each force push and the commits it dropped
+gthb work repos stats octo-org/app --since 90d     # pull request age, review and merge times, checks, releases
+gthb work people activity octocat --since 14d      # one person's pull requests, reviews, issues and commits
+gthb work api graphql 'query { viewer { login } }' # any read-only GraphQL query
+```
+
+Each summary answers a common question in one or two requests where the REST API takes one per branch, push or pull
+request. They ask GitHub live and do not need a sync. Each answer names its repository or owner and its time window,
+and says under `missing` what it left out. `people activity` reads the profile owner's repositories. `api graphql`
+refuses a mutation or a subscription, and any field that serves code, a diff or a credential (`object`, `text`,
+`diffHunk`, `tempCloneToken`), before it sends anything. It also refuses a query that asks for more than 10,000
+nodes.
+
 More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/commands.md)
 
 ## How it works

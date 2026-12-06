@@ -21,6 +21,8 @@ import {
 import type { Command } from "commander"
 import { appSignedIn, githubClientReport } from "./app-sign-in.js"
 import { apiCommand } from "./commands/api.js"
+import { graphqlCommand } from "./commands/graphql.js"
+import { peopleCommand } from "./commands/people.js"
 import { reposCommand } from "./commands/repos.js"
 import { onlineCheck, sessionCommand } from "./commands/session.js"
 import { trackerCommands } from "./commands/tracker.js"
@@ -95,8 +97,9 @@ export const definition = (): ProgramDefinition => ({
   commands: () => [
     commandsCommand(IDENTITY),
     sessionCommand(),
-    apiCommand(),
+    apiCommand().addCommand(graphqlCommand()),
     reposCommand(),
+    peopleCommand(),
     ...trackerCommands(),
     doctorCommand(),
     skillCommand(IDENTITY, SKILL),

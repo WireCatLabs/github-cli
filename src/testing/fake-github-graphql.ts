@@ -8,7 +8,7 @@ export const notModelled = (what: string): never => {
   throw new Error(`the GitHub fake does not model ${what}; add it from GitHub's docs before a test relies on it`)
 }
 
-interface Field {
+export interface Field {
   name: string
   alias?: string
   args: Record<string, unknown>
@@ -18,7 +18,7 @@ interface Field {
 }
 
 /** An enum value written bare in a query (`UPDATED_AT`), told apart from a string. */
-class EnumValue {
+export class EnumValue {
   constructor(readonly name: string) {}
 }
 
@@ -53,7 +53,7 @@ const ARGUMENTS: Record<string, readonly string[]> = {
 }
 const ACTED_ON = new Set(["first", "after", "orderBy", "since"])
 
-const parseQuery = (query: string, variables: Record<string, unknown>): Field[] => {
+export const parseQuery = (query: string, variables: Record<string, unknown>): Field[] => {
   const tokens = query.match(/"(?:[^"\\]|\\.)*"|-?\d+|[_A-Za-z][_0-9A-Za-z]*|\.\.\.|[{}():$!=[\]@,]/g) ?? []
   let at = 0
   const take = (expected?: string) => {

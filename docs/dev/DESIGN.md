@@ -293,5 +293,36 @@ Languages: en.
   read and write today (SEC-1: to be cut to read-only), so no text says the app's token cannot write. The sync needs no organisation permission. The api group can read
   whatever else the token allows, so an organisation permission given to the token widens what `api` shows; the
   group leaves out private registries, whose settings name registry hosts and users.
+- **Summaries and a read-only `api graphql`** (gthb#32; owner chose all four summaries and `api graphql`,
+  2026-12-06). A live review answered "which branches are unmerged and stale", "were there force pushes", "what did
+  this person do this month" and "repository metrics" correctly, but with 10 to 62 REST calls where `gh` used 1 to 6.
+  - `repos branches`, `repos stats` and `people activity` are one GraphQL request each (a later page only past 100
+    rows of a list, at most 10 pages); `repos force-pushes` is the activity list and one GraphQL request that reads
+    back both heads' last 100 commits, where REST takes a compare per push. All are live: cli-core's code store keeps
+    refs, pull requests and reviews, but offers lookups by id only, no list by time or by ref, so an answer from the
+    local copy waits for that read in cli-core.
+  - Each answer names its repository or owner and its window (`since`, `meta.window`), and lists under `missing` what
+    a page cap left out, with `meta.complete: false` and `truncated: true`; the commands declare `partial`, so that
+    exits 0. Merged means the default branch has all of the branch's commits, or a pull request from it into the
+    default branch merged after its last commit (a squash merge leaves the commits "ahead"); with neither known it is
+    `null`. A force push whose old and new head share none of their last 100 commits gets `dropped_count: null`, not
+    a guess. Commits in `people activity` are GitHub's contribution count: default-branch commits, over at most a
+    year, GitHub's limit; `not_visible.private_contributions` is what the sign-in cannot see.
+  - The summaries take any `owner/name`, as the `api` group does: they read live and keep nothing, so the one owner
+    rule of the store does not apply. `people activity` reads the profile's owner's repositories (`user:<owner>`).
+  - `api graphql` (`src/github/graphql-document.ts`) reads the document before sending: a `mutation` or
+    `subscription` is refused, as is any field that serves code, a diff or a credential (`CODE_FIELDS`: `object`,
+    `text`, `diffHunk`, `patch`, `tempCloneToken`, `payload`, `gist`, `gists`, `annotations`, `summary`,
+    `codeowners`, as the REST group's `limits` leave those out, and the repository's own files through
+    `contributingGuidelines`, `codeOfConduct`, `pullRequestTemplates` and `issueTemplates`), a fragment on `Mutation`,
+    and a query over 10,000 nodes by GitHub's count, a variable left out counted as a page of 100. The tokenizer
+    reads a block string as the GraphQL spec does (only `\"""` escapes), so a write cannot hide in what gthb reads as a
+    string and GitHub as code. A block list can miss a field GitHub adds; an allow list is the stronger form, left for
+    when the schema is generated here. It goes through the `api` group's fetch (hosts, pace, retry on a secondary limit), sends the token only in
+    the header, and records `graphql/<name>` in the run without the query. GitHub's error messages are not repeated:
+    the error keeps `type`, the path, the line and column, and the schema's names. Its permission key is
+    `api.graphql`, under `api`.
+  - Names: `repos stats` is the `stats` view; `branches`, `force-pushes`, `activity`, `graphql`, `--unmerged` and
+    `--variables` are not in cli-base's vocabulary yet and have overrides in `lint/overrides.json` until it has them.
 
 ## Open questions for the owner

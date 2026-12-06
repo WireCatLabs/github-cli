@@ -55,6 +55,14 @@ user or an organization).
    `missing`; `issues show` is the issue with its comments, without relations or `missing`.
 6. Commits, pull request lists by state or author, and anything else GitHub's API reads: `gthb skill show api`
    names the command, then its `--help`. These ask GitHub live.
+7. Summaries, live, one or two requests each; each names its scope and window, and `missing` what it left out:
+   - `repos branches <owner/name> --unmerged --before-time 90d`: stale branches whose work never landed.
+   - `repos force-pushes <owner/name> --since 30d`: force pushes and the commits each one dropped.
+   - `repos stats <owner/name> --since 90d`: pull request age, time to review and merge, review load, issue close
+     time, check failures, release gaps.
+   - `people activity <login> --since 14d`: what one person did in the owner's repositories.
+   - `api graphql '<query>' --variables '<json>'`: any other read in one GraphQL request; writes, code and diffs are
+     refused.
 
 ## Boundaries
 
@@ -73,9 +81,10 @@ user or an organization).
 - Answering about pull requests or commits from `issues context`: it names them under `missing`; find a pull
   request with `pulls search`, and commits through the `api` group.
 - Searching pull requests with `issues search` or `gthb search`: those read issues and READMEs only.
-- Looking for commits lost to a force push in events: list the force pushes with
-  `gthb <profile> api repos list-activities --owner <o> --repo <r> --activity-type force_push --json`, then
-  `api repos compare-commits --owner <o> --repo <r> --basehead <after>...<before>` shows what each one dropped.
+- Looking for commits lost to a force push in events or one compare per push: `repos force-pushes` answers it in
+  two requests.
+- Walking branches, pull requests or reviews one REST call at a time for a count or a list: use a summary from step 7,
+  or one `api graphql` query.
 - Reading `gthb commands` or `gthb api --help` whole, or inventing a flag: read `gthb skill show api` for the group,
   then one command's `--help`.
 

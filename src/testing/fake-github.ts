@@ -4,6 +4,7 @@ import { manifestBaseUrl } from "@wirecat/cli-core"
 import { API } from "../config.js"
 import { definitions } from "../generated/definitions.js"
 import { codeFake } from "./fake-github-code.js"
+import { summariesFake } from "./fake-github-summaries.js"
 
 /** The token the fake takes; never a real one (WC-TEST-2). */
 export const FAKE_TOKEN = "github_pat_fake0token"
@@ -239,6 +240,23 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     },
   })
 
+  /** GitHub's activity list of each repository, oldest first: here only its force pushes. */
+  const activities = new Map<FakeRepo, Row[]>()
+
+  const summaries = summariesFake(
+    {
+      now: () => clock(),
+      token,
+      record: (call, refusal) => {
+        fake.calls.push(call)
+        if (refusal) fake.refusals.push(refusal)
+      },
+    },
+    () => repos,
+    code,
+    () => String(user.login),
+  )
+
   const denied = new Set<string>()
   /** A fine-grained token without the permission an operation needs, as GitHub answers it (`denyOperation`). */
   const deniable = (answers: Record<string, (call: FakeCall) => FakeAnswer>) =>
@@ -315,6 +333,24 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
           )
         )
       },
+      // https://docs.github.com/rest/repos/repos#list-repository-activities: newest first unless `direction=asc`,
+      // paged by the cursor in `after` that the `Link` header's next page carries (read live, 2026-12-06).
+      "repos/list-activities": (call) => {
+        const repo = repoOf(call)
+        const refusal = refused(repo)
+        if (refusal) return refusal
+        for (const name of ["before", "ref", "actor", "time_period"])
+          if (call.query[name] !== undefined) throw new Error(`the GitHub fake does not model list-activities ${name}`)
+        const type = call.query.activity_type
+        const rows = (activities.get(repo as FakeRepo) ?? []).filter((row) => !type || row.activity_type === type)
+        const ordered = call.query.direction === "asc" ? rows : [...rows].reverse()
+        const perPage = Math.min(Number(call.query.per_page ?? 30), 100)
+        const start = call.query.after ? Number(Buffer.from(String(call.query.after), "base64url").toString()) : 0
+        const link = new URL(call.url)
+        link.searchParams.set("after", Buffer.from(String(start + perPage)).toString("base64url"))
+        const more = start + perPage < ordered.length
+        return answer(call, ordered.slice(start, start + perPage), more ? { link: `<${link}>; rel="next"` } : {})
+      },
       "repos/get-readme": (call) => {
         const repo = repoOf(call)
         return refused(repo) ?? (repo?.readme ? answer(call, repo.readme) : (refused(undefined) as FakeAnswer))
@@ -385,13 +421,34 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
         headers: { "content-type": "application/json", ...headers(null), "retry-after": String(secondary.retryAfter) },
       })
     }
-    return (await code.graphql(request.clone())) ?? fake.fetch(request)
+    return (await summaries.graphql(request.clone())) ?? (await code.graphql(request.clone())) ?? fake.fetch(request)
   }
 
   return {
     ...fake,
     fetch,
     ...code.builders,
+    /** `git push --force`, as the code fake's, and the entry GitHub's activity list keeps of it. */
+    forcePush: (name: string, branch: string, sha: string, actor = "octo-owner") => {
+      const repo = repoNamed(name)
+      const before = code.stateOf(repo).branches.get(branch)
+      code.builders.forcePush(name, branch, sha)
+      const id = 80_000 + (activities.get(repo)?.length ?? 0)
+      const row = sample("Activity", {
+        id,
+        node_id: `RA_${id}`,
+        before,
+        after: sha,
+        ref: `refs/heads/${branch}`,
+        timestamp: iso(clock()),
+        activity_type: "force_push",
+        actor: sample("SimpleUser", { login: actor }),
+      })
+      activities.set(repo, [...(activities.get(repo) ?? []), row])
+    },
+    /** The combined state of the checks on a commit, as `statusCheckRollup` answers it. */
+    setChecks: (name: string, sha: string, state: "SUCCESS" | "FAILURE" | "ERROR" | "PENDING") =>
+      summaries.setChecks(repoNamed(name), sha, state),
     /** Every call of `operation` answers 403 from now on, as for a token without the permission it needs. */
     denyOperation: (operation: string) => {
       if (!(operation in code.answers) && !operation.startsWith("graphql:"))
