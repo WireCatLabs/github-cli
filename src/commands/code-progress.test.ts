@@ -50,3 +50,15 @@ it("explains a large first copy once, and nothing for a small one or one synced 
   expect(startNote({ ...plan, pulls: 40, commits: 20 }, "work", 60)).toBeUndefined()
   expect(startNote({ ...plan, first: false }, "work", 60)).toBeUndefined()
 })
+
+it("tells the owner's own pace, and no pace when requests_per_minute is 0", () => {
+  const plan = { id: "101", name: "octo-org/app", pulls: 260, commits: 150, since: Date.UTC(2026, 10, 6), first: true }
+  expect(startNote(plan, "work", 120)).toContain("at most 120 requests a minute")
+  expect(startNote(plan, "work", 0)).toContain("requests_per_minute is 0, so gthb sends without a pace")
+  const repositories = [
+    { name: "octo-org/app", pulls: { held: 0, total: 60 }, commits: { walked: 0, total: 0 }, queued: 0 },
+  ]
+  expect(readingLine(repositories, { secondsEach: 0, perMinute: 0 })).toBe(
+    "code octo-org/app: pull requests 0/60, commits 0/0, 0 reads queued, under a minute left (gthb reads unpaced)",
+  )
+})

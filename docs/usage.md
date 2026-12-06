@@ -57,8 +57,10 @@ rate limit.
 
 `gthb` sends at most 60 requests a minute, so your own `gh` and other tools keep a share of GitHub's limit. To change
 that, set `requests_per_minute` for the profile (`gthb work config set requests_per_minute 120`) or
-`GTHB_REQUESTS_PER_MINUTE` for one run; `0` sends without a pace. A large first sync stops before its time limit and says so with `complete: false`. Run `sync` again, and it goes on from
-where it stopped. A repository GitHub refuses is named under `gaps`, and the others are synced.
+`GTHB_REQUESTS_PER_MINUTE` for one run; `0` sends without a pace.
+
+A large first sync stops before its time limit and says so with `complete: false`. Run `sync` again, and it goes on
+from where it stopped. A repository GitHub refuses is named under `gaps`, and the others are synced.
 
 `gthb work status` shows the last sync and what is waiting.
 

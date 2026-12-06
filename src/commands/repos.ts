@@ -226,7 +226,9 @@ const showCommand = () =>
         const repo = repoNamed(profile, env, name)
         const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
         const held = documents.state("").read()
-        const synced = held.lastSync === undefined ? undefined : Date.parse(held.lastSync)
+        // The repository's own details were read at `repos add` or the last sync that reached it, not the profile's.
+        const checked = repo.details?.checked_at === undefined ? Number.NaN : Date.parse(repo.details.checked_at)
+        const synced = Number.isNaN(checked) ? undefined : checked
         const readme = held.documents[readmeId(repo.id)]?.metadata.providerMetadata
         const skipped = held.skipped.find((one) => one.id === readmeId(repo.id))
         renderAnswer(
@@ -263,7 +265,6 @@ const showCommand = () =>
               untrusted: ["name", "description", "topics", "homepage", "default_branch"],
             },
             {
-              // The details and the README are as the last sync read them, as `issues show` says of its copy.
               meta:
                 synced === undefined
                   ? {}

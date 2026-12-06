@@ -3,7 +3,7 @@ import type { CodeSyncReport, ServiceApiCallWithHeaders, TrackerRun } from "@wir
 import { snakeKeys, syncCode } from "@wirecat/cli-core"
 import type { DocumentSyncOutcome, DocumentSyncStep } from "@wirecat/cli-core/documents"
 import type { Command } from "commander"
-import { contextOf, nowOf } from "../context.js"
+import { contextOf, nowOf, perMinuteOf } from "../context.js"
 import { githubCodeSource } from "../github/code-source.js"
 import { IDENTITY } from "../identity.js"
 import { chosenRepos, saveRepoPulls } from "../repos.js"
@@ -78,7 +78,7 @@ export const withCodeSync =
     },
   ): DocumentSyncStep =>
   async (command, args) => {
-    const { env, profile, environment } = contextOf(command)
+    const { env, profile, environment, settings } = contextOf(command)
     const { signal } = environment
     const { allowDeletions } = command.opts<{ allowDeletions?: number }>()
     const codeSync = async () => {
@@ -95,7 +95,7 @@ export const withCodeSync =
           env,
           now: nowOf(command),
         })
-        const progress = codeProgress(run, plans, profile)
+        const progress = codeProgress(run, plans, profile, perMinuteOf(settings))
         await progress.start(new Set(estimates.map((one) => one.repository)))
         const report = await syncCode(
           progress.watched(

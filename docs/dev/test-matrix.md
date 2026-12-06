@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1839 ✅ · 1184 ⛔ · 0 ❌** — 703 commands, 2320 options.
+**1840 ✅ · 1183 ⛔ · 0 ❌** — 703 commands, 2320 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2696,7 +2696,7 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api search issues-and-pull-requests` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api search issues-and-pull-requests` | `--advanced-search` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api search issues-and-pull-requests` | `--search-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-and-pull-requests` | `--all` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` | `--all` | ✅ |  |
 | `api search labels` |  | ✅ |  |
 | `api search labels` | `--repository-id` | ✅ |  |
 | `api search labels` | `--q` | ✅ |  |
