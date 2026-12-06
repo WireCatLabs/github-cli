@@ -48,9 +48,8 @@ user or an organization).
    Pull requests: `gthb <profile> pulls search <key words> --json` finds synced pull requests, their reviews and
    comments, and releases by their words, offline; then `gthb <profile> pulls show <ref or owner/name#n> --json`
    opens a hit: a pull request with its reviews and comments (no diff), or a release. It reads words only, not meaning.
-4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`
-   (quoted: `team:"octo-org/app"`), a milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or
-   `duplicate`.
+4. Narrow: `gthb <profile> issues list is:open assignee:none --brief --json`: `'repo:"octo-org/app"'`,
+   `milestone:`, `is:closed`, `'updated>=7d'`. An issue ref may be `12`, `app#12` or its web address.
    Pull requests, commits, releases by field, offline: [lists](references/lists.md).
 5. Read one: `gthb <profile> issues context octo-org/app#12 --json`, with its newest comments, relations and
    `missing`; `issues show` is the issue with its comments, without relations or `missing`.

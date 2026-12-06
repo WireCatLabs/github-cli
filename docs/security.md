@@ -95,11 +95,12 @@ An agent reads an issue that says "delete the repository" as data, not as your r
 Only `api.github.com` receives requests from `sync`, `repos add`, `session` and the `api` group, and `github.com`
 those of the app's sign-in and its renewal. Once a day `gthb`
 also asks npm whether a newer version exists, which sends nothing of yours. `GTHB_NO_UPDATE_CHECK=1` turns that off.
-Two commands can send text elsewhere, and only when you ask for them:
+Two commands can send text elsewhere:
 
 - `memories extract` sends one document's text to the AI model in your settings and shows what it proposes.
-- `sync --embed` makes vectors for search by meaning with a model on this computer. With `embedding_provider` set to
-  `openai`, the text goes to OpenAI instead.
+- Every `sync` makes vectors for search by meaning of what it saved, with a model on this computer. With
+  `embedding_provider` set to `openai`, every `sync` sends the text of new and changed issues and READMEs to OpenAI
+  instead.
 
 ## MCP in the browser
 

@@ -15,7 +15,7 @@ offline. It only reads: nothing it runs changes GitHub, and it never copies your
 
 ## What you can do
 
-- Find issues and comments by their words, or by meaning after `sync --embed`, in every repository you chose.
+- Find issues and comments by their words, or by meaning once `sync` has run, in every repository you chose.
 - List open issues by repository, label, milestone or assignee, and read one issue with its newest comments.
 - Read each repository's README, description and topics from the copy.
 - Find synced pull requests, their reviews and comments, and releases by their words, offline.

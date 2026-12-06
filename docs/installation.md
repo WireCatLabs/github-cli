@@ -140,13 +140,13 @@ A profile keeps one sign-in: signing in one way forgets the other on this comput
 gthb work session status --check
 gthb work repos add octo-org/app
 gthb work sync
-gthb work issues list type:unstarted
+gthb work issues list is:open
 ```
 
 `session status --check` asks GitHub whose sign-in it is, which owner it reads, how many repositories the app reads
 there, and when the sign-in ends. `repos add` checks that GitHub lets the profile read the repository before it keeps
 it; a repository the app was not given is refused with the page that adds it. `sync` copies the repository, and
-`issues list type:unstarted` shows its open issues from the copy.
+`issues list is:open` shows its open issues from the copy.
 
 ## Sign out
 

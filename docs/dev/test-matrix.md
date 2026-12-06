@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1840 ✅ · 1183 ⛔ · 0 ❌** — 703 commands, 2320 options.
+**1840 ✅ · 1188 ⛔ · 0 ❌** — 703 commands, 2325 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2913,6 +2913,11 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues list` |  | ✅ |  |
 | `issues list` | `--limit` | ✅ |  |
 | `issues list` | `--page` | ✅ |  |
+| `issues list` | `--state` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
+| `issues list` | `--label` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
+| `issues list` | `--assignee` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
+| `issues list` | `--since` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
+| `issues list` | `--search` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
 | `issues show` |  | ✅ |  |
 | `issues search` |  | ✅ |  |
 | `issues search` | `--limit` | ✅ |  |
