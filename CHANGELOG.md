@@ -2,6 +2,35 @@
 
 Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 
+## 0.2.2 — 06.12.2026
+
+### Added
+
+- **WireCat Desktop signs gthb in both ways, with the owner.** The Desktop manifest names the WireCat App sign-in as a
+  device-code sign-in that takes `--owner` when you give one, and lists the fine-grained token sign-in again
+  (`session start token`), with the owner Desktop asks for beside the token. Needs WireCat Desktop newer than 0.12.13.
+- **Four summaries answer common repository questions live, in one or two requests each**
+  ([#32](https://github.com/WireCatLabs/github-cli/issues/32)). Before, each took one REST call per branch, push or
+  pull request: 10 to 62 calls where `gh` used 1 to 6.
+  - `repos branches <owner/name>`: each branch with its last commit, how far it is ahead of and behind the default
+    branch, and whether its work landed, a squash merge included. `--unmerged` and `--before-time 90d` keep the stale
+    ones.
+  - `repos force-pushes <owner/name>`: each force push since `--since` and the commits it dropped.
+  - `repos stats <owner/name>`: open pull request age, time to first review and to merge, reviews per person, issue
+    close time, the check failure rate on the default branch and the gaps between releases, as medians and 90th
+    percentiles.
+  - `people activity <login>`: the pull requests a person opened, merged and reviewed, the issues they opened and
+    their commits in the profile owner's repositories, with what the sign-in cannot see.
+- **`api graphql '<query>'` sends one read-only GraphQL query.** It refuses a mutation or a subscription, any field
+  that serves code, a diff or a credential, and a query over 10,000 nodes, before anything is sent. Its permission key
+  is `api.graphql`.
+- **A long sync says what it reads and how much is left.** A large first sync of a repository says once at the start
+  why it takes minutes (gthb sends at most 60 requests a minute), and the line every 10 seconds now reads
+  `code octo-org/app: pull requests 150/260, commits 40/150, 85 reads queued, about 3 min left` instead of
+  `sync: 29 saved so far, still reading`. Before, the line could also say `27 of 1 saved`.
+- **`status` shows the code part of the sync, while it runs and after it.** Under `code`, each repository has its pull
+  requests held of GitHub's count, its commits and the reads still queued, with a `line` and a `state`.
+
 ## 0.2.1 — 06.12.2026
 
 ### Added
