@@ -11501,6 +11501,27 @@ gthb pulls search <words> [options]
 
 **Example:** `gthb work pulls search login form`, `gthb work pulls search "why was the cache limited?"`
 
+### `gthb pulls list`
+
+pull requests in the copy, newest change first; run sync to bring them up to date
+
+```sh
+gthb pulls list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code change — kind, ref; every field: gthb commands info pulls list
+
+**Example:** `gthb work pulls list state:open author:octocat`, `gthb work pulls list 'repo:"octo-org/app"' merged>=7d`
+
 ### `gthb pulls show`
 
 one pull request with its reviews and comments as last synced (no diff: the copy keeps none), or a release by its ref
@@ -11516,6 +11537,56 @@ gthb pulls show <pull-request>
 **Returns:** code change detail — kind, ref; every field: gthb commands info pulls show
 
 **Example:** `gthb work pulls show octo-org/app#431`
+
+## `gthb commits`
+
+commits synced to this computer, read offline
+
+### `gthb commits list`
+
+commits in the copy, newest first; run sync to bring them up to date
+
+```sh
+gthb commits list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code revision — kind, ref; every field: gthb commands info commits list
+
+**Example:** `gthb work commits list repo:app date>=2026-11-01`, `gthb work commits list author:octocat 'path:"src/auth/"'`
+
+## `gthb releases`
+
+releases synced to this computer, read offline
+
+### `gthb releases list`
+
+releases in the copy, newest first; drafts last
+
+```sh
+gthb releases list [query] [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code release — kind, ref; every field: gthb commands info releases list
+
+**Example:** `gthb work releases list 'repo:"octo-org/app"'`, `gthb work releases list date>=2026-01-01`
 
 ## `gthb doctor`
 
@@ -11576,7 +11647,7 @@ gthb skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot, api-copilot-spaces, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: lists, api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot, api-copilot-spaces, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
 
 | Option | What it does |
 |---|---|

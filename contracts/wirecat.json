@@ -8687,6 +8687,19 @@
     {
       "path": [
         "pulls",
+        "list"
+      ],
+      "summary": "pull requests in the copy, newest change first; run sync to bring them up to…",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "pulls.list",
+      "entity": "code_change"
+    },
+    {
+      "path": [
+        "pulls",
         "show"
       ],
       "summary": "one pull request with its reviews and comments as last synced (no diff: the…",
@@ -8696,6 +8709,32 @@
       },
       "permission": "pulls.show",
       "entity": "code_change_detail"
+    },
+    {
+      "path": [
+        "commits",
+        "list"
+      ],
+      "summary": "commits in the copy, newest first; run sync to bring them up to date",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "commits.list",
+      "entity": "code_revision"
+    },
+    {
+      "path": [
+        "releases",
+        "list"
+      ],
+      "summary": "releases in the copy, newest first; drafts last",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "releases.list",
+      "entity": "code_release"
     },
     {
       "path": [
