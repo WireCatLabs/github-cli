@@ -9118,7 +9118,7 @@
       "methods": [
         {
           "id": "app",
-          "label": "GitHub",
+          "label": "WireCat App",
           "words": [
             "{profile}",
             "session",
@@ -9126,7 +9126,22 @@
             "--json",
             "--timeout",
             "15m"
-          ]
+          ],
+          "owner": "--owner",
+          "kind": "device"
+        },
+        {
+          "id": "token",
+          "label": "Fine-grained token",
+          "words": [
+            "{profile}",
+            "session",
+            "start",
+            "token",
+            "--json"
+          ],
+          "stdin": true,
+          "owner": "--owner"
         }
       ],
       "links": [
