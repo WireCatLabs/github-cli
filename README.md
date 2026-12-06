@@ -152,6 +152,16 @@ all, over several runs when they do not fit one, and the answer says how many. T
 the repository with `--pull-requests all` or `--pull-requests recent` on `repos add`; `all` later reads the older ones
 of a repository that read the last 90 days.
 
+A large first sync takes minutes: gthb sends at most 60 requests a minute, so most of your GitHub limit stays free.
+In a terminal it says so once at the start, then every 10 seconds says what is left:
+
+```text
+sync: code octo-org/app: pull requests 150/260, commits 40/150, 85 reads queued, about 3 min left (gthb reads at most 60 requests a minute)
+```
+
+`gthb work status` shows each repository's pull requests held of GitHub's count, the commits held and the reads
+queued, under `code`, while a sync runs and after it.
+
 More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/commands.md)
 
 ## How it works

@@ -67,7 +67,12 @@ const manyPulls = async (profile: string) => {
     }
     throw new Error("the code sync did not finish in 10 runs")
   }
-  return { add, sync, settle }
+  const status = async () => {
+    const ran = await runCli([profile, "status", "--json"], { keyring, env })
+    expect(ran.code, ran.err).toBe(0)
+    return (ran.json().item as { code: Record<string, unknown>[] }).code
+  }
+  return { add, sync, settle, status }
 }
 
 const changesSaved = (code: Code) =>
@@ -84,6 +89,7 @@ it("a large first sync nobody can answer reads every pull request and says how m
   ])
   expect(first.err).toContain(`${APP}: about ${RECENT + 4} pull requests`)
   expect(first.err).toContain("reading them all")
+  expect(first.err).not.toContain("the first copy of its code")
   // The answer is kept with the repository: the runs that finish the first round do not count again.
   const again = await sync(["--max-pages", "6", "--json"])
   expect(again.code.estimates).toBeUndefined()
@@ -127,4 +133,21 @@ it("repos add --pull-requests answers before the question is asked", async () =>
   })
   expect(first.code.estimates).toBeUndefined()
   expect(changesSaved(first.code) + (await settle())).toBe(RECENT)
+})
+
+it("a large first copy nobody was asked about says once, in text, what it reads and why it takes minutes", async () => {
+  const { add, sync, settle, status } = await manyPulls("told")
+  await add("--pull-requests", "all")
+  const first = await sync(["--max-pages", "6"])
+  expect(first.err.match(/the first copy of its code/g)).toHaveLength(1)
+  expect(first.err).toContain(`${APP}: the first copy of its code reads about ${RECENT + 4} pull requests`)
+  expect(first.err).toContain("told status shows it too")
+  // Between the runs of a first round, as while one runs, status says how far the copy is.
+  const [between] = await status()
+  expect(between).toMatchObject({ repository: APP, total: RECENT + 4, state: expect.not.stringMatching(/^complete$/) })
+  expect(between?.done).toBeLessThan(RECENT + 4)
+  const again = await sync(["--max-pages", "6"])
+  expect(again.err).not.toContain("the first copy of its code")
+  await settle()
+  expect((await status())[0]).toMatchObject({ done: RECENT + 4, total: RECENT + 4, state: "complete" })
 })

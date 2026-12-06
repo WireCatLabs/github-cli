@@ -235,7 +235,31 @@ Languages: en.
 - **`status` is cli-core's documents status**, as in linear-cli: the README sync's last run, documents and pending
   work, and the tracker's rounds under `tracker` (`documentLibrary({ tracker: true })`), so one status answers for the
   one `sync`. The tracker's gaps are in `sync`'s `meta.issues`, the chosen repositories in `repos list`, the sign-in in
-  `session status`.
+  `session status`. The code part is under `code` (`documentLibrary({ code: { changes: "pull requests", revisions:
+  "commits" } })`, cli-core's `codeStatus`): per repository the pull requests held against GitHub's count, the
+  commits held, the reads queued and `state`, read from the store alone, so it moves while a sync runs.
+- **A long code sync says what is left** (owner, 2026-12-06: a first sync of WireCatLabs/cli-template, 260 pull
+  requests and 245 commits, printed only `sync: 29 saved so far, still reading` for about 5 minutes). While a
+  repository's first round or its history is not done, the count request of `first-sync.ts` also counts the default
+  branch's commits from cli-core's floor (`history(since: codeHistoryFrom(...))`, same request), saves the pull
+  request count with `saveCodeTotals` for `status`, and makes a `CodePlan`. A copy with both done sends no such
+  request, so an unchanged sync stays at one request. `src/commands/code-progress.ts` counts every request and each
+  distinct commit in the window a walk returns (every head's walk returns the default branch below it again; a
+  resumed first round starts from the commits already held), counts the store at most every 2 s, and hands cli-core's
+  ten-second text line its own words (`syncReading`): pull requests held of the count, commits walked of the count,
+  reads queued and the time left. The time is the pull request pages left plus the reads queued and the walks the
+  pull requests left will queue, one per four as measured below (or the commit pages not walked, when more), at this
+  run's seconds per request and never faster than the pace. A first copy of 100 or more pull requests and commits
+  that no estimate line or question already sized says once at the start why it is long (`syncNote`). Text only:
+  `--json` keeps stderr to machine lines. The later backfill runs (30 more days each, down to 90) get no plan and no
+  line: they are short.
+- **Where a first sync's time goes** (measured 2026-12-06). On WireCatLabs/cli-template (squash merges) all 150
+  default-branch commits of the 30-day window are merge commits of synced pull requests, so their file lists cost no
+  request (cli-core's `dropCoveredFiles`); its pull requests' parts all fit their GraphQL page (no pull request over
+  100 files or commits, none over 50 comments), and a page took 2.0 to 2.7 s. A strict-fake repository shaped like it
+  (240 squash-merged pull requests, 2 commits each) took 94 code requests: 61 history walks, 12 file lists, 11 GraphQL
+  pages. The walks dominate: a squash-merged pull request's commits stay off the default branch, and each walk down
+  from them is a request. Reading file lists later would save little there, so they are read as before.
 - **`issues context` is built from the copy** (plan 6.3): the card, the newest 20 comments, milestone, labels and
   assignee, `missing` for what the copy does not link to the issue (closing pull requests, the timeline, commits
   that name it, reactions) and `truncated` for what it cut. No request, no model call. The card keeps `issues

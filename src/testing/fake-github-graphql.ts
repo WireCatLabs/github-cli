@@ -49,8 +49,9 @@ const ARGUMENTS: Record<string, readonly string[]> = {
   reviews: ["after", "author", "before", "first", "last", "states"],
   reviewThreads: ["after", "before", "first", "last"],
   comments: ["after", "before", "first", "last", "orderBy", "skip"],
+  history: ["after", "author", "before", "first", "last", "path", "since", "until"],
 }
-const ACTED_ON = new Set(["first", "after", "orderBy"])
+const ACTED_ON = new Set(["first", "after", "orderBy", "since"])
 
 const parseQuery = (query: string, variables: Record<string, unknown>): Field[] => {
   const tokens = query.match(/"(?:[^"\\]|\\.)*"|-?\d+|[_A-Za-z][_0-9A-Za-z]*|\.\.\.|[{}():$!=[\]@,]/g) ?? []
@@ -216,7 +217,27 @@ export const graphqlFake = (
   pullsOf: (repo: FakeRepo) => FakePullRows[],
   /** A part a fine-grained token may not read (`denyOperation("graphql:reviews")`). */
   denied: (field: string) => boolean = () => false,
+  /** The repository's commits and its default branch's head, which is unset in an empty repository. */
+  historyOf: (repo: FakeRepo) => {
+    commits: Map<string, { parents: string[]; committedAt: string }>
+    head: string | undefined
+  } = () => ({ commits: new Map(), head: undefined }),
 ) => {
+  // Committer dates, as the REST list-commits of this fake filters `since` by them.
+  const datesOf = (repo: FakeRepo) => {
+    const { commits, head } = historyOf(repo)
+    if (!head) return null
+    const seen = new Set<string>()
+    const stack = [head]
+    while (stack.length > 0) {
+      const sha = stack.pop() as string
+      const commit = commits.get(sha)
+      if (seen.has(sha) || !commit) continue
+      seen.add(sha)
+      stack.push(...commit.parents)
+    }
+    return [...seen].map((sha) => commits.get(sha)?.committedAt as string)
+  }
   let errors: Row[] = []
   /**
    * A refused field answers `null` beside the rest, with a `FORBIDDEN` error at its path, as GitHub answers a field
@@ -491,6 +512,27 @@ export const graphqlFake = (
         }
         const pulls = pullsOf(repo)
         return pick(field.fields, "Repository", {
+          // An empty repository has no default branch ref (https://docs.github.com/graphql/reference/objects#repository).
+          defaultBranchRef: (inner) => {
+            const dates = datesOf(repo)
+            if (dates === null) return null
+            return pick(inner.fields, "Ref", {
+              target: (target) =>
+                pick(target.fields, "Commit", {
+                  // https://docs.github.com/graphql/reference/objects#commit: `since` bounds the commit date.
+                  history: (history) => {
+                    const since = history.args.since
+                    const from = typeof since === "string" ? Date.parse(since) : Number.NEGATIVE_INFINITY
+                    return connection(
+                      history,
+                      "CommitHistory",
+                      dates.filter((at) => Date.parse(at) >= from),
+                      (at) => (node) => pick(node.fields, "Commit", { committedDate: (one) => leaf(one, at) }),
+                    )
+                  },
+                }),
+            })
+          },
           pullRequests: (inner) => connection(inner, "PullRequest", ordered(pulls, inner.args.orderBy), pullNode),
           pullRequest: (inner) => {
             const pull = pulls.find((one) => one.row.number === Number(inner.args.number))
