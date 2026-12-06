@@ -41,6 +41,21 @@ it("pulls list, commits list and releases list read the copy by state, author, d
   expect(await list("releases", "list", "repo:app")).toEqual([
     expect.objectContaining({ kind: "release", repository: APP, tag_name: "v1.0.0" }),
   ])
+  const pages = async (...args: string[]) => {
+    const [first, second] = [
+      await list(...args, "--limit", "1", "--page", "1"),
+      await list(...args, "--limit", "1", "--page", "2"),
+    ]
+    return [...first, ...second].map((one) =>
+      one.kind === "change" ? one.number : one.kind === "release" ? one.tag_name : one.title,
+    )
+  }
+  expect(await pages("pulls", "list", "state:merged")).toEqual([2, 1])
+  expect(await pages("commits", "list", 'path:"login-form.ts"')).toEqual([
+    "Merge pull request #1 from octo-org/login",
+    "login-form",
+  ])
+  expect(await pages("releases", "list")).toEqual(["v1.0.0"])
   const unknown = await runCli(["code", "pulls", "list", "author:nobody", "--json"], { keyring })
   expect(unknown.code).not.toBe(0)
   expect(unknown.err).toContain("no author nobody in the copy")
