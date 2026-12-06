@@ -11372,6 +11372,47 @@ gthb labels list [query] [options]
 
 **Example:** `gthb work labels list`, `gthb work labels list archived:include`
 
+## `gthb pulls`
+
+pulls synced to this computer, read offline
+
+### `gthb pulls search`
+
+find pull requests, their reviews and comments, and releases in the copy by their words; words only, not meaning
+
+```sh
+gthb pulls search <words> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `words` | required | every word must match, in any form and any order; a word of four letters or more finds the words it begins; "a phrase" in quote marks inside the query keeps its words together; a question finds what holds some of its words. |
+
+| Option | What it does |
+|---|---|
+| `--limit <n>` | rows per page, 1–500. Default: `50`. |
+| `--page <n>` | which page, starting at 1. Default: `1`. |
+
+**Returns:** code hit — kind, ref; every field: gthb commands info pulls search
+
+**Example:** `gthb work pulls search login form`, `gthb work pulls search "why was the cache limited?"`
+
+### `gthb pulls show`
+
+one pull request with its reviews and comments as last synced (no diff: the copy keeps none), or a release by its ref
+
+```sh
+gthb pulls show <pull-request>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or a code: ref of the pull request, of a review or a comment on it, or of a release. |
+
+**Returns:** code change detail — kind, ref; every field: gthb commands info pulls show
+
+**Example:** `gthb work pulls show octo-org/app#431`
+
 ## `gthb doctor`
 
 the state this installation is in, without connecting unless --online

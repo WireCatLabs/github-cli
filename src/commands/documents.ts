@@ -10,7 +10,8 @@ import { IDENTITY, SERVICE } from "../identity.js"
 import { chosenRepos, saveRepoDetails } from "../repos.js"
 import { githubCall, syncReads } from "./api.js"
 
-// cli-core's registry holds github with both kinds, so search all lists one account for issues and READMEs.
+// cli-core's registry holds github with its three kinds, so search all lists one account for issues, READMEs and pull
+// requests.
 export const PROVIDER_ENTRY = (() => {
   const entry = providerNamed(PROVIDER)
   if (!entry)

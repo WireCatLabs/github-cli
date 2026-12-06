@@ -79,7 +79,8 @@ const FIRST_SCREEN: FirstScreen = {
     { command: "issues list assignee:none", does: "narrow by repository, state, label or milestone" },
     { command: "issues context octo-org/app#12", does: "an issue, its newest comments, relations and gaps" },
     { command: "repos show octo-org/app", does: "description, topics, default branch and README" },
-    { command: "api pulls list --owner …", does: "pull requests and any other REST read, live" },
+    { command: "pulls search <words>", does: "synced pull requests, reviews and comments by words, offline" },
+    { command: "api pulls list --owner …", does: "any other REST read, live" },
   ],
   start: "gthb personal session start",
 }

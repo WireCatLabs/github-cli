@@ -18,7 +18,8 @@ offline. It only reads: nothing it runs changes GitHub, and it never copies your
 - Find issues and comments by their words, or by meaning after `sync --embed`, in every repository you chose.
 - List open issues by repository, label, milestone or assignee, and read one issue with its newest comments.
 - Read each repository's README, description and topics from the copy.
-- Read pull requests, reviews, commits and releases through the `api` group, which asks GitHub live.
+- Find synced pull requests, their reviews and comments, and releases by their words, offline.
+- Read commits and anything else through the `api` group, which asks GitHub live.
 - Give the same commands to Claude Code, Codex and other agents through the skill, or to any MCP app.
 
 ## What it does not do

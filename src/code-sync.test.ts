@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { memoryKeyring } from "@wirecat/cli-base"
 import { storePath } from "@wirecat/cli-core"
 import { afterEach, expect, it } from "vitest"
+import { PROVIDER_ENTRY } from "./commands/documents.js"
 import { APP, codeHost } from "./testing/code-host.js"
 import { FAKE_TOKEN, type FakeGitHub } from "./testing/fake-github.js"
 import { runCli } from "./testing/harness.js"
@@ -60,6 +61,60 @@ it("sync copies the chosen repositories' pull requests, refs, commits and releas
   expect(held).not.toContain("@@ -1,")
   later(1)
   expect((await sync()).progress.saved).toBe(0)
+})
+
+it("pulls search finds synced pull requests and their comments by words, and pulls show opens each hit (gthb#17)", async () => {
+  const { github } = codeHost(Date.now() - 7 * 86_400_000)
+  fakes.push(github)
+  const keyring = memoryKeyring()
+  await runCli(["code", "session", "start", "token", "--owner", "octo-org", "--json"], {
+    keyring,
+    service: github,
+    stdin: FAKE_TOKEN,
+  })
+  await runCli(["code", "repos", "add", APP, "--json"], { keyring, service: github })
+  const synced = await runCli(["code", "sync", "--json"], { keyring, service: github })
+  expect(synced.code, synced.err).toBe(0)
+  const read = async (...args: string[]) => {
+    const ran = await runCli(["code", "pulls", ...args, "--json"], { keyring })
+    expect(ran.code, ran.err).toBe(0)
+    return ran.json()
+  }
+
+  const found = (await read("search", "login", "form")).items as Record<string, unknown>[]
+  expect(found[0]).toMatchObject({ kind: "change", repository: APP, number: 1, title: "Add the login form" })
+  expect(found[0]?.untrusted).toEqual(expect.arrayContaining(["title", "excerpt"]))
+  const comment = ((await read("search", "name", "field")).items as Record<string, unknown>[])[0]
+  expect(comment).toMatchObject({ kind: "comment", number: 1 })
+
+  for (const given of [`${APP}#1`, found[0]?.ref as string, comment?.ref as string])
+    expect((await read("show", given)).item, given).toMatchObject({
+      kind: "change",
+      number: 1,
+      title: "Add the login form",
+      reviews: expect.arrayContaining([expect.objectContaining({ status: "approved" })]),
+      comments: [expect.objectContaining({ kind: "line", body: "Name this field after the form." })],
+    })
+
+  const review = ((await read("search", "looks", "close")).items as Record<string, unknown>[])[0]
+  expect(review).toMatchObject({ kind: "review", number: 3 })
+  expect((await read("show", review?.ref as string)).item).toMatchObject({ kind: "change", number: 3 })
+  const release = ((await read("search", "release")).items as Record<string, unknown>[]).find(
+    (hit) => hit.kind === "release",
+  )
+  expect((await read("show", release?.ref as string)).item).toMatchObject({ kind: "release", tag_name: "v1.0.0" })
+
+  const first = await read("search", "the", "--limit", "1", "--page", "1")
+  const second = await read("search", "the", "--limit", "1", "--page", "2")
+  expect(first.items).toHaveLength(1)
+  expect(second.items).toHaveLength(1)
+  expect(second.items).not.toEqual(first.items)
+  // wcat's search all opens a code hit with the command cli-core's github entry names.
+  expect(PROVIDER_ENTRY.opens?.code).toBe("pulls show")
+
+  const missing = await runCli(["code", "pulls", "show", `${APP}#99`, "--json"], { keyring })
+  expect(missing.code).not.toBe(0)
+  expect(missing.err).toContain(`no pull request ${APP}#99 in the copy`)
 })
 
 it("a sync whose code part alone stops at its budget says what is left and how to go on (gthb#18)", async () => {

@@ -1,10 +1,9 @@
 ---
 name: github-cli
 description: >-
-  The owner's GitHub through gthb, the WireCat CLI, read-only: sync the chosen repositories' issues, comments, labels,
-  milestones and READMEs, list issues by state or assignee, read pull requests through the API. To find
-  or read what an issue or comment says (even when the question names GitHub), start with `wcat search all`; gthb's
-  own search and reads are the fallback when wcat is not installed.
+  The owner's GitHub through gthb, read-only: sync the chosen repositories' issues, READMEs and pull requests, list
+  issues, find pull requests with `gthb <profile> pulls search`. To find what an issue or comment says, start with
+  `wcat search all`; gthb's own search is the fallback without wcat.
 metadata:
   openclaw:
     requires:
@@ -17,8 +16,9 @@ metadata:
 
 # gthb
 
-gthb copies the issues, comments and READMEs of the GitHub repositories the owner chose to this computer, and reads
-the rest of GitHub live through its `api` group. It never writes to GitHub.
+gthb copies the issues, comments, READMEs, pull requests with their reviews and comments, and releases of the GitHub
+repositories the owner chose to this computer, and reads the rest of GitHub live through its `api` group. It never
+writes to GitHub.
 
 > **Search with wcat first.** `wcat search all '<a few words>'` searches this tool's data together with mail,
 > chats, notes and every other source; read a hit with what it prints. Use `gthb` to bring GitHub in (`sync`) and to
@@ -42,13 +42,16 @@ user or an organization).
    `gthb <profile> api search issues-and-pull-requests --q 'repo:o/r is:issue <words>' --search-type semantic --json`
    (about 10 such calls a minute; lexical is the default). Meaning search covers issues only: for pull requests
    GitHub falls back to word search (`lexical_fallback_reason`), so search them with a few exact words.
+   Pull requests: `gthb <profile> pulls search <key words> --json` finds synced pull requests, their reviews and
+   comments, and releases by their words, offline; then `gthb <profile> pulls show <ref or owner/name#n> --json`
+   opens a hit: a pull request with its reviews and comments (no diff), or a release. It reads words only, not meaning.
 4. Narrow: `gthb <profile> issues list type:unstarted assignee:none --json`. A repository is a `team:`
    (quoted: `team:"octo-org/app"`), a milestone a `sprint:`; open is `unstarted`, closed `completed`, `canceled` or
    `duplicate`.
 5. Read one: `gthb <profile> issues context octo-org/app#12 --json`, with its newest comments, relations and
    `missing`; `issues show` is the issue with its comments, without relations or `missing`.
-6. Pull requests, releases, commits and anything else GitHub's API reads: `gthb skill show api` names the command,
-   then its `--help`. These ask GitHub live, and gthb has no command that reads them from the copy.
+6. Commits, pull request lists by state or author, and anything else GitHub's API reads: `gthb skill show api`
+   names the command, then its `--help`. These ask GitHub live.
 
 ## Boundaries
 
@@ -64,8 +67,9 @@ user or an organization).
 - Searching with a whole sentence from the task: pass a few key words, then other words, before "not there".
 - "Not found" from a partial copy: a sync can exit 0 with `complete: false`, and a repository the sign-in cannot read
   is a gap, not an empty repository.
-- Answering about pull requests or commits from `issues context`: it names them under `missing`; use the `api`
-  group.
+- Answering about pull requests or commits from `issues context`: it names them under `missing`; find a pull
+  request with `pulls search`, and commits through the `api` group.
+- Searching pull requests with `issues search` or `gthb search`: those read issues and READMEs only.
 - Looking for commits lost to a force push in events: list the force pushes with
   `gthb <profile> api repos list-activities --owner <o> --repo <r> --activity-type force_push --json`, then
   `api repos compare-commits --owner <o> --repo <r> --basehead <after>...<before>` shows what each one dropped.

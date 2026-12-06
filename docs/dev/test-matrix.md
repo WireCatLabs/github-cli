@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1814 ✅ · 1184 ⛔ · 0 ❌** — 693 commands, 2305 options.
+**1818 ✅ · 1184 ⛔ · 0 ❌** — 695 commands, 2307 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2926,6 +2926,10 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `labels list` |  | ✅ |  |
 | `labels list` | `--limit` | ✅ |  |
 | `labels list` | `--page` | ✅ |  |
+| `pulls search` |  | ✅ |  |
+| `pulls search` | `--limit` | ✅ |  |
+| `pulls search` | `--page` | ✅ |  |
+| `pulls show` |  | ✅ |  |
 | `doctor` |  | ✅ |  |
 | `doctor` | `--online` | ✅ |  |
 | `doctor reports show` |  | ⛔ | cli-core's appDoctorCommand; its app-mcp-command test creates and shows a report |

@@ -8609,6 +8609,32 @@
     },
     {
       "path": [
+        "pulls",
+        "search"
+      ],
+      "summary": "find pull requests, their reviews and comments, and releases in the copy by…",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "pulls.search",
+      "entity": "code_hit"
+    },
+    {
+      "path": [
+        "pulls",
+        "show"
+      ],
+      "summary": "one pull request with its reviews and comments as last synced (no diff: the…",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "pulls.show",
+      "entity": "code_change_detail"
+    },
+    {
+      "path": [
         "doctor"
       ],
       "summary": "the state this installation is in, without connecting unless --online",
