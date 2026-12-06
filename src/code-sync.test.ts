@@ -50,6 +50,21 @@ it("sync copies the chosen repositories' pull requests, refs, commits and releas
   }).toEqual({ repositories: 1, refs: 6, changes: 4, releases: 1 })
   expect(first.progress.saved).toBeGreaterThan(12)
   expect(first.repositories).toEqual([expect.objectContaining({ repository: "101", backfillDone: true })])
+  const status = await runCli(["code", "status", "--json"], { keyring })
+  expect(status.code, status.err).toBe(0)
+  const [code] = (status.json().item as { code: Record<string, unknown>[] }).code
+  expect(code).toMatchObject({
+    repository: APP,
+    job: `code ${APP} pull requests`,
+    done: 4,
+    total: 4,
+    queued: 0,
+    state: "complete",
+  })
+  expect(code?.revisions).toBeGreaterThan(0)
+  expect(code?.line).toMatch(
+    /^code octo-org\/app pull requests code: 4 of 4 \(100%\), 0 left — complete, .*; \d+ commits, 0 reads queued$/,
+  )
   // The fake answers every file and line comment with its diff: none of it may reach the store's files.
   const store = storePath(process.env)
   const held = [store, `${store}-wal`]

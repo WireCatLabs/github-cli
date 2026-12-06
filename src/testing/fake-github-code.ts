@@ -990,6 +990,7 @@ export const codeFake = (kit: FakeKit) => {
       })
     },
     (field) => kit.denied(`graphql:${field}`),
+    (repo) => ({ commits: stateOf(repo).commits, head: stateOf(repo).branches.get(defaultBranch(repo)) }),
   )
 
   const faults = {

@@ -8,6 +8,7 @@ import { githubCodeSource } from "../github/code-source.js"
 import { IDENTITY } from "../identity.js"
 import { chosenRepos, saveRepoPulls } from "../repos.js"
 import type { SyncReads } from "./api.js"
+import { codeProgress } from "./code-progress.js"
 import { estimateLine, firstSyncPulls } from "./first-sync.js"
 
 type Issue = NonNullable<DocumentSyncOutcome["meta"]["issues"]>[number]
@@ -85,32 +86,39 @@ export const withCodeSync =
       const reads = gthb.reads(command)
       const graphql = gthb.graphql(command)
       try {
-        const estimates = await firstSyncPulls(command, {
+        const { estimates, plans } = await firstSyncPulls(command, {
           run,
           repos: chosenRepos(profile, env),
           graphql,
           budget: args.budget,
           profile,
           env,
+          now: nowOf(command),
         })
+        const progress = codeProgress(run, plans, profile)
+        await progress.start(new Set(estimates.map((one) => one.repository)))
         const report = await syncCode(
-          githubCodeSource({
-            repos: chosenRepos(profile, env),
-            call: reads.call.withHeaders,
-            repository: reads.repository,
-            graphql,
-            widened: (repo) => saveRepoPulls(profile, env, repo.id, "all"),
-            now: nowOf(command),
-          }),
+          progress.watched(
+            githubCodeSource({
+              repos: chosenRepos(profile, env),
+              call: progress.counted(reads.call.withHeaders),
+              repository: reads.repository,
+              graphql: progress.counted(graphql),
+              widened: (repo) => saveRepoPulls(profile, env, repo.id, "all"),
+              now: nowOf(command),
+            }),
+          ),
           run.store,
           run.account,
           {
             budget: args.budget,
+            // The same clock as the commit count before it, so both see one floor.
+            now: nowOf(command)(),
             ...(args.rescan ? { rescan: true } : {}),
             ...(allowDeletions ? { allowDeletions } : {}),
             ...(signal ? { signal } : {}),
           },
-        )
+        ).finally(progress.end)
         return { report, estimates }
       } finally {
         await run.close?.()

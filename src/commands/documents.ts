@@ -106,4 +106,5 @@ export const githubDocuments = () =>
     coverage: "the README of each repository repos add chose",
     sourceFolders: true,
     tracker: true,
+    code: { changes: "pull requests", revisions: "commits" },
   })
