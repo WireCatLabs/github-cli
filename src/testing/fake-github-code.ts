@@ -1013,5 +1013,5 @@ export const codeFake = (kit: FakeKit) => {
     },
   }
 
-  return { answers, builders: { ...builders, ...faults }, graphql }
+  return { answers, builders: { ...builders, ...faults }, graphql, stateOf, reach, chronological, defaultBranch }
 }

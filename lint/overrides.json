@@ -26,5 +26,47 @@
     "reason": "two sign-ins share one profile (#38): cli-core's oauthSessionCommand gives the device start, tokenSessionCommand the token's, and each one's status, end and list sees only its own entry, so gthb's say which of the two the profile holds. Goes when cli-core's session commands take more than one method",
     "owner": "@leemour",
     "review_after": "2027-02-15"
+  },
+  {
+    "rule": "unknown-verb",
+    "target": "repos branches",
+    "reason": "gthb#32: a repository's branches with ahead, behind and merged, live; GitHub's own noun for the list, under the repository it belongs to. No vocabulary view says 'list the parts of one record' yet",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
+  },
+  {
+    "rule": "unknown-verb",
+    "target": "repos force-pushes",
+    "reason": "gthb#32: a repository's force pushes and the commits each dropped; GitHub's activity type `force_push`. Same gap as `repos branches`",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
+  },
+  {
+    "rule": "unknown-verb",
+    "target": "people activity",
+    "reason": "gthb#32: one person's pull requests, reviews, issues and commits over a window; 'activity' is GitHub's word for it. The vocabulary has no view for a person's work over time",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
+  },
+  {
+    "rule": "unknown-verb",
+    "target": "api graphql",
+    "reason": "gthb#32: one read-only GraphQL query beside the REST operations of the api group; named after the protocol as `gh api graphql` is. A raw-query verb for the api group belongs in cli-base's vocabulary",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
+  },
+  {
+    "rule": "option-role",
+    "target": "api graphql --variables",
+    "reason": "gthb#32: the GraphQL query's variables as one JSON object, GraphQL's own word; no vocabulary role takes a JSON object",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
+  },
+  {
+    "rule": "option-role",
+    "target": "repos branches --unmerged",
+    "reason": "gthb#32: only branches whose work has not reached the default branch; a filter switch with no vocabulary role, as git's `branch --no-merged`",
+    "owner": "@leemour",
+    "review_after": "2027-01-15"
   }
 ]

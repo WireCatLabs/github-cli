@@ -7881,6 +7881,18 @@
     },
     {
       "path": [
+        "api",
+        "graphql"
+      ],
+      "summary": "one read-only GraphQL query to GitHub; mutations and code are refused",
+      "effects": {
+        "remote": "read",
+        "local": "read"
+      },
+      "permission": "api.graphql"
+    },
+    {
+      "path": [
         "repos",
         "add"
       ],
@@ -7930,6 +7942,58 @@
       },
       "permission": "repos.remove",
       "entity": "github_repo"
+    },
+    {
+      "path": [
+        "repos",
+        "branches"
+      ],
+      "summary": "a repository's branches: last commit, ahead and behind, merged or not, live",
+      "effects": {
+        "remote": "read",
+        "local": "read"
+      },
+      "permission": "repos.branches",
+      "entity": "github_branches"
+    },
+    {
+      "path": [
+        "repos",
+        "force-pushes"
+      ],
+      "summary": "a repository's force pushes and the commits each one dropped, live",
+      "effects": {
+        "remote": "read",
+        "local": "read"
+      },
+      "permission": "repos.force-pushes",
+      "entity": "github_force_pushes"
+    },
+    {
+      "path": [
+        "repos",
+        "stats"
+      ],
+      "summary": "pull request, review, issue, check and release numbers over a window, live",
+      "effects": {
+        "remote": "read",
+        "local": "read"
+      },
+      "permission": "repos.stats",
+      "entity": "github_repo_stats"
+    },
+    {
+      "path": [
+        "people",
+        "activity"
+      ],
+      "summary": "one person's pull requests, reviews, issues and commits, live",
+      "effects": {
+        "remote": "read",
+        "local": "read"
+      },
+      "permission": "people.activity",
+      "entity": "github_person_activity"
     },
     {
       "path": [

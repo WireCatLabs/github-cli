@@ -18,6 +18,11 @@ describe("each remote command runs inside cli-core's run", () => {
       "session start": ["personal", "session", "start"],
       "session start token": ["personal", "session", "start", "token", "--owner", "octo-org"],
       "session status": ["personal", "session", "status", "--check"],
+      "repos branches": ["personal", "repos", "branches", "octo-org/app"],
+      "repos force-pushes": ["personal", "repos", "force-pushes", "octo-org/app"],
+      "repos stats": ["personal", "repos", "stats", "octo-org/app"],
+      "people activity": ["personal", "people", "activity", "octo-owner"],
+      "api graphql": ["personal", "api", "graphql", "query { viewer { login } }"],
     },
     skip: {
       ...Object.fromEntries(

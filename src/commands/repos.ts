@@ -23,6 +23,9 @@ import { IDENTITY } from "../identity.js"
 import { grants, installationsOf, notGranted } from "../installations.js"
 import { chooseRepo, chosenRepos, refuseOtherOwner, splitName, unchooseRepo } from "../repos.js"
 import { githubCall } from "./api.js"
+import { branchesCommand } from "./branches.js"
+import { forcePushesCommand } from "./force-pushes.js"
+import { repoStatsCommand } from "./repo-stats.js"
 
 const CLI = IDENTITY.command
 
@@ -259,5 +262,6 @@ export const reposCommand = (): Command => {
     "the GitHub repositories this profile copies",
   )
   for (const one of [addCommand(), listCommand(), showCommand(), removeCommand()]) repos.addCommand(one)
+  for (const one of [branchesCommand(), forcePushesCommand(), repoStatsCommand()]) repos.addCommand(one)
   return repos
 }

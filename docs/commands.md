@@ -10218,6 +10218,24 @@ gthb api users list-ssh-signing-keys-for-user [options]
 
 **Example:** `gthb personal api users list-ssh-signing-keys-for-user --username <value>`
 
+### `gthb api graphql`
+
+one read-only GraphQL query to GitHub; mutations and code are refused
+
+```sh
+gthb api graphql <query> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `query` | required | the GraphQL query document; a mutation or subscription is refused before sending. |
+
+| Option | What it does |
+|---|---|
+| `--variables <json>` | the query's variables as a JSON object. |
+
+**Example:** `gthb work api graphql 'query { viewer { login } }' --json`, `gthb work api graphql 'query($o: String!, $r: String!) { repository(owner: $o, name: $r) { refs(refPrefix: "refs/heads/", first: 50) { nodes { name target { ... on Commit { committedDate } } } } } }' --variables '{"o":"octo-org","r":"app"}' --json`
+
 ## `gthb repos`
 
 the GitHub repositories this profile copies
@@ -10289,6 +10307,92 @@ gthb repos remove <repo>
 **Returns:** github repo — id, name, owner, added, removed; every field: gthb commands info repos remove
 
 **Example:** `gthb work repos remove octo-org/app`
+
+### `gthb repos branches`
+
+a repository's branches: last commit, ahead and behind, merged or not, live
+
+```sh
+gthb repos branches <repo> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as owner/name, such as octo-org/app. |
+
+| Option | What it does |
+|---|---|
+| `--unmerged` | only branches whose work has not reached the default branch, or may not have. |
+| `--before-time <time>` | only branches whose last commit came before this time: 90d, or a date. |
+
+**Returns:** github branches — repo, default_branch, before_time, unmerged_only, counts, branches, untrusted, before_time_local; every field: gthb commands info repos branches
+
+**Example:** `gthb work repos branches octo-org/app --json`, `gthb work repos branches octo-org/app --unmerged --before-time 90d --json`
+
+### `gthb repos force-pushes`
+
+a repository's force pushes and the commits each one dropped, live
+
+```sh
+gthb repos force-pushes <repo> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as owner/name, such as octo-org/app. |
+
+| Option | What it does |
+|---|---|
+| `--since <time>` | from this time on: 30d, or a date. Default: `90d`. |
+| `--limit <n>` | how many force pushes, newest first, up to 50. Default: `20`. |
+
+**Returns:** github force pushes — repo, since, counts, force_pushes, untrusted, since_local; every field: gthb commands info repos force-pushes
+
+**Example:** `gthb work repos force-pushes octo-org/app --json`, `gthb work repos force-pushes octo-org/app --since 2026-11-01 --limit 5 --json`
+
+### `gthb repos stats`
+
+pull request, review, issue, check and release numbers over a window, live
+
+```sh
+gthb repos stats <repo> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `repo` | required | the repository as owner/name, such as octo-org/app. |
+
+| Option | What it does |
+|---|---|
+| `--since <time>` | from this time on: 30d, or a date. Default: `90d`. |
+
+**Returns:** github repo stats — repo, since, pulls, reviews, issues, checks, releases, untrusted, and 1 more; every field: gthb commands info repos stats
+
+**Example:** `gthb work repos stats octo-org/app --json`, `gthb work repos stats octo-org/app --since 30d --json`
+
+## `gthb people`
+
+people on GitHub, read live
+
+### `gthb people activity`
+
+one person's pull requests, reviews, issues and commits, live
+
+```sh
+gthb people activity <login> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `login` | required | the person's GitHub login, such as octocat. |
+
+| Option | What it does |
+|---|---|
+| `--since <time>` | from this time on: 14d, or a date. Default: `30d`. |
+
+**Returns:** github person activity — login, owner, since, pulls_opened, pulls_merged, pulls_reviewed, issues_opened, commits, and 3 more; every field: gthb commands info people activity
+
+**Example:** `gthb work people activity octocat --json`, `gthb work people activity octocat --since 14d --json`
 
 ## `gthb folders`
 
