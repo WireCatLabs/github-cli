@@ -4,8 +4,8 @@ You or your agent find the issue behind a question, see what is still open in a 
 terminal or by a request in your own words. The agent runs the same commands, so every example here is also a request
 you can make.
 
-Issues, comments and READMEs come from a copy on your computer, so lists and search answer at once, even offline.
-Pull requests, commits and releases are read from GitHub when you ask. You need a signed-in profile, as
+Issues, comments, READMEs, pull requests, commits and releases come from a copy on your computer, so lists and search
+answer at once, even offline. The rest of GitHub is read when you ask. You need a signed-in profile, as
 [install](installation.md) shows.
 
 **On this page:**
@@ -128,8 +128,18 @@ gthb work pulls search cache limit
 gthb work pulls show octo-org/app#431                  # or the ref a search hit printed
 ```
 
-Commits, and pull request lists by state or author, come through the `api` group: it asks GitHub live, one command
-for each of GitHub's read operations, and needs the network.
+`pulls list`, `commits list` and `releases list` list the copy newest first, narrowed by `field:value` terms, also
+with no request to GitHub:
+
+```sh
+gthb work pulls list state:open author:octocat         # repo:, state:, author:, created:, updated:, merged:
+gthb work pulls list merged>=7d
+gthb work commits list repo:app date>=2026-11-01       # repo:, author:, date:, path:
+gthb work releases list 'repo:"octo-org/app"'          # repo:, date:
+```
+
+A repository's `owner/name` and a path go in quote marks; its name alone does not. Anything else comes through the
+`api` group: it asks GitHub live, one command for each of GitHub's read operations, and needs the network.
 
 ```sh
 gthb work api list                                     # every operation, without calling GitHub

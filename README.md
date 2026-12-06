@@ -32,8 +32,10 @@
 - **READMEs beside the issues.** Each repository's README, description and topics are in the copy too.
 - **Pull requests by their words.** Synced pull requests, their reviews and comments, and releases are found by
   their words offline, and each opens with its reviews and comments.
-- **The rest of GitHub when you need it.** Commits and anything else through the `api` group, which asks GitHub
-  live, read operations only.
+- **Pull requests, commits and releases by state, author and date.** Open pull requests by an author, what merged
+  last week, a repository's commits since a date, its releases: listed offline from the copy.
+- **The rest of GitHub when you need it.** Anything else through the `api` group, which asks GitHub live, read
+  operations only.
 - **Your open issues as your tasks.** Issues assigned to you become tasks in WireCat, and close when the issue does.
 
 ```text
@@ -135,6 +137,10 @@ gthb work search "release checklist"
 ### Pull requests, commits, releases and the rest of GitHub's API
 
 ```sh
+gthb work pulls list state:open author:octocat  # pull requests by state, author, repository or date, offline
+gthb work pulls list merged>=7d                 # merged in the last 7 days
+gthb work commits list repo:app date>=2026-11-01  # a repository's commits since a date; also author: and path:
+gthb work releases list 'repo:"octo-org/app"'   # releases, newest first
 gthb work pulls search cache limit              # pull requests, reviews, comments and releases, by words, offline
 gthb work pulls show octo-org/app#431           # one pull request with its reviews and comments, no diff
 gthb work api list                              # every read operation, without calling GitHub
@@ -142,9 +148,12 @@ gthb skill show api                             # the operations by group, with 
 ```
 
 `sync` copies pull requests with their reviews and comments, commits, branches, tags and releases into the store too.
-`pulls search` finds pull requests, their reviews and comments, and releases there by their words, and `pulls show`
-opens one with what search printed. Commits and pull request lists by state or author come through the `api`
-group.
+`pulls list`, `commits list` and `releases list` list them from there, newest first, narrowed by `field:value`
+terms: `repo:`, `state:` (`open`, `closed`, `merged`), `author:`, `created:`, `updated:` and `merged:` for pull
+requests; `repo:`, `author:`, `date:` and `path:` for commits; `repo:` and `date:` for releases. A repository's
+`owner/name` and a path go in quote marks (`'repo:"octo-org/app"'`); its name alone does not. `pulls search` finds
+pull requests, their reviews and comments, and releases by their words, and `pulls show` opens one with the ref a
+list or a search printed.
 
 Before the first sync of a repository with many pull requests, `sync` in a terminal says how many and how long, and
 asks whether to read them all or those updated in the last 90 days. A script or an agent is not asked: it reads them

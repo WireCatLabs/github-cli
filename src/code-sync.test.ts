@@ -132,6 +132,40 @@ it("pulls search finds synced pull requests and their comments by words, and pul
   expect(missing.err).toContain(`no pull request ${APP}#99 in the copy`)
 })
 
+it("pulls list, commits list and releases list read the copy by state, author, date and path (gthb#17)", async () => {
+  const { github } = codeHost(Date.now() - 7 * 86_400_000)
+  fakes.push(github)
+  const keyring = memoryKeyring()
+  await runCli(["code", "session", "start", "token", "--owner", "octo-org", "--json"], {
+    keyring,
+    service: github,
+    stdin: FAKE_TOKEN,
+  })
+  await runCli(["code", "repos", "add", APP, "--json"], { keyring, service: github })
+  expect((await runCli(["code", "sync", "--json"], { keyring, service: github })).code).toBe(0)
+  const list = async (...args: string[]) => {
+    const ran = await runCli(["code", ...args, "--json"], { keyring })
+    expect(ran.code, ran.err).toBe(0)
+    return ran.json().items as Record<string, unknown>[]
+  }
+
+  expect((await list("pulls", "list", "state:open")).map((one) => one.number).sort()).toEqual([3, 4])
+  expect((await list("pulls", "list", "state:merged", "repo:app")).map((one) => one.number)).toEqual([2, 1])
+  const mine = await list("pulls", "list", "author:Octo-Org", `repo:"${APP}"`)
+  expect(mine).toHaveLength(4)
+  expect(mine[0]).toMatchObject({ kind: "change", repository: APP, author: "octo-org" })
+  // A commit inside a pull request has no files of its own in the copy: it matches by the pull request's.
+  const login = await list("commits", "list", 'path:"login-form.ts"')
+  expect(login.map((one) => one.title)).toContain("login-form")
+  expect((await list("commits", "list", "repo:app")).length).toBeGreaterThan(5)
+  expect(await list("releases", "list")).toEqual([
+    expect.objectContaining({ kind: "release", repository: APP, tag_name: "v1.0.0" }),
+  ])
+  const unknown = await runCli(["code", "pulls", "list", "author:nobody", "--json"], { keyring })
+  expect(unknown.code).not.toBe(0)
+  expect(unknown.err).toContain("no author nobody in the copy")
+})
+
 it("a sync whose code part alone stops at its budget says what is left and how to go on (gthb#18)", async () => {
   const { github } = codeHost(Date.now() - 7 * 86_400_000)
   fakes.push(github)

@@ -58,7 +58,8 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
 /**
  * cli-core's tracker commands over the chosen repositories (`sync`, `issues list|show|search`, the lists) and its
  * documents commands over their READMEs; the one `sync` then reads the READMEs and the code domain after the issues.
- * `pulls search|show` read the synced pull requests, reviews, comments and releases from the store.
+ * `pulls list|search|show`, `commits list` and `releases list` read the synced pull requests, reviews, comments,
+ * commits and releases from the store.
  */
 export const trackerCommands = (): Command[] => {
   const library = githubDocuments()
@@ -78,6 +79,12 @@ export const trackerCommands = (): Command[] => {
     },
   })
   holder.commands.find((one) => one.name() === "issues")?.addCommand(contextCommand(openTracker))
-  addCodeCommands(holder, { app: IDENTITY, open: openTracker, words: { one: "pull request", many: "pulls" } })
+  addCodeCommands(holder, {
+    app: IDENTITY,
+    open: openTracker,
+    words: { one: "pull request", many: "pulls" },
+    revisions: { one: "commit", many: "commits" },
+    releases: { one: "release", many: "releases" },
+  })
   return [...library.commands, ...holder.commands]
 }

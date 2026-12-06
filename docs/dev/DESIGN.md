@@ -98,7 +98,16 @@ Languages: en.
   `owner/name#n` or any `code:` ref `search` prints (a review's or comment's ref opens its pull request), with no
   diff. cli-core's github provider entry names the `code` kind with `opens.code: "pulls show"`, so `wcat search all`
   finds pull requests too once wcat runs cli-core 3.15.0 or newer. Words only: no meaning search, no `repo:`/`from:`
-  fields. Lists of pull requests by state or author, commits and revisions are not built; the `api` group reads them.
+  fields.
+- **Pull requests, commits and releases are listed from the copy** (gthb#17, cli-core#3778, 2026-12-06). The
+  2026-12-03 usability study sent 7 of 14 questions to the live `api` group although `sync` had copied the rows.
+  `addCodeCommands` also mounts `pulls list`, and its `revisions`/`releases` options mount `commits list` and
+  `releases list`, newest first, paged, narrowed by query terms (WC-CMD-20), not by the `--state`/`--author`/`--since`
+  flags the issue named: `repo:`, `state:`, `author:` (a login, an e-mail or GitHub's user id), `created:`,
+  `updated:`, `merged:`; commits `repo:`, `author:`, `date:`, `path:`; releases `repo:`, `date:`. A commit inside a
+  pull request matches `path:` by the pull request's files, since the sync reads no files for it
+  (`revisionFiles: "outside-changes"`). `closed` is closed without merging, where `gh pr list --state closed` also
+  returns merged ones. A branch's commits (`ref:`) need the ancestry walk and still come from the `api` group.
 - **Text from other people is untrusted**: issue titles and bodies, comments, names, labels, milestones, links.
 
 ## Known differences from the plan
