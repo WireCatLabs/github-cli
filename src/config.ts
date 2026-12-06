@@ -5,8 +5,13 @@ import {
   serviceApiOperations,
   serviceApiPermissions,
   settingsFor,
+  TRACKER_WRITE_DEFAULTS,
+  TRACKER_WRITE_EXTRA_KEYS,
+  TRACKER_WRITE_KEYS,
+  trackerAlsoChecks,
 } from "@wirecat/cli-core"
 import * as manifest from "./generated/manifest.js"
+import { GITHUB_WRITES } from "./github/writer.js"
 import { IDENTITY, SERVICE } from "./identity.js"
 
 /**
@@ -81,6 +86,22 @@ export const API = {
   },
 } satisfies ServiceApiPermissionsInput & { service: string }
 
-export const permissions = commandPermissions(serviceApiPermissions(API))
+/**
+ * The issue writes, each `deny` until the owner sets its own key (NEED-3013): a broader `issues: allow` keeps the
+ * built-in `deny`, as a built-in level only tightens (WC-PERM-7). Each notifies people on GitHub, which WC-PERM-22
+ * keeps at `deny` until allowed; over MCP `ask` goes ahead (WC-MCP-7).
+ */
+export const WRITE_DEFAULTS = {
+  ...Object.fromEntries(GITHUB_WRITES.map((write) => [TRACKER_WRITE_KEYS[write], "deny" as const])),
+  ...TRACKER_WRITE_DEFAULTS,
+}
+
+const api = serviceApiPermissions(API)
+
+export const permissions = commandPermissions({
+  extra: [...api.extra, ...TRACKER_WRITE_EXTRA_KEYS],
+  defaults: { ...api.defaults, ...WRITE_DEFAULTS },
+  alsoChecks: (path) => [...api.alsoChecks(path), ...trackerAlsoChecks()(path)],
+})
 
 export const configuration: Configuration = settingsFor(IDENTITY, { permissions })

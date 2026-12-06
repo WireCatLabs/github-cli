@@ -34,7 +34,7 @@ const artifacts = generate(
   ],
   {
     banner: ["Source: spec/gthb/, checked against provenance.json", "Run: pnpm generate"],
-    // scripts/spec-model.ts keeps reads only, so no method misleads and no POST is offered.
+    // scripts/spec-model.ts keeps reads and three issue writes, which the read-only `api` group does not offer.
     overrides: {},
     readingPosts: false,
     // No `fromPath`: a name from the path repeats the group word (`api issues repos-issues-get`), and GitHub's

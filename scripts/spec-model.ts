@@ -26,21 +26,28 @@ export const parseSpec = (text: string): unknown => {
 
 const PATCHES: SpecPatch[] = []
 
-// The CLI only reads (plan, section 4), so only GitHub's GET operations are generated: the 614 writes would double
-// src/generated/, and one of them, POST /markdown/raw, takes a text/plain body the generator cannot adapt. What the
-// reads may not show, code and secrets, is `limits` in src/config.ts.
+// Only GitHub's GET operations are generated, and the writes the tracker writer sends (src/github/writer.ts): the
+// other writes would double src/generated/, and one of them, POST /markdown/raw, takes a text/plain body the generator
+// cannot adapt. The `api` group offers reads only (`limits` in src/config.ts), so these writes are not raw commands.
 type Node = Record<string, unknown>
+
+export const WRITES: Readonly<Record<string, readonly string[]>> = {
+  "/repos/{owner}/{repo}/issues": ["post"],
+  "/repos/{owner}/{repo}/issues/{issue_number}": ["patch"],
+  "/repos/{owner}/{repo}/issues/{issue_number}/comments": ["post"],
+}
 
 export const readsOnly = (document: Node): { document: Node; dropped: string[] } => {
   let writes = 0
   const paths = Object.entries(document.paths as Record<string, Node>).flatMap(([path, item]) => {
-    const { get, parameters } = item as { get?: Node; parameters?: unknown }
-    writes += Object.keys(item).filter((key) => key !== "parameters" && key !== "get").length
-    return get ? [[path, { ...(parameters ? { parameters } : {}), get }]] : []
+    const kept = new Set(["parameters", "get", ...(WRITES[path] ?? [])])
+    writes += Object.keys(item).filter((key) => !kept.has(key)).length
+    const operations = Object.entries(item).filter(([key]) => kept.has(key))
+    return operations.some(([key]) => key !== "parameters") ? [[path, Object.fromEntries(operations)]] : []
   })
   return {
     document: { ...document, paths: Object.fromEntries(paths) },
-    dropped: [`left out ${writes} operations that write: the CLI is read-only`],
+    dropped: [`left out ${writes} operations that write: the CLI sends only the issue writes of src/github/writer.ts`],
   }
 }
 

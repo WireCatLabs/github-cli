@@ -171686,6 +171686,138 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "issue",
     },
   },
+  IssuesCreateRequest: {
+    type: "object",
+    properties: {
+      title: {
+        description: "The title of the issue.",
+        type: "union",
+        of: [
+          {
+            type: "string",
+          },
+          {
+            type: "integer",
+          },
+        ],
+      },
+      body: {
+        description: "The contents of the issue.",
+        type: "string",
+      },
+      status: {
+        description:
+          "The initial status of the issue. Can be `Backlog`, `Todo`, `In progress`, or `In review`. If omitted, the issue starts in `Backlog`. If you do not have permission to set the status, the supplied value is ignored and the issue starts in `Backlog`. Cannot be `null` or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.",
+        type: "string",
+      },
+      assignee: {
+        description:
+          "Login for the user that this issue should be assigned to. _NOTE: Only users with push access can set the assignee for new issues. The assignee is silently dropped otherwise. **This field is closing down.**_",
+        nullable: true,
+        type: "string",
+      },
+      milestone: {
+        nullable: true,
+        type: "union",
+        of: [
+          {
+            type: "string",
+          },
+          {
+            description:
+              "The `number` of the milestone to associate this issue with. _NOTE: Only users with push access can set the milestone for new issues. The milestone is silently dropped otherwise._",
+            type: "integer",
+          },
+        ],
+      },
+      labels: {
+        description:
+          "Labels to associate with this issue. _NOTE: Only users with push access can set labels for new issues. Labels are silently dropped otherwise._",
+        type: "array",
+        items: {
+          type: "union",
+          of: [
+            {
+              type: "string",
+            },
+            {
+              type: "object",
+              properties: {
+                id: {
+                  type: "integer",
+                },
+                name: {
+                  type: "string",
+                },
+                description: {
+                  nullable: true,
+                  type: "string",
+                },
+                color: {
+                  nullable: true,
+                  type: "string",
+                },
+              },
+              required: [],
+            },
+          ],
+        },
+      },
+      assignees: {
+        description:
+          "Logins for Users to assign to this issue. _NOTE: Only users with push access can set assignees for new issues. Assignees are silently dropped otherwise._",
+        type: "array",
+        items: {
+          type: "string",
+        },
+      },
+      issue_field_values: {
+        description:
+          "An array of issue field values to set on this issue. Each field value must include the field ID and the value to set. Issue fields must be enabled for the repository owner. Field values are silently dropped otherwise.",
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            field_id: {
+              description: "The ID of the issue field to set",
+              type: "integer",
+            },
+            value: {
+              description: "The value to set for the field. For multi-select fields, provide an array of option names.",
+              type: "union",
+              of: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "number",
+                },
+                {
+                  type: "array",
+                  items: {
+                    type: "string",
+                  },
+                },
+              ],
+            },
+          },
+          required: ["field_id", "value"],
+        },
+      },
+      type: {
+        description:
+          "The name of the issue type to associate with this issue. _NOTE: Only users with push access can set the type for new issues. The type is silently dropped otherwise._",
+        nullable: true,
+        type: "string",
+      },
+      parent_issue_id: {
+        description:
+          "The id of the parent issue to add this issue to as a sub-issue. _NOTE: Only users with triage access to both the parent issue's repository and this repository can set the parent issue._",
+        type: "integer",
+      },
+    },
+    required: ["title"],
+  },
   IssuesListCommentsForRepoResponse: {
     type: "array",
     items: {
@@ -171706,6 +171838,430 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       type: "ref",
       ref: "issue-event",
     },
+  },
+  IssuesUpdateRequest: {
+    type: "object",
+    properties: {
+      title: {
+        description: "The title of the issue.",
+        nullable: true,
+        type: "union",
+        of: [
+          {
+            type: "string",
+          },
+          {
+            type: "integer",
+          },
+        ],
+      },
+      body: {
+        description: "The contents of the issue.",
+        nullable: true,
+        type: "string",
+      },
+      assignee: {
+        description: "Username to assign to this issue. **This field is closing down.**",
+        nullable: true,
+        type: "string",
+      },
+      state: {
+        description: "The open or closed state of the issue.",
+        type: "string",
+        enum: ["open", "closed"],
+      },
+      status: {
+        description:
+          "The status to give the issue. Can be `Backlog`, `Todo`, `In progress`, `In review`, `Done`, `Not planned`, or `Duplicate`. If omitted, the current status is preserved unless `state` or `state_reason` changes. Setting a status also updates `state` and `state_reason` as needed. If provided, `state` and `state_reason` must be consistent with the requested status. Changing the status to `Duplicate` requires `duplicate_issue_id`. Cannot be `null` or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.",
+        type: "string",
+      },
+      state_reason: {
+        description: "The reason for the state change. Ignored unless `state` is changed.",
+        nullable: true,
+        type: "string",
+        enum: ["completed", "not_planned", "duplicate", "reopened"],
+      },
+      duplicate_issue_id: {
+        description:
+          "The ID of the issue that this issue duplicates, used when marking this issue as a duplicate with `status: Duplicate` or `state_reason: duplicate`. The issue must exist and be accessible to the authenticated user.",
+        type: "integer",
+      },
+      milestone: {
+        nullable: true,
+        type: "union",
+        of: [
+          {
+            type: "string",
+          },
+          {
+            description:
+              "The `number` of the milestone to associate this issue with or use `null` to remove the current milestone. Only users with push access can set the milestone for issues. Without push access to the repository, milestone changes are silently dropped.",
+            type: "integer",
+          },
+        ],
+      },
+      labels: {
+        description:
+          "Labels to associate with this issue. Pass one or more labels to _replace_ the set of labels on this issue. Send an empty array (`[]`) to clear all labels from the issue. Only users with push access can set labels for issues. Without push access to the repository, label changes are silently dropped.",
+        type: "array",
+        items: {
+          type: "union",
+          of: [
+            {
+              type: "string",
+            },
+            {
+              type: "object",
+              properties: {
+                id: {
+                  type: "integer",
+                },
+                name: {
+                  type: "string",
+                },
+                description: {
+                  nullable: true,
+                  type: "string",
+                },
+                color: {
+                  nullable: true,
+                  type: "string",
+                },
+                rationale: {
+                  description: "Optional reasoning for selecting this label.",
+                  type: "string",
+                },
+                suggest: {
+                  description:
+                    "If `true`, the change is stored as a pending suggestion for human review rather than applied directly.",
+                  type: "boolean",
+                },
+                confidence: {
+                  description: "The confidence level for this label choice.",
+                  type: "string",
+                  enum: ["low", "medium", "high"],
+                },
+              },
+              required: [],
+            },
+          ],
+        },
+      },
+      assignees: {
+        description:
+          "Usernames to assign to this issue. Pass one or more user logins to _replace_ the set of assignees on this issue. Send an empty array (`[]`) to clear all assignees from the issue. Only users with push access can set assignees for new issues. Without push access to the repository, assignee changes are silently dropped.",
+        type: "array",
+        items: {
+          type: "union",
+          of: [
+            {
+              type: "string",
+            },
+            {
+              type: "object",
+              properties: {
+                login: {
+                  type: "string",
+                },
+                rationale: {
+                  description: "Optional reasoning for selecting this assignee.",
+                  type: "string",
+                },
+                suggest: {
+                  description:
+                    "If `true`, the change is stored as a pending suggestion for human review rather than applied directly.",
+                  type: "boolean",
+                },
+                confidence: {
+                  description: "The confidence level for this assignee choice.",
+                  type: "string",
+                  enum: ["low", "medium", "high"],
+                },
+              },
+              required: [],
+            },
+          ],
+        },
+      },
+      issue_field_values: {
+        description:
+          "An array of issue field values to set on this issue. Each field value must include the field ID and the value to set. Only users with push access can set field values for issues",
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            field_id: {
+              description: "The ID of the issue field to set",
+              type: "integer",
+            },
+            value: {
+              description: "The value to set for the field. For multi-select fields, provide an array of option names.",
+              type: "union",
+              of: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "number",
+                },
+                {
+                  type: "array",
+                  items: {
+                    type: "string",
+                  },
+                },
+              ],
+            },
+            rationale: {
+              description: "Optional reasoning for setting this field value.",
+              type: "string",
+            },
+            suggest: {
+              description:
+                "If `true`, the change is stored as a pending suggestion for human review rather than applied directly.",
+              type: "boolean",
+            },
+            confidence: {
+              description: "The confidence level for this field value choice.",
+              type: "string",
+              enum: ["low", "medium", "high"],
+            },
+          },
+          required: ["field_id", "value"],
+        },
+      },
+      type: {
+        description:
+          "The issue type to associate with this issue. Only users with push access can set the type for issues. Without push access to the repository, type changes are silently dropped.",
+        nullable: true,
+        type: "union",
+        of: [
+          {
+            description: "The name of the issue type.",
+            type: "string",
+          },
+          {
+            description: "The issue type with optional metadata.",
+            type: "object",
+            properties: {
+              value: {
+                description:
+                  "The name of the issue type to associate with this issue, or `null` to remove the current issue type.",
+                nullable: true,
+                type: "string",
+              },
+              rationale: {
+                description: "Optional reasoning for selecting this type.",
+                type: "string",
+              },
+              suggest: {
+                description:
+                  "If `true`, the change is stored as a pending suggestion for human review rather than applied directly.",
+                type: "boolean",
+              },
+              confidence: {
+                description: "The confidence level for this type choice.",
+                type: "string",
+                enum: ["low", "medium", "high"],
+              },
+            },
+            required: [],
+          },
+        ],
+      },
+    },
+    required: [],
+  },
+  IssuesUpdateResponse: {
+    type: "allOf",
+    of: [
+      {
+        type: "ref",
+        ref: "issue",
+      },
+      {
+        type: "object",
+        properties: {
+          suggestions: {
+            description:
+              "Pending suggestions for each suggestible field (`type`,\n`issue_field_values`, `labels`, `assignees`, `state`) the\nrequest touched. Omitted for fields not in the request or\nwith no pending or ignored suggestions. Items tagged\n`ignored` are echoes of the current request's inputs that\nwere not persisted as pending suggestions.\n",
+            type: "object",
+            properties: {
+              type: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    value: {
+                      type: "string",
+                    },
+                    rationale: {
+                      type: "string",
+                    },
+                    suggest: {
+                      type: "boolean",
+                    },
+                    confidence: {
+                      type: "string",
+                      enum: ["low", "medium", "high"],
+                    },
+                    ignored: {
+                      type: "boolean",
+                    },
+                    ignored_reason: {
+                      type: "string",
+                      enum: ["already_applied", "issue_already_closed"],
+                    },
+                  },
+                  required: [],
+                },
+              },
+              issue_field_values: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    field_id: {
+                      type: "integer",
+                    },
+                    value: {
+                      type: "union",
+                      of: [
+                        {
+                          type: "string",
+                        },
+                        {
+                          type: "number",
+                        },
+                        {
+                          type: "array",
+                          items: {
+                            type: "string",
+                          },
+                        },
+                      ],
+                    },
+                    rationale: {
+                      type: "string",
+                    },
+                    suggest: {
+                      type: "boolean",
+                    },
+                    confidence: {
+                      type: "string",
+                      enum: ["low", "medium", "high"],
+                    },
+                    ignored: {
+                      type: "boolean",
+                    },
+                    ignored_reason: {
+                      type: "string",
+                      enum: ["already_applied", "issue_already_closed"],
+                    },
+                  },
+                  required: [],
+                },
+              },
+              labels: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    name: {
+                      type: "string",
+                    },
+                    rationale: {
+                      type: "string",
+                    },
+                    suggest: {
+                      type: "boolean",
+                    },
+                    confidence: {
+                      type: "string",
+                      enum: ["low", "medium", "high"],
+                    },
+                    ignored: {
+                      type: "boolean",
+                    },
+                    ignored_reason: {
+                      type: "string",
+                      enum: ["already_applied", "issue_already_closed"],
+                    },
+                  },
+                  required: [],
+                },
+              },
+              assignees: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    login: {
+                      type: "string",
+                    },
+                    rationale: {
+                      type: "string",
+                    },
+                    suggest: {
+                      type: "boolean",
+                    },
+                    confidence: {
+                      type: "string",
+                      enum: ["low", "medium", "high"],
+                    },
+                    ignored: {
+                      type: "boolean",
+                    },
+                    ignored_reason: {
+                      type: "string",
+                      enum: ["already_applied", "issue_already_closed"],
+                    },
+                  },
+                  required: [],
+                },
+              },
+              state: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    value: {
+                      type: "string",
+                    },
+                    state_reason: {
+                      type: "string",
+                    },
+                    duplicate_issue_id: {
+                      type: "integer",
+                    },
+                    rationale: {
+                      type: "string",
+                    },
+                    suggest: {
+                      type: "boolean",
+                    },
+                    confidence: {
+                      type: "string",
+                      enum: ["low", "medium", "high"],
+                    },
+                    ignored: {
+                      type: "boolean",
+                    },
+                    ignored_reason: {
+                      type: "string",
+                      enum: ["already_applied", "issue_already_closed"],
+                    },
+                  },
+                  required: [],
+                },
+              },
+            },
+            required: [],
+          },
+        },
+        required: [],
+      },
+    ],
   },
   IssuesListIssueArtifactsResponse: {
     type: "array",
@@ -171796,6 +172352,16 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       type: "ref",
       ref: "issue-comment",
     },
+  },
+  IssuesCreateCommentRequest: {
+    type: "object",
+    properties: {
+      body: {
+        description: "The contents of the comment.",
+        type: "string",
+      },
+    },
+    required: ["body"],
   },
   IssuesListDependenciesBlockedByResponse: {
     type: "array",

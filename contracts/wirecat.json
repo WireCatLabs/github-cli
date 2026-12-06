@@ -8596,6 +8596,46 @@
     {
       "path": [
         "issues",
+        "comments",
+        "create"
+      ],
+      "summary": "add a comment to an issue in the tracker, then store it",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "issues.comments.create",
+      "entity": "tracker_write"
+    },
+    {
+      "path": [
+        "issues",
+        "create"
+      ],
+      "summary": "make an issue in the tracker, then store the tracker's copy of it",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "issues.create",
+      "entity": "tracker_write"
+    },
+    {
+      "path": [
+        "issues",
+        "update"
+      ],
+      "summary": "change an issue in the tracker; what is left out keeps its value; the…",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "issues.update",
+      "entity": "tracker_write"
+    },
+    {
+      "path": [
+        "issues",
         "context"
       ],
       "summary": "one issue with its newest comments, relations and what the copy lacks",

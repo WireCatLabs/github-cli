@@ -40,8 +40,26 @@ Languages: en.
 
 ## Further answers
 
-- **Read-only** (owner, 2026-12-01). No command writes to GitHub. `scripts/spec-model.ts` generates GitHub's GET
-  operations only. `limits` in `src/config.ts` (cli-core's api group) then leaves out every path that serves code or a
+- **Writes to issues, off by default** (owner, NEED-3013, 2026-12-05; replaces "read-only" of 2026-12-01; plan:
+  cli-private `plans/2026-12-01-github-cli/writes.md`). cli-core's `issues create`, `issues update` and
+  `issues comments create` run over `githubWriter` (`src/github/writer.ts`). Each key (`issues.create`,
+  `issues.update`, `issues.comments.create`) is `deny` in `WRITE_DEFAULTS` (`src/config.ts`), since cli-core leaves
+  them at `allow`; `issues.assign-others` keeps cli-core's `deny`. A built-in level only tightens, so the owner's
+  switch is the exact key. The writer sends through `serviceApiWriter` over the three allowlisted operations
+  (`WRITES` in `scripts/spec-model.ts`) with the command's key among its `keys`, so the send path checks it again and
+  asks once (`confirmed`); `permissions.api: deny` stops these writes too. The copy keeps ids; the writer reads a
+  label's name and a user's login back from it, and writes only to the profile's chosen repositories. Labels change in
+  one PATCH of the whole list, built from a fresh `GET`, so no DELETE (and no delete key) is needed; a label changed
+  on GitHub between the two is lost. A write follows no redirect: cli-core follows one for a manifest without server
+  variables and sends a PATCH again with its body, so an issue transferred since the sync would change in a repository
+  the owner never chose; the 301 is refused instead (security review, 2026-12-06). `--assignee`
+  replaces all assignees (the copy keeps one). GitHub drops labels and assignees of a sign-in without push or triage
+  access in silence; the writer compares the answer and fails with `sent: true`. `--priority`, `--project`,
+  `--milestone`, `--due`, `--parent`, moving an issue and creating a closed one are refused before any call (cli-core
+  mounts them for every tracker: gap G-W1). A 403 on a write names Issues: Read and write. No merge, no code write,
+  no pull request or Projects write yet (slices 2 and 3 of the plan).
+- **Reads** (owner, 2026-12-01). `scripts/spec-model.ts` generates GitHub's GET operations, and only the three issue
+  writes beside them; the `api` group's `limits` keep `effects: ["read"]`, so they are no raw command. `limits` in `src/config.ts` (cli-core's api group) then leaves out every path that serves code or a
   secret (file contents, git objects and refs, archives, gists, logs, signed downloads, code search, webhooks, Actions
   variables, the README and LICENSE text, check-run annotations, whose `raw_details` quote what a linter read,
   CODEOWNERS errors, whose `source` and `message` quote the file's lines, and Copilot Space resources, whose
@@ -297,9 +315,9 @@ Languages: en.
   repository by id, so a repository removed between two pages restarts the walk instead of reading the wrong one. A
   repository GitHub refuses returns the cursor it was given, so its history is read again once it is back. One call
   is one request: the engine counts the budget per call.
-- **The token needs read access only**: Metadata, Contents (for READMEs, commits and refs), Issues, Pull requests and
-  Actions, all read-only, on the chosen repositories. WireCat App asks for the same five, with Issues and Pull requests
-  read and write today (SEC-1: to be cut to read-only), so no text says the app's token cannot write. The sync needs no organisation permission. The api group can read
+- **The token needs read access to sync**: Metadata, Contents (for READMEs, commits and refs), Issues, Pull requests
+  and Actions, all read-only, on the chosen repositories; the issue writes need Issues: Read and write. WireCat App
+  asks for the same five, with Issues and Pull requests read and write, which the writes use (NEED-3013 kept them). The sync needs no organisation permission. The api group can read
   whatever else the token allows, so an organisation permission given to the token widens what `api` shows; the
   group leaves out private registries, whose settings name registry hosts and users.
 - **Summaries and a read-only `api graphql`** (gthb#32; owner chose all four summaries and `api graphql`,

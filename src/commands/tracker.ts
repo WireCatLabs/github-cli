@@ -9,12 +9,14 @@ import {
 } from "@wirecat/cli-core"
 import { Command } from "commander"
 import { accountOf } from "../account.js"
+import { configuration } from "../config.js"
 import { contextOf, nowOf } from "../context.js"
 import { PROVIDER } from "../github/http.js"
 import { githubSource } from "../github/source.js"
+import { GITHUB_WRITES, githubWriter } from "../github/writer.js"
 import { IDENTITY } from "../identity.js"
 import { chosenRepos, everChosen } from "../repos.js"
-import { githubGraphql, syncReads } from "./api.js"
+import { githubCall, githubGraphql, githubSend, syncReads } from "./api.js"
 import { withCodeSync } from "./code-sync.js"
 import { contextCommand } from "./context.js"
 import { githubDocuments, PROVIDER_ENTRY } from "./documents.js"
@@ -51,6 +53,22 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
         now: nowOf(command),
       })
     },
+    writes: (invoked) => ({
+      writer: githubWriter({
+        repos: chosenRepos(profile, env),
+        store,
+        account,
+        send: githubSend(invoked),
+        read: githubCall(invoked),
+      }),
+      app: IDENTITY,
+      env,
+      // gthb's own `deny` for each write, which cli-core's tracker defaults leave at `allow`.
+      settings: () => ({
+        ...contextOf(invoked).settings,
+        permissionDefaults: configuration.permissions?.defaults ?? {},
+      }),
+    }),
     close: () => store.close(),
   }
 }
@@ -67,6 +85,7 @@ export const trackerCommands = (): Command[] => {
   addTrackerCommands(holder, {
     app: IDENTITY,
     open: openTracker,
+    writes: GITHUB_WRITES,
     documents: withCodeSync(library.sync, {
       open: openTracker,
       reads: syncReads,

@@ -278,6 +278,57 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       ]),
     )
 
+  const notFound = (): FakeAnswer => ({
+    status: 404,
+    body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" },
+  })
+
+  /** The sign-in may open issues and comment, but has no push or triage access: labels and assignees are dropped. */
+  let pushAccess = true
+  /** A read-only token: every write is a 403 that names the permission it lacks. */
+  let issuesReadOnly = false
+
+  /** Issues transferred to another repository: GitHub answers their old address with 301 (`issues/get`'s description). */
+  const transferred = new Map<string, string>()
+
+  const movedAway = (call: FakeCall): FakeAnswer | undefined => {
+    const to = transferred.get(`${call.path.owner}/${call.path.repo}#${call.path.issue_number}`.toLowerCase())
+    return to
+      ? {
+          status: 301,
+          body: { message: "Moved Permanently", url: to, documentation_url: "https://docs.github.com/rest" },
+          headers: { location: to },
+        }
+      : undefined
+  }
+
+  const writeRefused = (repo: FakeRepo | undefined, call?: FakeCall): FakeAnswer | undefined =>
+    (call && movedAway(call)) ??
+    refused(repo, true) ??
+    (issuesReadOnly
+      ? {
+          status: 403,
+          body: {
+            message: "Resource not accessible by personal access token",
+            documentation_url: "https://docs.github.com/rest/issues/issues#update-an-issue",
+          },
+          headers: { ...headers(null), "x-accepted-github-permissions": "issues=write" },
+        }
+      : undefined)
+
+  // GitHub makes a label it does not know; the writer only sends names from the copy, so the fake refuses one.
+  const labelsNamed = (repo: FakeRepo, names: unknown): Row[] =>
+    ((names ?? []) as string[]).map((name) => {
+      const found = repo.labels.find((one) => String(one.name).toLowerCase() === name.toLowerCase())
+      if (!found) throw new Error(`the fake has no label ${name} in ${repo.name}`)
+      return { id: found.id, name: found.name }
+    })
+
+  const assigneesNamed = (repo: FakeRepo, logins: unknown): Row[] =>
+    ((logins ?? []) as string[]).flatMap((login) =>
+      repo.assignees.filter((one) => String(one.login).toLowerCase() === login.toLowerCase()),
+    )
+
   const fake = fakeApi({
     operations: API.manifest.operations,
     definitions,
@@ -376,6 +427,73 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
         (call, rows) => rows.filter((row) => (call.query.state ?? "open") === "all" || row.state === call.query.state),
       ),
       "issues/list-assignees": listing((repo) => repo.assignees),
+      "issues/get": (call) => {
+        const repo = repoOf(call)
+        const issue = repo?.issues.find((one) => String(one.number) === String(call.path.issue_number))
+        return movedAway(call) ?? refused(repo, true) ?? (issue ? answer(call, issue) : notFound())
+      },
+      "issues/create": (call) => {
+        const repo = repoOf(call)
+        const refusal = writeRefused(repo)
+        if (refusal) return refusal
+        const sent = call.body as Row
+        const number = Math.max(0, ...(repo as FakeRepo).issues.map((one) => Number(one.number))) + 1
+        const row = addIssue(`${repo?.owner}/${repo?.name}`, number, {
+          title: String(sent.title),
+          body: (sent.body as string | undefined) ?? null,
+          user: sample("SimpleUser", { id: user.id, login: user.login }),
+          labels: pushAccess ? labelsNamed(repo as FakeRepo, sent.labels) : [],
+          assignees: pushAccess ? assigneesNamed(repo as FakeRepo, sent.assignees) : [],
+        })
+        return { ...answer(call, row), status: 201 }
+      },
+      "issues/update": (call) => {
+        const repo = repoOf(call)
+        const refusal = writeRefused(repo, call)
+        if (refusal) return refusal
+        const issue = repo?.issues.find((one) => String(one.number) === String(call.path.issue_number))
+        if (!issue) return notFound()
+        const sent = call.body as Row
+        const changes: Row = {}
+        if (sent.title !== undefined) changes.title = sent.title
+        if (sent.body !== undefined) changes.body = sent.body
+        // "Ignored unless state is changed": https://docs.github.com/en/rest/issues/issues#update-an-issue
+        if (sent.state !== undefined && sent.state !== issue.state) {
+          changes.state = sent.state
+          changes.state_reason = sent.state === "open" ? "reopened" : (sent.state_reason ?? "completed")
+          changes.closed_at = sent.state === "open" ? null : iso(clock())
+        }
+        // Without push access GitHub drops label and assignee changes silently (the same page).
+        if (pushAccess && sent.labels !== undefined) changes.labels = labelsNamed(repo as FakeRepo, sent.labels)
+        if (pushAccess && sent.assignees !== undefined) {
+          const people = assigneesNamed(repo as FakeRepo, sent.assignees)
+          changes.assignees = people
+          changes.assignee = people[0] ?? null
+        }
+        Object.assign(issue, changes, { updated_at: iso(clock()) })
+        return answer(call, issue)
+      },
+      "issues/create-comment": (call) => {
+        const repo = repoOf(call)
+        const refusal = writeRefused(repo, call)
+        if (refusal) return refusal
+        const name = `${repo?.owner}/${repo?.name}`
+        const number = Number(call.path.issue_number)
+        if (!repo?.issues.some((one) => one.number === number)) return notFound()
+        const id = 70_000 + repo.comments.length
+        const at = iso(clock())
+        const row = sample("IssueComment", {
+          id,
+          body: String((call.body as Row).body),
+          user: sample("SimpleUser", { id: user.id, login: user.login }),
+          created_at: at,
+          updated_at: at,
+          html_url: `https://github.com/${name}/issues/${number}#issuecomment-${id}`,
+          issue_url: `https://api.github.com/repos/${name}/issues/${number}`,
+        })
+        repo.comments.push(row)
+        return { ...answer(call, row), status: 201 }
+      },
     },
   })
 
@@ -466,6 +584,19 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     },
     secondaryLimit: (calls: number, retryAfter = 60, status: 403 | 429 = 403) => {
       secondary = { calls, retryAfter, status }
+    },
+    /** From now on the sign-in has no push or triage access: GitHub drops label and assignee changes silently. */
+    withoutPushAccess: () => {
+      pushAccess = false
+    },
+    /** From now on the token is read-only for issues: every issue write is a 403. */
+    /** The issue now lives in `to` (`owner/name#number`); its old address answers 301 to the new one. */
+    transferIssue: (from: string, to: string) => {
+      const [name, number] = to.split("#")
+      transferred.set(from.toLowerCase(), `https://api.github.com/repos/${name}/issues/${number}`)
+    },
+    issuesReadOnly: () => {
+      issuesReadOnly = true
     },
     user,
     repos,

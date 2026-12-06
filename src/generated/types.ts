@@ -53437,11 +53437,247 @@ export type ReposListIssueTypesResponse = Array<IssueType>
 
 export type IssuesListForRepoResponse = Array<Issue>
 
+export type IssuesCreateRequest = {
+  /** The title of the issue. */
+  title: string | number
+  /** The contents of the issue. */
+  body?: string
+  /** The initial status of the issue. Can be `Backlog`, `Todo`, `In progress`, or `In review`. If omitted, the issue starts in `Backlog`. If you do not have permission to set the status, the supplied value is ignored and the issue starts in `Backlog`. Cannot be `null` or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change. */
+  status?: string
+  /** Login for the user that this issue should be assigned to. _NOTE: Only users with push access can set the assignee for new issues. The assignee is silently dropped otherwise. **This field is closing down.**_ */
+  assignee?: string | null
+  milestone?: (string | number) | null
+  /** Labels to associate with this issue. _NOTE: Only users with push access can set labels for new issues. Labels are silently dropped otherwise._ */
+  labels?: Array<
+    | string
+    | {
+        id?: number
+        name?: string
+        description?: string | null
+        color?: string | null
+      }
+  >
+  /** Logins for Users to assign to this issue. _NOTE: Only users with push access can set assignees for new issues. Assignees are silently dropped otherwise._ */
+  assignees?: Array<string>
+  /** An array of issue field values to set on this issue. Each field value must include the field ID and the value to set. Issue fields must be enabled for the repository owner. Field values are silently dropped otherwise. */
+  issue_field_values?: Array<{
+    /** The ID of the issue field to set */
+    field_id: number
+    /** The value to set for the field. For multi-select fields, provide an array of option names. */
+    value: string | number | Array<string>
+  }>
+  /** The name of the issue type to associate with this issue. _NOTE: Only users with push access can set the type for new issues. The type is silently dropped otherwise._ */
+  type?: string | null
+  /** The id of the parent issue to add this issue to as a sub-issue. _NOTE: Only users with triage access to both the parent issue's repository and this repository can set the parent issue._ */
+  parent_issue_id?: number
+}
+
 export type IssuesListCommentsForRepoResponse = Array<IssueComment>
 
 export type ReactionsListForIssueCommentResponse = Array<Reaction>
 
 export type IssuesListEventsForRepoResponse = Array<IssueEvent>
+
+export type IssuesUpdateRequest = {
+  /** The title of the issue. */
+  title?: (string | number) | null
+  /** The contents of the issue. */
+  body?: string | null
+  /** Username to assign to this issue. **This field is closing down.** */
+  assignee?: string | null
+  /** The open or closed state of the issue. */
+  state?: "open" | "closed"
+  /** The status to give the issue. Can be `Backlog`, `Todo`, `In progress`, `In review`, `Done`, `Not planned`, or `Duplicate`. If omitted, the current status is preserved unless `state` or `state_reason` changes. Setting a status also updates `state` and `state_reason` as needed. If provided, `state` and `state_reason` must be consistent with the requested status. Changing the status to `Duplicate` requires `duplicate_issue_id`. Cannot be `null` or an empty string. The status and other applied field changes are saved together. If the status cannot be saved, those field changes are rolled back. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change. */
+  status?: string
+  /** The reason for the state change. Ignored unless `state` is changed. */
+  state_reason?: "completed" | "not_planned" | "duplicate" | "reopened" | null
+  /** The ID of the issue that this issue duplicates, used when marking this issue as a duplicate with `status: Duplicate` or `state_reason: duplicate`. The issue must exist and be accessible to the authenticated user. */
+  duplicate_issue_id?: number
+  milestone?: (string | number) | null
+  /** Labels to associate with this issue. Pass one or more labels to _replace_ the set of labels on this issue. Send an empty array (`[]`) to clear all labels from the issue. Only users with push access can set labels for issues. Without push access to the repository, label changes are silently dropped. */
+  labels?: Array<
+    | string
+    | {
+        id?: number
+        name?: string
+        description?: string | null
+        color?: string | null
+        /** Optional reasoning for selecting this label. */
+        rationale?: string
+        /** If `true`, the change is stored as a pending suggestion for human review rather than applied directly. */
+        suggest?: boolean
+        /** The confidence level for this label choice. */
+        confidence?: "low" | "medium" | "high"
+      }
+  >
+  /** Usernames to assign to this issue. Pass one or more user logins to _replace_ the set of assignees on this issue. Send an empty array (`[]`) to clear all assignees from the issue. Only users with push access can set assignees for new issues. Without push access to the repository, assignee changes are silently dropped. */
+  assignees?: Array<
+    | string
+    | {
+        login?: string
+        /** Optional reasoning for selecting this assignee. */
+        rationale?: string
+        /** If `true`, the change is stored as a pending suggestion for human review rather than applied directly. */
+        suggest?: boolean
+        /** The confidence level for this assignee choice. */
+        confidence?: "low" | "medium" | "high"
+      }
+  >
+  /** An array of issue field values to set on this issue. Each field value must include the field ID and the value to set. Only users with push access can set field values for issues */
+  issue_field_values?: Array<{
+    /** The ID of the issue field to set */
+    field_id: number
+    /** The value to set for the field. For multi-select fields, provide an array of option names. */
+    value: string | number | Array<string>
+    /** Optional reasoning for setting this field value. */
+    rationale?: string
+    /** If `true`, the change is stored as a pending suggestion for human review rather than applied directly. */
+    suggest?: boolean
+    /** The confidence level for this field value choice. */
+    confidence?: "low" | "medium" | "high"
+  }>
+  /** The issue type to associate with this issue. Only users with push access can set the type for issues. Without push access to the repository, type changes are silently dropped. */
+  type?:
+    | (
+        | string
+        | {
+            /** The name of the issue type to associate with this issue, or `null` to remove the current issue type. */
+            value?: string | null
+            /** Optional reasoning for selecting this type. */
+            rationale?: string
+            /** If `true`, the change is stored as a pending suggestion for human review rather than applied directly. */
+            suggest?: boolean
+            /** The confidence level for this type choice. */
+            confidence?: "low" | "medium" | "high"
+          }
+      )
+    | null
+}
+
+export type IssuesUpdateResponse = {
+  id: string
+  node_id: string
+  /** URL for the issue */
+  url: string
+  repository_url: string
+  labels_url: string
+  comments_url: string
+  events_url: string
+  html_url: string
+  /** Number uniquely identifying the issue within its repository */
+  number: number
+  /** State of the issue; either 'open' or 'closed' */
+  state: string
+  /** The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change. */
+  status?: {
+    /** The stable identifier of the planning status. */
+    id: string
+    /** The display name of the planning status, which may change in the future. */
+    name: string
+    /** A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added. */
+    category: string
+  } | null
+  /** The reason for the current state */
+  state_reason?: "completed" | "reopened" | "not_planned" | "duplicate" | null
+  /** Title of the issue */
+  title: string
+  /** Contents of the issue */
+  body?: string | null
+  user: NullableSimpleUser
+  /** Labels to associate with this issue; pass one or more label names to replace the set of labels on this issue; send an empty array to clear all labels from the issue; note that the labels are silently dropped for users without push access to the repository */
+  labels: Array<
+    | string
+    | {
+        id?: string
+        node_id?: string
+        url?: string
+        name?: string
+        description?: string | null
+        color?: string | null
+        default?: boolean
+        /** The user who archived the label, or `null` if it has not been archived. */
+        archived_by?: SimpleUser | null
+      }
+  >
+  assignee: NullableSimpleUser
+  assignees?: Array<SimpleUser>
+  milestone: NullableMilestone
+  locked: boolean
+  active_lock_reason?: string | null
+  comments: number
+  pull_request?: {
+    merged_at?: string | null
+    diff_url: string | null
+    html_url: string | null
+    patch_url: string | null
+    url: string | null
+  }
+  closed_at: string | null
+  created_at: string
+  updated_at: string
+  draft?: boolean
+  closed_by?: NullableSimpleUser
+  body_html?: string
+  body_text?: string
+  timeline_url?: string
+  type?: IssueType
+  repository?: Repository
+  performed_via_github_app?: NullableIntegration
+  author_association?: AuthorAssociation
+  reactions?: ReactionRollup
+  sub_issues_summary?: SubIssuesSummary
+  /** URL to get the parent issue of this issue, if it is a sub-issue */
+  parent_issue_url?: string | null
+  pinned_comment?: NullableIssueComment
+  issue_dependencies_summary?: IssueDependenciesSummary
+  issue_field_values?: Array<IssueFieldValue>
+  /** Pending suggestions for each suggestible field (`type`, `issue_field_values`, `labels`, `assignees`, `state`) the request touched. Omitted for fields not in the request or with no pending or ignored suggestions. Items tagged `ignored` are echoes of the current request's inputs that were not persisted as pending suggestions. */
+  suggestions?: {
+    type?: Array<{
+      value?: string
+      rationale?: string
+      suggest?: boolean
+      confidence?: "low" | "medium" | "high"
+      ignored?: boolean
+      ignored_reason?: "already_applied" | "issue_already_closed"
+    }>
+    issue_field_values?: Array<{
+      field_id?: number
+      value?: string | number | Array<string>
+      rationale?: string
+      suggest?: boolean
+      confidence?: "low" | "medium" | "high"
+      ignored?: boolean
+      ignored_reason?: "already_applied" | "issue_already_closed"
+    }>
+    labels?: Array<{
+      name?: string
+      rationale?: string
+      suggest?: boolean
+      confidence?: "low" | "medium" | "high"
+      ignored?: boolean
+      ignored_reason?: "already_applied" | "issue_already_closed"
+    }>
+    assignees?: Array<{
+      login?: string
+      rationale?: string
+      suggest?: boolean
+      confidence?: "low" | "medium" | "high"
+      ignored?: boolean
+      ignored_reason?: "already_applied" | "issue_already_closed"
+    }>
+    state?: Array<{
+      value?: string
+      state_reason?: string
+      duplicate_issue_id?: number
+      rationale?: string
+      suggest?: boolean
+      confidence?: "low" | "medium" | "high"
+      ignored?: boolean
+      ignored_reason?: "already_applied" | "issue_already_closed"
+    }>
+  }
+}
 
 export type IssuesListIssueArtifactsResponse = Array<IssueArtifact>
 
@@ -53474,6 +53710,11 @@ export type IssuesGetIssueArtifactResponse =
     }
 
 export type IssuesListCommentsResponse = Array<IssueComment>
+
+export type IssuesCreateCommentRequest = {
+  /** The contents of the comment. */
+  body: string
+}
 
 export type IssuesListDependenciesBlockedByResponse = Array<Issue>
 
@@ -54431,16 +54672,19 @@ export interface Responses {
   "repos/list-invitations": ReposListInvitationsResponse
   "repos/list-issue-types": ReposListIssueTypesResponse
   "issues/list-for-repo": IssuesListForRepoResponse
+  "issues/create": Issue
   "issues/list-comments-for-repo": IssuesListCommentsForRepoResponse
   "issues/get-comment": IssueComment
   "reactions/list-for-issue-comment": ReactionsListForIssueCommentResponse
   "issues/list-events-for-repo": IssuesListEventsForRepoResponse
   "issues/get-event": IssueEvent
   "issues/get": Issue
+  "issues/update": IssuesUpdateResponse
   "issues/list-issue-artifacts": IssuesListIssueArtifactsResponse
   "issues/get-issue-artifact": IssuesGetIssueArtifactResponse
   "issues/check-user-can-be-assigned-to-issue": unknown
   "issues/list-comments": IssuesListCommentsResponse
+  "issues/create-comment": IssueComment
   "issues/list-dependencies-blocked-by": IssuesListDependenciesBlockedByResponse
   "issues/list-dependencies-blocking": IssuesListDependenciesBlockingResponse
   "issues/list-events": IssuesListEventsResponse

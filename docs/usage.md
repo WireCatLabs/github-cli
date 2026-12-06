@@ -180,8 +180,10 @@ gthb work mcp add claude-code --allow-writes           # or codex
 gthb work mcp check                                    # the tools the agent gets
 ```
 
-`gthb` only reads GitHub, so an agent over MCP can change nothing there. It can still write to the copy on your
-computer, such as notes and tags, which is why `mcp add` asks for `--allow-writes`. To keep an agent away from the
+Out of the box `gthb` only reads GitHub, so an agent over MCP can change nothing there. It can still write to the
+copy on your computer, such as notes and tags, which is why `mcp add` asks for `--allow-writes`. A write to GitHub
+you turn on ([settings](configuration.md)) at `ask` runs over MCP without a question; keep `deny` for what an agent
+must not do. To keep an agent away from the
 live API, deny the group: `gthb work config set permissions.api deny`.
 
 For ChatGPT and Claude in the browser, you need your own tunnel to this computer, such as Tailscale Funnel, and its
