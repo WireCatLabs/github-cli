@@ -156,6 +156,82 @@ it("an answer keeps no diff: patch is taken out of a commit and named under miss
   expect(JSON.stringify(ran.json().missing)).toContain("patch")
 })
 
+it("a 422 names GitHub's refused field and its code word, and says what the issue search needs", async () => {
+  withPermissions({ api: "allow" })
+  const refusing = (errors: Record<string, unknown>[]) =>
+    fakeApi({
+      operations: API.manifest.operations,
+      definitions,
+      baseUrl: manifestBaseUrl(API.manifest),
+      ...(security ? { security } : {}),
+      ...(securitySchemes ? { securitySchemes } : {}),
+      token: FAKE_TOKEN,
+      // The shape GitHub documents for a 422; the messages are made up and quote what was sent.
+      answers: {
+        "search/issues-and-pull-requests": () => ({
+          status: 422,
+          body: { message: "Validation Failed", errors, documentation_url: "https://docs.github.com/rest" },
+        }),
+      },
+    })
+  const search = (service: ReturnType<typeof refusing>) =>
+    runCli(["personal", "api", ...pathOf("search/issues-and-pull-requests"), "--q", "secret words", "--json"], {
+      service,
+    })
+  const kind = await search(
+    refusing([
+      {
+        resource: "Search",
+        field: "q",
+        code: "invalid",
+        message: "Query must include 'is:issue' or 'is:pull-request'",
+      },
+    ]),
+  )
+  expect(kind.code).not.toBe(0)
+  expect(kind.json().error).toMatchObject({
+    code: "validation_error",
+    reason: "github.invalid",
+    message: expect.stringContaining("add is:issue or is:pr to --q"),
+  })
+  const other = await search(
+    refusing([{ resource: "Search", field: "q", code: "invalid", message: "secret words: bad" }]),
+  )
+  expect(other.json().error).toMatchObject({ message: expect.stringContaining("(422): q invalid") })
+  expect(other.err).not.toContain("secret words")
+})
+
+it("--all reads from GitHub's first page without --page 1", async () => {
+  withPermissions({ api: "allow" })
+  const pages: string[] = []
+  const service = fakeApi({
+    operations: API.manifest.operations,
+    definitions,
+    baseUrl: manifestBaseUrl(API.manifest),
+    ...(security ? { security } : {}),
+    ...(securitySchemes ? { securitySchemes } : {}),
+    token: FAKE_TOKEN,
+    answers: {
+      "search/issues-and-pull-requests": (call) => {
+        pages.push(String(call.query.page ?? "first"))
+        return {
+          body: {
+            ...(sampleOf({ type: "ref", ref: "SearchIssuesAndPullRequestsResponse" }, definitions) as object),
+            items: [],
+          },
+        }
+      },
+    },
+  })
+  const ran = await runCli(
+    ["personal", "api", ...pathOf("search/issues-and-pull-requests"), "--q", "is:issue login", "--all", "--json"],
+    { service },
+  )
+  expect(ran.code, ran.err).toBe(0)
+  expect(ran.json().items).toEqual([])
+  expect(pages).toEqual(["first"])
+})
+
 // Pinned here, not read from src/config.ts: a field dropped there must fail a test, not lose its own.
 const REMOVED = [
   "patch",

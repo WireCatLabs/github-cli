@@ -64,6 +64,7 @@ export const githubFailure = (status: number, answer: unknown): CliError | undef
         `a shorter expiration at ${TOKEN_PAGE.exec(message)?.[0] ?? TOKENS_PAGE}, or make a new one, and sign in again`,
       { status, reason: "token.lifetime" },
     )
+  if (status === 422) return invalidRequest(answer)
   if (MOVED.has(status))
     return new CliError("not_found", `GitHub answered ${status}: the repository moved or was renamed`, {
       status,
@@ -82,6 +83,32 @@ export const githubFailure = (status: number, answer: unknown): CliError | undef
       reason: "repo.unavailable",
     })
   return undefined
+}
+
+// https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests: a GitHub App's or a fine-grained
+// token's search of issues must say which of the two it wants.
+const ISSUE_OR_PULL = /is:issue|is:pull[-_]request/i
+
+/**
+ * GitHub's 422 names the field it refused and a code word for why (`q`, `invalid`):
+ * https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#validation-failed. Those names are
+ * repeated; each error's own `message` is not, as it can quote what was sent (WC-SECR-6), except that the search rule
+ * it names is told in fixed words.
+ */
+const invalidRequest = (answer: unknown): CliError => {
+  const body = (answer ?? {}) as { message?: unknown; errors?: unknown }
+  const errors = (Array.isArray(body.errors) ? body.errors : []) as Record<string, unknown>[]
+  const word = (value: unknown) => (typeof value === "string" && /^[\w.-]{1,40}$/.test(value) ? value : undefined)
+  const named = errors.flatMap((one) => {
+    const parts = [word(one.field), word(one.code)].filter((part) => part !== undefined)
+    return parts.length ? [parts.join(" ")] : []
+  })
+  const texts = [body.message, ...errors.map((one) => one.message)].filter((one) => typeof one === "string")
+  const why = texts.some((one) => ISSUE_OR_PULL.test(one as string))
+    ? "this sign-in's search of issues must name one kind: add is:issue or is:pr to --q, and search twice for both"
+    : `GitHub refused the request as invalid (422)${named.length ? `: ${[...new Set(named)].join(", ")}` : ""}; ` +
+      "check the flags against api show"
+  return new CliError("validation_error", why, { status: 422, reason: "github.invalid" })
 }
 
 /** Whether GitHub refused one repository (gone, moved, out of the token's reach) rather than the whole sign-in. */

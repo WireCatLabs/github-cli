@@ -35,6 +35,7 @@ const OWN: [reason: string, code: string, message: string, details?: string[]][]
   ["graphql.forbidden", "permission_error", "the sign-in may not read what the GraphQL query names", ["errors"]],
   ["graphql.refused", "provider_error", "GitHub refused the GraphQL query", ["errors"]],
   ["github.no-user", "not_found", "GitHub has no user with that login"],
+  ["github.invalid", "validation_error", "GitHub refused the request's parameters (422)", ["status"]],
 ]
 
 export const REASONS = defineReasons(

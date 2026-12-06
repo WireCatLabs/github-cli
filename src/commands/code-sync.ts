@@ -1,6 +1,6 @@
 import { isCliError } from "@wirecat/cli-base"
 import type { CodeSyncReport, ServiceApiCallWithHeaders, TrackerRun } from "@wirecat/cli-core"
-import { syncCode } from "@wirecat/cli-core"
+import { snakeKeys, syncCode } from "@wirecat/cli-core"
 import type { DocumentSyncOutcome, DocumentSyncStep } from "@wirecat/cli-core/documents"
 import type { Command } from "commander"
 import { contextOf, nowOf } from "../context.js"
@@ -147,7 +147,12 @@ export const withCodeSync =
       const { report, estimates } = await codeSync()
       if (!report.complete) complete = false
       const stop = stopped(report, profile, env)
-      code = { ...report, ...(stop ? { left: stop.left } : {}), ...(estimates.length ? { estimates } : {}) }
+      // syncCode's report is TypeScript's camelCase; every other key of `sync`'s answer is snake_case.
+      code = snakeKeys({
+        ...report,
+        ...(stop ? { left: stop.left } : {}),
+        ...(estimates.length ? { estimates } : {}),
+      })
       for (const one of estimates) if (!one.asked) diagnostics.push(`${estimateLine(profile, one)}\n`)
       if (stop) {
         diagnostics.push(`${stop.line}; to go on, run ${againLine(command, profile)}\n`)

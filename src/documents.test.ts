@@ -150,6 +150,10 @@ describe("repos show", () => {
       missing: [{ what: "latest_release" }],
       untrusted: expect.arrayContaining(["description", "topics"]),
     })
+    // As issues show: when the copy was read, and a run id runs show knows (gthb#34).
+    const meta = shown.json().meta as { as_of?: string; stale?: boolean; run_id: string }
+    expect(meta).toMatchObject({ as_of: expect.any(String), stale: false })
+    expect((await run("runs", "show", meta.run_id)).code).toBe(0)
     const docs = await run("repos", "show", "octo-org/docs")
     expect(docs.json().item).toMatchObject({ readme: null, missing: [{ what: "readme" }, { what: "latest_release" }] })
     expect(github.calls.length).toBe(sent)
@@ -180,6 +184,9 @@ describe("issues context", () => {
     expect((item.missing as { what: string }[]).map((one) => one.what)).toContain("pull_requests")
     expect(item.truncated).toEqual([])
     expect(github.calls.length).toBe(sent)
+    const meta = packed.json().meta as { as_of?: string; stale?: boolean; run_id: string }
+    expect(meta).toMatchObject({ as_of: expect.any(String), stale: false })
+    expect((await run("runs", "show", meta.run_id)).code).toBe(0)
   })
 
   it("names the issue's fields as issues show does, and finds it by a tracker: ref to it or to its comment", async () => {

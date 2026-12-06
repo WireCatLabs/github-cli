@@ -17,7 +17,8 @@ interface CodeReport {
   complete: boolean
   progress: { saved: number }
   synced: { stream: string; repository: string | null; saved: number; error?: string }[]
-  repositories: { repository: string; backfillDone: boolean }[]
+  repositories: { repository: string; backfill_done: boolean }[]
+  tasks: Record<string, number>
 }
 
 it("sync copies the chosen repositories' pull requests, refs, commits and releases after the issues", async () => {
@@ -49,7 +50,9 @@ it("sync copies the chosen repositories' pull requests, refs, commits and releas
     releases: saved("releases"),
   }).toEqual({ repositories: 1, refs: 6, changes: 4, releases: 1 })
   expect(first.progress.saved).toBeGreaterThan(12)
-  expect(first.repositories).toEqual([expect.objectContaining({ repository: "101", backfillDone: true })])
+  expect(first.repositories).toEqual([expect.objectContaining({ repository: "101", backfill_done: true })])
+  // The same snake_case keys as the rest of sync's answer (gthb#34).
+  expect(Object.keys(first.tasks)).toEqual(["read", "failed", "given_up"])
   const status = await runCli(["code", "status", "--json"], { keyring })
   expect(status.code, status.err).toBe(0)
   const [code] = (status.json().item as { code: Record<string, unknown>[] }).code

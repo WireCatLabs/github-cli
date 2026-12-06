@@ -23,11 +23,13 @@ export const API_OPTIONS = {
   app: IDENTITY,
   configuration,
   fetch: (command: Command) => {
-    const { environment, env, profile } = contextOf(command)
+    const { environment, env, profile, settings } = contextOf(command)
+    // The profile's requests_per_minute (GTHB_REQUESTS_PER_MINUTE) moves the pace; 0 sends unpaced.
+    const perMinute = settings.requestsPerMinute ?? PACE.perMinute
     return retrying(secondaryLimitWaits(serviceFetch(environment)), {
       // GitHub's secondary limit asks for a minute; cli-base waits 30 s at most and returns a longer one unwaited.
       retry: { ...DEFAULT_RETRY, maxRetryAfterMs: 120_000 },
-      pacer: new Pacer(pacePathFor(IDENTITY, profile, env), PACE),
+      ...(perMinute > 0 ? { pacer: new Pacer(pacePathFor(IDENTITY, profile, env), { ...PACE, perMinute }) } : {}),
       ...(environment.sleep ? { sleep: environment.sleep } : {}),
     })
   },
