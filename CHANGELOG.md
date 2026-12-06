@@ -2,6 +2,61 @@
 
 Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 
+## 0.2.3 — 06.12.2026
+
+### Added
+
+- **Pull requests, commits and releases are listed from the copy.** `pulls list` takes `state:` (`open`, `closed`,
+  `merged`), `author:`, `repo:`, `created:`, `updated:` and `merged:`
+  (`gthb work pulls list state:open author:octocat`, `pulls list 'merged>=7d'`); `commits list` takes `repo:`,
+  `author:`, `date:` and `path:` (`commits list repo:app 'date>=2026-11-01'`); `releases list` takes `repo:` and
+  `date:`. They answer offline, newest first, paged with `--limit` and `--page`; a pull request's or a release's
+  `ref` opens with `pulls show`. Until now these questions went to the live `api` group, 2 to 3 s and up to 250 KB
+  each (gthb#17). `owner/name` and paths go in quote marks: `'repo:"octo-org/app"'`.
+
+### Fixed
+
+- **GitHub's 422 says why.** A refused `api` call named only the status. It now names the field GitHub refused and
+  its code word (`q invalid`), and a search of issues without `is:issue` or `is:pr`, which GitHub refuses for an
+  app's or a fine-grained token's sign-in, says to add one and search twice for both. GitHub's own message is not
+  repeated, as it can quote what was sent ([#21](https://github.com/WireCatLabs/github-cli/issues/21),
+  [#39](https://github.com/WireCatLabs/github-cli/issues/39)).
+- **`api … --all` reads from the first page without `--page 1`.** GitHub numbers its pages from 1, and gthb now
+  says so to the shared `api` group ([#39](https://github.com/WireCatLabs/github-cli/issues/39)).
+- **`requests_per_minute` paces gthb.** The setting (`gthb work config set requests_per_minute 120`, or
+  `GTHB_REQUESTS_PER_MINUTE`) was accepted and ignored: gthb always sent at most 60 requests a minute. `0` sends
+  without a pace. The sync's progress line and time left use the same pace
+  ([#35](https://github.com/WireCatLabs/github-cli/issues/35)).
+- **`sync --json` answers the code part in snake_case** (`backfill_done`, `given_up`), as the rest of the answer
+  ([#34](https://github.com/WireCatLabs/github-cli/issues/34)).
+- **`issues context` and `repos show` say when the copy was read** (`meta.as_of`, `meta.stale`; for `repos show`,
+  when that repository's details were last read), as `issues show` does, and their `run_id` is one `runs show` finds; so is that of `repos list` and `repos remove`
+  ([#34](https://github.com/WireCatLabs/github-cli/issues/34)).
+- **The skill says when an agent may choose repositories:** only those the owner named. `repos add` works over MCP
+  too ([#35](https://github.com/WireCatLabs/github-cli/issues/35)).
+- **`issues list` takes GitHub's words.** `'repo:"octo-org/app"'` narrows to one repository and `milestone:v2.4` to a
+  milestone (`team:` and `sprint:` still work), `is:open` and `is:closed` read the state, and `created`, `updated` and
+  `closed` take a day, a range or `'updated>=7d'`. `--state`, `--label`, `--assignee`, `--since` and `--search` are
+  refused with the query term that does the same ([#20](https://github.com/WireCatLabs/github-cli/issues/20)).
+- **An issue is found by what you type for it.** `issues show` and `issues context` take `12`, `'#12'`, `app#12` or
+  the issue's web address as well as `octo-org/app#12`, and refuse a number two repositories share with each full
+  name. In `issues show`, a pull request's key names `pulls show`, and a repository the copy does not hold is refused
+  with those it does ([#22](https://github.com/WireCatLabs/github-cli/issues/22)).
+- **With `embedding_provider` set to `openai`, every `sync` sends new and changed text to OpenAI**, since every sync
+  now embeds what it saved; before, only `sync --embed` did.
+- **A next page reads the same words**, `--brief` leaves bodies out of `issues list` and `issues search`, and
+  `--compact` shows issues by key and state name ([#23](https://github.com/WireCatLabs/github-cli/issues/23)).
+- **Issue rows name the creator and the labels** (`creator_name`, `labels_names`) beside their ids
+  ([#24](https://github.com/WireCatLabs/github-cli/issues/24)).
+- **gthb starts faster.** An `api` read no longer loads GitHub's generated schemas unless a flag or body is checked
+  against one, `node:http` loads only where it is needed, and the query examples' dates are checked with one
+  formatter per time zone.
+- **The package is less than half its size.** It shipped all of `dist`, though the `gthb` bin runs only
+  `dist/bin` and `dist/bundle`: the unbundled files and the generated API description beside the bundle were 11 MB
+  that no command loads. Unpacked 20.3 MB becomes 9.0 MB, the download 1.5 MB becomes 0.7 MB
+  ([#36](https://github.com/WireCatLabs/github-cli/issues/36)). `dist/program.js` still ships: `upgrade` finds the
+  installed package from its path.
+
 ## 0.2.2 — 06.12.2026
 
 ### Added
