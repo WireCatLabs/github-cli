@@ -28,8 +28,17 @@ import { IDENTITY, SERVICE } from "./identity.js"
  * repository), or a link that may carry a token (`download_url`, `artifact_url`, `bundle_url`). The sync keeps only
  * the fields the wire files map, which hold none of them.
  */
+// GitHub numbers pages from 1 (https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api),
+// which its description does not say; told here, `--all` reads from the first page without `--page 1`.
+const fromPageOne = (operations: ReturnType<typeof serviceApiOperations>["offered"]) =>
+  operations.map((operation) =>
+    operation.pagination?.style === "page" && operation.pagination.start === undefined
+      ? { ...operation, pagination: { ...operation.pagination, start: 1 } }
+      : operation,
+  )
+
 export const API = {
-  manifest: { ...manifest, operations: serviceApiOperations(manifest).offered },
+  manifest: { ...manifest, operations: fromPageOne(serviceApiOperations(manifest).offered) },
   service: SERVICE,
   limits: {
     effects: ["read"],

@@ -9,7 +9,6 @@ import {
   syncReading,
   type TrackerRun,
 } from "@wirecat/cli-core"
-import { PACE } from "../context.js"
 import { PULLS_PER_PAGE } from "../github/code-graphql.js"
 import { IDENTITY } from "../identity.js"
 import type { CodePlan } from "./first-sync.js"
@@ -64,8 +63,8 @@ export const readingLine = (
     return `code ${name}: pull requests ${shown}, commits ${walked}/${commits.total}, ${queued} ${queued === 1 ? "read" : "reads"} queued`
   })
   return (
-    `${parts.join("; ")}, ${minutesLeft(requests, Math.max(speed.secondsEach, 60 / speed.perMinute))} ` +
-    `(gthb reads at most ${speed.perMinute} requests a minute)`
+    `${parts.join("; ")}, ${minutesLeft(requests, Math.max(speed.secondsEach, speed.perMinute > 0 ? 60 / speed.perMinute : 0))} ` +
+    (speed.perMinute > 0 ? `(gthb reads at most ${speed.perMinute} requests a minute)` : "(gthb reads unpaced)")
   )
 }
 
@@ -76,8 +75,11 @@ export const startNote = (plan: CodePlan, profile: string, perMinute: number): s
   const since = new Date(plan.since).toISOString().slice(0, 10)
   return (
     `${plan.name}: the first copy of its code reads ${pulls} and about ${plan.commits} commits since ${since}. ` +
-    `This takes minutes: gthb sends at most ${perMinute} requests a minute, so most of your GitHub limit stays ` +
-    `free. One request reads ${PULLS_PER_PAGE} pull requests, or one stretch of commit history, or the file list ` +
+    (perMinute > 0
+      ? `This takes minutes: gthb sends at most ${perMinute} requests a minute, so most of your GitHub limit stays ` +
+        "free. "
+      : "requests_per_minute is 0, so gthb sends without a pace and spends your GitHub limit faster. ") +
+    `One request reads ${PULLS_PER_PAGE} pull requests, or one stretch of commit history, or the file list ` +
     `of one commit. A line every 10 seconds says what is left; ${IDENTITY.command} ${profile} status shows it too.`
   )
 }
@@ -86,7 +88,7 @@ export const startNote = (plan: CodePlan, profile: string, perMinute: number): s
  * Reports a code sync as it goes: counts every request and each commit the history walks, and every two
  * seconds at most counts the store for cli-core's progress line. Only the repositories with a plan are told.
  */
-export const codeProgress = (run: TrackerRun, plans: readonly CodePlan[], profile: string) => {
+export const codeProgress = (run: TrackerRun, plans: readonly CodePlan[], profile: string, perMinute: number) => {
   const startedAt = Date.now()
   let requests = 0
   let countedAt = Number.NEGATIVE_INFINITY
@@ -109,7 +111,7 @@ export const codeProgress = (run: TrackerRun, plans: readonly CodePlan[], profil
         queued: queues.find((one) => one.repository === plan.id)?.waiting ?? 0,
       })
     const secondsEach = requests === 0 ? 0 : (Date.now() - startedAt) / 1000 / requests
-    syncReading(readingLine(repositories, { secondsEach, perMinute: PACE.perMinute }))
+    syncReading(readingLine(repositories, { secondsEach, perMinute }))
   }
 
   return {
@@ -117,7 +119,7 @@ export const codeProgress = (run: TrackerRun, plans: readonly CodePlan[], profil
     start: async (told: ReadonlySet<string>) => {
       for (const plan of plans) {
         if (!plan.first) before.set(plan.id, await run.store.code.count(run.account, "revisions", plan.id))
-        const note = told.has(plan.name) ? undefined : startNote(plan, profile, PACE.perMinute)
+        const note = told.has(plan.name) ? undefined : startNote(plan, profile, perMinute)
         if (note) syncNote(note)
       }
     },

@@ -3,6 +3,7 @@ import { annotate } from "@wirecat/cli-base/commands"
 import {
   answerEntity,
   FETCH,
+  inCommandRun,
   itemOf,
   LOCAL_READ,
   LOCAL_WRITE,
@@ -24,6 +25,7 @@ import { grants, installationsOf, notGranted } from "../installations.js"
 import { chooseRepo, chosenRepos, refuseOtherOwner, splitName, unchooseRepo } from "../repos.js"
 import { githubCall } from "./api.js"
 import { branchesCommand } from "./branches.js"
+import { STALE_MS } from "./context.js"
 import { forcePushesCommand } from "./force-pushes.js"
 import { repoStatsCommand } from "./repo-stats.js"
 
@@ -145,29 +147,31 @@ const listCommand = () =>
   )
     .description("list the repositories sync copies")
     .action(function (this: Command) {
-      const { profile, env } = contextOf(this)
-      const items = chosenRepos(profile, env).map(rowOf)
-      // A profile that is not signed in has no list: refused as cli-core refuses a mistyped profile, not as "none".
-      const owner = items.length ? undefined : ownerOf(this)
-      renderAnswer(
-        this,
-        outputFor(this),
-        listOf("repos list", {
-          items,
-          limit: Math.max(items.length, 1),
-          has_more: false,
-          ...(owner
-            ? {
-                missing: [
-                  {
-                    field: "items",
-                    why: `${profile} copies no repository yet; ${CLI} ${profile} repos add ${owner}/<name> chooses one`,
-                  },
-                ],
-              }
-            : {}),
-        }),
-      )
+      return inCommandRun(this, async () => {
+        const { profile, env } = contextOf(this)
+        const items = chosenRepos(profile, env).map(rowOf)
+        // A profile that is not signed in has no list: refused as cli-core refuses a mistyped profile, not as "none".
+        const owner = items.length ? undefined : ownerOf(this)
+        renderAnswer(
+          this,
+          outputFor(this),
+          listOf("repos list", {
+            items,
+            limit: Math.max(items.length, 1),
+            has_more: false,
+            ...(owner
+              ? {
+                  missing: [
+                    {
+                      field: "items",
+                      why: `${profile} copies no repository yet; ${CLI} ${profile} repos add ${owner}/<name> chooses one`,
+                    },
+                  ],
+                }
+              : {}),
+          }),
+        )
+      })
     })
 
 const removeCommand = () =>
@@ -182,10 +186,12 @@ const removeCommand = () =>
     .description("stop copying a repository; its issues leave lists and search until added again")
     .argument("<repo>", "the repository as repos list names it")
     .action(function (this: Command, name: string) {
-      const { profile, env } = contextOf(this)
-      const gone = repoNamed(profile, env, name)
-      unchooseRepo(profile, env, gone)
-      renderAnswer(this, outputFor(this), itemOf({ ...rowOf(gone), removed: true as const }))
+      return inCommandRun(this, async () => {
+        const { profile, env } = contextOf(this)
+        const gone = repoNamed(profile, env, name)
+        unchooseRepo(profile, env, gone)
+        renderAnswer(this, outputFor(this), itemOf({ ...rowOf(gone), removed: true as const }))
+      })
     })
 
 const repoNamed = (profile: string, env: NodeJS.ProcessEnv, name: string) => {
@@ -215,45 +221,58 @@ const showCommand = () =>
     .description("a chosen repository as the last sync saw it, with its topics and README")
     .argument("<repo>", "the repository as repos list names it, or its id")
     .action(function (this: Command, name: string) {
-      const { profile, env } = contextOf(this)
-      const repo = repoNamed(profile, env, name)
-      const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
-      const held = documents.state("").read()
-      const readme = held.documents[readmeId(repo.id)]?.metadata.providerMetadata
-      const skipped = held.skipped.find((one) => one.id === readmeId(repo.id))
-      renderAnswer(
-        this,
-        outputFor(this),
-        itemOf({
-          ...rowOf(repo),
-          ...(repo.details ?? {}),
-          readme:
-            readme?.kind === "readme"
-              ? {
-                  id: readmeId(repo.id),
-                  path: readme.path,
-                  ref: readme.ref,
-                  sha: readme.sha,
-                  untrusted: ["path", "ref"],
-                }
-              : null,
-          missing: [
-            ...(readme?.kind === "readme"
-              ? []
-              : [
-                  {
-                    what: "readme",
-                    why: skipped?.reason ?? "no sync has read it yet, or the repository has no README",
-                  },
-                ]),
+      return inCommandRun(this, async () => {
+        const { profile, env } = contextOf(this)
+        const repo = repoNamed(profile, env, name)
+        const documents = documentProfile<GitHubFile>(IDENTITY, env, profile)
+        const held = documents.state("").read()
+        // The repository's own details were read at `repos add` or the last sync that reached it, not the profile's.
+        const checked = repo.details?.checked_at === undefined ? Number.NaN : Date.parse(repo.details.checked_at)
+        const synced = Number.isNaN(checked) ? undefined : checked
+        const readme = held.documents[readmeId(repo.id)]?.metadata.providerMetadata
+        const skipped = held.skipped.find((one) => one.id === readmeId(repo.id))
+        renderAnswer(
+          this,
+          outputFor(this),
+          itemOf(
             {
-              what: "latest_release",
-              why: "sync copies releases into the code store; repos show does not read them yet",
+              ...rowOf(repo),
+              ...(repo.details ?? {}),
+              readme:
+                readme?.kind === "readme"
+                  ? {
+                      id: readmeId(repo.id),
+                      path: readme.path,
+                      ref: readme.ref,
+                      sha: readme.sha,
+                      untrusted: ["path", "ref"],
+                    }
+                  : null,
+              missing: [
+                ...(readme?.kind === "readme"
+                  ? []
+                  : [
+                      {
+                        what: "readme",
+                        why: skipped?.reason ?? "no sync has read it yet, or the repository has no README",
+                      },
+                    ]),
+                {
+                  what: "latest_release",
+                  why: "sync copies releases into the code store; repos show does not read them yet",
+                },
+              ],
+              untrusted: ["name", "description", "topics", "homepage", "default_branch"],
             },
-          ],
-          untrusted: ["name", "description", "topics", "homepage", "default_branch"],
-        }),
-      )
+            {
+              meta:
+                synced === undefined
+                  ? {}
+                  : { as_of: new Date(synced).toISOString(), stale: nowOf(this)() - synced > STALE_MS },
+            },
+          ),
+        )
+      })
     })
 
 /** `repos add|list|show|remove`: the repositories the selected profile's sync copies (plan, section 4). */

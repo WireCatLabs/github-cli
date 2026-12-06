@@ -27,6 +27,10 @@ export interface ServiceEnvironment extends BaseEnvironment {
 // quarter, and a small burst keeps requests close to serial, as GitHub's best practices ask.
 export const PACE = { perMinute: 60, burst: 5 }
 
+/** The profile's `requests_per_minute` (`GTHB_REQUESTS_PER_MINUTE`), else PACE; 0 sends unpaced. */
+export const perMinuteOf = (settings: { requestsPerMinute?: number }): number =>
+  settings.requestsPerMinute ?? PACE.perMinute
+
 /**
  * Settings, keyring and the run come from cli-core's `baseContext` and nowhere else: a command that resolves settings
  * on its own skips `--timeout`, the run record and the profile's permissions (WC-LIFE-5, WC-LIFE-15).

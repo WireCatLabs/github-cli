@@ -3,7 +3,7 @@ import { retrying } from "@wirecat/cli-base/http"
 import { hostsFetch, Pacer, pacePathFor, serviceApiCall, serviceApiCommand } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
-import { contextOf, PACE, type ServiceEnvironment, tokenOf } from "../context.js"
+import { contextOf, PACE, perMinuteOf, type ServiceEnvironment, tokenOf } from "../context.js"
 import type { ChosenRepo } from "../github/chosen.js"
 import { GRAPHQL_REPOSITORY, GRAPHQL_URL, graphqlFailure } from "../github/code-graphql.js"
 import { etagCache, etagFetch, syncKept } from "../github/etag.js"
@@ -23,11 +23,12 @@ export const API_OPTIONS = {
   app: IDENTITY,
   configuration,
   fetch: (command: Command) => {
-    const { environment, env, profile } = contextOf(command)
+    const { environment, env, profile, settings } = contextOf(command)
+    const perMinute = perMinuteOf(settings)
     return retrying(secondaryLimitWaits(serviceFetch(environment)), {
       // GitHub's secondary limit asks for a minute; cli-base waits 30 s at most and returns a longer one unwaited.
       retry: { ...DEFAULT_RETRY, maxRetryAfterMs: 120_000 },
-      pacer: new Pacer(pacePathFor(IDENTITY, profile, env), PACE),
+      ...(perMinute > 0 ? { pacer: new Pacer(pacePathFor(IDENTITY, profile, env), { ...PACE, perMinute }) } : {}),
       ...(environment.sleep ? { sleep: environment.sleep } : {}),
     })
   },

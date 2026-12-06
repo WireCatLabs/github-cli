@@ -196,7 +196,8 @@ More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/c
   reads what both the app and you can read. It is kept in the system keyring, or in a private file on a computer
   without one.
 - **A local copy.** `sync` copies the chosen repositories into the WireCat local store, and later syncs read only what
-  changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit.
+  changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit;
+  `requests_per_minute` changes that ([usage](docs/usage.md)).
 - **No writes.** No command writes to GitHub, and the `api` group offers read operations only, without those that
   return code or secrets.
 - **Made for scripts.** `--json` prints one JSON value for every command, and an error comes as JSON with a code to
