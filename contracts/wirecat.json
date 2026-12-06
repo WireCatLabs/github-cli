@@ -9114,11 +9114,11 @@
     ],
     "signIn": {
       "gives": "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, commits with their authors' and committers' names and e-mails and the paths of the files they changed, branches, tags, releases and READMEs. Never the code itself.",
-      "asks": "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code on GitHub.",
+      "asks": "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code on GitHub. Or paste a read-only fine-grained token.",
       "methods": [
         {
           "id": "app",
-          "label": "GitHub",
+          "label": "WireCat App",
           "words": [
             "{profile}",
             "session",
@@ -9126,7 +9126,22 @@
             "--json",
             "--timeout",
             "15m"
-          ]
+          ],
+          "owner": "--owner",
+          "kind": "device"
+        },
+        {
+          "id": "token",
+          "label": "Fine-grained token",
+          "words": [
+            "{profile}",
+            "session",
+            "start",
+            "token",
+            "--json"
+          ],
+          "stdin": true,
+          "owner": "--owner"
         }
       ],
       "links": [

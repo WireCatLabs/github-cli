@@ -101,9 +101,12 @@ agent never runs `session start` for you.
 
 ## Sign in from WireCat Desktop
 
-In [WireCat Desktop](https://wirecat.dev), choose GitHub and sign in. Desktop shows the code and opens GitHub's page;
-enter the code there and allow WireCat App. Install the app on your account or organization first, as above. Desktop
-signs in to the owner the app is installed on; when it is installed on several, sign in at a terminal with `--owner`.
+In [WireCat Desktop](https://wirecat.dev), choose GitHub and sign in with WireCat App. Desktop shows the code and
+opens GitHub's page; enter the code there and allow WireCat App. Install the app on your account or organization
+first, as above. Desktop signs in to the owner the app is installed on. When it is installed on several, type the owner
+in the sign-in before you start, or pick it from the list Desktop shows after the code; Desktop then shows a new code.
+The token sign-in below is Desktop's second way in: it asks for the owner and the token. Both need a Desktop newer
+than 0.12.13.
 
 ## Or sign in with a fine-grained token
 

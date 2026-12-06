@@ -21,5 +21,9 @@ describe("WCAT", () => {
     expect(manifest.desktop.tagline).toBe(WCAT.tagline)
     expect(manifest.desktop.mcpServer).toMatchObject({ port: 8750 })
     expect(manifest.desktop.signIn?.methods).toEqual(WCAT.signIn?.methods)
+    expect(manifest.desktop.signIn?.methods?.map((m) => [m.id, m.kind, m.stdin, m.owner])).toEqual([
+      ["app", "device", undefined, "--owner"],
+      ["token", undefined, true, "--owner"],
+    ])
   })
 })

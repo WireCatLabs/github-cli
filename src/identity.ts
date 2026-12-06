@@ -37,15 +37,24 @@ export const DESKTOP = {
       "branches, tags, releases and READMEs. Never the code itself.",
     asks:
       "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code " +
-      "on GitHub.",
-    // The code lives 15 minutes; without --timeout a run under --json ends at the 5-minute headless deadline. The token
-    // method waits for an owner field in the manifest (cli-base#828): its sign-in needs --owner, which Desktop cannot
-    // pass yet.
+      "on GitHub. Or paste a read-only fine-grained token.",
+    // The code lives 15 minutes; without --timeout a run under --json ends at the 5-minute headless deadline. Desktop
+    // 0.12.13 and older refuse a method with `owner` or `kind` (wirecat-desktop#541): release only after a Desktop
+    // that reads them.
     methods: [
       {
         id: "app",
-        label: "GitHub",
+        label: "WireCat App",
         words: ["{profile}", "session", "start", "--json", "--timeout", "15m"],
+        kind: "device",
+        owner: "--owner",
+      },
+      {
+        id: "token",
+        label: "Fine-grained token",
+        words: ["{profile}", "session", "start", "token", "--json"],
+        stdin: true,
+        owner: "--owner",
       },
     ],
     links: ["github.com"],
