@@ -91,6 +91,14 @@ Languages: en.
   repository has four states: open, closed as completed, as not planned, as a duplicate. An issue's id is the
   repository's id and its number (`101#12`), its key `owner/name#12`. Pull requests, which GitHub's issues list also
   returns, and their conversation comments are left out of the tracker: they belong to the code domain.
+- **Pull requests are found through cli-core's code commands** (gthb#17, 2026-12-06). After a complete sync, 107
+  pull requests could not be found by any local search. `trackerCommands` mounts cli-core's `addCodeCommands` as
+  `pulls search|show` over the tracker's `openTracker`, the same store and account: `search` reads pull requests
+  (title and body), reviews, conversation and line comments, and releases by their words; `show` takes
+  `owner/name#n` or any `code:` ref `search` prints (a review's or comment's ref opens its pull request), with no
+  diff. cli-core's github provider entry names the `code` kind with `opens.code: "pulls show"`, so `wcat search all`
+  finds pull requests too once wcat runs cli-core 3.15.0 or newer. Words only: no meaning search, no `repo:`/`from:`
+  fields. Lists of pull requests by state or author, commits and revisions are not built; the `api` group reads them.
 - **Text from other people is untrusted**: issue titles and bodies, comments, names, labels, milestones, links.
 
 ## Known differences from the plan

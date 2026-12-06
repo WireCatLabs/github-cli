@@ -30,8 +30,10 @@
   beside your messages, mail and notes.
 - **What is open, by repository.** Open issues by repository, label, milestone or assignee, in one command.
 - **READMEs beside the issues.** Each repository's README, description and topics are in the copy too.
-- **The rest of GitHub when you need it.** Pull requests, reviews, commits and releases through the `api` group, which
-  asks GitHub live, read operations only.
+- **Pull requests by their words.** Synced pull requests, their reviews and comments, and releases are found by
+  their words offline, and each opens with its reviews and comments.
+- **The rest of GitHub when you need it.** Commits, diffs and anything else through the `api` group, which asks GitHub
+  live, read operations only.
 - **Your open issues as your tasks.** Issues assigned to you become tasks in WireCat, and close when the issue does.
 
 ```text
@@ -133,12 +135,16 @@ gthb work search "release checklist"
 ### Pull requests, commits, releases and the rest of GitHub's API
 
 ```sh
+gthb work pulls search cache limit              # pull requests, reviews, comments and releases, by words, offline
+gthb work pulls show octo-org/app#431           # one pull request with its reviews and comments, no diff
 gthb work api list                              # every read operation, without calling GitHub
 gthb skill show api                             # the operations by group, with their commands
 ```
 
 `sync` copies pull requests with their reviews and comments, commits, branches, tags and releases into the store too.
-`gthb` has no command that lists them from there, so an agent reads them through the `api` group.
+`pulls search` finds pull requests, their reviews and comments, and releases there by their words, and `pulls show`
+opens one with what search printed. Commits, diffs and pull request lists by state or author come through the `api`
+group.
 
 Before the first sync of a repository with many pull requests, `sync` in a terminal says how many and how long, and
 asks whether to read them all or those updated in the last 90 days. A script or an agent is not asked: it reads them

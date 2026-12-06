@@ -1,5 +1,12 @@
 import { CliError } from "@wirecat/cli-base"
-import { addTrackerCommands, type MessageStore, openAppStore, openCrmStore, type TrackerRun } from "@wirecat/cli-core"
+import {
+  addCodeCommands,
+  addTrackerCommands,
+  type MessageStore,
+  openAppStore,
+  openCrmStore,
+  type TrackerRun,
+} from "@wirecat/cli-core"
 import { Command } from "commander"
 import { accountOf } from "../account.js"
 import { contextOf, nowOf } from "../context.js"
@@ -51,6 +58,7 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
 /**
  * cli-core's tracker commands over the chosen repositories (`sync`, `issues list|show|search`, the lists) and its
  * documents commands over their READMEs; the one `sync` then reads the READMEs and the code domain after the issues.
+ * `pulls search|show` read the synced pull requests, reviews, comments and releases from the store.
  */
 export const trackerCommands = (): Command[] => {
   const library = githubDocuments()
@@ -70,5 +78,6 @@ export const trackerCommands = (): Command[] => {
     },
   })
   holder.commands.find((one) => one.name() === "issues")?.addCommand(contextCommand(openTracker))
+  addCodeCommands(holder, { app: IDENTITY, open: openTracker, words: { one: "pull request", many: "pulls" } })
   return [...library.commands, ...holder.commands]
 }
