@@ -2913,11 +2913,11 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `issues list` |  | ✅ |  |
 | `issues list` | `--limit` | ✅ |  |
 | `issues list` | `--page` | ✅ |  |
-| `issues list` | `--state` | ⛔ | hidden; only refused with the query term that does the same, which cli-core's tracker frictions tests check |
-| `issues list` | `--label` | ⛔ | hidden; only refused with the query term that does the same, which cli-core's tracker frictions tests check |
-| `issues list` | `--assignee` | ⛔ | hidden; only refused with the query term that does the same, which cli-core's tracker frictions tests check |
-| `issues list` | `--since` | ⛔ | hidden; only refused with the query term that does the same, which cli-core's tracker frictions tests check |
-| `issues list` | `--search` | ⛔ | hidden; only refused with the query term that does the same, which cli-core's tracker frictions tests check |
+| `issues list` | `--state` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
+| `issues list` | `--label` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
+| `issues list` | `--assignee` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
+| `issues list` | `--since` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
+| `issues list` | `--search` | ⛔ | hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check |
 | `issues show` |  | ✅ |  |
 | `issues search` |  | ✅ |  |
 | `issues search` | `--limit` | ✅ |  |

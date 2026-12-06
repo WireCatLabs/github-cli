@@ -74,7 +74,7 @@ export const UNTESTED: { command: string; option?: string; reason: string }[] = 
     command: "issues list",
     option,
     reason:
-      "hidden; only refused with the query term that does the same, which cli-core's tracker frictions tests check",
+      "hidden; only refused with the query term that does the same, by one cli-core loop its frictions tests check",
   })),
   { command: "memories extract", reason: MODEL },
   ...["--scope", "--tab", "--yes"].map((option) => ({ command: "memories extract", option, reason: MODEL })),

@@ -189,7 +189,7 @@ describe("issues context", () => {
     expect((await run("runs", "show", meta.run_id)).code).toBe(0)
   })
 
-  it("names the issue's fields as issues show does, and finds it by a tracker: ref to it or to its comment", async () => {
+  it("names the issue's fields as issues show does, and finds it by a ref, app#n or its address", async () => {
     const { run } = await chosen("refs")
     expect((await run("sync")).code).toBe(0)
     const shown = (await run("issues", "show", "octo-org/app#1")).json().item as Record<string, unknown>

@@ -86,7 +86,7 @@ already on your computer.
 | `milestone:` | the milestone's name or number | `milestone:v2.4` |
 | `is:` | open or closed | `is:open` or `is:closed` |
 | `type:` | how it was closed | `type:completed`, `type:canceled` (closed as not planned) or `type:duplicate` |
-| `created:`, `updated:`, `closed:` | a day, a range or the last days, in quote marks | `'updated>=7d'` |
+| `created:`, `updated:`, `closed:` | a day, a range or the last days; quote a `>=` or a range | `'updated>=7d'` |
 | `label:` | a label | `label:bug` |
 | `assignee:` | the first assignee's login | `assignee:octocat` or `assignee:none` |
 
