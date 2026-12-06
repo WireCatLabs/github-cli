@@ -11334,6 +11334,88 @@ gthb issues comments list <issue> [query] [options]
 
 **Example:** `gthb work issues comments list ENG-12`
 
+#### `gthb issues comments create`
+
+add a comment to an issue in the tracker, then store it
+
+**Changes something in the service.**
+
+```sh
+gthb issues comments create <issue> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the comment, as it is to read. |
+
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: gthb commands info issues comments create
+
+**Example:** `gthb work issues comments create ENG-12 --text "Example: fixed in the next release"`
+
+### `gthb issues create`
+
+make an issue in the tracker, then store the tracker's copy of it
+
+**Changes something in the service.**
+
+```sh
+gthb issues create [options]
+```
+
+| Option | What it does |
+|---|---|
+| `--title <title>` | the issue's title. |
+| `--description <text>` | the issue's text; an empty value clears it. |
+| `--team <team>` | the team, by its id, key or name; left out, the copy's only team. |
+| `--assignee <user>` | the user, by id, name, handle or e-mail; empty for none; anyone but you checks issues.assign-others. |
+| `--priority <n>` | critical or urgent (1), high (2), medium (3), low (4), none or empty (0), a 0.0–1.0 score or the old 0–4. |
+| `--status <state>` | the workflow state, by its id or a name only one of the team's states has. |
+| `--label <label>` | a label by its id or name; repeat it for each; replaces the issue's labels, and one empty value clears them. Default: ``. |
+| `--project <project>` | the project, by its id, name or a part only it has; empty for none. |
+| `--due <time>` | the day it is due: 2026-12-10, today or 3d from now; empty for none. |
+| `--parent <id>` | the issue this one is part of, by its key or id; empty for none. |
+
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: gthb commands info issues create
+
+**Example:** `gthb work issues create --title "Example: invoices fail for EUR" --team ENG --label Bug`, `gthb work issues create --title "Example: write the guide" --assignee ada@example.com --priority high --due 2026-12-10`
+
+### `gthb issues update`
+
+change an issue in the tracker; what is left out keeps its value; the tracker's copy is stored again
+
+**Changes something in the service.**
+
+```sh
+gthb issues update <issue> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `issue` | required | the issue's key (ENG-12), id or tracker: ref. |
+
+| Option | What it does |
+|---|---|
+| `--title <title>` | the issue's title. |
+| `--description <text>` | the issue's text; an empty value clears it. |
+| `--team <team>` | the team, by its id, key or name; left out, the copy's only team. |
+| `--assignee <user>` | the user, by id, name, handle or e-mail; empty for none; anyone but you checks issues.assign-others. |
+| `--priority <n>` | critical or urgent (1), high (2), medium (3), low (4), none or empty (0), a 0.0–1.0 score or the old 0–4. |
+| `--status <state>` | the workflow state, by its id or a name only one of the team's states has. |
+| `--label <label>` | a label by its id or name; repeat it for each; replaces the issue's labels, and one empty value clears them. Default: ``. |
+| `--project <project>` | the project, by its id, name or a part only it has; empty for none. |
+| `--due <time>` | the day it is due: 2026-12-10, today or 3d from now; empty for none. |
+| `--parent <id>` | the issue this one is part of, by its key or id; empty for none. |
+| `--add-label <label>` | a label to add, keeping the others; repeat it for each. Default: ``. |
+| `--remove-label <label>` | a label to take away; repeat it for each. Default: ``. |
+
+**Returns:** tracker write — operation_id, untrusted, issue, comment, milestone; every field: gthb commands info issues update
+
+**Example:** `gthb work issues update ENG-12 --status "In Progress"`, `gthb work issues update ENG-12 --add-label Bug --due 2026-12-10`
+
 ### `gthb issues context`
 
 one issue with its newest comments, relations and what the copy lacks

@@ -42,6 +42,8 @@ const LIFETIME_POLICY = /forbids access via a fine-grained personal access token
 const TOKEN_PAGE = /https:\/\/github\.com\/settings\/personal-access-tokens\/\d+/
 export const TOKENS_PAGE = "https://github.com/settings/personal-access-tokens"
 
+const ISSUE_WRITES = new Set(["issues/create", "issues/update", "issues/create-comment"])
+
 /**
  * GitHub answers a spent rate limit with 403, not only 429, and says so in the message:
  * https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#exceeding-the-rate-limit
@@ -63,6 +65,14 @@ export const githubFailure = (status: number, answer: unknown, operation?: { id:
       "the organization refuses fine-grained tokens that stay valid longer than its policy allows; give the token " +
         `a shorter expiration at ${TOKEN_PAGE.exec(message)?.[0] ?? TOKENS_PAGE}, or make a new one, and sign in again`,
       { status, reason: "token.lifetime" },
+    )
+  // https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps: each write needs Issues: write.
+  if (status === 403 && operation && ISSUE_WRITES.has(operation.id))
+    return new CliError(
+      "permission_error",
+      "GitHub refused the write (403): this sign-in may not write issues in this repository. A read-only token " +
+        "cannot; sign in with the WireCat App, or with a fine-grained token that has Issues: Read and write",
+      { status, reason: "github.write-refused", sent: false },
     )
   if (status === 422) return invalidRequest(answer, operation)
   if (MOVED.has(status))

@@ -6,7 +6,7 @@ Run: pnpm generate
 
 # API coverage
 
-667 operations from openapi 1.1.4.
+670 operations from openapi 1.1.4.
 
 | Operation | Call | Command | Effect | Request source | Status | Summary |
 |---|---|---|---|---|---|---|
@@ -465,16 +465,19 @@ Run: pnpm generate
 | `repos/list-invitations` | `GET /repos/{owner}/{repo}/invitations` | `gthb <profile> api repos list-invitations` | read | — | generated | List repository invitations |
 | `repos/list-issue-types` | `GET /repos/{owner}/{repo}/issue-types` | `gthb <profile> api repos list-issue-types` | read | — | generated | List issue types for a repository |
 | `issues/list-for-repo` | `GET /repos/{owner}/{repo}/issues` | `gthb <profile> api issues list-for-repo` | read | — | generated | List repository issues |
+| `issues/create` | `POST /repos/{owner}/{repo}/issues` | `gthb <profile> api issues create` | write | contract | generated | Create an issue |
 | `issues/list-comments-for-repo` | `GET /repos/{owner}/{repo}/issues/comments` | `gthb <profile> api issues list-comments-for-repo` | read | — | generated | List issue comments for a repository |
 | `issues/get-comment` | `GET /repos/{owner}/{repo}/issues/comments/{comment_id}` | `gthb <profile> api issues get-comment` | read | — | generated | Get an issue comment |
 | `reactions/list-for-issue-comment` | `GET /repos/{owner}/{repo}/issues/comments/{comment_id}/reactions` | `gthb <profile> api reactions list-for-issue-comment` | read | — | generated | List reactions for an issue comment |
 | `issues/list-events-for-repo` | `GET /repos/{owner}/{repo}/issues/events` | `gthb <profile> api issues list-events-for-repo` | read | — | generated | List issue events for a repository |
 | `issues/get-event` | `GET /repos/{owner}/{repo}/issues/events/{event_id}` | `gthb <profile> api issues get-event` | read | — | generated | Get an issue event |
 | `issues/get` | `GET /repos/{owner}/{repo}/issues/{issue_number}` | `gthb <profile> api issues get` | read | — | generated | Get an issue |
+| `issues/update` | `PATCH /repos/{owner}/{repo}/issues/{issue_number}` | `gthb <profile> api issues update` | write | contract | generated | Update an issue |
 | `issues/list-issue-artifacts` | `GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts` | `gthb <profile> api issues list-issue-artifacts` | read | — | generated | List issue artifacts |
 | `issues/get-issue-artifact` | `GET /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}` | `gthb <profile> api issues get-issue-artifact` | read | — | generated | Get an issue artifact |
 | `issues/check-user-can-be-assigned-to-issue` | `GET /repos/{owner}/{repo}/issues/{issue_number}/assignees/{assignee}` | `gthb <profile> api issues check-user-can-be-assigned-to-issue` | read | — | generated | Check if a user can be assigned to a issue |
 | `issues/list-comments` | `GET /repos/{owner}/{repo}/issues/{issue_number}/comments` | `gthb <profile> api issues list-comments` | read | — | generated | List issue comments |
+| `issues/create-comment` | `POST /repos/{owner}/{repo}/issues/{issue_number}/comments` | `gthb <profile> api issues create-comment` | write | contract | generated | Create an issue comment |
 | `issues/list-dependencies-blocked-by` | `GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocked_by` | `gthb <profile> api issues list-dependencies-blocked-by` | read | — | generated | List dependencies an issue is blocked by |
 | `issues/list-dependencies-blocking` | `GET /repos/{owner}/{repo}/issues/{issue_number}/dependencies/blocking` | `gthb <profile> api issues list-dependencies-blocking` | read | — | generated | List dependencies an issue is blocking |
 | `issues/list-events` | `GET /repos/{owner}/{repo}/issues/{issue_number}/events` | `gthb <profile> api issues list-events` | read | — | generated | List issue events |
@@ -768,4 +771,4 @@ Not from the source: GitHub's description names no sign-in; every call sends the
 
 ## Spec corrections
 
-- left out 614 operations that write: the CLI is read-only
+- left out 611 operations that write: the CLI sends only the issue writes of src/github/writer.ts

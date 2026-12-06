@@ -3,7 +3,8 @@
 Know what is open in your GitHub repositories without opening GitHub. Your AI agent answers your questions about
 issues in your own words, with the issue, its comments and its labels. `gthb`, the GitHub command-line tool, keeps a
 copy of the issues, comments and READMEs of the repositories you choose on your computer, so the agent reads them even
-offline. It only reads: nothing it runs changes GitHub, and it never copies your code.
+offline. It reads unless you turn a write on: commenting, opening, closing and labelling issues are each off until
+you allow them, and it never copies your code.
 
 ## Choose your starting point
 

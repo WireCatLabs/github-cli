@@ -1,6 +1,6 @@
 import { DEFAULT_RETRY } from "@wirecat/cli-base"
-import { retrying } from "@wirecat/cli-base/http"
-import { hostsFetch, Pacer, pacePathFor, serviceApiCall, serviceApiCommand } from "@wirecat/cli-core"
+import { type FetchLike, retrying } from "@wirecat/cli-base/http"
+import { hostsFetch, Pacer, pacePathFor, serviceApiCall, serviceApiCommand, serviceApiWriter } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
 import { contextOf, PACE, perMinuteOf, type ServiceEnvironment, tokenOf } from "../context.js"
@@ -8,6 +8,7 @@ import type { ChosenRepo } from "../github/chosen.js"
 import { GRAPHQL_REPOSITORY, GRAPHQL_URL, graphqlFailure } from "../github/code-graphql.js"
 import { etagCache, etagFetch, syncKept } from "../github/etag.js"
 import { GITHUB_HEADERS, githubFailure, repoPath, secondaryLimitWaits } from "../github/http.js"
+import type { GitHubSend } from "../github/writer.js"
 import { DESKTOP, IDENTITY } from "../identity.js"
 
 /** The service's hosts and nothing else (WC-CMD-32), over the test's fake when it gives one. */
@@ -40,6 +41,40 @@ export const API_OPTIONS = {
 }
 
 export const apiCommand = (): Command => serviceApiCommand(API_OPTIONS)
+
+/**
+ * The issue writes of src/github/writer.ts through cli-core's `serviceApiWriter`: the guard, journal line, token,
+ * pace and refusals of the `api` group, over the allowlisted write operations only. The `api` group itself stays
+ * read-only, so these are no raw command.
+ */
+const WRITE_OPTIONS = {
+  ...API_OPTIONS,
+  manifest: { ...API.manifest, operations: API.manifest.operations.filter((one) => one.effect === "write") },
+  limits: { removedFields: API.limits.removedFields },
+  // cli-core follows a redirect for a manifest without server variables, and a PATCH goes again with its body: an
+  // issue transferred since the sync would be changed in a repository the owner never chose. A 3xx is refused.
+  fetch: (command: Command): FetchLike => {
+    const send = API_OPTIONS.fetch(command)
+    return (input, init) => send(input, { ...init, redirect: "manual" })
+  },
+}
+
+export const githubSend = (command: Command): GitHubSend => {
+  const write = serviceApiWriter(WRITE_OPTIONS)
+  return async (operation, { path, body }, { confirmed, keys }) => {
+    // The tracker command asked about its own key; the operation's `api.*` key is the same write, not asked again.
+    const asked = confirmed?.some((key) => keys.includes(key))
+      ? [...confirmed, `api.${operation.replace("/", ".")}`]
+      : confirmed
+    const written = await write(
+      command,
+      operation,
+      { path, query: {}, headers: {}, fields: {}, body: JSON.stringify(body) },
+      { ...(asked ? { confirmed: asked } : {}), keys },
+    )
+    return written.result
+  }
+}
 
 export const GRAPHQL_MANIFEST = {
   operations: [GRAPHQL_REPOSITORY],

@@ -31,9 +31,11 @@ gthb work config set permissions.api deny               # no live GitHub API for
 gthb work config set permissions.memories deny          # no memories on the READMEs
 ```
 
-`gthb` never writes to GitHub, so permissions here decide which reads an agent may make and what it may write to the
-copy on your computer, such as notes and tags. Over MCP there is no one to ask, so `ask` lets the command run.
-`GTHB_READ_ONLY=1` refuses every write to the copy, whatever the permissions say. `mcp serve --permission
+Permissions decide which reads an agent may make, what it may write to the copy on your computer, such as notes and
+tags, and which writes to GitHub run. Each write to GitHub is `deny` until you set its own key: `issues.create`,
+`issues.update`, `issues.comments.create`, and `issues.assign-others` to assign someone other than you. A broader key,
+such as `issues: allow`, does not lift that `deny`. Over MCP there is no one to ask, so `ask` lets the command run.
+`GTHB_READ_ONLY=1` refuses every write to the copy and to GitHub, whatever the permissions say. `mcp serve --permission
 api.list=deny` makes one key stricter for that server only.
 
 ## Variables

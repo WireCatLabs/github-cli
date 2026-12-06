@@ -51319,6 +51319,38 @@ export const IssuesListForRepoResponse: v.GenericSchema<unknown, T.IssuesListFor
   v.lazy(() => Issue),
 )
 
+export const IssuesCreateRequest: v.GenericSchema<unknown, T.IssuesCreateRequest> = v.looseObject({
+  title: v.union([v.string(), integer()]),
+  body: v.optional(v.string()),
+  status: v.optional(v.string()),
+  assignee: v.optional(v.nullable(v.string())),
+  milestone: v.optional(v.nullable(v.union([v.string(), integer()]))),
+  labels: v.optional(
+    v.array(
+      v.union([
+        v.string(),
+        v.looseObject({
+          id: v.optional(integer()),
+          name: v.optional(v.string()),
+          description: v.optional(v.nullable(v.string())),
+          color: v.optional(v.nullable(v.string())),
+        }),
+      ]),
+    ),
+  ),
+  assignees: v.optional(v.array(v.string())),
+  issue_field_values: v.optional(
+    v.array(
+      v.looseObject({
+        field_id: integer(),
+        value: v.union([v.string(), number(), v.array(v.string())]),
+      }),
+    ),
+  ),
+  type: v.optional(v.nullable(v.string())),
+  parent_issue_id: v.optional(integer()),
+})
+
 export const IssuesListCommentsForRepoResponse: v.GenericSchema<unknown, T.IssuesListCommentsForRepoResponse> = v.array(
   v.lazy(() => IssueComment),
 )
@@ -51329,6 +51361,211 @@ export const ReactionsListForIssueCommentResponse: v.GenericSchema<unknown, T.Re
 export const IssuesListEventsForRepoResponse: v.GenericSchema<unknown, T.IssuesListEventsForRepoResponse> = v.array(
   v.lazy(() => IssueEvent),
 )
+
+export const IssuesUpdateRequest: v.GenericSchema<unknown, T.IssuesUpdateRequest> = v.looseObject({
+  title: v.optional(v.nullable(v.union([v.string(), integer()]))),
+  body: v.optional(v.nullable(v.string())),
+  assignee: v.optional(v.nullable(v.string())),
+  state: v.optional(v.picklist(["open", "closed"])),
+  status: v.optional(v.string()),
+  state_reason: v.optional(v.nullable(v.picklist(["completed", "not_planned", "duplicate", "reopened"]))),
+  duplicate_issue_id: v.optional(integer()),
+  milestone: v.optional(v.nullable(v.union([v.string(), integer()]))),
+  labels: v.optional(
+    v.array(
+      v.union([
+        v.string(),
+        v.looseObject({
+          id: v.optional(integer()),
+          name: v.optional(v.string()),
+          description: v.optional(v.nullable(v.string())),
+          color: v.optional(v.nullable(v.string())),
+          rationale: v.optional(v.string()),
+          suggest: v.optional(v.boolean()),
+          confidence: v.optional(v.picklist(["low", "medium", "high"])),
+        }),
+      ]),
+    ),
+  ),
+  assignees: v.optional(
+    v.array(
+      v.union([
+        v.string(),
+        v.looseObject({
+          login: v.optional(v.string()),
+          rationale: v.optional(v.string()),
+          suggest: v.optional(v.boolean()),
+          confidence: v.optional(v.picklist(["low", "medium", "high"])),
+        }),
+      ]),
+    ),
+  ),
+  issue_field_values: v.optional(
+    v.array(
+      v.looseObject({
+        field_id: integer(),
+        value: v.union([v.string(), number(), v.array(v.string())]),
+        rationale: v.optional(v.string()),
+        suggest: v.optional(v.boolean()),
+        confidence: v.optional(v.picklist(["low", "medium", "high"])),
+      }),
+    ),
+  ),
+  type: v.optional(
+    v.nullable(
+      v.union([
+        v.string(),
+        v.looseObject({
+          value: v.optional(v.nullable(v.string())),
+          rationale: v.optional(v.string()),
+          suggest: v.optional(v.boolean()),
+          confidence: v.optional(v.picklist(["low", "medium", "high"])),
+        }),
+      ]),
+    ),
+  ),
+})
+
+export const IssuesUpdateResponse: v.GenericSchema<unknown, T.IssuesUpdateResponse> = v.looseObject({
+  id: int64(),
+  node_id: v.string(),
+  url: v.string(),
+  repository_url: v.string(),
+  labels_url: v.string(),
+  comments_url: v.string(),
+  events_url: v.string(),
+  html_url: v.string(),
+  number: integer(),
+  state: v.string(),
+  status: v.optional(
+    v.nullable(
+      v.looseObject({
+        id: int64(),
+        name: v.string(),
+        category: v.string(),
+      }),
+    ),
+  ),
+  state_reason: v.optional(v.nullable(v.picklist(["completed", "reopened", "not_planned", "duplicate"]))),
+  title: v.string(),
+  body: v.optional(v.nullable(v.string())),
+  user: v.lazy(() => NullableSimpleUser),
+  labels: v.array(
+    v.union([
+      v.string(),
+      v.looseObject({
+        id: v.optional(int64()),
+        node_id: v.optional(v.string()),
+        url: v.optional(v.string()),
+        name: v.optional(v.string()),
+        description: v.optional(v.nullable(v.string())),
+        color: v.optional(v.nullable(v.string())),
+        default: v.optional(v.boolean()),
+        archived_by: v.optional(v.nullable(v.lazy(() => SimpleUser))),
+      }),
+    ]),
+  ),
+  assignee: v.lazy(() => NullableSimpleUser),
+  assignees: v.optional(v.array(v.lazy(() => SimpleUser))),
+  milestone: v.lazy(() => NullableMilestone),
+  locked: v.boolean(),
+  active_lock_reason: v.optional(v.nullable(v.string())),
+  comments: integer(),
+  pull_request: v.optional(
+    v.looseObject({
+      merged_at: v.optional(v.nullable(v.string())),
+      diff_url: v.nullable(v.string()),
+      html_url: v.nullable(v.string()),
+      patch_url: v.nullable(v.string()),
+      url: v.nullable(v.string()),
+    }),
+  ),
+  closed_at: v.nullable(v.string()),
+  created_at: v.string(),
+  updated_at: v.string(),
+  draft: v.optional(v.boolean()),
+  closed_by: v.optional(v.lazy(() => NullableSimpleUser)),
+  body_html: v.optional(v.string()),
+  body_text: v.optional(v.string()),
+  timeline_url: v.optional(v.string()),
+  type: v.optional(v.lazy(() => IssueType)),
+  repository: v.optional(v.lazy(() => Repository)),
+  performed_via_github_app: v.optional(v.lazy(() => NullableIntegration)),
+  author_association: v.optional(v.lazy(() => AuthorAssociation)),
+  reactions: v.optional(v.lazy(() => ReactionRollup)),
+  sub_issues_summary: v.optional(v.lazy(() => SubIssuesSummary)),
+  parent_issue_url: v.optional(v.nullable(v.string())),
+  pinned_comment: v.optional(v.lazy(() => NullableIssueComment)),
+  issue_dependencies_summary: v.optional(v.lazy(() => IssueDependenciesSummary)),
+  issue_field_values: v.optional(v.array(v.lazy(() => IssueFieldValue))),
+  suggestions: v.optional(
+    v.looseObject({
+      type: v.optional(
+        v.array(
+          v.looseObject({
+            value: v.optional(v.string()),
+            rationale: v.optional(v.string()),
+            suggest: v.optional(v.boolean()),
+            confidence: v.optional(v.picklist(["low", "medium", "high"])),
+            ignored: v.optional(v.boolean()),
+            ignored_reason: v.optional(v.picklist(["already_applied", "issue_already_closed"])),
+          }),
+        ),
+      ),
+      issue_field_values: v.optional(
+        v.array(
+          v.looseObject({
+            field_id: v.optional(integer()),
+            value: v.optional(v.union([v.string(), number(), v.array(v.string())])),
+            rationale: v.optional(v.string()),
+            suggest: v.optional(v.boolean()),
+            confidence: v.optional(v.picklist(["low", "medium", "high"])),
+            ignored: v.optional(v.boolean()),
+            ignored_reason: v.optional(v.picklist(["already_applied", "issue_already_closed"])),
+          }),
+        ),
+      ),
+      labels: v.optional(
+        v.array(
+          v.looseObject({
+            name: v.optional(v.string()),
+            rationale: v.optional(v.string()),
+            suggest: v.optional(v.boolean()),
+            confidence: v.optional(v.picklist(["low", "medium", "high"])),
+            ignored: v.optional(v.boolean()),
+            ignored_reason: v.optional(v.picklist(["already_applied", "issue_already_closed"])),
+          }),
+        ),
+      ),
+      assignees: v.optional(
+        v.array(
+          v.looseObject({
+            login: v.optional(v.string()),
+            rationale: v.optional(v.string()),
+            suggest: v.optional(v.boolean()),
+            confidence: v.optional(v.picklist(["low", "medium", "high"])),
+            ignored: v.optional(v.boolean()),
+            ignored_reason: v.optional(v.picklist(["already_applied", "issue_already_closed"])),
+          }),
+        ),
+      ),
+      state: v.optional(
+        v.array(
+          v.looseObject({
+            value: v.optional(v.string()),
+            state_reason: v.optional(v.string()),
+            duplicate_issue_id: v.optional(integer()),
+            rationale: v.optional(v.string()),
+            suggest: v.optional(v.boolean()),
+            confidence: v.optional(v.picklist(["low", "medium", "high"])),
+            ignored: v.optional(v.boolean()),
+            ignored_reason: v.optional(v.picklist(["already_applied", "issue_already_closed"])),
+          }),
+        ),
+      ),
+    }),
+  ),
+})
 
 export const IssuesListIssueArtifactsResponse: v.GenericSchema<unknown, T.IssuesListIssueArtifactsResponse> = v.array(
   v.lazy(() => IssueArtifact),
@@ -51361,6 +51598,10 @@ export const IssuesGetIssueArtifactResponse: v.GenericSchema<unknown, T.IssuesGe
 export const IssuesListCommentsResponse: v.GenericSchema<unknown, T.IssuesListCommentsResponse> = v.array(
   v.lazy(() => IssueComment),
 )
+
+export const IssuesCreateCommentRequest: v.GenericSchema<unknown, T.IssuesCreateCommentRequest> = v.looseObject({
+  body: v.string(),
+})
 
 export const IssuesListDependenciesBlockedByResponse: v.GenericSchema<
   unknown,
@@ -53352,12 +53593,16 @@ export const schemas = {
   ReposListInvitationsResponse,
   ReposListIssueTypesResponse,
   IssuesListForRepoResponse,
+  IssuesCreateRequest,
   IssuesListCommentsForRepoResponse,
   ReactionsListForIssueCommentResponse,
   IssuesListEventsForRepoResponse,
+  IssuesUpdateRequest,
+  IssuesUpdateResponse,
   IssuesListIssueArtifactsResponse,
   IssuesGetIssueArtifactResponse,
   IssuesListCommentsResponse,
+  IssuesCreateCommentRequest,
   IssuesListDependenciesBlockedByResponse,
   IssuesListDependenciesBlockingResponse,
   IssuesListEventsResponse,

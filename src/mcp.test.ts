@@ -96,3 +96,23 @@ it("a denied command is offered as unavailable and refused before any request (W
     rmSync(file, { force: true })
   }
 })
+
+it("an agent's GitHub write is refused at the built-in levels, before any request (NEED-3013)", async () => {
+  const service = fakeGitHub()
+  const options: RunOptions & ServiceEnvironment = { tty: false, keyring: signedIn(), fetch: service.fetch }
+  const mcp = await mcpOverStdio((streams) => run(["personal", "mcp", "serve"], { ...options, ...streams }))
+  try {
+    for (const [command, args] of [
+      ["issues comments create", { issue: "octo-org/app#1", text: "Synthetic note" }],
+      ["issues create", { title: "Synthetic", team: "octo-org/app" }],
+      ["issues update", { issue: "octo-org/app#1", status: "Closed" }],
+    ] as const) {
+      const sent = await mcp.call("gthb_write", { command, arguments: args })
+      expect(sent.isError, command).toBe(true)
+      expect(JSON.stringify(sent.body)).toContain("permission_error")
+    }
+    expect(service.calls).toEqual([])
+  } finally {
+    expect(await mcp.close()).toBe(0)
+  }
+})

@@ -21,7 +21,8 @@
 - **Your issues, offline.** Issues, comments, labels, milestones and READMEs are read from your computer, with no
   request to GitHub and no cost to your rate limit.
 - **Your repositories, your pick, and no code.** Sign in with a code on GitHub's page through WireCat App, installed
-  only on the repositories you pick. `gthb` never writes to GitHub and never copies your code or a diff.
+  only on the repositories you pick. `gthb` never copies your code or a diff, and writes to GitHub only what you
+  turned on, one kind of write at a time.
 
 ## What you get
 
@@ -107,8 +108,10 @@ gthb work mcp config                            # the entry for Claude Desktop, 
 gthb work config set permissions.api deny       # keep the agent away from the live GitHub API
 ```
 
-`gthb` only reads GitHub, so an agent over MCP can change nothing there. `--allow-writes` is there because the agent
-can write to the copy on your computer, such as notes and tags.
+Out of the box `gthb` only reads GitHub, so an agent over MCP can change nothing there. `--allow-writes` is there
+because the agent can write to the copy on your computer, such as notes and tags. A write to GitHub that you turn on
+([writing to GitHub](#writing-to-github)) at `ask` goes ahead over MCP without a question, so keep `deny` for what an
+agent must not do.
 
 More: [agents and MCP](https://github.com/WireCatLabs/github-cli/blob/main/docs/usage.md#agents)
 
@@ -198,8 +201,10 @@ More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/c
 - **A local copy.** `sync` copies the chosen repositories into the WireCat local store, and later syncs read only what
   changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit;
   `requests_per_minute` changes that ([usage](docs/usage.md)).
-- **No writes.** No command writes to GitHub, and the `api` group offers read operations only, without those that
-  return code or secrets.
+- **Writes only when you turn them on.** `issues create`, `issues update` (title, text, open or closed, labels,
+  assignee) and `issues comments create` are off until you allow each one ([writing to GitHub](#writing-to-github)).
+  No command merges or touches code, and the `api` group offers read operations only, without those that return code
+  or secrets.
 - **Made for scripts.** `--json` prints one JSON value for every command, and an error comes as JSON with a code to
   branch on.
 
@@ -214,9 +219,34 @@ gthb work config show                           # each setting and where it came
 
 More: [settings](https://github.com/WireCatLabs/github-cli/blob/main/docs/configuration.md)
 
+## Writing to GitHub
+
+Every write is `deny` until you turn on its own key. A broader key such as `issues: allow` does not turn one on.
+
+```sh
+gthb work config set permissions.issues.comments.create ask   # comment on an issue
+gthb work config set permissions.issues.update ask            # title, text, close and reopen, labels, assignee
+gthb work config set permissions.issues.create ask            # open a new issue
+gthb work config set permissions.issues.assign-others ask     # assign someone other than you
+```
+
+At `ask` a terminal asks before each write, and a run without a terminal needs `--yes`. Over MCP `ask` goes ahead, so
+the agent app's own approval is the only question there. `--dry-run` shows what a write would change and sends nothing.
+
+```sh
+gthb work issues comments create octo-org/app#12 --text "Fixed in 1.4"
+gthb work issues update octo-org/app#12 --status Closed       # or "Closed as not planned", Open
+gthb work issues update octo-org/app#12 --add-label bug --assignee octo-owner
+gthb work issues create --team octo-org/app --title "Export fails for EUR" --label bug
+```
+
+The sign-in must be allowed to write issues: WireCat App asks for that, and a fine-grained token needs Issues:
+Read and write. GitHub drops labels and assignees of a person without push or triage access; `gthb` then says what was
+dropped. `--assignee` sets the one assignee and takes the others away.
+
 ## Security
 
-The sign-in reaches only the repositories you pick, and `gthb` sends only read requests. `gthb` keeps it in the system
+The sign-in reaches only the repositories you pick, and `gthb` sends only read requests unless you turn a write on. `gthb` keeps it in the system
 keyring and never prints it. `session end` forgets it here; revoke the app at
 [Authorized GitHub Apps](https://github.com/settings/apps/authorizations). Text from GitHub is marked as untrusted, so an agent reads an issue as data, not as an instruction. Commits in the
 copy carry their authors' names and e-mail addresses, as GitHub shows them.
