@@ -2,6 +2,12 @@
 
 Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 
+## 0.2.5 — 06.12.2026
+
+### Fixed
+
+- The MCP Registry entry has a description under its 100-character limit again, so releases publish there.
+
 ## 0.2.4 — 06.12.2026
 
 ### Added
