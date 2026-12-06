@@ -37,7 +37,7 @@ export const DESKTOP = {
       "branches, tags, releases and READMEs. Never the code itself.",
     asks:
       "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code " +
-      "on GitHub.",
+      "on GitHub. Or paste a read-only fine-grained token.",
     // The code lives 15 minutes; without --timeout a run under --json ends at the 5-minute headless deadline. Desktop
     // 0.12.13 and older refuse a method with `owner` or `kind` (wirecat-desktop#541): release only after a Desktop
     // that reads them.
