@@ -74,9 +74,10 @@ export const trackerCommands = (): Command[] => {
     }),
     // A second list of repositories would answer from the synced teams, which lag behind what the owner chose.
     words: {
-      team: { one: "repository", many: "repos", list: false },
-      sprint: { one: "milestone", many: "milestones" },
+      team: { one: "repository", many: "repos", list: false, field: "repo", example: "octo-org/app" },
+      sprint: { one: "milestone", many: "milestones", field: "milestone" },
     },
+    changes: { one: "pull request", many: "pulls" },
   })
   holder.commands.find((one) => one.name() === "issues")?.addCommand(contextCommand(openTracker))
   addCodeCommands(holder, {

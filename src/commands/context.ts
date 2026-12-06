@@ -106,7 +106,7 @@ export const contextCommand = (open: (command: Command, access: { readOnly: bool
     CONTEXT,
   )
     .description("one issue with its newest comments, relations and what the copy lacks")
-    .argument("<issue>", "the issue's key (octo-org/app#12), id or tracker: ref")
+    .argument("<issue>", "the issue's key (octo-org/app#12), number, app#12, web address, id or tracker: ref")
     .action(async function (this: Command, reference: string) {
       await inCommandRun(this, () => packOf(this, open, reference))
     })
@@ -129,7 +129,7 @@ const packOf = async (
 ) => {
   const run = await open(command, { readOnly: true })
   try {
-    const found = await trackerIssueNamed(run.store, run.account, reference)
+    const found = await trackerIssueNamed(run.store, run.account, reference, { loose: true })
     if (!found)
       throw new CliError("not_found", `no issue ${reference} in the copy; run ${CLI} <profile> sync, then try again`, {
         reason: "item.not-found",

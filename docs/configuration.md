@@ -55,5 +55,5 @@ long runs stay. Secrets are masked either way, as [security](security.md#files-o
 
 ## Search by meaning
 
-`sync --embed` makes vectors for search by meaning. `embedding_provider` is `local` by default, a model on this
+Every `sync` makes vectors for search by meaning of what it saved. `embedding_provider` is `local` by default, a model on this
 computer. Set it to `openai` only if you accept that the text of your issues and READMEs goes to OpenAI.

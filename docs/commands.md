@@ -11219,7 +11219,6 @@ gthb sync [options]
 | `--rescan` | list everything again, issues and documents, dropping a round in progress; a rescan of the documents starts their walk over each time, so run it once and continue with a plain sync. |
 | `--allow-deletions <count>` | let this run mark deleted up to this many of what its full list no longer has, when the guard holds it. |
 | `--max-pages <pages>` | at most this many requests for the issues in this run, and as many for the documents. |
-| `--embed` | also index new issues, projects and comments and the documents' pending text for meaning search, with a model already downloaded. |
 
 **Returns:** tracker documents sync — provider, account, state, complete, synced, gaps, progress, deletions, and 6 more; every field: gthb commands info sync
 
@@ -11246,9 +11245,9 @@ gthb issues list [query] [options]
 | `--limit <n>` | rows per page, 1–500. Default: `50`. |
 | `--page <n>` | which page, starting at 1. Default: `1`. |
 
-**Returns:** tracker issue — kind, external_id, deleted, key, identifier, title, description, url, and 23 more; every field: gthb commands info issues list
+**Returns:** tracker issue — kind, external_id, deleted, key, identifier, title, description, url, and 25 more; every field: gthb commands info issues list
 
-**Example:** `gthb work issues list type:started`, `gthb work issues list label:Bug assignee:none --json`
+**Example:** `gthb work issues list is:open 'updated>=7d'`, `gthb work issues list label:Bug assignee:none --json`, `gthb work issues list 'repo:"octo-org/app"' 'closed>=2026-11-01'`
 
 ### `gthb issues show`
 
@@ -11268,7 +11267,7 @@ gthb issues show <issue>
 
 ### `gthb issues search`
 
-find issues, projects and comments in the copy by their words, and by meaning once sync --embed built their vectors
+find issues, projects and comments in the copy by their words, and by meaning once sync built their vectors
 
 ```sh
 gthb issues search <words> [options]
@@ -11345,7 +11344,7 @@ gthb issues context <issue>
 
 | Argument | | What it is |
 |---|---|---|
-| `issue` | required | the issue's key (octo-org/app#12), id or tracker: ref. |
+| `issue` | required | the issue's key (octo-org/app#12), number, app#12, web address, id or tracker: ref. |
 
 **Returns:** github issue context — card, comments, relations, missing, truncated; every field: gthb commands info issues context
 
@@ -11520,7 +11519,7 @@ gthb pulls list [query] [options]
 
 **Returns:** code change — kind, ref; every field: gthb commands info pulls list
 
-**Example:** `gthb work pulls list state:open author:octocat`, `gthb work pulls list 'repo:"octo-org/app"' merged>=7d`
+**Example:** `gthb work pulls list state:open author:octocat`, `gthb work pulls list 'repo:"octo-org/app"' 'merged>=7d'`
 
 ### `gthb pulls show`
 

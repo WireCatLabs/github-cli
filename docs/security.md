@@ -98,7 +98,7 @@ also asks npm whether a newer version exists, which sends nothing of yours. `GTH
 Two commands can send text elsewhere, and only when you ask for them:
 
 - `memories extract` sends one document's text to the AI model in your settings and shows what it proposes.
-- `sync --embed` makes vectors for search by meaning with a model on this computer. With `embedding_provider` set to
+- `sync` makes vectors for search by meaning with a model on this computer. With `embedding_provider` set to
   `openai`, the text goes to OpenAI instead.
 
 ## MCP in the browser

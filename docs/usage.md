@@ -69,23 +69,24 @@ from where it stopped. A repository GitHub refuses is named under `gaps`, and th
 ```sh
 gthb work issues search login token                    # every word, in any order
 gthb work issues search "why does the session expire?"
-gthb work issues list type:unstarted                   # open issues
-gthb work issues list type:completed label:bug
-gthb work issues list assignee:none team:"octo-org/app"  # nobody assigned, one repository
+gthb work issues list is:open                          # open issues
+gthb work issues list is:closed label:bug 'closed>=7d'  # bugs closed in the last 7 days
+gthb work issues list assignee:none 'repo:"octo-org/app"'  # nobody assigned, one repository
 ```
 
 `issues search` looks in the issues and comments of the copy. Every word must match, in any form, and words in quote
-marks stay together as a phrase. After `sync --embed` it also finds issues by meaning, with an embedding model
+marks stay together as a phrase. Once `sync` has run, it also finds issues by meaning, with an embedding model
 already on your computer.
 
-`issues list` narrows by fields. `gthb` uses the same fields as the other WireCat trackers, so some have
-GitHub names:
+`issues list` narrows by fields, with GitHub's words. The other WireCat trackers' `team:` and `sprint:` work too:
 
 | Field | On GitHub | Example |
 | --- | --- | --- |
-| `team:` | the repository, in quote marks | `team:"octo-org/app"` |
-| `sprint:` | the milestone | `sprint:"v2.4"` |
-| `type:` | open or closed | `type:unstarted` for open, `type:completed`, `type:canceled` (closed as not planned) or `type:duplicate` |
+| `repo:` | the repository, in double quotes inside single ones | `'repo:"octo-org/app"'` |
+| `milestone:` | the milestone's name or number | `milestone:v2.4` |
+| `is:` | open or closed | `is:open` or `is:closed` |
+| `type:` | how it was closed | `type:completed`, `type:canceled` (closed as not planned) or `type:duplicate` |
+| `created:`, `updated:`, `closed:` | a day, a range or the last days, in quote marks | `'updated>=7d'` |
 | `label:` | a label | `label:bug` |
 | `assignee:` | the first assignee's login | `assignee:octocat` or `assignee:none` |
 
@@ -102,6 +103,9 @@ someone else. `issues assign octo-org/app#15` makes any issue your task. This ch
 gthb work issues show octo-org/app#12
 gthb work issues context octo-org/app#12
 ```
+
+An issue is also found by its number (`12` or `'#12'`), as `app#12`, or by its web address. A number two repositories
+in the copy share is refused with each issue's full name.
 
 `issues show` is the issue with its state, assignee and comments. `issues context` is what an agent needs to answer
 about it: the issue, its newest comments, its milestone and labels, and a `missing` list of what the copy does not

@@ -26,7 +26,7 @@
 ## What you get
 
 - **The answer, not the search.** Ask about an issue in your own words. The agent finds it by its words, and by
-  meaning after `sync --embed`, with its state, labels, assignee and newest comments. With `wcat`, it also finds it
+  meaning once `sync` has run, with its state, labels, assignee and newest comments. With `wcat`, it also finds it
   beside your messages, mail and notes.
 - **What is open, by repository.** Open issues by repository, label, milestone or assignee, in one command.
 - **READMEs beside the issues.** Each repository's README, description and topics are in the copy too.
@@ -44,7 +44,7 @@ Agent:  (runs gthb work issues search login timeout, then issues context octo-or
         · octo-org/app#12 "Login fails after an hour", open, assigned to octocat, milestone v2.4
         · The last comment, from yesterday, says a fix is in review.
 You:    What else is open in v2.4 with nobody on it?
-Agent:  (runs gthb work issues list type:unstarted sprint:v2.4 assignee:none)
+Agent:  (runs gthb work issues list is:open milestone:v2.4 assignee:none)
         · octo-org/app#15 "Dark theme for the settings page", label: enhancement
 ```
 
@@ -72,7 +72,7 @@ gthb skill install                         # the agent skill, for Claude Code, C
 gthb work session start                    # enter the code it shows on GitHub's page
 gthb work repos add octo-org/app           # choose a repository
 gthb work sync                             # copy its issues, comments and README
-gthb work issues list type:unstarted       # its open issues
+gthb work issues list is:open              # its open issues
 ```
 
 `work` is a profile, a name you choose for one GitHub owner. It is the first word of every command that uses an

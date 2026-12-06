@@ -219,6 +219,14 @@ describe("issues context", () => {
     const contextElsewhere = (await run("issues", "context", elsewhere)).json()
     expect(shownElsewhere.item).toMatchObject({ key: "octo-org/app#1" })
     expect((contextElsewhere.item as { card: unknown }).card).toMatchObject({ key: "octo-org/app#1" })
+    for (const named of ["app#1", "https://github.com/octo-org/app/issues/1"]) {
+      const found = await run("issues", "context", named)
+      expect(found.code, `${named}: ${found.err}`).toBe(0)
+      expect((found.json().item as { card: unknown }).card).toMatchObject({ key: "octo-org/app#1" })
+    }
+    expect((await run("issues", "context", "#1")).json()).toMatchObject({
+      error: { details: { candidates: ["octo-org/app#1", "octo-org/docs#1"] } },
+    })
   })
 
   it("keeps the newest comments by creation, leaves out an old one edited since, and says it cut the rest", async () => {
