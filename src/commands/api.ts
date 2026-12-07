@@ -1,5 +1,5 @@
 import { DEFAULT_RETRY } from "@wirecat/cli-base"
-import { type FetchLike, retrying } from "@wirecat/cli-base/http"
+import { retrying } from "@wirecat/cli-base/http"
 import { hostsFetch, Pacer, pacePathFor, serviceApiCall, serviceApiCommand, serviceApiWriter } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { API, configuration } from "../config.js"
@@ -43,20 +43,15 @@ export const API_OPTIONS = {
 export const apiCommand = (): Command => serviceApiCommand(API_OPTIONS)
 
 /**
- * The issue writes of src/github/writer.ts through cli-core's `serviceApiWriter`: the guard, journal line, token,
- * pace and refusals of the `api` group, over the allowlisted write operations only. The `api` group itself stays
- * read-only, so these are no raw command.
+ * The issue and pull request writes of src/github/writer.ts and code-writer.ts through cli-core's `serviceApiWriter`:
+ * the guard, journal line, token, pace and refusals of the `api` group, over the allowlisted write operations only.
+ * The `api` group itself stays read-only, so these are no raw command. cli-core never follows a redirect for a write
+ * (cli-core#3798): an issue transferred since the sync answers 301, which is refused, never sent again elsewhere.
  */
 const WRITE_OPTIONS = {
   ...API_OPTIONS,
   manifest: { ...API.manifest, operations: API.manifest.operations.filter((one) => one.effect === "write") },
   limits: { removedFields: API.limits.removedFields },
-  // cli-core follows a redirect for a manifest without server variables, and a PATCH goes again with its body: an
-  // issue transferred since the sync would be changed in a repository the owner never chose. A 3xx is refused.
-  fetch: (command: Command): FetchLike => {
-    const send = API_OPTIONS.fetch(command)
-    return (input, init) => send(input, { ...init, redirect: "manual" })
-  },
 }
 
 export const githubSend = (command: Command): GitHubSend => {

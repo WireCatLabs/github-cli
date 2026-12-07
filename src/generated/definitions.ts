@@ -172527,6 +172527,16 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "pull-request-review-comment",
     },
   },
+  PullsCreateReplyForReviewCommentRequest: {
+    type: "object",
+    properties: {
+      body: {
+        description: "The text of the review comment.",
+        type: "string",
+      },
+    },
+    required: ["body"],
+  },
   PullsListCommitsResponse: {
     type: "array",
     items: {

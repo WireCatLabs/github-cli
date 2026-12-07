@@ -42,7 +42,12 @@ const LIFETIME_POLICY = /forbids access via a fine-grained personal access token
 const TOKEN_PAGE = /https:\/\/github\.com\/settings\/personal-access-tokens\/\d+/
 export const TOKENS_PAGE = "https://github.com/settings/personal-access-tokens"
 
-const ISSUE_WRITES = new Set(["issues/create", "issues/update", "issues/create-comment"])
+const ISSUE_WRITES = new Set([
+  "issues/create",
+  "issues/update",
+  "issues/create-comment",
+  "pulls/create-reply-for-review-comment",
+])
 
 /**
  * GitHub answers a spent rate limit with 403, not only 429, and says so in the message:
@@ -66,12 +71,14 @@ export const githubFailure = (status: number, answer: unknown, operation?: { id:
         `a shorter expiration at ${TOKEN_PAGE.exec(message)?.[0] ?? TOKENS_PAGE}, or make a new one, and sign in again`,
       { status, reason: "token.lifetime" },
     )
-  // https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps: each write needs Issues: write.
+  // https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps: the issue writes take Issues:
+  // write or, on a pull request, Pull requests: write; a reply in a review thread takes Pull requests: write only.
   if (status === 403 && operation && ISSUE_WRITES.has(operation.id))
     return new CliError(
       "permission_error",
-      "GitHub refused the write (403): this sign-in may not write issues in this repository. A read-only token " +
-        "cannot; sign in with the WireCat App, or with a fine-grained token that has Issues: Read and write",
+      "GitHub refused the write (403): this sign-in may not write issues or pull requests in this repository. A " +
+        "read-only token cannot; sign in with the WireCat App, or with a fine-grained token that has Issues: Read and " +
+        "write (and Pull requests: Read and write for pull requests)",
       { status, reason: "github.write-refused", sent: false },
     )
   if (status === 422) return invalidRequest(answer, operation)

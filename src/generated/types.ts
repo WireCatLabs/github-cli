@@ -53765,6 +53765,11 @@ export type ReactionsListForPullRequestReviewCommentResponse = Array<Reaction>
 
 export type PullsListReviewCommentsResponse = Array<PullRequestReviewComment>
 
+export type PullsCreateReplyForReviewCommentRequest = {
+  /** The text of the review comment. */
+  body: string
+}
+
 export type PullsListCommitsResponse = Array<Commit>
 
 export type PullsListFilesResponse = Array<DiffEntry>
@@ -54721,6 +54726,7 @@ export interface Responses {
   "reactions/list-for-pull-request-review-comment": ReactionsListForPullRequestReviewCommentResponse
   "pulls/get": PullRequest
   "pulls/list-review-comments": PullsListReviewCommentsResponse
+  "pulls/create-reply-for-review-comment": PullRequestReviewComment
   "pulls/list-commits": PullsListCommitsResponse
   "pulls/list-files": PullsListFilesResponse
   "pulls/check-if-merged": unknown

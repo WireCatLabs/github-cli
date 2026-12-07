@@ -6,7 +6,7 @@ Run: pnpm generate
 
 # API coverage
 
-670 operations from openapi 1.1.4.
+671 operations from openapi 1.1.4.
 
 | Operation | Call | Command | Effect | Request source | Status | Summary |
 |---|---|---|---|---|---|---|
@@ -514,6 +514,7 @@ Run: pnpm generate
 | `reactions/list-for-pull-request-review-comment` | `GET /repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions` | `gthb <profile> api reactions list-for-pull-request-review-comment` | read | — | generated | List reactions for a pull request review comment |
 | `pulls/get` | `GET /repos/{owner}/{repo}/pulls/{pull_number}` | `gthb <profile> api pulls get` | read | — | generated | Get a pull request |
 | `pulls/list-review-comments` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/comments` | `gthb <profile> api pulls list-review-comments` | read | — | generated | List review comments on a pull request |
+| `pulls/create-reply-for-review-comment` | `POST /repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies` | `gthb <profile> api pulls create-reply-for-review-comment` | write | contract | generated | Create a reply for a review comment |
 | `pulls/list-commits` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/commits` | `gthb <profile> api pulls list-commits` | read | — | generated | List commits on a pull request |
 | `pulls/list-files` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/files` | `gthb <profile> api pulls list-files` | read | — | generated | List pull requests files |
 | `pulls/check-if-merged` | `GET /repos/{owner}/{repo}/pulls/{pull_number}/merge` | `gthb <profile> api pulls check-if-merged` | read | — | generated | Check if a pull request has been merged |
@@ -771,4 +772,4 @@ Not from the source: GitHub's description names no sign-in; every call sends the
 
 ## Spec corrections
 
-- left out 611 operations that write: the CLI sends only the issue writes of src/github/writer.ts
+- left out 610 operations that write: the CLI sends only the issue and pull request writes of src/github/writer.ts and code-writer.ts

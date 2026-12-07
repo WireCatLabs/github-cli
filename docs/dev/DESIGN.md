@@ -52,14 +52,32 @@ Languages: en.
   one PATCH of the whole list, built from a fresh `GET`, so no DELETE (and no delete key) is needed; a label changed
   on GitHub between the two is lost. A write follows no redirect: cli-core follows one for a manifest without server
   variables and sends a PATCH again with its body, so an issue transferred since the sync would change in a repository
-  the owner never chose; the 301 is refused instead (security review, 2026-12-06). `--assignee`
+  the owner never chose; the 301 is refused instead (security review, 2026-12-06). Since cli-core#3798 cli-core itself
+  sends every write with `redirect: "manual"` and refuses a 3xx, so gthb's own `redirect` override is gone and
+  `writeRedirectCases` proves its write path (`src/pull-writes.test.ts`). `--assignee`
   replaces all assignees (the copy keeps one). GitHub drops labels and assignees of a sign-in without push or triage
   access in silence; the writer compares the answer and fails with `sent: true`. `--priority`, `--project`,
   `--milestone`, `--due`, `--parent`, moving an issue and creating a closed one are refused before any call (cli-core
   mounts them for every tracker: gap G-W1). A 403 on a write names Issues: Read and write. No merge, no code write,
-  no pull request or Projects write yet (slices 2 and 3 of the plan).
+  no Projects write yet (slice 3 of the plan).
+- **Writes to pull requests, off by default** (slice 2 of the same plan, 2026-12-07). cli-core's code writes
+  (`addCodeCommands({ writes })`, cli-core `docs/dev/CODE.md` "Writes", gap G-W3) mount `pulls comments create`,
+  `pulls comments reply` and `pulls update` over `githubCodeWriter` (`src/github/code-writer.ts`). Their keys
+  (`pulls.comments.create`, `pulls.comments.reply`, `pulls.update`) are `deny` built in by cli-core and repeated in
+  `WRITE_DEFAULTS`. GitHub keeps a pull request's conversation, labels, assignees and state on its issue, so a comment
+  is `POST …/issues/{n}/comments` and an update one `PATCH …/issues/{n}` with `state`, `labels` and `assignees`
+  built from a fresh `GET` of the issue; a reply is `POST …/pulls/{n}/comments/{id}/replies`, the fourth allowlisted
+  write. The permission reference lists the issue endpoints under both Issues and Pull requests write, and the reply
+  under Pull requests write only
+  ([permissions required for GitHub Apps](https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps),
+  read 2026-12-07). Refused before any request: a target the copy does not hold or a repository it no longer copies
+  (cli-core), a merged pull request's status (from the fresh `GET`, as the copy may be older), a label the repository
+  does not have (a fresh `GET …/labels/{name}`, since GitHub would make it), a reply to a reply or to a conversation comment. A state, label or
+  assignee GitHub left as it was is an error with `sent: true`. Whole lists keep the write to one request with no
+  delete key; a label or assignee added on GitHub between the `GET` and the `PATCH` is lost (security review,
+  2026-12-07: accepted, as for issues; the add and remove endpoints would make one write several requests). No merge, no review verdict, no new line comment.
 - **Reads** (owner, 2026-12-01). `scripts/spec-model.ts` generates GitHub's GET operations, and only the three issue
-  writes beside them; the `api` group's `limits` keep `effects: ["read"]`, so they are no raw command. `limits` in `src/config.ts` (cli-core's api group) then leaves out every path that serves code or a
+  writes and the review-thread reply beside them; the `api` group's `limits` keep `effects: ["read"]`, so they are no raw command. `limits` in `src/config.ts` (cli-core's api group) then leaves out every path that serves code or a
   secret (file contents, git objects and refs, archives, gists, logs, signed downloads, code search, webhooks, Actions
   variables, the README and LICENSE text, check-run annotations, whose `raw_details` quote what a linter read,
   CODEOWNERS errors, whose `source` and `message` quote the file's lines, and Copilot Space resources, whose

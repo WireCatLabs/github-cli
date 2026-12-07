@@ -11619,6 +11619,81 @@ gthb pulls show <pull-request>
 
 **Example:** `gthb work pulls show octo-org/app#431`
 
+### `gthb pulls update`
+
+close or reopen a pull request, or add and take away its labels and assignees; the rest is kept
+
+**Changes something in the service.**
+
+```sh
+gthb pulls update <pull-request> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+
+| Option | What it does |
+|---|---|
+| `--status <state>` | open or closed; a merged pull request takes neither. |
+| `--add-label <label>` | a label to add, by its name; repeat it for each. Default: ``. |
+| `--remove-label <label>` | a label to take away; repeat it for each. Default: ``. |
+| `--add-assignee <login>` | a person to assign, by their login; repeat it for each. Default: ``. |
+| `--remove-assignee <login>` | a person to unassign; repeat it for each. Default: ``. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls update
+
+**Example:** `gthb work pulls update octo-org/app#431 --status closed`, `gthb work pulls update octo-org/app#431 --add-label bug --add-assignee octocat`
+
+### `gthb pulls comments`
+
+comments on pulls, written to the host
+
+#### `gthb pulls comments create`
+
+add a comment to a pull request's conversation
+
+**Changes something in the service.**
+
+```sh
+gthb pulls comments create <pull-request> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the comment, as it is to read. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls comments create
+
+**Example:** `gthb work pulls comments create octo-org/app#431 --text "Example: looks good once the tests pass"`
+
+#### `gthb pulls comments reply`
+
+reply in the thread a review comment on a line starts; its id is the external_id pulls show prints
+
+**Changes something in the service.**
+
+```sh
+gthb pulls comments reply <pull-request> <comment> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+| `comment` | required | the first comment of the thread, by its external_id. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the reply, as it is to read. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls comments reply
+
+**Example:** `gthb work pulls comments reply octo-org/app#431 2001 --text "Example: fixed in the next commit"`
+
 ## `gthb commits`
 
 commits synced to this computer, read offline

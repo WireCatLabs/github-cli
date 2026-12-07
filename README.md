@@ -202,7 +202,9 @@ More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/c
   changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit;
   `requests_per_minute` changes that ([usage](docs/usage.md)).
 - **Writes only when you turn them on.** `issues create`, `issues update` (title, text, open or closed, labels,
-  assignee) and `issues comments create` are off until you allow each one ([writing to GitHub](#writing-to-github)).
+  assignee), `issues comments create`, and on pull requests `pulls comments create`, `pulls comments reply` and
+  `pulls update` (open or closed, labels, assignees) are off until you allow each one
+  ([writing to GitHub](#writing-to-github)).
   No command merges or touches code, and the `api` group offers read operations only, without those that return code
   or secrets.
 - **Made for scripts.** `--json` prints one JSON value for every command, and an error comes as JSON with a code to
@@ -228,6 +230,9 @@ gthb work config set permissions.issues.comments.create ask   # comment on an is
 gthb work config set permissions.issues.update ask            # title, text, close and reopen, labels, assignee
 gthb work config set permissions.issues.create ask            # open a new issue
 gthb work config set permissions.issues.assign-others ask     # assign someone other than you
+gthb work config set permissions.pulls.comments.create ask    # comment on a pull request
+gthb work config set permissions.pulls.comments.reply ask     # reply in a review thread
+gthb work config set permissions.pulls.update ask             # close and reopen, labels, assignees
 ```
 
 At `ask` a terminal asks before each write, and a run without a terminal needs `--yes`. Over MCP `ask` goes ahead, so
@@ -238,10 +243,18 @@ gthb work issues comments create octo-org/app#12 --text "Fixed in 1.4"
 gthb work issues update octo-org/app#12 --status Closed       # or "Closed as not planned", Open
 gthb work issues update octo-org/app#12 --add-label bug --assignee octo-owner
 gthb work issues create --team octo-org/app --title "Export fails for EUR" --label bug
+gthb work pulls comments create octo-org/app#40 --text "Looks good once the tests pass"
+gthb work pulls comments reply octo-org/app#40 2001 --text "Renamed"   # 2001: the thread's first comment
+gthb work pulls update octo-org/app#40 --status closed --add-label wontfix --remove-assignee octo-owner
 ```
 
+`pulls show` prints each review comment's `external_id`; a reply names the first comment of its thread. A merged pull
+request can be neither closed nor reopened, and a label must be one the repository has on GitHub now (`gthb` asks before the write). Labels and assignees are
+sent as whole lists built from a fresh read, so one added on GitHub in that second is lost. No command merges, approves or
+writes code.
+
 The sign-in must be allowed to write issues: WireCat App asks for that, and a fine-grained token needs Issues:
-Read and write. GitHub drops labels and assignees of a person without push or triage access; `gthb` then says what was
+Read and write, and Pull requests: Read and write for the pull request writes. GitHub drops labels and assignees of a person without push or triage access; `gthb` then says what was
 dropped. `--assignee` sets the one assignee and takes the others away.
 
 ## Security

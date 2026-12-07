@@ -422,6 +422,12 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
         (call, rows) => since(call, rows, "id"),
       ),
       "issues/list-labels-for-repo": listing((repo) => repo.labels),
+      "issues/get-label": (call) => {
+        const repo = repoOf(call)
+        const name = String(call.path.name).toLowerCase()
+        const label = repo?.labels.find((one) => String(one.name).toLowerCase() === name)
+        return refused(repo) ?? (label ? answer(call, label) : notFound())
+      },
       "issues/list-milestones": listing(
         (repo) => repo.milestones,
         (call, rows) => rows.filter((row) => (call.query.state ?? "open") === "all" || row.state === call.query.state),
@@ -470,8 +476,41 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
           changes.assignees = people
           changes.assignee = people[0] ?? null
         }
+        // A pull request is an issue too: its state follows, and a merged one keeps its own.
+        const pull = issue.pull_request
+          ? code.stateOf(repo as FakeRepo).pulls.find((one) => one.number === issue.number)
+          : undefined
+        if (pull?.merged_at && changes.state !== undefined)
+          return { status: 422, body: { message: "Validation Failed", errors: [{ field: "state", code: "invalid" }] } }
         Object.assign(issue, changes, { updated_at: iso(clock()) })
+        if (pull && changes.state !== undefined)
+          Object.assign(pull, { state: changes.state, closed_at: changes.closed_at, updated_at: iso(clock()) })
         return answer(call, issue)
+      },
+      // https://docs.github.com/en/rest/pulls/comments#create-a-reply-for-a-review-comment: "replies to replies are
+      // not supported", so only a thread's first comment takes one.
+      "pulls/create-reply-for-review-comment": (call) => {
+        const repo = repoOf(call)
+        const refusal = writeRefused(repo)
+        if (refusal) return refusal
+        const number = Number(call.path.pull_number)
+        const state = code.stateOf(repo as FakeRepo)
+        const start = state.reviewComments.find(
+          (one) =>
+            String(one.id) === String(call.path.comment_id) &&
+            String(one.pull_request_url).endsWith(`/pulls/${number}`) &&
+            one.in_reply_to_id === undefined,
+        )
+        if (!start) return notFound()
+        const row = code.builders.reviewComment(`${repo?.owner}/${repo?.name}`, number, {
+          path: String(start.path),
+          line: Number(start.line),
+          body: String((call.body as Row).body),
+          user: String(user.login),
+          review: Number(start.pull_request_review_id),
+          replyTo: Number(start.id),
+        })
+        return { ...answer(call, row), status: 201 }
       },
       "issues/create-comment": (call) => {
         const repo = repoOf(call)
