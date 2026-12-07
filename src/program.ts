@@ -8,6 +8,7 @@ import {
   configCommand,
   createProgram as createSharedProgram,
   type FirstScreen,
+  lazyCommand,
   outputFor,
   ProfileTokenStore,
   type ProgramDefinition,
@@ -15,12 +16,13 @@ import {
   type RunOptions,
   run as runShared,
   runsCommand,
+  serviceApiPaths,
   skillCommand,
   upgradeCommand,
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { appSignedIn, githubClientReport } from "./app-sign-in.js"
-import { apiCommand } from "./commands/api.js"
+import { API_OPTIONS, apiCommand } from "./commands/api.js"
 import { graphqlCommand } from "./commands/graphql.js"
 import { peopleCommand } from "./commands/people.js"
 import { reposCommand } from "./commands/repos.js"
@@ -97,7 +99,11 @@ export const definition = (): ProgramDefinition => ({
   commands: () => [
     commandsCommand(IDENTITY),
     sessionCommand(),
-    apiCommand().addCommand(graphqlCommand()),
+    // 598 commands, about 50 ms of every start: built only for a command line that names it, help and MCP.
+    lazyCommand("api", {
+      build: () => apiCommand().addCommand(graphqlCommand()),
+      paths: () => [...serviceApiPaths(API_OPTIONS), ["api", "graphql"]],
+    }),
     reposCommand(),
     peopleCommand(),
     ...trackerCommands(),
