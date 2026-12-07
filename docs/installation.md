@@ -6,7 +6,8 @@ or organization and give only the repositories you pick. You then sign in with a
 `gh auth login` does. Installing the app, installing `gthb` and signing in take about five minutes.
 
 When you finish, the agent on this computer reads a copy of your issues, comments and READMEs, even without the
-internet. `gthb` has no command that changes anything on GitHub.
+internet. Out of the box `gthb` only reads GitHub. It can also write to issues and pull requests, and each kind of
+write stays off until you turn it on, see [security](security.md).
 
 **On this page:**
 
