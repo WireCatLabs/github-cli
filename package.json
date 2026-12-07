@@ -1,6 +1,6 @@
 {
   "name": "@wirecat/github-cli",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Your chosen GitHub repositories' issues, pull requests, reviews, commits, releases and READMEs in a local store for AI agents: issue writes only when you turn them on, MCP server included",
   "license": "Apache-2.0",
   "author": "Viacheslav Ptsarev",
