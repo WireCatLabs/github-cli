@@ -101,6 +101,17 @@ describe("pull request writes", () => {
     })
     expect(writes(github)).toHaveLength(1)
     expect(writes(github)[0]?.body).toEqual({ state: "closed", labels: ["bug"], assignees: ["octo-owner"] })
+    const removed = await run([
+      "pulls",
+      "update",
+      `${APP}#3`,
+      "--remove-label",
+      "bug",
+      "--remove-assignee",
+      "octo-owner",
+    ])
+    expect(removed.code, removed.err).toBe(0)
+    expect(writes(github)[1]?.body).toMatchObject({ labels: [], assignees: [] })
   })
 
   it("refuses before any request what GitHub cannot do", async () => {
