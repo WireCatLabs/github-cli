@@ -1,5 +1,6 @@
 import {
   type Configuration,
+  codeWriteDefaults,
   commandPermissions,
   type ServiceApiPermissionsInput,
   serviceApiOperations,
@@ -87,13 +88,14 @@ export const API = {
 } satisfies ServiceApiPermissionsInput & { service: string }
 
 /**
- * The issue writes, each `deny` until the owner sets its own key (NEED-3013): a broader `issues: allow` keeps the
+ * The issue and pull request writes, each `deny` until the owner sets its own key (NEED-3013): a broader `issues: allow` keeps the
  * built-in `deny`, as a built-in level only tightens (WC-PERM-7). Each notifies people on GitHub, which WC-PERM-22
  * keeps at `deny` until allowed; over MCP `ask` goes ahead (WC-MCP-7).
  */
 export const WRITE_DEFAULTS = {
   ...Object.fromEntries(GITHUB_WRITES.map((write) => [TRACKER_WRITE_KEYS[write], "deny" as const])),
   ...TRACKER_WRITE_DEFAULTS,
+  ...codeWriteDefaults("pulls"),
 }
 
 const api = serviceApiPermissions(API)

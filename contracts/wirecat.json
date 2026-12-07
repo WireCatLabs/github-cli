@@ -8752,6 +8752,47 @@
     },
     {
       "path": [
+        "pulls",
+        "update"
+      ],
+      "summary": "close or reopen a pull request, or add and take away its labels and…",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "pulls.update",
+      "entity": "code_write"
+    },
+    {
+      "path": [
+        "pulls",
+        "comments",
+        "create"
+      ],
+      "summary": "add a comment to a pull request's conversation",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "pulls.comments.create",
+      "entity": "code_write"
+    },
+    {
+      "path": [
+        "pulls",
+        "comments",
+        "reply"
+      ],
+      "summary": "reply in the thread a review comment on a line starts; its id is the…",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "pulls.comments.reply",
+      "entity": "code_write"
+    },
+    {
+      "path": [
         "commits",
         "list"
       ],

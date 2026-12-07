@@ -2,6 +2,8 @@ import { CliError } from "@wirecat/cli-base"
 import {
   addCodeCommands,
   addTrackerCommands,
+  CODE_WRITES,
+  type CodeRun,
   type MessageStore,
   openAppStore,
   openCrmStore,
@@ -11,6 +13,7 @@ import { Command } from "commander"
 import { accountOf } from "../account.js"
 import { configuration } from "../config.js"
 import { contextOf, nowOf } from "../context.js"
+import { githubCodeWriter } from "../github/code-writer.js"
 import { PROVIDER } from "../github/http.js"
 import { githubSource } from "../github/source.js"
 import { GITHUB_WRITES, githubWriter } from "../github/writer.js"
@@ -21,10 +24,23 @@ import { withCodeSync } from "./code-sync.js"
 import { contextCommand } from "./context.js"
 import { githubDocuments, PROVIDER_ENTRY } from "./documents.js"
 
+const levels = (invoked: Command) => ({
+  app: IDENTITY,
+  env: contextOf(invoked).env,
+  // gthb's own `deny` for each write, which cli-core's tracker defaults leave at `allow`.
+  settings: () => ({
+    ...contextOf(invoked).settings,
+    permissionDefaults: configuration.permissions?.defaults ?? {},
+  }),
+})
+
 const openStore = (env: NodeJS.ProcessEnv, { readOnly = false } = {}): Promise<MessageStore> =>
   openAppStore(env, { app: IDENTITY, provider: PROVIDER_ENTRY, readOnly })
 
-export const openTracker = async (command: Command, { readOnly }: { readOnly: boolean }): Promise<TrackerRun> => {
+export const openTracker = async (
+  command: Command,
+  { readOnly }: { readOnly: boolean },
+): Promise<TrackerRun & CodeRun> => {
   const { env, profile } = contextOf(command)
   const { store, account } = await openCrmStore({
     app: IDENTITY,
@@ -61,13 +77,15 @@ export const openTracker = async (command: Command, { readOnly }: { readOnly: bo
         send: githubSend(invoked),
         read: githubCall(invoked),
       }),
-      app: IDENTITY,
-      env,
-      // gthb's own `deny` for each write, which cli-core's tracker defaults leave at `allow`.
-      settings: () => ({
-        ...contextOf(invoked).settings,
-        permissionDefaults: configuration.permissions?.defaults ?? {},
+      ...levels(invoked),
+    }),
+    codeWrites: (invoked) => ({
+      writer: githubCodeWriter({
+        repos: chosenRepos(profile, env),
+        send: githubSend(invoked),
+        read: githubCall(invoked),
       }),
+      ...levels(invoked),
     }),
     close: () => store.close(),
   }
@@ -105,6 +123,7 @@ export const trackerCommands = (): Command[] => {
     words: { one: "pull request", many: "pulls" },
     revisions: { one: "commit", many: "commits" },
     releases: { one: "release", many: "releases" },
+    writes: CODE_WRITES,
   })
   return [...library.commands, ...holder.commands]
 }

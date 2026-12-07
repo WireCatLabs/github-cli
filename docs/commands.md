@@ -11619,6 +11619,81 @@ gthb pulls show <pull-request>
 
 **Example:** `gthb work pulls show octo-org/app#431`
 
+### `gthb pulls update`
+
+close or reopen a pull request, or add and take away its labels and assignees; the rest is kept
+
+**Changes something in the service.**
+
+```sh
+gthb pulls update <pull-request> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+
+| Option | What it does |
+|---|---|
+| `--status <state>` | open or closed; a merged pull request takes neither. |
+| `--add-label <label>` | a label to add, by its name; repeat it for each. Default: ``. |
+| `--remove-label <label>` | a label to take away; repeat it for each. Default: ``. |
+| `--add-assignee <login>` | a person to assign, by their login; repeat it for each. Default: ``. |
+| `--remove-assignee <login>` | a person to unassign; repeat it for each. Default: ``. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls update
+
+**Example:** `gthb work pulls update octo-org/app#431 --status closed`, `gthb work pulls update octo-org/app#431 --add-label bug --add-assignee octocat`
+
+### `gthb pulls comments`
+
+comments on pulls, written to the host
+
+#### `gthb pulls comments create`
+
+add a comment to a pull request's conversation
+
+**Changes something in the service.**
+
+```sh
+gthb pulls comments create <pull-request> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the comment, as it is to read. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls comments create
+
+**Example:** `gthb work pulls comments create octo-org/app#431 --text "Example: looks good once the tests pass"`
+
+#### `gthb pulls comments reply`
+
+reply in the thread a review comment on a line starts; its id is the external_id pulls show prints
+
+**Changes something in the service.**
+
+```sh
+gthb pulls comments reply <pull-request> <comment> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `pull-request` | required | owner/name#number, or the code: ref of the pull request. |
+| `comment` | required | the first comment of the thread, by its external_id. |
+
+| Option | What it does |
+|---|---|
+| `--text <text>` | the reply, as it is to read. |
+
+**Returns:** code write — operation_id, change, untrusted, comment; every field: gthb commands info pulls comments reply
+
+**Example:** `gthb work pulls comments reply octo-org/app#431 2001 --text "Example: fixed in the next commit"`
+
 ## `gthb commits`
 
 commits synced to this computer, read offline
@@ -11728,7 +11803,7 @@ gthb skill show [name] [options]
 
 | Argument | | What it is |
 |---|---|---|
-| `name` | optional | a part of this skill, or a skill shipped for a task: lists, api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot, api-copilot-spaces, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
+| `name` | optional | a part of this skill, or a skill shipped for a task: writes, lists, api-users-2, api-users-1, api-teams, api-security-advisories, api-secret-scanning-2, api-secret-scanning-1, api-search, api-repos-7, api-repos-6, api-repos-5, api-repos-4, api-repos-3, api-repos-2, api-repos-1, api-reactions, api-rate-limit, api-pulls-2, api-pulls-1, api-projects-2, api-projects-1, api-packages-2, api-packages-1, api-orgs-4, api-orgs-3, api-orgs-2, api-orgs-1, api-oidc, api-migrations, api-meta, api-licenses, api-issues-3, api-issues-2, api-issues-1, api-interactions, api-hosted-compute, api-gitignore, api-emojis, api-dependency-graph, api-dependabot-2, api-dependabot-1, api-copilot, api-copilot-spaces, api-codespaces-2, api-codespaces-1, api-codes-of-conduct, api-code-security, api-code-scanning-2, api-code-scanning-1, api-code-quality, api-classroom, api-checks, api-campaigns, api-billing, api-apps, api-agents, api-agent-tasks, api-agent-merge, api-agent-automations, api-activity-2, api-activity-1, api-actions-6, api-actions-5, api-actions-4, api-actions-3, api-actions-2, api-actions-1, api. |
 
 | Option | What it does |
 |---|---|

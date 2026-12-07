@@ -28920,6 +28920,69 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "pulls/create-reply-for-review-comment",
+    command: "pulls-create-reply-for-review-comment",
+    group: "pulls",
+    binding: {
+      kind: "http",
+      method: "POST",
+      path: "/repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies",
+    },
+    effect: "write",
+    summary: "Create a reply for a review comment",
+    description:
+      'Creates a reply to a review comment for a pull request. For the `comment_id`, provide the ID of the review comment you are replying to. This must be the ID of a _top-level review comment_, not a reply to that comment. Replies to replies are not supported.\n\nThis endpoint triggers [notifications](https://docs.github.com/github/managing-subscriptions-and-notifications-on-github/about-notifications). Creating content too quickly using this endpoint may result in secondary rate limiting. For more information, see "[Rate limits for the API](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)"\nand "[Best practices for using the REST API](https://docs.github.com/rest/guides/best-practices-for-using-the-rest-api)."\n\nThis endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."\n\n- **`application/vnd.github-commitcomment.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.\n- **`application/vnd.github-commitcomment.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.\n- **`application/vnd.github-commitcomment.html+json`**: Returns HTML rendered from the body\'s markdown. Response will include `body_html`.\n- **`application/vnd.github-commitcomment.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.',
+    tags: ["pulls"],
+    parameters: [
+      {
+        name: "owner",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The account owner of the repository. The name is not case sensitive.",
+      },
+      {
+        name: "repo",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The name of the repository without the `.git` extension. The name is not case sensitive.",
+      },
+      {
+        name: "pull_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The number that identifies the pull request.",
+      },
+      {
+        name: "comment_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+          format: "int64",
+        },
+        description: "The unique identifier of the comment.",
+      },
+    ],
+    request: {
+      required: true,
+      confidence: "contract",
+      schema: "PullsCreateReplyForReviewCommentRequest",
+    },
+    response: {
+      confidence: "contract",
+      schema: "PullRequestReviewComment",
+    },
+  },
+  {
     id: "pulls/list-commits",
     command: "pulls-list-commits",
     group: "pulls",

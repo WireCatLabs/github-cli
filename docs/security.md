@@ -1,8 +1,8 @@
 # Security
 
 Your agent gets your GitHub issues and READMEs, and never your code. `gthb` signs in through WireCat App or with a
-read-only token, for the repositories you pick, keeps the sign-in in your system keyring, writes to issues only where
-you turned a write on, and copies what people wrote about the work, not your code.
+read-only token, for the repositories you pick, keeps the sign-in in your system keyring, writes to issues and pull requests
+only where you turned a write on, and copies what people wrote about the work, not your code.
 
 By the end of this page you know what the sign-in can reach, what the copy on your computer holds, and which text an
 agent must treat as data. The keyring, the permissions and the run records work the same in every WireCat tool, as
@@ -28,14 +28,18 @@ you enter a code on GitHub's page, and no client secret is on your computer. The
 both the app and you can read, and only the owners and repositories you installed the app on. It lasts 8 hours and is
 renewed with a refresh token that lasts 6 months and changes on every renewal. The app asks for Metadata, Contents and
 Actions read-only, and Issues and Pull requests read and write. `gthb` itself sends only read requests until you turn
-a write on: `issues create`, `issues update` and `issues comments create` are each `deny` until you set their own key,
-and its `api` group offers read operations only. No command merges or writes code.
+a write on: `issues create`, `issues update`, `issues comments create`, `pulls comments create`,
+`pulls comments reply` and `pulls update` are each `deny` until you set their own key, and its `api` group offers read
+operations only. A write goes only to a repository you picked, never follows GitHub's redirect to another one (an issue
+or pull request transferred since the last sync answers 301), and is sent once. No command merges, approves or writes
+code.
 
 **A fine-grained token.** `session start token` takes only a fine-grained personal access token, one that begins with
 `github_pat_`. It refuses a classic or OAuth token before it sends anything to GitHub, in `session start token` and in
 `GTHB_TOKEN` alike: those tokens can write to every repository you can. The token needs five repository permissions,
 all **Read-only**: Metadata, Contents, Issues, Pull requests and Actions. With a read-only token, nothing that holds
-it can write, and GitHub refuses the issue writes even when you turn them on; they need Issues: Read and write. [Install](installation.md#or-sign-in-with-a-fine-grained-token) shows the steps.
+it can write, and GitHub refuses the writes even when you turn them on; they need Issues: Read and write, and Pull requests: Read and
+write for the pull request writes. [Install](installation.md#or-sign-in-with-a-fine-grained-token) shows the steps.
 
 Contents is there for the README, the branches, the tags and the commits. The README is the one file whose text
 `gthb` copies, and it never copies your code. Give the app or the token only the repositories you copy.
@@ -71,7 +75,7 @@ data of the people who wrote them, kept on your computer only.
 ## What the api group leaves out
 
 The `api` group reaches GitHub's REST API live, one command per read operation. It has no operation that writes: the
-issue writes go only through their own commands and keys. It leaves out every operation that returns code or a secret: file contents, git objects, archives, gists, logs, code
+issue and pull request writes go only through their own commands and keys. It leaves out every operation that returns code or a secret: file contents, git objects, archives, gists, logs, code
 search, webhooks, Actions variables, the README and LICENSE text, check-run annotations, CODEOWNERS errors and
 Copilot Space resources. From every other answer it removes diffs (`patch`, `diff_hunk`), a check run's report text,
 a deployment's or an event's `payload`, secrets, download links and download tokens, and a repository's

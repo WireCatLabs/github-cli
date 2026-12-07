@@ -51701,6 +51701,13 @@ export const PullsListReviewCommentsResponse: v.GenericSchema<unknown, T.PullsLi
   v.lazy(() => PullRequestReviewComment),
 )
 
+export const PullsCreateReplyForReviewCommentRequest: v.GenericSchema<
+  unknown,
+  T.PullsCreateReplyForReviewCommentRequest
+> = v.looseObject({
+  body: v.string(),
+})
+
 export const PullsListCommitsResponse: v.GenericSchema<unknown, T.PullsListCommitsResponse> = v.array(
   v.lazy(() => Commit),
 )
@@ -53626,6 +53633,7 @@ export const schemas = {
   PullsListReviewCommentsForRepoResponse,
   ReactionsListForPullRequestReviewCommentResponse,
   PullsListReviewCommentsResponse,
+  PullsCreateReplyForReviewCommentRequest,
   PullsListCommitsResponse,
   PullsListFilesResponse,
   PullsListReviewsResponse,

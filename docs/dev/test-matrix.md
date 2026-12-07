@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1866 ✅ · 1188 ⛔ · 0 ❌** — 706 commands, 2348 options.
+**1876 ✅ · 1188 ⛔ · 0 ❌** — 709 commands, 2355 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2976,6 +2976,16 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `pulls list` | `--limit` | ✅ |  |
 | `pulls list` | `--page` | ✅ |  |
 | `pulls show` |  | ✅ |  |
+| `pulls update` |  | ✅ |  |
+| `pulls update` | `--status` | ✅ |  |
+| `pulls update` | `--add-label` | ✅ |  |
+| `pulls update` | `--remove-label` | ✅ |  |
+| `pulls update` | `--add-assignee` | ✅ |  |
+| `pulls update` | `--remove-assignee` | ✅ |  |
+| `pulls comments create` |  | ✅ |  |
+| `pulls comments create` | `--text` | ✅ |  |
+| `pulls comments reply` |  | ✅ |  |
+| `pulls comments reply` | `--text` | ✅ |  |
 | `commits list` |  | ✅ |  |
 | `commits list` | `--limit` | ✅ |  |
 | `commits list` | `--page` | ✅ |  |
