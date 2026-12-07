@@ -2,6 +2,28 @@
 
 Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 
+## 0.2.6 — 07.12.2026
+
+### Added
+
+- **Writes to pull requests, each off until you turn it on.** `pulls comments create` adds a comment to a pull
+  request's conversation, `pulls comments reply` answers in a review thread, and `pulls update` closes or reopens a
+  pull request and adds or takes away labels and assignees. Each is `deny` until you set its own key
+  (`pulls.comments.create`, `pulls.comments.reply`, `pulls.update`); at `ask` you confirm each write, and `--dry-run`
+  sends nothing. `gthb` refuses before any request what GitHub cannot do (a merged pull request, a label the
+  repository does not have, a reply to a reply) and says so when GitHub drops a label or assignee without telling.
+  No command merges or writes code.
+
+### Fixed
+
+- **gthb's own commands start faster.** The `api` group's 598 commands are built only for a command line that names
+  `api`, and for help, `commands`, completion and MCP. `doctor`, `status` and `repos branches` use 0.15 to 0.19 s less
+  CPU and about 20 MB less memory; a live `api graphql` call 0.11 s less. A profile's `api.*` permission keys still
+  apply as before, and no longer depend on the group being built
+  ([cli-core#3734](https://github.com/WireCatLabs/cli-core/issues/3734)).
+- gthb runs on cli-core 3.16.3; its changes are in
+  [cli-core's changelog](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+
 ## 0.2.5 — 06.12.2026
 
 ### Fixed
