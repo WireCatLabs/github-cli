@@ -77,7 +77,7 @@ gthb session start [options]
 
 #### `gthb session start token`
 
-sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token, read-only, for one owner's chosen repositories; --owner names that owner.
+sign this profile in: the GitHub fine-grained personal access token is asked hidden or read from stdin, never taken as an argument, checked with GitHub, and only then kept in the keyring, or in a private file. A fine-grained token for one owner's chosen repositories; --owner names that owner.
 
 **Changes something on this computer only.**
 
@@ -94,7 +94,7 @@ gthb session start token [options]
 
 ### `gthb session status`
 
-show how this profile signed in (WireCat App or a token), the owner it reads and when the sign-in ends, never a token; --check asks GitHub whose it is and how many repositories it reads
+show how this profile signed in (WireCat App or a token), the owner it reads, when the sign-in ends and whether WireCat writes are on, never a token; --check asks GitHub whose it is, how many repositories it reads and whether the app may write
 
 ```sh
 gthb session status [options]

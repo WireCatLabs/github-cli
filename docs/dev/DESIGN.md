@@ -40,12 +40,18 @@ Languages: en.
 
 ## Further answers
 
-- **Writes to issues, off by default** (owner, NEED-3013, 2026-12-05; replaces "read-only" of 2026-12-01; plan:
-  cli-private `plans/2026-12-01-github-cli/writes.md`). cli-core's `issues create`, `issues update` and
-  `issues comments create` run over `githubWriter` (`src/github/writer.ts`). Each key (`issues.create`,
-  `issues.update`, `issues.comments.create`) is `deny` in `WRITE_DEFAULTS` (`src/config.ts`), since cli-core leaves
-  them at `allow`; `issues.assign-others` keeps cli-core's `deny`. A built-in level only tightens, so the owner's
-  switch is the exact key. The writer sends through `serviceApiWriter` over the three allowlisted operations
+- **Writes on by default** (owner, NEED-3027, 2026-12-07: "write should work by default"; replaces NEED-3013's `deny`
+  of 2026-12-05, which replaced "read-only" of 2026-12-01). Every issue and pull request key is `allow` in
+  `WRITE_DEFAULTS` (`src/config.ts`), named there because cli-core builds the pull request writes in at `deny`
+  (`codeWriteDefaults`); `issues.assign-others` keeps cli-core's `deny`. A built-in `allow` never loosens the owner's
+  broader level (WC-PERM-7), so `pulls: ask` or `issues: deny` covers every write under it. WireCat's read-only
+  setting (the first-run answer, `setup.permissions`) and `GTHB_READ_ONLY` stop every write. `session status` and
+  `doctor --online` say whether the sign-in can write (`can_write`: the app installation's Issues and Pull requests
+  permissions; `null` for a token, whose permissions GitHub does not expose, with `grant_write_at` its page) and
+  whether WireCat writes are on (`writes`), per WC-PERM-25. cli-core's per-tool `config set writes` (cli-core#3832)
+  comes with the next cli-core release.
+- **Writes to issues** (plan: cli-private `plans/2026-12-01-github-cli/writes.md`). cli-core's `issues create`,
+  `issues update` and `issues comments create` run over `githubWriter` (`src/github/writer.ts`). The writer sends through `serviceApiWriter` over the three allowlisted operations
   (`WRITES` in `scripts/spec-model.ts`) with the command's key among its `keys`, so the send path checks it again and
   asks once (`confirmed`); `permissions.api: deny` stops these writes too. The copy keeps ids; the writer reads a
   label's name and a user's login back from it, and writes only to the profile's chosen repositories. Labels change in
@@ -60,10 +66,10 @@ Languages: en.
   `--milestone`, `--due`, `--parent`, moving an issue and creating a closed one are refused before any call (cli-core
   mounts them for every tracker: gap G-W1). A 403 on a write names Issues: Read and write. No merge, no code write,
   no Projects write yet (slice 3 of the plan).
-- **Writes to pull requests, off by default** (slice 2 of the same plan, 2026-12-07). cli-core's code writes
+- **Writes to pull requests** (slice 2 of the same plan, 2026-12-07). cli-core's code writes
   (`addCodeCommands({ writes })`, cli-core `docs/dev/CODE.md` "Writes", gap G-W3) mount `pulls comments create`,
   `pulls comments reply` and `pulls update` over `githubCodeWriter` (`src/github/code-writer.ts`). Their keys
-  (`pulls.comments.create`, `pulls.comments.reply`, `pulls.update`) are `deny` built in by cli-core and repeated in
+  (`pulls.comments.create`, `pulls.comments.reply`, `pulls.update`) are `deny` built in by cli-core and `allow` in
   `WRITE_DEFAULTS`. GitHub keeps a pull request's conversation, labels, assignees and state on its issue, so a comment
   is `POST …/issues/{n}/comments` and an update one `PATCH …/issues/{n}` with `state`, `labels` and `assignees`
   built from a fresh `GET` of the issue; a reply is `POST …/pulls/{n}/comments/{id}/replies`, the fourth allowlisted
@@ -334,8 +340,8 @@ Languages: en.
   repository GitHub refuses returns the cursor it was given, so its history is read again once it is back. One call
   is one request: the engine counts the budget per call.
 - **The token needs read access to sync**: Metadata, Contents (for READMEs, commits and refs), Issues, Pull requests
-  and Actions, all read-only, on the chosen repositories; the issue writes need Issues: Read and write. WireCat App
-  asks for the same five, with Issues and Pull requests read and write, which the writes use (NEED-3013 kept them). The sync needs no organisation permission. The api group can read
+  and Actions on the chosen repositories; the writes need Issues and Pull requests: Read and write, which the token
+  guide asks for. WireCat App asks for the same five, with Issues and Pull requests read and write. The sync needs no organisation permission. The api group can read
   whatever else the token allows, so an organisation permission given to the token widens what `api` shows; the
   group leaves out private registries, whose settings name registry hosts and users.
 - **Summaries and a read-only `api graphql`** (gthb#32; owner chose all four summaries and `api graphql`,

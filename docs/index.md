@@ -3,12 +3,12 @@
 Know what is open in your GitHub repositories without opening GitHub. Your AI agent answers your questions about
 issues in your own words, with the issue, its comments and its labels. `gthb`, the GitHub command-line tool, keeps a
 copy of the issues, comments and READMEs of the repositories you choose on your computer, so the agent reads them even
-offline. It reads unless you turn a write on: commenting, opening, closing and labelling issues are each off until
-you allow them, and it never copies your code.
+offline. It can also comment on, open, close and label issues and pull requests, each of which you can turn off, and
+it never copies or changes your code.
 
 ## Choose your starting point
 
-- **New to gthb:** [install it and sign in](installation.md) with a read-only GitHub token. It takes about five
+- **New to gthb:** [install it and sign in](installation.md) with WireCat App or a GitHub token. It takes about five
   minutes.
 - **Already signed in:** [choose repositories and find issues](usage.md).
 - **Before you connect an agent:** read what the token reaches and what the copy holds on

@@ -32,12 +32,12 @@ export const DESKTOP = {
   mcpPort: 8750,
   signIn: {
     gives:
-      "Lets your agent read the repositories you choose: issues, comments, labels, milestones, pull requests, reviews, " +
-      "commits with their authors' and committers' names and e-mails and the paths of the files they changed, " +
-      "branches, tags, releases and READMEs. Never the code itself.",
+      "Lets your agent read the repositories you choose: issues, pull requests, reviews, comments, labels, commits " +
+      "with their authors' names and e-mails and changed paths, branches, releases and READMEs, not code. It " +
+      "comments on, labels, closes and reopens issues and pull requests, and opens issues.",
     asks:
       "Install WireCat App on your GitHub account or organization and choose its repositories, then enter a code " +
-      "on GitHub. Or paste a read-only fine-grained token.",
+      "on GitHub. Or paste a fine-grained token.",
     // The code lives 15 minutes; without --timeout a run under --json ends at the 5-minute headless deadline. Desktop
     // 0.12.13 and older refuse a method with `owner` or `kind` (wirecat-desktop#541): release only after a Desktop
     // that reads them.

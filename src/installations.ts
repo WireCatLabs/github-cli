@@ -10,6 +10,8 @@ export interface Installation {
   /** Where the owner changes which repositories the app reads. */
   configureUrl: string
   selection: "all" | "selected"
+  /** Whether the owner gave the app Issues and Pull requests: Read and write, which every gthb write needs. */
+  canWrite: boolean
 }
 
 interface Answer {
@@ -18,6 +20,7 @@ interface Answer {
     account?: { login?: string } | null
     html_url?: string
     repository_selection?: string
+    permissions?: { issues?: string; pull_requests?: string }
   }[]
 }
 
@@ -42,6 +45,7 @@ export const installationsOf = async (command: Command, token: string): Promise<
             owner: one.account.login,
             configureUrl: one.html_url ?? APP_INSTALL_URL,
             selection: one.repository_selection === "all" ? "all" : "selected",
+            canWrite: one.permissions?.issues === "write" && one.permissions.pull_requests === "write",
           },
         ]
       : [],

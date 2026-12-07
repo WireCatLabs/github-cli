@@ -65,7 +65,7 @@ export const fineGrained = (token: string): string => {
       "reaches every repository you can, so gthb does not use one. Sign in with WireCat App, which reads only " +
       "the repositories you give it " +
       "(session start), or make a fine-grained token at https://github.com/settings/personal-access-tokens/new " +
-      "with Metadata, Contents, Issues, Pull requests and Actions, all read-only",
+      "with Issues and Pull requests read and write, and Metadata, Contents and Actions read-only",
     { reason: "session.token-kind" },
   )
 }

@@ -15,7 +15,7 @@ import type { ChosenRepo } from "./chosen.js"
 import { PROVIDER, repoPath } from "./http.js"
 import { commentOf, issueOf, type WireComment, type WireIssue } from "./wire.js"
 
-/** The writes gthb sends; each is `deny` until the owner turns its key on (src/config.ts). */
+/** The issue writes gthb sends; each runs on a new profile, its level in src/config.ts. */
 export const GITHUB_WRITES: readonly TrackerWrite[] = ["create", "update", "comment"]
 
 /** One write of the allowlisted GitHub operations, through cli-core's guarded `serviceApiWriter`. */

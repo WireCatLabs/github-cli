@@ -42,7 +42,7 @@ Find what you see in the table, do what its row says, then run the command again
 | The code expired, or "the run's time limit ended before the GitHub code was entered" (`oauth.timeout`) | Run `session start` again and enter the new code within 15 minutes. |
 | The sign-in ended after it worked before (`oauth.expired`) | The refresh token ran out (6 months), or the app was revoked or uninstalled. Run `gthb work session start` again. |
 | "give the owner whose data the token reads" | With `session start token`, add `--owner` with the user or organization you chose as the token's resource owner. |
-| "this is not a fine-grained personal access token" | You pasted a classic or OAuth token. Sign in with `gthb work session start`, or [make a fine-grained, read-only token](installation.md#or-sign-in-with-a-fine-grained-token) and run `session start token` again. |
+| "this is not a fine-grained personal access token" | You pasted a classic or OAuth token. Sign in with `gthb work session start`, or [make a fine-grained token](installation.md#or-sign-in-with-a-fine-grained-token) and run `session start token` again. |
 | GitHub stops taking the token after it worked before (`authentication_error`) | The token expired or was deleted, or the organization revoked it. Make a new one, then run `gthb work session start token --owner octo-org` again. |
 | "the organization refuses fine-grained tokens that stay valid longer than its policy allows" (`token.lifetime`) | Open the token page the message links, set an earlier expiration date or make a new token, then run `gthb work session start token --owner octo-org` again. |
 | "`work` reads `octo-org`'s repositories" | One profile reads one owner. Sign another profile in for the other owner, as the message shows. |

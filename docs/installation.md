@@ -6,8 +6,8 @@ or organization and give only the repositories you pick. You then sign in with a
 `gh auth login` does. Installing the app, installing `gthb` and signing in take about five minutes.
 
 When you finish, the agent on this computer reads a copy of your issues, comments and READMEs, even without the
-internet. Out of the box `gthb` only reads GitHub. It can also write to issues and pull requests, and each kind of
-write stays off until you turn it on, see [security](security.md).
+internet. It can also write to issues and pull requests out of the box: comments, labels, closing and reopening. You
+can turn each kind of write off, see [security](security.md).
 
 **On this page:**
 
@@ -55,7 +55,7 @@ your computer asks GitHub directly. GitHub describes how an app is
 4. Confirm. GitHub shows the permissions the app asks for: Metadata, Contents and Actions read-only, and Issues and
    Pull requests read and write.
 
-The app reaches only what both the app and you can read. `gthb` uses only read requests, and **Contents** is for the
+The app reaches only what both the app and you can read. `gthb` writes only to issues and pull requests, and **Contents** is for the
 README, branches, tags and commits: the README is the one file whose text `gthb` copies, and it never copies your code
 or a diff.
 
@@ -119,8 +119,8 @@ GitHub describes these steps on its page about
 2. **Resource owner**: the user or organization whose repositories this profile reads. You give the same name to
    `--owner` when you sign in. One profile reads one owner: make another profile for another owner.
 3. **Repository access**: only the repositories you will copy.
-4. **Repository permissions**, all **Read-only**: Metadata, Contents, Issues, Pull requests and Actions. Nothing else,
-   and no write access.
+4. **Repository permissions**: **Read and write** for Issues and Pull requests, **Read-only** for Metadata, Contents
+   and Actions. Nothing else. Choose Read-only for Issues and Pull requests too if this profile should only read.
 5. Generate the token and copy it. GitHub shows it only once, and it begins with `github_pat_`.
 
 ```sh

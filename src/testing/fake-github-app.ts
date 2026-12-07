@@ -6,6 +6,8 @@ export interface FakeInstallation {
   owner: string
   /** Ids of the repositories the installation was given; `all` when left out. */
   repositories?: number[]
+  /** An installation whose owner gave the app read only; WireCat App asks for Issues and Pull requests write. */
+  readOnly?: boolean
 }
 
 const ACCESS = /^(Bearer|token) (synthetic-access-\d+)$/
@@ -33,6 +35,13 @@ export const fakeGitHubApp = (
     account: { login: one.owner, type: "Organization" },
     html_url: `https://github.com/organizations/${one.owner}/settings/installations/${one.id}`,
     repository_selection: one.repositories ? "selected" : "all",
+    permissions: {
+      metadata: "read",
+      contents: "read",
+      actions: "read",
+      issues: one.readOnly ? "read" : "write",
+      pull_requests: one.readOnly ? "read" : "write",
+    },
   })
 
   const fetch = async (input: string | URL | Request, init?: RequestInit): Promise<Response> => {

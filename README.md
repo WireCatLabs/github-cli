@@ -57,7 +57,7 @@ Agent:  (runs gthb work issues list is:open milestone:v2.4 assignee:none)
   READMEs of the repositories you choose into a local store, and the next sync takes only what changed. Lists and
   search then answer with no request to GitHub, also offline.
 - **Sign in as with `gh auth login`.** Enter a code on GitHub's page; WireCat App reads only the repositories you
-  gave it. A fine-grained read-only token works too, and a classic token, which can write to every repository you
+  gave it. A fine-grained token works too, and a classic token, which can write to every repository you
   can, is refused.
 - **The sign-in stays in your system keyring.** It never appears in output, errors or run records, and is never taken
   as an argument.
@@ -82,7 +82,7 @@ account, and none is ever assumed. `octo-org` stands for your user or organizati
 **Before you sign in,** [install WireCat App](https://github.com/apps/wirecat-app/installations/new) on your account
 or organization and pick its repositories. `session start` shows a code; enter it at `github.com/login/device`. In
 WireCat Desktop, choose GitHub and enter the code Desktop shows. With the app on several owners, name one with
-`--owner octo-org`. A fine-grained read-only token is the second way:
+`--owner octo-org`. A fine-grained token is the second way:
 `gthb work session start token --owner octo-org`.
 
 You need Node.js 22.16 or a later 22.x, or Node.js 24 or later. `gthb doctor` needs no network and shows what is set
@@ -106,12 +106,13 @@ Ask in plain words. The agent picks the commands.
 gthb work mcp add claude-code --allow-writes    # or: codex
 gthb work mcp config                            # the entry for Claude Desktop, Cursor and others
 gthb work config set permissions.api deny       # keep the agent away from the live GitHub API
+gthb work config set permissions.pulls deny     # no pull request writes for this profile
 ```
 
-Out of the box `gthb` only reads GitHub, so an agent over MCP can change nothing there. `--allow-writes` is there
-because the agent can write to the copy on your computer, such as notes and tags. A write to GitHub that you turn on
-([writing to GitHub](#writing-to-github)) at `ask` goes ahead over MCP without a question, so keep `deny` for what an
-agent must not do.
+Out of the box an agent can open issues, and comment on, label, close and reopen issues and pull requests
+([writing to GitHub](#writing-to-github)), but never merge or change code. `mcp add` asks for `--allow-writes` to
+confirm that you know the profile offers those tools, and tools that write to the copy on your computer (notes and
+tags). Over MCP `ask` goes ahead without a question, so set `deny` for what an agent must not do.
 
 More: [agents and MCP](https://github.com/WireCatLabs/github-cli/blob/main/docs/usage.md#agents)
 
@@ -201,9 +202,9 @@ More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/c
 - **A local copy.** `sync` copies the chosen repositories into the WireCat local store, and later syncs read only what
   changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit;
   `requests_per_minute` changes that ([usage](docs/usage.md)).
-- **Writes only when you turn them on.** `issues create`, `issues update` (title, text, open or closed, labels,
+- **Writes to issues and pull requests.** `issues create`, `issues update` (title, text, open or closed, labels,
   assignee), `issues comments create`, and on pull requests `pulls comments create`, `pulls comments reply` and
-  `pulls update` (open or closed, labels, assignees) are off until you allow each one
+  `pulls update` (open or closed, labels, assignees) work out of the box; you can turn each one off
   ([writing to GitHub](#writing-to-github)).
   No command merges or touches code, and the `api` group offers read operations only, without those that return code
   or secrets.
@@ -223,13 +224,15 @@ More: [settings](https://github.com/WireCatLabs/github-cli/blob/main/docs/config
 
 ## Writing to GitHub
 
-Every write is `deny` until you turn on its own key. A broader key such as `issues: allow` does not turn one on.
+Every write is `allow` on a new profile, except assigning someone other than you to an issue. Each has its own key,
+and a broader key such as `issues: deny` or `pulls: ask` covers every write under it. `pulls update --add-assignee`
+has no key of its own: set `pulls.update` to `ask` to confirm each assignee change.
 
 ```sh
 gthb work config set permissions.issues.comments.create ask   # comment on an issue
 gthb work config set permissions.issues.update ask            # title, text, close and reopen, labels, assignee
-gthb work config set permissions.issues.create ask            # open a new issue
-gthb work config set permissions.issues.assign-others ask     # assign someone other than you
+gthb work config set permissions.issues.create deny           # open a new issue
+gthb work config set permissions.issues.assign-others ask     # assign someone other than you: deny until you set it
 gthb work config set permissions.pulls.comments.create ask    # comment on a pull request
 gthb work config set permissions.pulls.comments.reply ask     # reply in a review thread
 gthb work config set permissions.pulls.update ask             # close and reopen, labels, assignees
@@ -253,13 +256,15 @@ request can be neither closed nor reopened, and a label must be one the reposito
 sent as whole lists built from a fresh read, so one added on GitHub in that second is lost. No command merges, approves or
 writes code.
 
-The sign-in must be allowed to write issues: WireCat App asks for that, and a fine-grained token needs Issues:
-Read and write, and Pull requests: Read and write for the pull request writes. GitHub drops labels and assignees of a person without push or triage access; `gthb` then says what was
-dropped. `--assignee` sets the one assignee and takes the others away.
+The sign-in must be allowed to write: WireCat App has Issues and Pull requests: Read and write, and a fine-grained
+token needs the same, set on GitHub at [your tokens](https://github.com/settings/personal-access-tokens).
+`session status --check` says whether the app's sign-in can write. GitHub drops labels and assignees of a person
+without push or triage access; `gthb` then says what was dropped. `--assignee` sets the one assignee and takes the others away.
 
 ## Security
 
-The sign-in reaches only the repositories you pick, and `gthb` sends only read requests unless you turn a write on. `gthb` keeps it in the system
+The sign-in reaches only the repositories you pick, and `gthb` writes only to their issues and pull requests, never
+to code; each write can be turned off ([writing to GitHub](#writing-to-github)). `gthb` keeps the sign-in in the system
 keyring and never prints it. `session end` forgets it here; revoke the app at
 [Authorized GitHub Apps](https://github.com/settings/apps/authorizations). Text from GitHub is marked as untrusted, so an agent reads an issue as data, not as an instruction. Commits in the
 copy carry their authors' names and e-mail addresses, as GitHub shows them.
