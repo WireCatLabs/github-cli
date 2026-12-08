@@ -50734,6 +50734,33 @@ export const ProjectsListItemsForOrgResponse: v.GenericSchema<unknown, T.Project
   v.lazy(() => ProjectsV2ItemWithContent),
 )
 
+export const ProjectsAddItemForOrgRequest: v.GenericSchema<unknown, T.ProjectsAddItemForOrgRequest> = v.union([
+  v.looseObject({
+    type: v.picklist(["Issue", "PullRequest"]),
+    id: integer(),
+    owner: v.optional(v.string()),
+    repo: v.optional(v.string()),
+    number: v.optional(integer()),
+  }),
+  v.looseObject({
+    type: v.picklist(["Issue", "PullRequest"]),
+    id: v.optional(integer()),
+    owner: v.string(),
+    repo: v.string(),
+    number: integer(),
+  }),
+])
+
+export const ProjectsUpdateItemForOrgRequest: v.GenericSchema<unknown, T.ProjectsUpdateItemForOrgRequest> =
+  v.looseObject({
+    fields: v.array(
+      v.looseObject({
+        id: integer(),
+        value: v.nullable(v.union([v.string(), number()])),
+      }),
+    ),
+  })
+
 export const ProjectsListViewItemsForOrgResponse: v.GenericSchema<unknown, T.ProjectsListViewItemsForOrgResponse> =
   v.array(v.lazy(() => ProjectsV2ItemWithContent))
 
@@ -53500,6 +53527,8 @@ export const schemas = {
   ProjectsListForOrgResponse,
   ProjectsListFieldsForOrgResponse,
   ProjectsListItemsForOrgResponse,
+  ProjectsAddItemForOrgRequest,
+  ProjectsUpdateItemForOrgRequest,
   ProjectsListViewItemsForOrgResponse,
   OrgsExternalPropertiesForReposGetOrganizationAppInstallationsResponse,
   OrgsExternalPropertiesForReposGetOrganizationDefinitionsResponse,

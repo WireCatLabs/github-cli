@@ -8648,6 +8648,90 @@
     },
     {
       "path": [
+        "projects",
+        "fields",
+        "list"
+      ],
+      "summary": "list a project's fields with their choices, from the copy",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "projects.fields.list",
+      "entity": "github_project_field"
+    },
+    {
+      "path": [
+        "projects",
+        "rows",
+        "list"
+      ],
+      "summary": "list a project's rows with their field values, from the copy; archived:true lists the archived",
+      "effects": {
+        "remote": "none",
+        "local": "read"
+      },
+      "permission": "projects.rows.list",
+      "entity": "github_project_row"
+    },
+    {
+      "path": [
+        "projects",
+        "rows",
+        "add"
+      ],
+      "summary": "put an issue or pull request of a copied repository into a project",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "projects.rows.add",
+      "entity": "github_project_item_write"
+    },
+    {
+      "path": [
+        "projects",
+        "rows",
+        "update"
+      ],
+      "summary": "set or clear fields of a project row; Name= with nothing after it clears one",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "projects.rows.update",
+      "entity": "github_project_item_write"
+    },
+    {
+      "path": [
+        "projects",
+        "rows",
+        "archive"
+      ],
+      "summary": "archive a project row; it leaves the board and comes back from GitHub's archive",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "projects.rows.archive",
+      "entity": "github_project_item_write"
+    },
+    {
+      "path": [
+        "projects",
+        "rows",
+        "remove"
+      ],
+      "summary": "take a row out of a project for good, its field values with it; asks first",
+      "effects": {
+        "remote": "write",
+        "local": "write"
+      },
+      "permission": "projects.rows.remove",
+      "entity": "github_project_item_write"
+    },
+    {
+      "path": [
         "milestones",
         "list"
       ],
@@ -9189,6 +9273,16 @@
         "remote_id",
         "provider",
         "role"
+      ]
+    },
+    "github_project_field": {
+      "fields": [
+        "type"
+      ]
+    },
+    "github_project_row": {
+      "fields": [
+        "archived"
       ]
     },
     "run": {

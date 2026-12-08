@@ -23,6 +23,8 @@ import { githubCall, githubGraphql, githubSend, syncReads } from "./api.js"
 import { withCodeSync } from "./code-sync.js"
 import { contextCommand } from "./context.js"
 import { githubDocuments, PROVIDER_ENTRY } from "./documents.js"
+import { addProjectCommands } from "./projects.js"
+import { withProjectsSync } from "./projects-sync.js"
 
 const levels = (invoked: Command) => ({
   app: IDENTITY,
@@ -104,11 +106,14 @@ export const trackerCommands = (): Command[] => {
     app: IDENTITY,
     open: openTracker,
     writes: GITHUB_WRITES,
-    documents: withCodeSync(library.sync, {
-      open: openTracker,
-      reads: syncReads,
-      graphql: (command) => githubGraphql(command).withHeaders,
-    }),
+    documents: withProjectsSync(
+      withCodeSync(library.sync, {
+        open: openTracker,
+        reads: syncReads,
+        graphql: (command) => githubGraphql(command).withHeaders,
+      }),
+      { open: openTracker, reads: syncReads },
+    ),
     // A second list of repositories would answer from the synced teams, which lag behind what the owner chose.
     words: {
       team: { one: "repository", many: "repos", list: false, field: "repo", example: "octo-org/app" },
@@ -117,6 +122,8 @@ export const trackerCommands = (): Command[] => {
     changes: { one: "pull request", many: "pulls" },
   })
   holder.commands.find((one) => one.name() === "issues")?.addCommand(contextCommand(openTracker))
+  const projects = holder.commands.find((one) => one.name() === "projects")
+  if (projects) addProjectCommands(projects, openTracker)
   addCodeCommands(holder, {
     app: IDENTITY,
     open: openTracker,

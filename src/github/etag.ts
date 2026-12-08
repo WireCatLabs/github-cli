@@ -58,7 +58,10 @@ const pick = (answer: unknown, keys: readonly string[]) => {
   return Object.fromEntries(keys.filter((key) => key in row).map((key) => [key, row[key]]))
 }
 
-/** The repository's fields the tracker, the README folder and the code sync read: `repoOf`, `detailsOf`, `repositoryOf`. */
+/**
+ * The repository's fields the tracker, the README folder, the code sync and the projects sync read: `repoOf`,
+ * `detailsOf`, `repositoryOf`, the owner's type.
+ */
 const REPOSITORY = [
   "id",
   "node_id",
@@ -84,9 +87,12 @@ const repository = (answer: unknown) => {
   const row = (answer ?? {}) as Row
   const parent = row.parent as Row | undefined
   const license = row.license as Row | null | undefined
+  const owner = row.owner as Row | undefined
   return {
     ...pick(row, REPOSITORY),
     ...(parent ? { parent: { id: parent.id } } : {}),
+    // The projects sync reads organizations' projects only, and tells one by its owner's type.
+    ...(owner ? { owner: { login: owner.login, type: owner.type } } : {}),
     ...(license ? { license: { spdx_id: license.spdx_id } } : license === null ? { license: null } : {}),
   }
 }
@@ -106,6 +112,9 @@ const whole: Keeper = (answer) => (Array.isArray(answer) ? answer : undefined)
  * next sync sends again with the same URL are kept, so the cache stays the size of the chosen repositories.
  */
 export const syncKept = (url: URL): Keeper | undefined => {
+  // An organization's projects and their fields are small and rarely change. Items are left out: hundreds a project,
+  // and they change with every move on the board, so a kept copy would rarely answer a 304.
+  if (/^\/orgs\/[^/]+\/projectsV2(?:\/\d+\/fields)?$/.test(url.pathname)) return whole
   const match = /^\/repos\/[^/]+\/[^/]+(?:\/(.+))?$/.exec(url.pathname)
   if (!match) return undefined
   const rest = match[1]

@@ -46,6 +46,12 @@ describe("each remote command runs inside cli-core's run", () => {
           "cli-core's addCodeCommands runs it in its run, and it is deny by default; src/pull-writes.test.ts writes",
         ]),
       ),
+      ...Object.fromEntries(
+        ["projects rows add", "projects rows update", "projects rows archive", "projects rows remove"].map((name) => [
+          name,
+          "inCommandRun runs it; it needs a synced project, so src/projects.test.ts writes each",
+        ]),
+      ),
       doctor:
         "cli-core's appDoctorCommand answers --online outside a run of its own; drop this once core runs it inside",
     },

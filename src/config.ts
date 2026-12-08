@@ -12,6 +12,7 @@ import {
   trackerAlsoChecks,
 } from "@wirecat/cli-core"
 import * as manifest from "./generated/manifest.js"
+import { PROJECT_WRITE_DEFAULTS } from "./github/project-writer.js"
 import { GITHUB_WRITES } from "./github/writer.js"
 import { IDENTITY, SERVICE } from "./identity.js"
 
@@ -123,10 +124,12 @@ const GITHUB_WRITE_KEYS = [
  * builds the pull request writes in at `deny`, so each key is named here. A built-in `allow` never loosens the owner's
  * broader level (WC-PERM-7): `pulls: ask` still asks. Assigning someone else to an issue stays `deny` (cli-core's
 tracker guard); cli-core's code writes have no such key, so `pulls.update` alone decides a pull request's assignees.
+ * A project item's add, update and archive run too; its removal asks, since it drops the item's values for good.
  */
 export const WRITE_DEFAULTS = {
   ...Object.fromEntries(GITHUB_WRITE_KEYS.map((key) => [key, "allow" as const])),
   ...TRACKER_WRITE_DEFAULTS,
+  ...PROJECT_WRITE_DEFAULTS,
 }
 
 const api = serviceApiPermissions(API)

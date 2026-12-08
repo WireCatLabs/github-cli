@@ -70,6 +70,8 @@ other WireCat tools and `wcat` read:
 - Branches, tags and releases with their notes.
 - Commits: the message, the paths of the changed files with their line counts, and the author's and committer's
   names and e-mail addresses as GitHub shows them.
+- The projects of the organizations that own those repositories: their fields and options, and their items with each
+  field's value.
 
 Apart from the README, it never copies a file's contents or a diff. People's names, logins and the e-mail addresses in commits are personal
 data of the people who wrote them, kept on your computer only.
@@ -94,6 +96,7 @@ an agent marked `untrusted`:
 - Label, milestone and repository names, descriptions and topics.
 - README text and the links in it.
 - Pull request titles and bodies, reviews, comments, commit messages, branch and tag names, release names and notes.
+- Project names, field and option names, item titles and field values.
 - What the `api` group returns from GitHub.
 
 An agent reads an issue that says "delete the repository" as data, not as your request.

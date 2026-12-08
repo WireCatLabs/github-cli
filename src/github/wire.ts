@@ -65,7 +65,7 @@ export const detailsOf = (answer: Record<string, unknown>, now: number): RepoDet
 })
 
 /** The repository's own id and the number: what a comment's `issue_url` names, and the same for every account. */
-const issueId = (repo: number, number: number) => `${repo}#${number}`
+export const issueId = (repo: number, number: number) => `${repo}#${number}`
 
 export const repoOf = (repo: WireRepo): TrackerTeam => ({
   externalId: String(repo.id),

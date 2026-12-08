@@ -6,7 +6,7 @@ Run: pnpm generate
 
 # API coverage
 
-671 operations from openapi 1.1.4.
+674 operations from openapi 1.1.4.
 
 | Operation | Call | Command | Effect | Request source | Status | Summary |
 |---|---|---|---|---|---|---|
@@ -250,7 +250,10 @@ Run: pnpm generate
 | `projects/list-fields-for-org` | `GET /orgs/{org}/projectsV2/{project_number}/fields` | `gthb <profile> api projects list-fields-for-org` | read | — | generated | List project fields for organization |
 | `projects/get-field-for-org` | `GET /orgs/{org}/projectsV2/{project_number}/fields/{field_id}` | `gthb <profile> api projects get-field-for-org` | read | — | generated | Get project field for organization |
 | `projects/list-items-for-org` | `GET /orgs/{org}/projectsV2/{project_number}/items` | `gthb <profile> api projects list-items-for-org` | read | — | generated | List items for an organization owned project |
+| `projects/add-item-for-org` | `POST /orgs/{org}/projectsV2/{project_number}/items` | `gthb <profile> api projects add-item-for-org` | write | contract | generated | Add item to organization owned project |
 | `projects/get-org-item` | `GET /orgs/{org}/projectsV2/{project_number}/items/{item_id}` | `gthb <profile> api projects get-org-item` | read | — | generated | Get an item for an organization owned project |
+| `projects/update-item-for-org` | `PATCH /orgs/{org}/projectsV2/{project_number}/items/{item_id}` | `gthb <profile> api projects update-item-for-org` | write | contract | generated | Update project item for organization |
+| `projects/delete-item-for-org` | `DELETE /orgs/{org}/projectsV2/{project_number}/items/{item_id}` | `gthb <profile> api projects delete-item-for-org` | destructive | — | generated | Delete project item for organization |
 | `projects/list-view-items-for-org` | `GET /orgs/{org}/projectsV2/{project_number}/views/{view_number}/items` | `gthb <profile> api projects list-view-items-for-org` | read | — | generated | List items for an organization project view |
 | `orgs/external-properties-for-repos-get-organization-app-installations` | `GET /orgs/{org}/properties/installations` | `gthb <profile> api orgs external-properties-for-repos-get-organization-app-installations` | read | — | generated | Get registered app installations for external custom properties |
 | `orgs/external-properties-for-repos-get-organization-definitions` | `GET /orgs/{org}/properties/installations/schema` | `gthb <profile> api orgs external-properties-for-repos-get-organization-definitions` | read | — | generated | Get all external custom properties for a GitHub App installation in an organization |
@@ -770,6 +773,12 @@ Run: pnpm generate
 
 Not from the source: GitHub's description names no sign-in; every call sends the token as a bearer Authorization header (<https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api>)
 
+## Permission keys
+
+| Operation | Key | When |
+|---|---|---|
+| `projects/delete-item-for-org` | `gthb.delete` | always |
+
 ## Spec corrections
 
-- left out 610 operations that write: the CLI sends only the issue and pull request writes of src/github/writer.ts and code-writer.ts
+- left out 607 operations that write: the CLI sends only the issue, pull request and project item writes of src/github/writer.ts, code-writer.ts and project-writer.ts

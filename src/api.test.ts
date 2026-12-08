@@ -43,7 +43,7 @@ const fake = () =>
 
 const deleteKeys = [
   ...new Set(
-    API.manifest.operations.flatMap((operation) =>
+    offered.flatMap((operation) =>
       (operation.permissions ?? []).map((permission) => permission.key).filter((key) => key.endsWith(".delete")),
     ),
   ),

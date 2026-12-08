@@ -21,7 +21,8 @@ export const GITHUB_WRITES: readonly TrackerWrite[] = ["create", "update", "comm
 /** One write of the allowlisted GitHub operations, through cli-core's guarded `serviceApiWriter`. */
 export type GitHubSend = (
   operation: string,
-  input: { path: Record<string, string>; body: Record<string, unknown> },
+  /** No `body` for a write that takes none, as a DELETE. */
+  input: { path: Record<string, string>; body?: Record<string, unknown> },
   options: { confirmed?: TrackerWriteOptions["confirmed"]; keys: readonly string[] },
 ) => Promise<unknown>
 

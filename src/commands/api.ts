@@ -8,6 +8,7 @@ import type { ChosenRepo } from "../github/chosen.js"
 import { GRAPHQL_REPOSITORY, GRAPHQL_URL, graphqlFailure } from "../github/code-graphql.js"
 import { etagCache, etagFetch, syncKept } from "../github/etag.js"
 import { GITHUB_HEADERS, githubFailure, repoPath, secondaryLimitWaits } from "../github/http.js"
+import { type GitHubGraphqlSend, PROJECT_ARCHIVE } from "../github/project-writer.js"
 import type { GitHubSend } from "../github/writer.js"
 import { DESKTOP, IDENTITY } from "../identity.js"
 
@@ -71,7 +72,8 @@ export const apiCommand = (): Command => serviceApiCommand(API_OPTIONS)
  */
 const WRITE_OPTIONS = {
   ...API_OPTIONS,
-  manifest: { ...API.manifest, operations: API.manifest.operations.filter((one) => one.effect === "write") },
+  // A project item's DELETE is the one `destructive` operation the allowlist holds (scripts/spec-model.ts WRITES).
+  manifest: { ...API.manifest, operations: API.manifest.operations.filter((one) => one.effect !== "read") },
   limits: { removedFields: API.limits.removedFields },
 }
 
@@ -85,7 +87,39 @@ export const githubSend = (command: Command): GitHubSend => {
     const written = await write(
       command,
       operation,
-      { path, query: {}, headers: {}, fields: {}, body: JSON.stringify(body) },
+      { path, query: {}, headers: {}, fields: {}, ...(body === undefined ? {} : { body: JSON.stringify(body) }) },
+      { ...(asked ? { confirmed: asked } : {}), keys },
+    )
+    return written.result
+  }
+}
+
+const GRAPHQL_WRITE_MANIFEST = {
+  operations: [PROJECT_ARCHIVE],
+  servers: [{ url: GRAPHQL_URL }],
+  securitySchemes: API.manifest.securitySchemes,
+  security: API.manifest.security,
+}
+
+/**
+ * The one GraphQL write gthb sends, a project item's archive, which GitHub's REST API lacks: the same guard, journal
+ * line, token and pace as the REST writes. No other mutation is in its manifest.
+ */
+export const githubGraphqlSend = (command: Command): GitHubGraphqlSend => {
+  const write = serviceApiWriter({
+    ...API_OPTIONS,
+    manifest: GRAPHQL_WRITE_MANIFEST,
+    limits: {},
+    failure: graphqlFailure,
+  })
+  return async (operation, variables, { confirmed, keys }) => {
+    const asked = confirmed?.some((key) => keys.includes(key))
+      ? [...confirmed, `api.${operation.replace("/", ".")}`]
+      : confirmed
+    const written = await write(
+      command,
+      operation,
+      { path: {}, query: {}, headers: {}, fields: {}, body: JSON.stringify(variables) },
       { ...(asked ? { confirmed: asked } : {}), keys },
     )
     return written.result

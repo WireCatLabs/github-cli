@@ -4,6 +4,7 @@ import { manifestBaseUrl } from "@wirecat/cli-core"
 import { API } from "../config.js"
 import { definitions } from "../generated/definitions.js"
 import { codeFake } from "./fake-github-code.js"
+import { projectsFake } from "./fake-github-projects.js"
 import { summariesFake } from "./fake-github-summaries.js"
 
 /** The token the fake takes; never a real one (WC-TEST-2). */
@@ -41,6 +42,8 @@ export interface FakeRepo {
    * renamed or moved, 410 its issues turned off (the issues list alone).
    */
   refuses?: 301 | 403 | 404 | 410
+  /** Its owner is a person, not an organization. */
+  personal?: boolean
 }
 
 /**
@@ -200,6 +203,8 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       updated_at: at,
       closed_at: null,
       html_url: `https://github.com/${name}/${pull ? "pull" : "issues"}/${number}`,
+      url: `https://api.github.com/repos/${name}/issues/${number}`,
+      repository_url: `https://api.github.com/repos/${name}`,
       ...values,
       assignees: people,
       assignee: people[0] ?? null,
@@ -278,6 +283,19 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       ]),
     )
 
+  const projects = projectsFake({
+    now: () => clock(),
+    iso,
+    sample,
+    answer,
+    repoNamed,
+    token,
+    record: (call, refusal) => {
+      fake.calls.push(call)
+      if (refusal) fake.refusals.push(refusal)
+    },
+  })
+
   const notFound = (): FakeAnswer => ({
     status: 404,
     body: { message: "Not Found", documentation_url: "https://docs.github.com/rest" },
@@ -338,6 +356,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
     token,
     answers: {
       ...deniable(code.answers),
+      ...projects.answers,
       "users/get-authenticated": (call) => answer(call, user),
       // Only organizations answer here; a user's name is a 404, as on GitHub.
       "repos/list-for-org": (call) => {
@@ -369,7 +388,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
               id: repo?.id,
               name: repo?.name,
               full_name: `${repo?.owner}/${repo?.name}`,
-              owner: sample("SimpleUser", { login: repo?.owner }),
+              owner: sample("SimpleUser", { login: repo?.owner, type: repo?.personal ? "User" : "Organization" }),
               archived: false,
               created_at: "2026-01-05T09:00:00Z",
               updated_at: "2026-01-05T09:00:00Z",
@@ -578,13 +597,19 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
         headers: { "content-type": "application/json", ...headers(null), "retry-after": String(secondary.retryAfter) },
       })
     }
-    return (await summaries.graphql(request.clone())) ?? (await code.graphql(request.clone())) ?? fake.fetch(request)
+    return (
+      (await projects.graphql(request.clone())) ??
+      (await summaries.graphql(request.clone())) ??
+      (await code.graphql(request.clone())) ??
+      fake.fetch(request)
+    )
   }
 
   return {
     ...fake,
     fetch,
     ...code.builders,
+    ...projects.builders,
     /** `git push --force`, as the code fake's, and the entry GitHub's activity list keeps of it. */
     forcePush: (name: string, branch: string, sha: string, actor = "octo-owner") => {
       const repo = repoNamed(name)

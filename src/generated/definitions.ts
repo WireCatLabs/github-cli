@@ -170454,6 +170454,99 @@ export const definitions: Readonly<Record<string, SchemaNode>> = {
       ref: "projects-v2-item-with-content",
     },
   },
+  ProjectsAddItemForOrgRequest: {
+    type: "union",
+    of: [
+      {
+        type: "object",
+        properties: {
+          type: {
+            description: "The type of item to add to the project. Must be either Issue or PullRequest.",
+            type: "string",
+            enum: ["Issue", "PullRequest"],
+          },
+          id: {
+            description: "The unique identifier of the issue or pull request to add to the project.",
+            type: "integer",
+          },
+          owner: {
+            description: "The repository owner login.",
+            type: "string",
+          },
+          repo: {
+            description: "The repository name.",
+            type: "string",
+          },
+          number: {
+            description: "The issue or pull request number.",
+            type: "integer",
+          },
+        },
+        required: ["type", "id"],
+      },
+      {
+        type: "object",
+        properties: {
+          type: {
+            description: "The type of item to add to the project. Must be either Issue or PullRequest.",
+            type: "string",
+            enum: ["Issue", "PullRequest"],
+          },
+          id: {
+            description: "The unique identifier of the issue or pull request to add to the project.",
+            type: "integer",
+          },
+          owner: {
+            description: "The repository owner login.",
+            type: "string",
+          },
+          repo: {
+            description: "The repository name.",
+            type: "string",
+          },
+          number: {
+            description: "The issue or pull request number.",
+            type: "integer",
+          },
+        },
+        required: ["type", "owner", "repo", "number"],
+      },
+    ],
+  },
+  ProjectsUpdateItemForOrgRequest: {
+    type: "object",
+    properties: {
+      fields: {
+        description: "A list of field updates to apply.",
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: {
+              description: "The ID of the project field to update.",
+              type: "integer",
+            },
+            value: {
+              description:
+                "The new value for the field:\n- For text, number, and date fields, provide the new value directly.\n- For single select and iteration fields, provide the ID of the option or iteration.\n- To clear the field, set this to null.",
+              nullable: true,
+              type: "union",
+              of: [
+                {
+                  type: "string",
+                },
+                {
+                  type: "number",
+                },
+              ],
+            },
+          },
+          required: ["id", "value"],
+        },
+      },
+    },
+    required: ["fields"],
+  },
   ProjectsListViewItemsForOrgResponse: {
     type: "array",
     items: {
