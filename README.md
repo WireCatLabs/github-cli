@@ -238,6 +238,10 @@ gthb work config set permissions.pulls.comments.reply ask     # reply in a revie
 gthb work config set permissions.pulls.update ask             # close and reopen, labels, assignees
 ```
 
+Two switches stop writes above every profile: `gthb config set writes off` for `gthb` alone, and
+`gthb config set writes.all off` for every WireCat tool. Only you, at a terminal or in WireCat Desktop, turn them back
+on (`… on`); an agent cannot. `session status` shows whether writes are on.
+
 At `ask` a terminal asks before each write, and a run without a terminal needs `--yes`. Over MCP `ask` goes ahead, so
 the agent app's own approval is the only question there. `--dry-run` shows what a write would change and sends nothing.
 

@@ -44,12 +44,13 @@ Languages: en.
   of 2026-12-05, which replaced "read-only" of 2026-12-01). Every issue and pull request key is `allow` in
   `WRITE_DEFAULTS` (`src/config.ts`), named there because cli-core builds the pull request writes in at `deny`
   (`codeWriteDefaults`); `issues.assign-others` keeps cli-core's `deny`. A built-in `allow` never loosens the owner's
-  broader level (WC-PERM-7), so `pulls: ask` or `issues: deny` covers every write under it. WireCat's read-only
-  setting (the first-run answer, `setup.permissions`) and `GTHB_READ_ONLY` stop every write. `session status` and
-  `doctor --online` say whether the sign-in can write (`can_write`: the app installation's Issues and Pull requests
-  permissions; `null` for a token, whose permissions GitHub does not expose, with `grant_write_at` its page) and
-  whether WireCat writes are on (`writes`), per WC-PERM-25. cli-core's per-tool `config set writes` (cli-core#3832)
-  comes with the next cli-core release.
+  broader level (WC-PERM-7), so `pulls: ask` or `issues: deny` covers every write under it. cli-core's switches
+  `config set writes off` and `writes.all off` (WC-PERM-24, cli-core 3.17.0) and `GTHB_READ_ONLY` stop every write
+  with `permission.ceiling`. `session status` and `doctor --online` say whether the sign-in can write (`can_write`:
+  the app installation's Issues and Pull requests permissions; `null` for a token, whose permissions GitHub does not
+  expose, with `grant_write_at` its page) and whether WireCat writes are on (`writes`, from cli-core's
+  `writesState`, with `writes_fix` when off), per WC-PERM-25. cli-core's code writes have no assign-others key, so
+  `pulls.update` alone decides a pull request's assignees.
 - **Writes to issues** (plan: cli-private `plans/2026-12-01-github-cli/writes.md`). cli-core's `issues create`,
   `issues update` and `issues comments create` run over `githubWriter` (`src/github/writer.ts`). The writer sends through `serviceApiWriter` over the three allowlisted operations
   (`WRITES` in `scripts/spec-model.ts`) with the command's key among its `keys`, so the send path checks it again and

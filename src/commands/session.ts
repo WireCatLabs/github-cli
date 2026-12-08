@@ -20,8 +20,8 @@ import {
   refuseUnderReadOnly,
   renderAnswer,
   type SignInSteps,
-  setupPermissionCeiling,
   tokenSessionCommand,
+  writesState,
 } from "@wirecat/cli-core"
 import { Command, Option } from "commander"
 import { ownerOf } from "../account.js"
@@ -115,10 +115,15 @@ const appVerify = async (command: Command, token: string, events: EventSink, own
  */
 const TOKEN_WRITE = { can_write: null, grant_write_at: TOKENS_PAGE }
 
-/** WireCat's own write switch over every profile, or this run's read-only lock, apart from the sign-in (WC-PERM-24). */
+/**
+ * WireCat's own write switches (`writes`, `writes.all`) or this run's read-only lock, apart from the sign-in
+ * (WC-PERM-24); when a switch is off, the line the owner runs to turn it on.
+ */
 const writesOf = (command: Command) => {
   const { env } = contextOf(command)
-  return setupPermissionCeiling(env) || readOnlyLockOf(IDENTITY, env) ? "off" : "on"
+  const state = writesState(IDENTITY, env)
+  if (readOnlyLockOf(IDENTITY, env)) return { writes: "off" }
+  return state.on ? { writes: "on" } : { writes: "off", ...(state.fix ? { writes_fix: state.fix } : {}) }
 }
 
 const tokenVerify = async (
@@ -158,13 +163,13 @@ export const onlineCheck = async (command: Command): Promise<{ ok: boolean } & R
       repositories: account.repositories,
       can_write,
       ...(grant_write_at ? { grant_write_at } : {}),
-      writes: writesOf(command),
+      ...writesOf(command),
     }
   }
   const { account } = await verified(command, token, () => undefined, undefined)
   const login = loginOf(account)
   await checkOwnerReach(command, token, owner, login)
-  return { ok: true, method: "token", account: login, owner, ...TOKEN_WRITE, writes: writesOf(command) }
+  return { ok: true, method: "token", account: login, owner, ...TOKEN_WRITE, ...writesOf(command) }
 }
 
 /**
@@ -279,7 +284,7 @@ const statusCommand = () =>
           // The access token's end, which a refresh moves on; the sign-in itself ends at refresh_expires_at.
           expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
           refresh_expires_at: refreshExpiresAt ? new Date(refreshExpiresAt).toISOString() : null,
-          writes: writesOf(this),
+          ...writesOf(this),
         }
         // Only GitHub knows what the owner gave the app, so whether it writes waits for --check.
         if (!args.check) return answer(this, { ...state, can_write: null, verified: false })
@@ -297,7 +302,7 @@ const statusCommand = () =>
         token_from: saved?.source ?? null,
         owner: tokens.readWith(profile, "owner")?.secret ?? null,
         ...TOKEN_WRITE,
-        writes: writesOf(this),
+        ...writesOf(this),
       }
       if (!args.check) return answer(this, { ...state, verified: false })
       refuseOffline(this, API.service)

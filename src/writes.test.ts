@@ -99,6 +99,22 @@ describe("on by default", () => {
     expect((await run(["session", "status", "--json"])).json()).toMatchObject({ item: { writes: "on" } })
   })
 
+  it("config set writes off refuses every write with permission.ceiling and the line that turns them on", async () => {
+    const { github, run } = await synced()
+    const env = { WIRECAT_CONFIG_DIR: mkdtempSync(join(tmpdir(), "wirecat-")) }
+    const off = await run(["config", "set", "writes", "off", "--json"], { env })
+    expect(off.code, off.err).toBe(0)
+    for (const argv of COMMANDS) {
+      const ran = await run([...argv, "--yes", "--json"], { env })
+      expect(ran.code, argv.join(" ")).toBe(5)
+      expect(ran.json()).toMatchObject({ error: { code: "permission_error", reason: "permission.ceiling" } })
+      expect(JSON.stringify(ran.json())).toContain("gthb config set writes on")
+    }
+    expect(writes(github)).toEqual([])
+    const status = await run(["session", "status", "--json"], { env })
+    expect(status.json()).toMatchObject({ item: { writes: "off", writes_fix: expect.stringContaining("writes on") } })
+  })
+
   it("a --dry-run names the key that stops the write and sends nothing", async () => {
     const { github, run } = await synced({ "issues.update": "deny" })
     const ran = await run([...(COMMANDS[1] as string[]), "--dry-run", "--json"])

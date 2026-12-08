@@ -30,7 +30,7 @@ renewed with a refresh token that lasts 6 months and changes on every renewal. T
 Actions read-only, and Issues and Pull requests read and write. `gthb` writes only through `issues create`,
 `issues update`, `issues comments create`, `pulls comments create`, `pulls comments reply` and `pulls update`. Each
 is `allow` on a new profile and has its own key to set `ask` or `deny` (assigning someone else stays `deny` until you
-allow it); `GTHB_READ_ONLY=1` or WireCat's read-only setting stops them all. Its `api` group offers read operations
+allow it); `GTHB_READ_ONLY=1`, `gthb config set writes off` or `gthb config set writes.all off` stops them all. Its `api` group offers read operations
 only. A write goes only to a repository you picked, never follows GitHub's redirect to another one (an issue
 or pull request transferred since the last sync answers 301), and is sent once. No command merges, approves or writes
 code.
