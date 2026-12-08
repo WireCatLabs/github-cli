@@ -45,19 +45,21 @@ node -e '
   const list = JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"))
   if (!Array.isArray(list.items) || list.items.length === 0) throw new Error(`no issues: ${JSON.stringify(list).slice(0, 200)}`)' \
   "$work/sync.json" "$work/list.json" "$work/again.json"
-# Writes are off by default: a comment is refused by the profile's level before any request. With the key at `ask`,
-# a --dry-run resolves the issue against the real copy and still sends nothing; no step here writes to GitHub.
+# Writes are on by default, so no step here may write to GitHub, and the token reads only as a second guard. At `ask`
+# with no --yes and no terminal a slip is refused: the --dry-run resolves the issue against the real copy and sends
+# nothing. At `deny` the comment is refused by the profile's own level, which names its key, before any request.
 issue=$(node -e 'const list = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); console.log(list.items[0].key)' "$work/list.json")
-if "${cli[@]}" live issues comments create "$issue" --text "gthb live check" --yes --json >/dev/null 2>"$work/refused.json"; then
-  echo "a write went through at the built-in levels" >&2
-  exit 1
-fi
-grep -q '"permission_error"' "$work/refused.json" || { cat "$work/refused.json" >&2; exit 1; }
 "${cli[@]}" live config set permissions.issues.comments.create ask --json >/dev/null
 "${cli[@]}" live issues comments create "$issue" --text "gthb live check" --dry-run --json >/dev/null
+"${cli[@]}" live config set permissions.issues.comments.create deny --json >/dev/null
+if "${cli[@]}" live issues comments create "$issue" --text "gthb live check" --yes --json >/dev/null 2>"$work/refused.json"; then
+  echo "a write went through at deny" >&2
+  exit 1
+fi
+grep -q '"permission":"issues.comments.create"' "$work/refused.json" || { cat "$work/refused.json" >&2; exit 1; }
 "${cli[@]}" live status --json >/dev/null
 "${cli[@]}" live doctor --json >/dev/null
 
 "${cli[@]}" live session end --json >/dev/null
-echo "live check passed: describe format 2, sign-in, repos add, sync twice, issues list, a write refused by default" \
-  "and its dry run, status, doctor, sign-out"
+echo "live check passed: describe format 2, sign-in, repos add, sync twice, issues list, a write's dry run," \
+  "a write refused at deny, status, doctor, sign-out"

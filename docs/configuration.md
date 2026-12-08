@@ -32,9 +32,13 @@ gthb work config set permissions.memories deny          # no memories on the REA
 ```
 
 Permissions decide which reads an agent may make, what it may write to the copy on your computer, such as notes and
-tags, and which writes to GitHub run. Each write to GitHub is `deny` until you set its own key: `issues.create`,
-`issues.update`, `issues.comments.create`, and `issues.assign-others` to assign someone other than you. A broader key,
-such as `issues: allow`, does not lift that `deny`. Over MCP there is no one to ask, so `ask` lets the command run.
+tags, and which writes to GitHub run. Each write to GitHub is `allow` on a new profile and has its own key:
+`issues.create`, `issues.update`, `issues.comments.create`, `pulls.comments.create`, `pulls.comments.reply` and
+`pulls.update`. A broader key, such as `issues: deny` or `pulls: ask`, covers every write under it.
+`issues.assign-others`, to assign someone other than you, is `deny` until you set it. Over MCP there is no one to ask,
+so `ask` lets the command run. Above every profile, `gthb config set writes off` stops all of `gthb`'s writes and
+`gthb config set writes.all off` those of every WireCat tool; only you turn them on again, at a terminal or in
+WireCat Desktop.
 `GTHB_READ_ONLY=1` refuses every write to the copy and to GitHub, whatever the permissions say. `mcp serve --permission
 api.list=deny` makes one key stricter for that server only.
 

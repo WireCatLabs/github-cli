@@ -1,6 +1,6 @@
 import {
   type Configuration,
-  codeWriteDefaults,
+  codeWriteKeys,
   commandPermissions,
   type ServiceApiPermissionsInput,
   serviceApiOperations,
@@ -87,15 +87,20 @@ export const API = {
   },
 } satisfies ServiceApiPermissionsInput & { service: string }
 
+const GITHUB_WRITE_KEYS = [
+  ...GITHUB_WRITES.map((write) => TRACKER_WRITE_KEYS[write]),
+  ...Object.values(codeWriteKeys("pulls")),
+]
+
 /**
- * The issue and pull request writes, each `deny` until the owner sets its own key (NEED-3013): a broader `issues: allow` keeps the
- * built-in `deny`, as a built-in level only tightens (WC-PERM-7). Each notifies people on GitHub, which WC-PERM-22
- * keeps at `deny` until allowed; over MCP `ask` goes ahead (WC-MCP-7).
+ * Every issue and pull request write runs on a new profile (owner, NEED-3027, replacing NEED-3013's `deny`). cli-core
+ * builds the pull request writes in at `deny`, so each key is named here. A built-in `allow` never loosens the owner's
+ * broader level (WC-PERM-7): `pulls: ask` still asks. Assigning someone else to an issue stays `deny` (cli-core's
+tracker guard); cli-core's code writes have no such key, so `pulls.update` alone decides a pull request's assignees.
  */
 export const WRITE_DEFAULTS = {
-  ...Object.fromEntries(GITHUB_WRITES.map((write) => [TRACKER_WRITE_KEYS[write], "deny" as const])),
+  ...Object.fromEntries(GITHUB_WRITE_KEYS.map((key) => [key, "allow" as const])),
   ...TRACKER_WRITE_DEFAULTS,
-  ...codeWriteDefaults("pulls"),
 }
 
 const api = serviceApiPermissions(API)

@@ -1,3 +1,6 @@
+import { mkdtempSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { CliError, memoryKeyring } from "@wirecat/cli-base"
 import { writeRedirectCases } from "@wirecat/cli-core/testing"
 import { afterEach, describe, expect, it } from "vitest"
@@ -26,12 +29,15 @@ const synced = async (levels: Record<string, string> = {}) => {
   github.addAssignee(APP, 9001, "octo-owner")
   const start = github.reviewComment(APP, 3, { path: "theme.ts", body: "Synthetic: name the colour" })
   const keyring = memoryKeyring()
+  // A config folder of its own, so a level never reaches the next test.
+  const env = { GTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
   const run = (argv: string[], extra: { service?: FakeGitHub | { fetch: FakeGitHub["fetch"] } } = {}) =>
-    runCli(["code", ...argv], { keyring, service: github, ...extra })
+    runCli(["code", ...argv], { keyring, service: github, env, ...extra })
   const signed = await runCli(["code", "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service: github,
     stdin: FAKE_TOKEN,
+    env,
   })
   expect(signed.code, signed.err).toBe(0)
   expect((await run(["repos", "add", APP, "--json"])).code).toBe(0)
@@ -51,8 +57,30 @@ const commands = (thread: string) => [
 ]
 
 describe("pull request writes", () => {
-  it("are off by default, also under a broader allow, and send nothing", async () => {
-    const { github, run, thread } = await synced({ pulls: "allow" })
+  it("run on a new profile with no level set and no --yes, each sent once", async () => {
+    const { github, run, thread } = await synced()
+    for (const argv of commands(thread)) {
+      const ran = await run([...argv, "--json"])
+      expect(ran.code, `${argv.join(" ")}: ${ran.err}`).toBe(0)
+    }
+    expect(writes(github).map((call) => call.operation)).toEqual([
+      "issues/create-comment",
+      "pulls/create-reply-for-review-comment",
+      "issues/update",
+    ])
+  })
+
+  it("a broader ask holds: with nobody to answer and no --yes, nothing is sent", async () => {
+    const { github, run, thread } = await synced({ pulls: "ask" })
+    for (const argv of commands(thread)) {
+      const ran = await run([...argv, "--json"])
+      expect(ran.code, argv.join(" ")).not.toBe(0)
+    }
+    expect(writes(github)).toEqual([])
+  })
+
+  it("a broader deny stops every one, and a --dry-run names the key, sending nothing", async () => {
+    const { github, run, thread } = await synced({ pulls: "deny" })
     for (const argv of commands(thread)) {
       const ran = await run([...argv, "--yes", "--json"])
       expect(ran.code, argv.join(" ")).not.toBe(0)

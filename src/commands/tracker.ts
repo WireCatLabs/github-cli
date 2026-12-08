@@ -27,7 +27,7 @@ import { githubDocuments, PROVIDER_ENTRY } from "./documents.js"
 const levels = (invoked: Command) => ({
   app: IDENTITY,
   env: contextOf(invoked).env,
-  // gthb's own `deny` for each write, which cli-core's tracker defaults leave at `allow`.
+  // gthb's own level for each write: cli-core builds the pull request writes in at `deny`.
   settings: () => ({
     ...contextOf(invoked).settings,
     permissionDefaults: configuration.permissions?.defaults ?? {},

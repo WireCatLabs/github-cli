@@ -76,9 +76,10 @@ export const githubFailure = (status: number, answer: unknown, operation?: { id:
   if (status === 403 && operation && ISSUE_WRITES.has(operation.id))
     return new CliError(
       "permission_error",
-      "GitHub refused the write (403): this sign-in may not write issues or pull requests in this repository. A " +
-        "read-only token cannot; sign in with the WireCat App, or with a fine-grained token that has Issues: Read and " +
-        "write (and Pull requests: Read and write for pull requests)",
+      "GitHub refused the write (403): this sign-in may not write issues or pull requests in this repository. The " +
+        "owner grants it on GitHub, not here: a fine-grained token needs Issues and Pull requests: Read and write at " +
+        `${TOKENS_PAGE}; for WireCat App, accept its requested permissions on the installation's settings page, and ` +
+        "the account needs triage or write access to the repository",
       { status, reason: "github.write-refused", sent: false },
     )
   if (status === 422) return invalidRequest(answer, operation)

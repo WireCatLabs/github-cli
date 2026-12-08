@@ -57,7 +57,15 @@ describe("session start through WireCat App", () => {
     expect(status.json().item).toMatchObject({ method: "app", state: "saved", owner: "octo-org", verified: false })
     expect(status.json().item).toHaveProperty("refresh_expires_at")
     const checked = await runCli(["personal", "session", "status", "--check", "--json"], { keyring, service })
-    expect(checked.json().item).toMatchObject({ method: "app", verified: true, owner: "octo-org", repositories: 7 })
+    expect(checked.json().item).toMatchObject({
+      method: "app",
+      verified: true,
+      owner: "octo-org",
+      repositories: 7,
+      can_write: true,
+      writes: "on",
+    })
+    expect(checked.json().item).not.toHaveProperty("grant_write_at")
     expect((await runCli(["session", "list", "--json"], { keyring })).json().items).toContainEqual(
       expect.objectContaining({ profile: "personal", signed_in: true, method: "app" }),
     )
@@ -75,6 +83,16 @@ describe("session start through WireCat App", () => {
     expect((await runCli(["personal", "session", "status", "--json"], { keyring })).json().item).toMatchObject({
       state: "missing",
     })
+  })
+
+  it("status --check and doctor --online say an installation given read only cannot write, and where to grant it", async () => {
+    const { started, service, keyring } = await signIn([{ id: 12, owner: "octo-org", readOnly: true }])
+    expect(started.code, started.err).toBe(0)
+    const page = "https://github.com/organizations/octo-org/settings/installations/12"
+    const checked = await runCli(["personal", "session", "status", "--check", "--json"], { keyring, service })
+    expect(checked.json().item).toMatchObject({ can_write: false, grant_write_at: page })
+    const doctor = await runCli(["personal", "doctor", "--online", "--json"], { keyring, service })
+    expect(doctor.out).toContain(page)
   })
 
   it("signs in with the owner's own app into a private file, opening no browser", async () => {

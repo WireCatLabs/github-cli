@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { memoryKeyring } from "@wirecat/cli-base"
 import { afterEach, describe, expect, it } from "vitest"
 import { FAKE_TOKEN, type FakeGitHub } from "./testing/fake-github.js"
@@ -14,19 +17,24 @@ afterEach(() => {
 const WRITE_OPERATIONS = ["issues/create", "issues/update", "issues/create-comment"]
 const writes = (github: FakeGitHub) => github.calls.filter((call) => WRITE_OPERATIONS.includes(call.operation ?? ""))
 
-/** Profile `w` signed in, `octo-org/app` chosen and synced; `allow` sets each key's level first. */
+/**
+ * Profile `w` signed in, `octo-org/app` chosen and synced; `levels` sets each key's level first, in a config folder of
+ * its own, so a level never reaches the next test.
+ */
 const synced = async (levels: Record<string, string> = {}) => {
   const { github } = octoOrg()
   fakes.push(github)
   const keyring = memoryKeyring()
+  const config = { GTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
   const run = (argv: string[], extra: { env?: NodeJS.ProcessEnv; answer?: (q: string) => string | null } = {}) =>
-    runCli(["w", ...argv], { keyring, service: github, ...extra })
+    runCli(["w", ...argv], { keyring, service: github, ...extra, env: { ...config, ...extra.env } })
   expect(
     (
       await runCli(["w", "session", "start", "token", "--owner", "octo-org", "--json"], {
         keyring,
         service: github,
         stdin: FAKE_TOKEN,
+        env: config,
       })
     ).code,
   ).toBe(0)
@@ -47,34 +55,76 @@ const COMMANDS = [
   ["issues", "comments", "create", "octo-org/app#1", "--text", "Synthetic note"],
 ]
 
-describe("off by default", () => {
-  it("refuses every write at the built-in levels and sends nothing, --yes or not", async () => {
+/** WireCat's shared config with the first-run answer "read only", the switch over every tool's writes. */
+const readOnlySetup = () => {
+  const dir = mkdtempSync(join(tmpdir(), "wirecat-"))
+  writeFileSync(join(dir, "config.json"), JSON.stringify({ setup: { permissions: "readonly" } }))
+  return { WIRECAT_CONFIG_DIR: dir }
+}
+
+describe("on by default", () => {
+  it("a new profile writes with no level set and no --yes, each sent once", async () => {
     const { github, run } = await synced()
+    for (const argv of COMMANDS) {
+      const ran = await run([...argv, "--json"])
+      expect(ran.code, `${argv.join(" ")}: ${ran.err}`).toBe(0)
+    }
+    expect(writes(github).map((call) => call.operation)).toEqual([
+      "issues/create",
+      "issues/update",
+      "issues/update",
+      "issues/create-comment",
+    ])
+  })
+
+  it("a broader deny stops every write and sends nothing, --yes or not", async () => {
+    const { github, run } = await synced({ issues: "deny" })
     for (const argv of COMMANDS) {
       const ran = await run([...argv, "--yes", "--json"])
       expect(ran.code, argv.join(" ")).not.toBe(0)
-      expect(JSON.stringify(ran.json())).toMatch(/permission|denied|deny/i)
+      expect(ran.json()).toMatchObject({ error: { code: "permission_error" } })
     }
     expect(writes(github)).toEqual([])
   })
 
-  it("keeps the built-in deny under a broader allow: the switch is the write's own key", async () => {
-    const { github, run } = await synced({ issues: "allow" })
-    const ran = await run([...(COMMANDS[3] as string[]), "--yes", "--json"])
+  it("WireCat's read-only switch refuses a write the profile allows, and session status says writes are off", async () => {
+    const { github, run } = await synced()
+    const env = readOnlySetup()
+    const ran = await run([...(COMMANDS[3] as string[]), "--yes", "--json"], { env })
     expect(ran.code).not.toBe(0)
+    expect(ran.json()).toMatchObject({ error: { code: "permission_error" } })
     expect(writes(github)).toEqual([])
+    const status = await run(["session", "status", "--json"], { env })
+    expect(status.json()).toMatchObject({ item: { writes: "off", can_write: null } })
+    expect((await run(["session", "status", "--json"])).json()).toMatchObject({ item: { writes: "on" } })
+  })
+
+  it("config set writes off refuses every write with permission.ceiling and the line that turns them on", async () => {
+    const { github, run } = await synced()
+    const env = { WIRECAT_CONFIG_DIR: mkdtempSync(join(tmpdir(), "wirecat-")) }
+    const off = await run(["config", "set", "writes", "off", "--json"], { env })
+    expect(off.code, off.err).toBe(0)
+    for (const argv of COMMANDS) {
+      const ran = await run([...argv, "--yes", "--json"], { env })
+      expect(ran.code, argv.join(" ")).toBe(5)
+      expect(ran.json()).toMatchObject({ error: { code: "permission_error", reason: "permission.ceiling" } })
+      expect(JSON.stringify(ran.json())).toContain("gthb config set writes on")
+    }
+    expect(writes(github)).toEqual([])
+    const status = await run(["session", "status", "--json"], { env })
+    expect(status.json()).toMatchObject({ item: { writes: "off", writes_fix: expect.stringContaining("writes on") } })
   })
 
   it("a --dry-run names the key that stops the write and sends nothing", async () => {
-    const { github, run } = await synced()
+    const { github, run } = await synced({ "issues.update": "deny" })
     const ran = await run([...(COMMANDS[1] as string[]), "--dry-run", "--json"])
     expect(ran.code).not.toBe(0)
     expect(ran.json()).toMatchObject({ error: { code: "permission_error", details: { permission: "issues.update" } } })
     expect(writes(github)).toEqual([])
   })
 
-  it("a --dry-run of a write switched on previews the change and sends nothing", async () => {
-    const { github, run } = await synced({ "issues.update": "ask" })
+  it("a --dry-run at the built-in level previews the change and sends nothing", async () => {
+    const { github, run } = await synced()
     const ran = await run([...(COMMANDS[2] as string[]), "--dry-run", "--json"])
     expect(ran.code, ran.err).toBe(0)
     expect(ran.out).toContain("Closed")
@@ -89,14 +139,16 @@ describe("off by default", () => {
   })
 
   it("GTHB_READ_ONLY refuses a write the profile allows", async () => {
-    const { github, run } = await synced({ "issues.comments.create": "allow" })
+    const { github, run } = await synced()
     const ran = await run([...(COMMANDS[3] as string[]), "--json"], { env: { GTHB_READ_ONLY: "1" } })
     expect(ran.code).not.toBe(0)
     expect(writes(github)).toEqual([])
+    const status = await run(["session", "status", "--json"], { env: { GTHB_READ_ONLY: "1" } })
+    expect(status.json()).toMatchObject({ item: { writes: "off" } })
   })
 })
 
-describe("switched on", () => {
+describe("writing", () => {
   const ON = { "issues.create": "allow", "issues.update": "allow", "issues.comments.create": "allow" }
 
   it("comments at ask with --yes, once, and stores GitHub's answer with its text untrusted", async () => {
@@ -203,7 +255,7 @@ describe("switched on", () => {
     const ran = await run([...(COMMANDS[3] as string[]), "--json"])
     expect(ran.code).not.toBe(0)
     expect(ran.json()).toMatchObject({ error: { code: "permission_error", details: { status: 403, sent: false } } })
-    expect(ran.err).toContain("Issues: Read and write")
+    expect(ran.err).toContain("Issues and Pull requests: Read and write at https://github.com/settings/")
   })
 
   it("never follows GitHub's redirect for an issue transferred since the sync", async () => {

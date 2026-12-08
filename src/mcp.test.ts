@@ -97,9 +97,12 @@ it("a denied command is offered as unavailable and refused before any request (W
   }
 })
 
-it("an agent's GitHub write is refused at the built-in levels, before any request (NEED-3013)", async () => {
+it("a profile's deny refuses an agent's GitHub write before any request", async () => {
   const service = fakeGitHub()
   const options: RunOptions & ServiceEnvironment = { tty: false, keyring: signedIn(), fetch: service.fetch }
+  const file = join(process.env.GTHB_CONFIG_DIR ?? "", "config.json")
+  mkdirSync(join(file, ".."), { recursive: true })
+  writeFileSync(file, JSON.stringify({ profiles: { personal: { permissions: { issues: "deny" } } } }))
   const mcp = await mcpOverStdio((streams) => run(["personal", "mcp", "serve"], { ...options, ...streams }))
   try {
     for (const [command, args] of [
@@ -114,5 +117,6 @@ it("an agent's GitHub write is refused at the built-in levels, before any reques
     expect(service.calls).toEqual([])
   } finally {
     expect(await mcp.close()).toBe(0)
+    rmSync(file, { force: true })
   }
 })

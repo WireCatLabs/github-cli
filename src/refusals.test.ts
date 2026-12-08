@@ -24,7 +24,7 @@ describe("sign-in", () => {
     expect(refused.code).not.toBe(0)
     expect(errorOf(refused)).toMatchObject({ reason: "session.token-kind" })
     expect(errorOf(refused).message).toContain("https://github.com/settings/personal-access-tokens/new")
-    expect(errorOf(refused).message).toContain("Metadata, Contents, Issues, Pull requests and Actions")
+    expect(errorOf(refused).message).toContain("Issues and Pull requests read and write")
     expect(service.calls).toEqual([])
   })
 

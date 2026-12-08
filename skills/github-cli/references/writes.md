@@ -1,7 +1,15 @@
 # Writes to issues and pull requests
 
-Each command below is off until the owner turns its own key on (the key is its path: `issues.update`,
-`pulls.comments.reply`). Run it with `--dry-run` first: that shows the target and the change, and sends nothing.
+Each command below runs on a new profile. Its key is its path (`issues.update`, `pulls.comments.reply`), and the
+owner may set it, or a group such as `pulls`, to `ask` or `deny`. Assigning someone other than the sign-in's user to
+an issue takes `issues.assign-others`, which is `deny` until the owner allows it; on a pull request only
+`pulls.update` decides, so add an assignee only when the owner named that person. `--dry-run` shows the target and the change,
+and sends nothing.
+
+`config set writes off` (this tool) or `writes.all off` (every WireCat tool) refuses every write with
+`permission.ceiling`; only the owner turns it on. A refused write is a `permission_error` whose message ends with the
+fix the owner runs: a `config set` line, or for
+GitHub's own 403 the page where the sign-in gets Issues and Pull requests: Read and write. Show it; do not run it.
 
 ## Issues
 

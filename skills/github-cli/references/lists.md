@@ -27,3 +27,15 @@ gthb <profile> releases list repo:<name> --json
 - A repository the copy does not hold is an error that names the ones it holds; an unknown author is an error with
   near logins, if any. Neither is an empty list.
 - Each row's `ref` opens with `pulls show`, except a commit's.
+
+## Summaries, live
+
+One or two requests each; each names its scope and window, and `missing` what it left out.
+
+- `repos branches <owner/name> --unmerged --before-time 90d`: stale branches whose work never landed.
+- `repos force-pushes <owner/name> --since 30d`: force pushes and the commits each one dropped.
+- `repos stats <owner/name> --since 90d`: pull request age, time to review and merge, review load, issue close time,
+  check failures, release gaps.
+- `people activity <login> --since 14d`: what one person did in the owner's repositories.
+- `api graphql '<query>' --variables '<json>'`: any other read in one GraphQL request; writes, code and diffs are
+  refused.

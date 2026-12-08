@@ -1,7 +1,7 @@
 {
   "name": "@wirecat/github-cli",
   "version": "0.2.6",
-  "description": "Your chosen GitHub repositories' issues, pull requests, reviews, commits, releases and READMEs in a local store for AI agents: issue writes only when you turn them on, MCP server included",
+  "description": "Your chosen GitHub repositories' issues, pull requests, reviews, commits, releases and READMEs in a local store for AI agents: comments, labels and status on issues and pull requests, MCP server included",
   "license": "Apache-2.0",
   "author": "Viacheslav Ptsarev",
   "repository": {
@@ -64,8 +64,8 @@
     "spec:sync": "node --experimental-strip-types scripts/sync-spec.ts"
   },
   "dependencies": {
-    "@wirecat/cli-base": "3.2.12",
-    "@wirecat/cli-core": "3.16.3",
+    "@wirecat/cli-base": "3.3.0",
+    "@wirecat/cli-core": "3.17.0",
     "commander": "15.0.0",
     "valibot": "1.5.0"
   },

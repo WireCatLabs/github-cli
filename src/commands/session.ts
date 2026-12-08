@@ -15,11 +15,13 @@ import {
   profileFree,
   profilesHere,
   REMOTE_READ,
+  readOnlyLockOf,
   refuseOffline,
   refuseUnderReadOnly,
   renderAnswer,
   type SignInSteps,
   tokenSessionCommand,
+  writesState,
 } from "@wirecat/cli-core"
 import { Command, Option } from "commander"
 import { ownerOf } from "../account.js"
@@ -43,14 +45,15 @@ const CLI = IDENTITY.command
 
 const UNREADABLE = new Set(["keyring.unreachable", "oauth.not-saved", "oauth.invalid", "session.unreadable"])
 
-const GUIDE = `## Make a read-only GitHub token
+const GUIDE = `## Make a GitHub token
 
 1. Open [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens/new).
 2. **Resource owner**: the user or organization whose repositories this profile reads, the one you give as
    \`--owner\`. One profile reads one owner; make another profile for another owner.
 3. **Repository access**: only the repositories you will add with \`repos add\`.
-4. **Repository permissions**, all **Read-only**: Metadata, Contents, Issues, Pull requests and Actions. Nothing
-   else, and no write access: gthb only reads.
+4. **Repository permissions**: **Read and write** for Issues and Pull requests, which gthb's comments, labels and
+   status changes need; **Read-only** for Metadata, Contents and Actions. Nothing else. Read-only Issues and Pull
+   requests make a token that only reads.
 5. Generate the token and paste it here.`
 
 const verified = manifestVerify({
@@ -100,8 +103,27 @@ const appVerify = async (command: Command, token: string, events: EventSink, own
       repositories,
       repository_selection: installation.selection,
       configure_url: installation.configureUrl,
+      can_write: installation.canWrite,
+      ...(installation.canWrite ? {} : { grant_write_at: installation.configureUrl }),
     },
   }
+}
+
+/**
+ * A fine-grained token's permissions are not readable through the API, so whether it writes is unknown until a write;
+ * the owner sets Issues and Pull requests: Read and write on the token's page (WC-PERM-25).
+ */
+const TOKEN_WRITE = { can_write: null, grant_write_at: TOKENS_PAGE }
+
+/**
+ * WireCat's own write switches (`writes`, `writes.all`) or this run's read-only lock, apart from the sign-in
+ * (WC-PERM-24); when a switch is off, the line the owner runs to turn it on.
+ */
+const writesOf = (command: Command) => {
+  const { env } = contextOf(command)
+  const state = writesState(IDENTITY, env)
+  if (readOnlyLockOf(IDENTITY, env)) return { writes: "off" }
+  return state.on ? { writes: "on" } : { writes: "off", ...(state.fix ? { writes_fix: state.fix } : {}) }
 }
 
 const tokenVerify = async (
@@ -132,12 +154,22 @@ export const onlineCheck = async (command: Command): Promise<{ ok: boolean } & R
   const owner = ownerOf(command)
   if (methodOf(command) === "app") {
     const { account } = await appVerify(command, token, () => undefined, owner)
-    return { ok: true, method: "app", account: loginOf(account), owner, repositories: account.repositories }
+    const { can_write, grant_write_at } = account
+    return {
+      ok: true,
+      method: "app",
+      account: loginOf(account),
+      owner,
+      repositories: account.repositories,
+      can_write,
+      ...(grant_write_at ? { grant_write_at } : {}),
+      ...writesOf(command),
+    }
   }
   const { account } = await verified(command, token, () => undefined, undefined)
   const login = loginOf(account)
   await checkOwnerReach(command, token, owner, login)
-  return { ok: true, method: "token", account: login, owner }
+  return { ok: true, method: "token", account: login, owner, ...TOKEN_WRITE, ...writesOf(command) }
 }
 
 /**
@@ -193,7 +225,7 @@ const tokenStart = () => {
     service: API.service,
     resolveSettings: configuration.resolveSettings,
     token: "fine-grained personal access token",
-    about: "A fine-grained token, read-only, for one owner's chosen repositories; --owner names that owner.",
+    about: "A fine-grained token for one owner's chosen repositories; --owner names that owner.",
     owner: { example: "octo-org" },
     guide: GUIDE,
     endNote: `Delete or shorten it at ${TOKENS_PAGE}`,
@@ -232,8 +264,9 @@ const statusCommand = () =>
   })
     .summary("show this profile's sign-in; tokens are never printed")
     .description(
-      "show how this profile signed in (WireCat App or a token), the owner it reads and when the sign-in ends, " +
-        "never a token; --check asks GitHub whose it is and how many repositories it reads",
+      "show how this profile signed in (WireCat App or a token), the owner it reads, when the sign-in ends and " +
+        "whether WireCat writes are on, never a token; --check asks GitHub whose it is, how many repositories it " +
+        "reads and whether the app may write",
     )
     .option("--check", "ask GitHub whether the sign-in still works, and whose it is")
     .action(async function (this: Command, args: { check?: boolean }) {
@@ -251,8 +284,10 @@ const statusCommand = () =>
           // The access token's end, which a refresh moves on; the sign-in itself ends at refresh_expires_at.
           expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
           refresh_expires_at: refreshExpiresAt ? new Date(refreshExpiresAt).toISOString() : null,
+          ...writesOf(this),
         }
-        if (!args.check) return answer(this, { ...state, verified: false })
+        // Only GitHub knows what the owner gave the app, so whether it writes waits for --check.
+        if (!args.check) return answer(this, { ...state, can_write: null, verified: false })
         refuseOffline(this, API.service)
         const { account } = await run(async (events) =>
           appVerify(this, await appTokens(this).accessToken(), events, state.owner),
@@ -266,6 +301,8 @@ const statusCommand = () =>
         state: "saved",
         token_from: saved?.source ?? null,
         owner: tokens.readWith(profile, "owner")?.secret ?? null,
+        ...TOKEN_WRITE,
+        ...writesOf(this),
       }
       if (!args.check) return answer(this, { ...state, verified: false })
       refuseOffline(this, API.service)

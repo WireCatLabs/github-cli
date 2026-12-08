@@ -17,7 +17,14 @@ it("session start reads the token from stdin and checks it before keeping it; st
   expect(service.calls.map((call) => call.operation)).toEqual(["users/get-authenticated", "repos/list-for-org"])
   expect(service.refusals).toEqual([])
   const status = await runCli(["personal", "session", "status", "--check", "--json"], { keyring, service })
-  expect(status.json().item).toMatchObject({ state: "saved", token_from: "keyring", verified: true })
+  expect(status.json().item).toMatchObject({
+    state: "saved",
+    token_from: "keyring",
+    verified: true,
+    can_write: null,
+    grant_write_at: "https://github.com/settings/personal-access-tokens",
+    writes: "on",
+  })
   expect((await runCli(["session", "list", "--json"], { keyring })).json().items).toContainEqual(
     expect.objectContaining({ profile: "personal", signed_in: true }),
   )
