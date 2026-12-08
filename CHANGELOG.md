@@ -2,6 +2,49 @@
 
 Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 
+## 0.2.8 — 08.12.2026
+
+### Added
+
+- **Organization projects in the local copy.** `sync` also copies the projects (GitHub Projects) of each organization
+  whose repositories you chose: their fields, with the options of a single-select or iteration field, and their rows
+  (GitHub calls them items) with each field's value. `gthb <profile> projects fields list <project>` and
+  `gthb <profile> projects rows list <project>` read them offline; a project is its id (`octo-org/5`) or its title.
+  `archived:true` lists the archived rows, `type:single_select` one kind of field.
+- **Project writes.** `projects rows add <project> <issue>` puts an issue or pull request into a project,
+  `projects rows update <row> --field Status=Done` sets a text, number, date, single-select or iteration field
+  (`--field Due=` clears it; repeat `--field` for more), `projects rows archive` archives a row and
+  `projects rows remove` takes it out. Add, update and archive are `allow` by default; remove is `ask`. Each key under
+  `projects.rows` can be set to `ask` or `deny`, the `writes off` switches stop them too, and `--dry-run` sends
+  nothing.
+- **A project GitHub hides says why.** The WireCat App and fine-grained tokens reach organization projects only, so a
+  personal account's projects are not copied, and the sync says so. An organization that has not granted Projects
+  makes the sync incomplete with a gap that names where to grant it.
+
+### Fixed
+
+- **`api` events keep their `payload`** ([gthb#21](https://github.com/WireCatLabs/github-cli/issues/21)). An event
+  from `api activity list-repo-events` and the other Events API lists now says what happened: the pull request and its
+  action, the ref, and the commits before and after a push, so a force push can be traced. Diffs inside it are still
+  removed, and a deployment's `payload`, which its deployer wrote, still is.
+- **`missing` names where a removed field was**: `commit.verification.payload` (a commit signature's text) or
+  `files.patch`, not a bare `payload` that read as a lost event on every commit.
+- **A search or a user's events say what the sign-in cannot see.** gthb signs in with a fine-grained token or WireCat
+  App, and both see public repositories and the ones they were granted. `api search issues-and-pull-requests`,
+  `search commits`, `search repos` and the user's events now say so under `missing`, instead of answering as complete.
+- **`api search … --all` stops at GitHub's 1,000 results** ([gthb#39](https://github.com/WireCatLabs/github-cli/issues/39))
+  with `has_more: true` and how many match, instead of failing on page 11 and losing what it read. A `--page` past
+  them says GitHub serves only the first 1,000 and to narrow `--q`.
+- **No `folders list` beside `repos list`** ([gthb#35](https://github.com/WireCatLabs/github-cli/issues/35)). Both
+  listed the chosen repositories, and the folder ids worked in no other command.
+- **`issues assign` says it changes nothing on GitHub**, and `doctor` says that its `profiles` are the config file's
+  and that `gthb session list` shows the signed-in ones
+  ([gthb#25](https://github.com/WireCatLabs/github-cli/issues/25), [gthb#39](https://github.com/WireCatLabs/github-cli/issues/39)).
+- gthb runs on cli-core 3.17.3; its changes are in
+  [cli-core's changelog](https://github.com/WireCatLabs/cli-core/blob/main/CHANGELOG.md).
+- [Usage](docs/usage.md) says that `commits list` holds the commits of every branch and tag, not only the default
+  branch's.
+
 ## 0.2.7 — 08.12.2026
 
 ### Added
