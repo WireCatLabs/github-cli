@@ -42,6 +42,13 @@ const LIFETIME_POLICY = /forbids access via a fine-grained personal access token
 const TOKEN_PAGE = /https:\/\/github\.com\/settings\/personal-access-tokens\/\d+/
 export const TOKENS_PAGE = "https://github.com/settings/personal-access-tokens"
 
+/** Why GitHub refused a projects call, and where the owner grants it (WC-PERM-25). */
+export const projectsWriteRefused =
+  "this sign-in lacks the organization permission Projects (read, and write for a change). The owner grants it on " +
+  "GitHub, not here: for WireCat App, an organization owner accepts the App's requested permissions on the " +
+  "installation's settings page; a fine-grained token needs the organization as its resource owner and Projects at " +
+  TOKENS_PAGE
+
 const ISSUE_WRITES = new Set([
   "issues/create",
   "issues/update",
@@ -81,6 +88,14 @@ export const githubFailure = (status: number, answer: unknown, operation?: { id:
         `${TOKENS_PAGE}; for WireCat App, accept its requested permissions on the installation's settings page, and ` +
         "the account needs triage or write access to the repository",
       { status, reason: "github.write-refused", sent: false },
+    )
+  // https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens lists
+  // every organization project path under the organization permission "Projects", and no personal account's path.
+  if (status === 403 && operation?.id.startsWith("projects/"))
+    return new CliError(
+      "permission_error",
+      `GitHub refused the organization's projects (403): ${projectsWriteRefused}`,
+      { status, reason: "github.projects-refused", sent: false },
     )
   if (status === 422) return invalidRequest(answer, operation)
   if (MOVED.has(status))

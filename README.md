@@ -175,6 +175,20 @@ sync: code octo-org/app: pull requests 150/260, commits 40/150, 85 reads queued,
 `gthb work status` shows each repository's pull requests held of GitHub's count, the commits held and the reads
 queued, under `code`, while a sync runs and after it.
 
+### Projects
+
+```sh
+gthb work projects list                         # the organization's projects, from the last sync
+gthb work projects fields list octo-org/7       # project 7's fields, with the options of each single-select
+gthb work projects rows list "Roadmap"          # its rows (GitHub's items) with their field values
+gthb work projects rows list Roadmap archived:true   # the archived ones
+```
+
+`sync` copies the projects of each organization whose repositories you chose, with their fields and items. GitHub
+lets the WireCat App and fine-grained tokens reach organization projects only, so a personal account's projects are
+not copied, and `sync` says so. An organization's projects also need its consent: an owner grants Projects to the app
+under the organization's settings, Installed GitHub Apps. Until then `sync` names the page and counts the gap.
+
 ### Summaries and GraphQL, live
 
 ```sh
@@ -205,7 +219,7 @@ More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/c
 - **Writes to issues and pull requests.** `issues create`, `issues update` (title, text, open or closed, labels,
   assignee), `issues comments create`, and on pull requests `pulls comments create`, `pulls comments reply` and
   `pulls update` (open or closed, labels, assignees) work out of the box; you can turn each one off
-  ([writing to GitHub](#writing-to-github)).
+  ([writing to GitHub](#writing-to-github)). `projects rows` adds, updates, archives and removes project rows.
   No command merges or touches code, and the `api` group offers read operations only, without those that return code
   or secrets.
 - **Made for scripts.** `--json` prints one JSON value for every command, and an error comes as JSON with a code to
@@ -236,6 +250,8 @@ gthb work config set permissions.issues.assign-others ask     # assign someone o
 gthb work config set permissions.pulls.comments.create ask    # comment on a pull request
 gthb work config set permissions.pulls.comments.reply ask     # reply in a review thread
 gthb work config set permissions.pulls.update ask             # close and reopen, labels, assignees
+gthb work config set permissions.projects.rows.update ask     # set a project field (add and archive have keys too)
+gthb work config set permissions.projects.rows.remove allow   # take a row out of a project: ask until you set it
 ```
 
 Two switches stop writes above every profile: `gthb config set writes off` for `gthb` alone, and
@@ -253,6 +269,10 @@ gthb work issues create --team octo-org/app --title "Export fails for EUR" --lab
 gthb work pulls comments create octo-org/app#40 --text "Looks good once the tests pass"
 gthb work pulls comments reply octo-org/app#40 2001 --text "Renamed"   # 2001: the thread's first comment
 gthb work pulls update octo-org/app#40 --status closed --add-label wontfix --remove-assignee octo-owner
+gthb work projects rows add octo-org/7 octo-org/app#12
+gthb work projects rows update octo-org/app#12 --field "Status=In progress" --field Estimate=3
+gthb work projects rows update octo-org/app#12 --project octo-org/7 --field Due=   # nothing after = clears it
+gthb work projects rows archive octo-org/app#12
 ```
 
 `pulls show` prints each review comment's `external_id`; a reply names the first comment of its thread. A merged pull
@@ -261,7 +281,8 @@ sent as whole lists built from a fresh read, so one added on GitHub in that seco
 writes code.
 
 The sign-in must be allowed to write: WireCat App has Issues and Pull requests: Read and write, and a fine-grained
-token needs the same, set on GitHub at [your tokens](https://github.com/settings/personal-access-tokens).
+token needs the same, set on GitHub at [your tokens](https://github.com/settings/personal-access-tokens). Project
+writes need the organization's Projects: Read and write.
 `session status --check` says whether the app's sign-in can write. GitHub drops labels and assignees of a person
 without push or triage access; `gthb` then says what was dropped. `--assignee` sets the one assignee and takes the others away.
 

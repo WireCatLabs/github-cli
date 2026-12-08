@@ -11437,6 +11437,134 @@ gthb projects list [query] [options]
 
 **Example:** `gthb work projects list`, `gthb work projects list archived:include`
 
+### `gthb projects fields`
+
+a project's fields, from the copy
+
+#### `gthb projects fields list`
+
+list a project's fields with their choices, from the copy
+
+```sh
+gthb projects fields list <project> [query]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `project` | required | the project's id (octo-org/5) or title, as projects list names it. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+**Returns:** github project field — kind, external_id, name, untrusted; every field: gthb commands info projects fields list
+
+**Example:** `gthb work projects fields list octo-org/5`, `gthb work projects fields list Roadmap --json`
+
+### `gthb projects rows`
+
+a project's rows: issues and pull requests with field values
+
+#### `gthb projects rows list`
+
+list a project's rows with their field values, from the copy
+
+```sh
+gthb projects rows list <project> [query]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `project` | required | the project's id (octo-org/5) or title, as projects list names it. |
+| `query` | optional | field:value terms that narrow the list — the fields are below. |
+
+**Returns:** github project row — kind, external_id, project, title, values, untrusted; every field: gthb commands info projects rows list
+
+**Example:** `gthb work projects rows list octo-org/5`, `gthb work projects rows list Roadmap archived:true`
+
+#### `gthb projects rows add`
+
+put an issue or pull request of a copied repository into a project
+
+**Changes something in the service.**
+
+```sh
+gthb projects rows add <project> <issue>
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `project` | required | the project's id (octo-org/5) or title. |
+| `issue` | required | the issue or pull request as owner/name#number, of a repository sync copies. |
+
+**Returns:** github project item write — item, written, untrusted; every field: gthb commands info projects rows add
+
+**Example:** `gthb work projects rows add octo-org/5 octo-org/app#12`
+
+#### `gthb projects rows update`
+
+set or clear fields of a project row; Name= with nothing after it clears one
+
+**Changes something in the service.**
+
+```sh
+gthb projects rows update <row> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `row` | required | the row's id as projects rows list prints it, or its issue's owner/name#number. |
+
+| Option | What it does |
+|---|---|
+| `--field <key=value>` | a field's name or id, =, and the text, number, day (YYYY-MM-DD), choice or iteration; repeat it for more. |
+| `--project <project>` | the project, when the issue is in several. |
+
+**Returns:** github project item write — item, written, untrusted; every field: gthb commands info projects rows update
+
+**Example:** `gthb work projects rows update 1042 --field Status=Done`, `gthb work projects rows update octo-org/app#12 --project octo-org/5 --field Estimate= --field Due=2026-12-31`
+
+#### `gthb projects rows archive`
+
+archive a project row; it leaves the board and comes back from GitHub's archive
+
+**Changes something in the service.**
+
+```sh
+gthb projects rows archive <row> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `row` | required | the row's id as projects rows list prints it, or its issue's owner/name#number. |
+
+| Option | What it does |
+|---|---|
+| `--project <project>` | the project, when the issue is in several. |
+
+**Returns:** github project item write — item, written, untrusted; every field: gthb commands info projects rows archive
+
+**Example:** `gthb work projects rows archive 1042`
+
+#### `gthb projects rows remove`
+
+take a row out of a project for good, its field values with it; asks first
+
+**Changes something in the service.**
+
+```sh
+gthb projects rows remove <row> [options]
+```
+
+| Argument | | What it is |
+|---|---|---|
+| `row` | required | the row's id as projects rows list prints it, or its issue's owner/name#number. |
+
+| Option | What it does |
+|---|---|
+| `--project <project>` | the project, when the issue is in several. |
+
+**Returns:** github project item write — item, written, untrusted; every field: gthb commands info projects rows remove
+
+**Example:** `gthb work projects rows remove 1042`
+
 ## `gthb milestones`
 
 each repository's milestones: number, start, end and when completed

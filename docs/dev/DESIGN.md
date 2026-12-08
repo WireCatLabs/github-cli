@@ -382,5 +382,19 @@ Languages: en.
     `api.graphql`, under `api`.
   - Names: `repos stats` is the `stats` view; `branches`, `force-pushes`, `activity`, `graphql`, `--unmerged` and
     `--variables` are not in cli-base's vocabulary yet and have overrides in `lint/overrides.json` until it has them.
+- **Projects v2: organizations only, mostly REST** (G-W4, 2026-12-08). `src/github/projects.ts` syncs each owning
+  organization's projects, fields and items as the tracker kinds `project`, `field` and `item` (cli-core 3.17.3), each
+  project's fields and items swept by its own scope. GitHub's REST API now has project writes (add, update, delete an
+  item), so the plan's "GraphQL only" is out of date; archive alone is GraphQL (`archiveProjectV2Item`, in
+  `src/github/project-writer.ts`). Fine-grained tokens and GitHub Apps reach no personal account's projects: the
+  [permissions page](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens)
+  lists project paths under the organization permission Projects only, and REST `/users/{user}/projectsV2` answered
+  403 for both sign-ins on 2026-12-08. GraphQL hides what it cannot read (`totalCount` 0 or null nodes), so the sync
+  reads REST and says why a project is missing. Archived items are read apart with `q=is:archived` (one more request
+  a project), so `rows list archived:true` shows those archived on GitHub too. The projects list and fields ride the
+  ETag cache; items do not, being many and often changed. A repository record kept before the owner was kept is asked
+  for in full (`Keeper.holds`), and an owner whose type is unknown is skipped, never swept as a person.
+  The commands call an item a row (`projects rows`, keys `projects.rows.*`): `items` is not in cli-base's vocabulary
+  (WC-CMD-2), and `rows` is its word for a record with typed values, as notion's database rows.
 
 ## Open questions for the owner

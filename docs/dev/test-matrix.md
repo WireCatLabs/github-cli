@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1877 ✅ · 1186 ⛔ · 0 ❌** — 708 commands, 2355 options.
+**1887 ✅ · 1186 ⛔ · 0 ❌** — 714 commands, 2359 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2956,6 +2956,16 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `projects list` |  | ✅ |  |
 | `projects list` | `--limit` | ✅ |  |
 | `projects list` | `--page` | ✅ |  |
+| `projects fields list` |  | ✅ |  |
+| `projects rows list` |  | ✅ |  |
+| `projects rows add` |  | ✅ |  |
+| `projects rows update` |  | ✅ |  |
+| `projects rows update` | `--field` | ✅ |  |
+| `projects rows update` | `--project` | ✅ |  |
+| `projects rows archive` |  | ✅ |  |
+| `projects rows archive` | `--project` | ✅ |  |
+| `projects rows remove` |  | ✅ |  |
+| `projects rows remove` | `--project` | ✅ |  |
 | `milestones list` |  | ✅ |  |
 | `milestones list` | `--limit` | ✅ |  |
 | `milestones list` | `--page` | ✅ |  |

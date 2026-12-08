@@ -26,7 +26,8 @@ export const parseSpec = (text: string): unknown => {
 
 const PATCHES: SpecPatch[] = []
 
-// Only GitHub's GET operations are generated, and the writes the writers send (src/github/writer.ts, code-writer.ts): the
+// Only GitHub's GET operations are generated, and the writes the writers send (src/github/writer.ts, code-writer.ts,
+// project-writer.ts): the
 // other writes would double src/generated/, and one of them, POST /markdown/raw, takes a text/plain body the generator
 // cannot adapt. The `api` group offers reads only (`limits` in src/config.ts), so these writes are not raw commands.
 type Node = Record<string, unknown>
@@ -36,6 +37,8 @@ export const WRITES: Readonly<Record<string, readonly string[]>> = {
   "/repos/{owner}/{repo}/issues/{issue_number}": ["patch"],
   "/repos/{owner}/{repo}/issues/{issue_number}/comments": ["post"],
   "/repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies": ["post"],
+  "/orgs/{org}/projectsV2/{project_number}/items": ["post"],
+  "/orgs/{org}/projectsV2/{project_number}/items/{item_id}": ["patch", "delete"],
 }
 
 export const readsOnly = (document: Node): { document: Node; dropped: string[] } => {
@@ -49,7 +52,7 @@ export const readsOnly = (document: Node): { document: Node; dropped: string[] }
   return {
     document: { ...document, paths: Object.fromEntries(paths) },
     dropped: [
-      `left out ${writes} operations that write: the CLI sends only the issue and pull request writes of src/github/writer.ts and code-writer.ts`,
+      `left out ${writes} operations that write: the CLI sends only the issue, pull request and project item writes of src/github/writer.ts, code-writer.ts and project-writer.ts`,
     ],
   }
 }

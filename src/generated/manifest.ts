@@ -12627,6 +12627,49 @@ export const operations: readonly ManifestOperation[] = [
     },
   },
   {
+    id: "projects/add-item-for-org",
+    command: "projects-add-item-for-org",
+    group: "projects",
+    binding: {
+      kind: "http",
+      method: "POST",
+      path: "/orgs/{org}/projectsV2/{project_number}/items",
+    },
+    effect: "write",
+    summary: "Add item to organization owned project",
+    description: "Add an issue or pull request item to the specified organization owned project.",
+    tags: ["projects"],
+    parameters: [
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "project_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The project's number.",
+      },
+    ],
+    request: {
+      required: true,
+      confidence: "contract",
+      schema: "ProjectsAddItemForOrgRequest",
+    },
+    response: {
+      confidence: "contract",
+      schema: "ProjectsV2ItemSimple",
+    },
+  },
+  {
     id: "projects/get-org-item",
     command: "projects-get-org-item",
     group: "projects",
@@ -12694,6 +12737,106 @@ export const operations: readonly ManifestOperation[] = [
       confidence: "contract",
       schema: "ProjectsV2ItemWithContent",
     },
+  },
+  {
+    id: "projects/update-item-for-org",
+    command: "projects-update-item-for-org",
+    group: "projects",
+    binding: {
+      kind: "http",
+      method: "PATCH",
+      path: "/orgs/{org}/projectsV2/{project_number}/items/{item_id}",
+    },
+    effect: "write",
+    summary: "Update project item for organization",
+    description: "Update a specific item in an organization-owned project.",
+    tags: ["projects"],
+    parameters: [
+      {
+        name: "project_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The project's number.",
+      },
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "item_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The unique identifier of the project item.",
+      },
+    ],
+    request: {
+      required: true,
+      confidence: "contract",
+      schema: "ProjectsUpdateItemForOrgRequest",
+    },
+    response: {
+      confidence: "contract",
+      schema: "ProjectsV2ItemWithContent",
+    },
+  },
+  {
+    id: "projects/delete-item-for-org",
+    command: "projects-delete-item-for-org",
+    group: "projects",
+    binding: {
+      kind: "http",
+      method: "DELETE",
+      path: "/orgs/{org}/projectsV2/{project_number}/items/{item_id}",
+    },
+    effect: "destructive",
+    summary: "Delete project item for organization",
+    description: "Delete a specific item from an organization-owned project.",
+    tags: ["projects"],
+    permissions: [
+      {
+        key: "gthb.delete",
+      },
+    ],
+    parameters: [
+      {
+        name: "project_number",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The project's number.",
+      },
+      {
+        name: "org",
+        in: "path",
+        required: true,
+        schema: {
+          type: "string",
+        },
+        description: "The organization name. The name is not case sensitive.",
+      },
+      {
+        name: "item_id",
+        in: "path",
+        required: true,
+        schema: {
+          type: "integer",
+        },
+        description: "The unique identifier of the project item.",
+      },
+    ],
   },
   {
     id: "projects/list-view-items-for-org",

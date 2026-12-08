@@ -53055,6 +53055,42 @@ export type ProjectsListFieldsForOrgResponse = Array<ProjectsV2Field>
 
 export type ProjectsListItemsForOrgResponse = Array<ProjectsV2ItemWithContent>
 
+export type ProjectsAddItemForOrgRequest =
+  | {
+      /** The type of item to add to the project. Must be either Issue or PullRequest. */
+      type: "Issue" | "PullRequest"
+      /** The unique identifier of the issue or pull request to add to the project. */
+      id: number
+      /** The repository owner login. */
+      owner?: string
+      /** The repository name. */
+      repo?: string
+      /** The issue or pull request number. */
+      number?: number
+    }
+  | {
+      /** The type of item to add to the project. Must be either Issue or PullRequest. */
+      type: "Issue" | "PullRequest"
+      /** The unique identifier of the issue or pull request to add to the project. */
+      id?: number
+      /** The repository owner login. */
+      owner: string
+      /** The repository name. */
+      repo: string
+      /** The issue or pull request number. */
+      number: number
+    }
+
+export type ProjectsUpdateItemForOrgRequest = {
+  /** A list of field updates to apply. */
+  fields: Array<{
+    /** The ID of the project field to update. */
+    id: number
+    /** The new value for the field: - For text, number, and date fields, provide the new value directly. - For single select and iteration fields, provide the ID of the option or iteration. - To clear the field, set this to null. */
+    value: (string | number) | null
+  }>
+}
+
 export type ProjectsListViewItemsForOrgResponse = Array<ProjectsV2ItemWithContent>
 
 export type OrgsExternalPropertiesForReposGetOrganizationAppInstallationsResponse =
@@ -54462,7 +54498,10 @@ export interface Responses {
   "projects/list-fields-for-org": ProjectsListFieldsForOrgResponse
   "projects/get-field-for-org": ProjectsV2Field
   "projects/list-items-for-org": ProjectsListItemsForOrgResponse
+  "projects/add-item-for-org": ProjectsV2ItemSimple
   "projects/get-org-item": ProjectsV2ItemWithContent
+  "projects/update-item-for-org": ProjectsV2ItemWithContent
+  "projects/delete-item-for-org": unknown
   "projects/list-view-items-for-org": ProjectsListViewItemsForOrgResponse
   "orgs/external-properties-for-repos-get-organization-app-installations": OrgsExternalPropertiesForReposGetOrganizationAppInstallationsResponse
   "orgs/external-properties-for-repos-get-organization-definitions": OrgsExternalPropertiesForReposGetOrganizationDefinitionsResponse
