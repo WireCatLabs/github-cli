@@ -601,7 +601,7 @@
   "repos add": "read",
   "repos list": "read",
   "repos show": "read",
-  "repos remove": "write",
+  "repos remove": "read",
   "repos branches": "read",
   "repos force-pushes": "read",
   "repos stats": "read",

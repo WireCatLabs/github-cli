@@ -9514,7 +9514,7 @@
     "storeReset": null,
     "storage": {
       "app": "github-cli",
-      "env": "GTHB"
+      "env": "WCGTHB"
     },
     "settings": null,
     "accountRemove": {
