@@ -1,4 +1,4 @@
-import { CliError } from "@wirecat/cli-base"
+import { CliError, isCliError } from "@wirecat/cli-base"
 import type { ManifestOperation } from "@wirecat/cli-base/codegen/runtime"
 import type {
   AccountKey,
@@ -9,7 +9,7 @@ import type {
   TrackerWriteOptions,
 } from "@wirecat/cli-core"
 import type { ChosenRepo } from "./chosen.js"
-import { repoPath } from "./http.js"
+import { projectsWriteRefused, repoPath } from "./http.js"
 import { itemOf, projectAddress } from "./projects.js"
 import type { GitHubSend } from "./writer.js"
 
@@ -106,17 +106,18 @@ export const fieldNamed = (fields: readonly TrackerField[], given: string): Trac
  * named; an empty value clears the field (`null`). A field GitHub fills itself (title, assignees, labels) is refused.
  */
 export const valueFor = (field: TrackerField, given: string): string | number | null => {
-  if (given === "") return null
+  const settable = field.type !== "other"
+  if (given === "" && settable) return null
   switch (field.type) {
     case "text":
       return given
-    case "number": {
-      const number = Number(given)
-      if (given.trim() === "" || !Number.isFinite(number)) throw refuse(`${field.name} takes a number`, "--field")
-      return number
-    }
+    case "number":
+      // Number() also reads `0x10` and ` 1e3 `; a field value is written as a person writes a decimal.
+      if (!/^-?\d+(\.\d+)?$/.test(given)) throw refuse(`${field.name} takes a number`, "--field")
+      return Number(given)
     case "date":
-      if (!DAY.test(given) || Number.isNaN(Date.parse(given)))
+      // Date.parse rolls 2026-02-31 over into March; the day must come back as written.
+      if (!DAY.test(given) || Number.isNaN(Date.parse(given)) || new Date(given).toISOString().slice(0, 10) !== given)
         throw refuse(`${field.name} takes a day as YYYY-MM-DD`, "--field")
       return given
     case "single_select":
@@ -208,8 +209,9 @@ export const addProjectItem = async (
     ),
   )
   // The add answers without the item's content on some items; the issue just read gives the title and the address.
-  const item = itemOf(project, { ...answer, content: answer.content ?? issue }, context.repos)
-  return kept(context, { ...item, values: item.values ?? {} })
+  const { values, ...item } = itemOf(project, { ...answer, content: answer.content ?? issue }, context.repos)
+  // An item already in the project comes back without its values; the copy keeps the ones it holds.
+  return kept(context, Array.isArray(answer.fields) ? { ...item, values } : item)
 }
 
 export const updateProjectItem = async (
@@ -256,11 +258,21 @@ export const archiveProjectItem = async (
     throw new CliError("invalid_response", "GitHub's answer names no node id for the project or the item", {
       sent: false,
     })
-  await context.graphql(
-    "projects-graphql/archive-item",
-    { input: { projectId: project.node_id, itemId: current.node_id } },
-    { ...(confirmed ? { confirmed } : {}), keys: [PROJECT_WRITE_KEYS.archive] },
-  )
+  try {
+    await context.graphql(
+      "projects-graphql/archive-item",
+      { input: { projectId: project.node_id, itemId: current.node_id } },
+      { ...(confirmed ? { confirmed } : {}), keys: [PROJECT_WRITE_KEYS.archive] },
+    )
+  } catch (error) {
+    // GraphQL refuses with 200 and FORBIDDEN, which never reaches the REST 403's Projects message.
+    if (isCliError(error) && error.code === "permission_error" && error.details.reason !== "permission.ceiling")
+      throw new CliError("permission_error", `GitHub refused the archive: ${projectsWriteRefused}`, {
+        reason: "github.projects-refused",
+        sent: false,
+      })
+    throw error
+  }
   return kept(context, { ...record, archivedAt: context.now() })
 }
 

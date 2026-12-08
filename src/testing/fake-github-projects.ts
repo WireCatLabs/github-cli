@@ -68,7 +68,7 @@ const noPermission = (level: "read" | "write"): FakeAnswer => ({
  * (https://docs.github.com/en/rest/projects/projects, …/fields, …/items): `Link` paging by an `after` cursor, items
  * that answer the values of the fields named in `fields` only (50 at most), an update that takes a single-select's
  * option id and refuses a field GitHub fills, an add of an item already there that answers that item, archived items
- * left out of the list, and GraphQL's `archiveProjectV2Item` by node ids. An organization the sign-in lacks Projects in
+ * listed only for `q=is:archived`, and GraphQL's `archiveProjectV2Item` by node ids. An organization the sign-in lacks Projects in
  * answers 403 with the permission GitHub wanted.
  */
 export const projectsFake = (kit: Kit) => {
@@ -213,13 +213,16 @@ export const projectsFake = (kit: Kit) => {
       if (!project) return refused(call, "read") ?? notFound()
       const named = fieldIds(call)
       if (named && !(named instanceof Set)) return named
-      if (call.query.q !== undefined) throw new Error("the projects fake does not model q")
-      const live = project.items.filter((one) => one.archived_at === null)
+      // Of GitHub's filter language the fake models the one term gthb sends; the board's default view hides archived.
+      if (call.query.q !== undefined && call.query.q !== "is:archived")
+        throw new Error(`the projects fake models only q=is:archived, not ${call.query.q}`)
+      const archived = call.query.q === "is:archived"
+      const shown = project.items.filter((one) => (one.archived_at !== null) === archived)
       return (
         refused(call, "read") ??
         page(
           call,
-          live.map((item) => itemRow(project, item, named ?? new Set([1]))),
+          shown.map((item) => itemRow(project, item, named ?? new Set([1]))),
         )
       )
     },

@@ -8666,7 +8666,7 @@
         "rows",
         "list"
       ],
-      "summary": "list a project's rows with their field values, from the copy; archived:true lists the archived",
+      "summary": "list a project's rows with their field values, from the copy",
       "effects": {
         "remote": "none",
         "local": "read"

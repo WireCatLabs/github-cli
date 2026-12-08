@@ -11464,7 +11464,7 @@ a project's rows: issues and pull requests with field values
 
 #### `gthb projects rows list`
 
-list a project's rows with their field values, from the copy; archived:true lists the archived
+list a project's rows with their field values, from the copy
 
 ```sh
 gthb projects rows list <project> [query]

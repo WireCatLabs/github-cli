@@ -250,7 +250,7 @@ gthb work config set permissions.issues.assign-others ask     # assign someone o
 gthb work config set permissions.pulls.comments.create ask    # comment on a pull request
 gthb work config set permissions.pulls.comments.reply ask     # reply in a review thread
 gthb work config set permissions.pulls.update ask             # close and reopen, labels, assignees
-gthb work config set permissions.projects.rows.update ask     # set a project field; also add and archive
+gthb work config set permissions.projects.rows.update ask     # set a project field (add and archive have keys too)
 gthb work config set permissions.projects.rows.remove allow   # take a row out of a project: ask until you set it
 ```
 

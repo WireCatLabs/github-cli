@@ -115,7 +115,7 @@ export const itemOf = (project: string, row: Row, repos: readonly ChosenRepo[]):
   const content = (row.content ?? {}) as Row
   const contentType = CONTENT_TYPES[String(row.content_type)] ?? String(row.content_type).toLowerCase()
   const fields = (row.fields ?? []) as Row[]
-  const title = text(content.title) ?? raw(fields.find((one) => one.data_type === "title")?.value) ?? ""
+  const title = text(content.title) ?? raw(fields.find((one) => one.data_type === "title")?.value)
   const repoName = contentType === "draft" ? null : repoNameOf(content)
   const number = typeof content.number === "number" ? content.number : null
   // A chosen repository's `name` is its full name, `octo-org/app`.
@@ -163,6 +163,8 @@ export interface ProjectsSyncReport {
   organizations: ProjectsRead[]
   /** Owners of chosen repositories that are personal accounts, whose projects no gthb sign-in reaches. */
   personal: { owner: string; why: string }[]
+  /** Owners whose type GitHub's repository record did not say: left as the copy holds them, read next sync. */
+  unknown: string[]
   saved: number
   /** The run's request budget ran out before every project was read. */
   stopped?: string
@@ -191,8 +193,7 @@ class Spent extends Error {}
  * Projects v2 of the organizations that own the chosen repositories, with their fields and items, read in full over
  * REST each sync (a project holds hundreds of items, not thousands) and saved to the tracker copy. What GitHub stops
  * listing is marked deleted per project, and projects per organization, only after a full read; a refused
- * organization keeps what the copy held. GitHub's REST list leaves archived items out, so an archived item leaves the
- * copy at the next sync.
+ * organization keeps what the copy held.
  */
 export const syncProjects = async (options: {
   call: ServiceApiCallWithHeaders
@@ -205,7 +206,7 @@ export const syncProjects = async (options: {
   now: number
 }): Promise<ProjectsSyncReport> => {
   const { call, store, account, now } = options
-  const report: ProjectsSyncReport = { organizations: [], personal: [], saved: 0 }
+  const report: ProjectsSyncReport = { organizations: [], personal: [], unknown: [], saved: 0 }
   const owners = new Map<string, { login: string; type: string | undefined }>()
   for (const repo of options.repos) {
     const key = repo.owner.toLowerCase()
@@ -224,7 +225,12 @@ export const syncProjects = async (options: {
         headers: {},
         fields: {},
       })
-      for (const row of (Array.isArray(answer.body) ? answer.body : []) as Row[]) rows.push(row)
+      // A list read whole decides what the copy sweeps, so an answer that is not a list must not read as empty.
+      if (!Array.isArray(answer.body))
+        throw new CliError("invalid_response", `GitHub answered ${operation} with something other than a list`, {
+          reason: "provider.invalid-response",
+        })
+      for (const row of answer.body as Row[]) rows.push(row)
       after = nextAfter(answer.headers)
     } while (after)
     return rows
@@ -240,7 +246,14 @@ export const syncProjects = async (options: {
       listed.push(project.externalId)
       if (project.deleted) continue
       const path = projectAddress(project.externalId)
-      const fieldRows = await read("projects/list-fields-for-org", path)
+      let fieldRows: Row[]
+      try {
+        fieldRows = await read("projects/list-fields-for-org", path)
+      } catch (error) {
+        // Deleted between the list and this read: the next sync's list drops it.
+        if (isCliError(error) && error.code === "not_found") continue
+        throw error
+      }
       const fields = fieldRows.map((row) => fieldOf(project.externalId, row))
       report.saved += await store.tracker.save(account, "field", fields, now)
       await store.tracker.removeUnlisted(
@@ -252,34 +265,39 @@ export const syncProjects = async (options: {
         { scope: project.externalId },
       )
       const valued = fields.filter((one) => one.type !== "other").map((one) => one.externalId)
-      const items: TrackerProjectItem[] = []
-      // An item answers with the fields named in `fields`, 50 at most a read; a wider project is read once a group.
-      for (let at = 0; at === 0 || at < valued.length; at += FIELDS_PER_READ) {
-        const group = valued.slice(at, at + FIELDS_PER_READ)
-        const rows = await read("projects/list-items-for-org", path, group.length ? { fields: group.join(",") } : {})
-        for (const row of rows) {
-          const item = itemOf(project.externalId, row, options.repos)
-          const known = items.find((one) => one.externalId === item.externalId)
-          if (known) Object.assign(known.values ?? {}, item.values)
-          else items.push(item)
+      const groups: string[][] = []
+      for (let at = 0; at < valued.length; at += FIELDS_PER_READ) groups.push(valued.slice(at, at + FIELDS_PER_READ))
+      const items = new Map<string, TrackerProjectItem>()
+      // An item answers with the fields named in `fields`, 50 at most a read, so a wider project is read once a
+      // group. Archived items are read apart (`is:archived`), so `archived:true` lists those archived on GitHub too.
+      for (const archived of [false, true])
+        for (const group of groups.length ? groups : [[]]) {
+          const query = {
+            ...(group.length ? { fields: group.join(",") } : {}),
+            ...(archived ? { q: "is:archived" } : {}),
+          }
+          for (const row of await read("projects/list-items-for-org", path, query)) {
+            const item = itemOf(project.externalId, row, options.repos)
+            const known = items.get(item.externalId)
+            if (known) known.values = { ...known.values, ...item.values }
+            else items.set(item.externalId, item)
+          }
         }
-      }
-      report.saved += await store.tracker.save(account, "item", items, now)
-      await store.tracker.removeUnlisted(
-        account,
-        "item",
-        items.map((one) => one.externalId),
-        now,
-        now,
-        { scope: project.externalId },
-      )
-      done.items += items.length
+      report.saved += await store.tracker.save(account, "item", [...items.values()], now)
+      await store.tracker.removeUnlisted(account, "item", [...items.keys()], now, now, { scope: project.externalId })
+      done.items += items.size
     }
     return done
   }
 
   let whole = true
   for (const { login, type } of owners.values()) {
+    if (type === undefined) {
+      // Without the owner's type an organization would read as a person and its projects would be swept.
+      whole = false
+      report.unknown.push(login)
+      continue
+    }
     if (type !== "Organization") {
       report.personal.push({ owner: login, why: personalProjectsWhy(login) })
       continue

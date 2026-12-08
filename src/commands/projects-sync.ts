@@ -55,6 +55,14 @@ export const withProjectsSync =
           issues.push({ code: "permission_error", reason: "projects.refused", source: "projects" })
           diagnostics.push(`${one.refused.message}; ${one.refused.fix}\n`)
         }
+      for (const one of report.personal) diagnostics.push(`projects: ${one.why}\n`)
+      if (report.unknown.length) {
+        complete = false
+        issues.push({ code: "invalid_response", reason: "projects.owner-unknown", source: "projects" })
+        diagnostics.push(
+          `projects: GitHub did not say whether ${report.unknown.join(", ")} is an organization; sync again\n`,
+        )
+      }
       if (report.stopped) complete = false
     } catch (error) {
       if (!isCliError(error)) throw error

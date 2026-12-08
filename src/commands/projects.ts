@@ -39,7 +39,7 @@ import {
   updateProjectItem,
   valueFor,
 } from "../github/project-writer.js"
-import { PERSONAL_PROJECTS_REASON, projectAddress } from "../github/projects.js"
+import { PERSONAL_PROJECTS_REASON } from "../github/projects.js"
 import { IDENTITY } from "../identity.js"
 import { chosenRepos } from "../repos.js"
 import { githubCall, githubGraphqlSend, githubSend } from "./api.js"
@@ -59,7 +59,7 @@ const ITEM = v.looseObject({
   external_id: text,
   project: text,
   title: text,
-  values: v.record(text, v.union([text, v.number()])),
+  values: v.array(v.looseObject({ field: text, field_id: text, value: v.union([text, v.number()]) })),
   untrusted: v.array(text),
 })
 const ITEM_WRITE = v.strictObject({ item: ITEM, written: text, untrusted: v.array(text) })
@@ -77,7 +77,7 @@ const ROWS_QUERY = registry("github_project_row", v.strictObject({ archived: v.b
 })
 
 const FIELD_UNTRUSTED = ["name", "options.*.name"]
-const ITEM_UNTRUSTED = ["title", "key", "values.*", "values_by_id.*"]
+const ITEM_UNTRUSTED = ["title", "key", "values.*.field", "values.*.value"]
 
 const notFound = (message: string) => new CliError("not_found", message, { reason: "item.not-found" })
 
@@ -137,14 +137,17 @@ const fieldView = (field: TrackerField) => ({
   untrusted: FIELD_UNTRUSTED,
 })
 
-/** An item with its values under the fields' names and the options' names, as a person reads the board. */
+/**
+ * An item with its values by the fields' names and the options' names, as a person reads the board. A field name is
+ * project editors' text, so it is a value of its own (`values.*.field`), never a key the untrusted marks would miss.
+ */
 const itemView = (item: TrackerProjectItem, fields: readonly TrackerField[], deleted = false) => {
-  const values: Record<string, string | number> = {}
+  const values: { field: string; field_id: string; value: string | number }[] = []
   for (const [id, value] of Object.entries(item.values ?? {})) {
     const field = fields.find((one) => one.externalId === id)
     if (!field) continue
-    values[field.name] =
-      typeof value === "string" ? (field.options?.find((one) => one.id === value)?.name ?? value) : value
+    const shown = typeof value === "string" ? (field.options?.find((one) => one.id === value)?.name ?? value) : value
+    values.push({ field: field.name, field_id: id, value: shown })
   }
   return {
     kind: "item" as const,
@@ -156,7 +159,6 @@ const itemView = (item: TrackerProjectItem, fields: readonly TrackerField[], del
     issue: item.issue ?? null,
     url: item.url ?? null,
     values,
-    values_by_id: item.values ?? {},
     archived_at: iso(item.archivedAt),
     updated_at: iso(item.updatedAt),
     deleted,
@@ -169,8 +171,13 @@ const itemNamed = async (run: TrackerRun, given: string, project?: string): Prom
   const direct = await run.store.tracker.get(run.account, "item", given)
   if (direct && direct.deletedAt === null && (!project || direct.record.project === project)) return direct
   const all = (await run.store.tracker.list(run.account, "item", { limit: 10_000, archived: true })).items
+  // A project the sync no longer lists keeps its rows in the copy; a write there would reach nothing.
+  const live = new Set(
+    (await run.store.tracker.list(run.account, "project", { limit: 1_000 })).items.map((one) => one.record.externalId),
+  )
   const found = all.filter(
     (one) =>
+      live.has(one.record.project) &&
       (one.record.key ?? "").toLowerCase() === given.trim().toLowerCase() &&
       (!project || one.record.project === project),
   )
@@ -356,7 +363,6 @@ const addRow = (rows: Command, open: Open) =>
   ).action(async (given: string, issue: string, _opts: unknown, command: Command) => {
     await written(open, command, "add", async (run, context) => {
       const project = await projectNamed(run, given, contextOf(command).profile)
-      projectAddress(project.externalId)
       return addProjectItem(context, project.externalId, issue)
     })
   })
