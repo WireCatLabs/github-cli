@@ -91,8 +91,13 @@ Languages: en.
   `metadata` holds a file's or a note's text). It removes `patch`, `diff_hunk`, a check run's `output.text` (a
   linter's or a test's report; only a check run has an `output` with `text`), `secret`, `temp_download_token` and
   download links from every other answer, so commits, compares and pull request files are offered without their
-  diffs. It also removes a check run's `output.summary`, any `payload` (a deployment's or an event's, which holds
-  whatever the sender put there) and a repository's `temp_clone_token`, a Git credential. It leaves out an
+  diffs. It also removes a check run's `output.summary`, a deployment's `payload` (whatever the deployer put there)
+  and a repository's `temp_clone_token`, a Git credential. The Events API's lists keep their `payload`
+  (`limits.keptFields`, gthb#21): it is what happened (the pull request, the ref, the commits before and after a
+  push), the force push an agent asks about, and it still loses its diffs. `missing` names where each field was
+  (`commit.verification.payload`, a commit signature's text). A search with `--all` stops at GitHub's 1,000 results
+  with `has_more: true` (`limits.mostResults`, gthb#39), and a search or a user's events say under `missing` that a
+  fine-grained token or the app sees only public and granted repositories (`gaps`, gthb#21). It leaves out an
   organisation's private registries (their settings name registry hosts and users) and the SBOM report request. The
   full list, with why each is out, is `limits` in [src/config.ts](../../src/config.ts). `api show` names why an
   operation is left out. A path parameter named `version` is `--version-name`.
@@ -278,7 +283,8 @@ Languages: en.
 - **`docs/dev/API_COVERAGE.md` lists every generated read**, those `limits` leaves out too: the coverage page is
   written before `limits` applies (`api show` names why each is left out).
 - **READMEs are documents** through cli-core's `documentLibrary` with `sourceFolders`: `repos add` makes the
-  repository a folder (`repo-<id>`) and `repos remove` drops it, so `folders add|remove` are not mounted. The README
+  repository a folder (`repo-<id>`) and `repos remove` drops it, so no `folders` group is mounted: `repos list`
+  lists them (cli-core#3624, gthb#35). The README
   keeps one id per repository (`readme-<id>`) across renames and branch changes; its version is the blob sha, the ref
   and the path, so a rename or a new default branch reads it again. The tracker's `sync` runs the documents sync as
   its second part. The listing read of the README goes with the last answer's ETag (sha, path and ref kept, never the

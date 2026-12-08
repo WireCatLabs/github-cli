@@ -15,6 +15,26 @@ import { DESKTOP, IDENTITY } from "../identity.js"
 export const serviceFetch = (environment: ServiceEnvironment) => hostsFetch(DESKTOP.hosts, environment.fetch)
 
 /**
+ * Reads across repositories. gthb signs in only with a fine-grained token or WireCat App (src/context.ts), and both see
+ * public repositories and the ones they were granted: GitHub leaves the rest out and still answers in full.
+ */
+const ACROSS_REPOSITORIES = new Set([
+  "search/issues-and-pull-requests",
+  "search/commits",
+  "search/repos",
+  "activity/list-events-for-authenticated-user",
+  "activity/list-org-events-for-authenticated-user",
+  "activity/list-received-events-for-user",
+])
+
+const GRANTED_ONLY = {
+  field: "items",
+  why:
+    "this sign-in sees public repositories and the ones it was granted; GitHub leaves out what other private " +
+    "repositories hold",
+}
+
+/**
  * GitHub's REST API from its description, read operations only and none that serves code (`limits` in src/config.ts):
  * `api list`, `api show` and one command per operation, through cli-core's shared group. The requests keep the
  * profile's pace, carry the profile's token and the REST version, and a spent rate limit reads as one.
@@ -22,6 +42,7 @@ export const serviceFetch = (environment: ServiceEnvironment) => hostsFetch(DESK
 export const API_OPTIONS = {
   ...API,
   app: IDENTITY,
+  gaps: (_command: Command, operation: { id: string }) => (ACROSS_REPOSITORIES.has(operation.id) ? [GRANTED_ONLY] : []),
   configuration,
   fetch: (command: Command) => {
     const { environment, env, profile, settings } = contextOf(command)

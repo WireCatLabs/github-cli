@@ -107,6 +107,8 @@ export const githubFailure = (status: number, answer: unknown, operation?: { id:
 // token's search of issues must say which of the two it wants.
 const ISSUE_OR_PULL = /is:issue|is:pull[-_]request/i
 const ISSUE_SEARCH = "search/issues-and-pull-requests"
+// https://docs.github.com/en/rest/search/search#about-search: a page past the first 1,000 results is refused.
+const SEARCH_CAP = /first 1000 search results/i
 
 /**
  * GitHub's 422 names the field it refused and a code word for why (`q`, `invalid`):
@@ -128,8 +130,10 @@ const invalidRequest = (answer: unknown, operation?: { id: string }): CliError =
   const why =
     operation?.id === ISSUE_SEARCH && texts.some((one) => ISSUE_OR_PULL.test(one as string))
       ? "this sign-in's search of issues must name one kind: add is:issue or is:pr to --q, and search twice for both"
-      : `GitHub refused the request as invalid (422)${named.length ? `: ${[...new Set(named)].join(", ")}` : ""}; ` +
-        "check the flags against api show"
+      : texts.some((one) => SEARCH_CAP.test(one as string))
+        ? "GitHub serves the first 1,000 results of a search and no page past them: narrow --q, by created: or updated:"
+        : `GitHub refused the request as invalid (422)${named.length ? `: ${[...new Set(named)].join(", ")}` : ""}; ` +
+          "check the flags against api show"
   return new CliError("validation_error", why, { status: 422, reason: "github.invalid" })
 }
 

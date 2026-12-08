@@ -7,7 +7,7 @@ ran it · ⛔ not tested offline, with the reason and where it is checked instea
 Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 [TESTING.md](TESTING.md) for how, and for the states and failures that cut across commands.
 
-**1876 ✅ · 1188 ⛔ · 0 ❌** — 709 commands, 2355 options.
+**1877 ✅ · 1186 ⛔ · 0 ❌** — 708 commands, 2355 options.
 
 | Command | Option | | Note |
 |---|---|---|---|
@@ -2692,8 +2692,8 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `api search issues-and-pull-requests` | `--q` | ✅ |  |
 | `api search issues-and-pull-requests` | `--sort` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api search issues-and-pull-requests` | `--order` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-and-pull-requests` | `--per-page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
-| `api search issues-and-pull-requests` | `--page` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
+| `api search issues-and-pull-requests` | `--per-page` | ✅ |  |
+| `api search issues-and-pull-requests` | `--page` | ✅ |  |
 | `api search issues-and-pull-requests` | `--advanced-search` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api search issues-and-pull-requests` | `--search-type` | ⛔ | src/api.test.ts sends each operation once with the parameters it requires; cli-core's serviceApiCommand turns every optional flag into the request the same way, and its own tests drive that |
 | `api search issues-and-pull-requests` | `--all` | ✅ |  |
@@ -2826,7 +2826,6 @@ Measured from the test run (`coverage/argv.jsonl`), not searched for — see
 | `repos stats` | `--since` | ✅ |  |
 | `people activity` |  | ✅ |  |
 | `people activity` | `--since` | ✅ |  |
-| `folders list` |  | ✅ |  |
 | `status` |  | ✅ |  |
 | `documents list` |  | ✅ |  |
 | `documents list` | `--limit` | ⛔ | cli-core's shared documents command, mounted by documentLibrary; cli-core's documents tests and documentCommandsContract drive it, and src/documents.test.ts runs the contract over this CLI |

@@ -3,7 +3,7 @@ import { join } from "node:path"
 import { apiCommandPath, fakeApi, sampleOf } from "@wirecat/cli-base/codegen"
 import { apiFlagOf, manifestBaseUrl, pacePathFor, type ServiceApiManifest, sendsBytes } from "@wirecat/cli-core"
 import { afterEach, expect, it } from "vitest"
-import { API } from "./config.js"
+import { ACTIVITY_EVENTS, API } from "./config.js"
 import { definitions } from "./generated/definitions.js"
 import { IDENTITY } from "./identity.js"
 import { FAKE_TOKEN } from "./testing/fake-github.js"
@@ -230,6 +230,125 @@ it("--all reads from GitHub's first page without --page 1", async () => {
   expect(ran.code, ran.err).toBe(0)
   expect(ran.json().items).toEqual([])
   expect(pages).toEqual(["first"])
+})
+
+const faking = (answers: Parameters<typeof fakeApi>[0]["answers"]) =>
+  fakeApi({
+    operations: API.manifest.operations,
+    definitions,
+    baseUrl: manifestBaseUrl(API.manifest),
+    ...(security ? { security } : {}),
+    ...(securitySchemes ? { securitySchemes } : {}),
+    token: FAKE_TOKEN,
+    answers,
+  })
+
+it("names only operations GitHub's description has, so a rename cannot leave an event's payload out unseen", () => {
+  const ids = new Set(API.manifest.operations.map((operation) => operation.id))
+  expect(ACTIVITY_EVENTS.filter((id) => !ids.has(id))).toEqual([])
+})
+
+it("an event keeps its payload, the pull request and the push's SHAs, without a diff (gthb#21)", async () => {
+  withPermissions({ api: "allow" })
+  const event = sampleOf({ type: "ref", ref: "Event" }, definitions) as Record<string, unknown>
+  const review = sampleOf({ type: "ref", ref: "PullRequestReviewCommentEvent" }, definitions) as {
+    comment: Record<string, unknown>
+  }
+  const push = { repository_id: 101, push_id: 7, ref: "refs/heads/main", before: "a1b2c3", head: "d4e5f6" }
+  const service = faking({
+    "activity/list-repo-events": () => ({
+      body: [
+        { ...event, type: "PushEvent", payload: push },
+        {
+          ...event,
+          type: "PullRequestReviewCommentEvent",
+          payload: { ...review, comment: { ...review.comment, diff_hunk: "@@ -1 +1 @@ fake0hunk" } },
+        },
+      ],
+    }),
+  })
+  const argv = ["api", ...pathOf("activity/list-repo-events"), "--owner", "octo-org", "--repo", "app", "--json"]
+  const ran = await runCli(["personal", ...argv], { service })
+  expect(service.refusals).toEqual([])
+  expect(ran.code, ran.err).toBe(0)
+  expect((ran.json().item as Record<string, unknown>[])[0]?.payload).toEqual(push)
+  expect(ran.out).not.toContain("fake0hunk")
+  expect(ran.json().missing).toEqual([
+    { field: "payload.comment.diff_hunk", why: "gthb removes it from every api answer" },
+  ])
+})
+
+it("a deployment still loses its payload, named where it was", async () => {
+  withPermissions({ api: "allow" })
+  const deployment = sampleOf({ type: "ref", ref: "Deployment" }, definitions) as Record<string, unknown>
+  const service = faking({
+    "repos/get-deployment": () => ({ body: { ...deployment, payload: { deploy_key: "fake0deploy0marker" } } }),
+  })
+  const argv = ["api", ...pathOf("repos/get-deployment"), "--owner", "octo-org", "--repo", "app"]
+  const ran = await runCli(["personal", ...argv, "--deployment-id", "1", "--json"], { service })
+  expect(ran.code, ran.err).toBe(0)
+  expect(ran.out).not.toContain("fake0deploy0marker")
+  expect(ran.json().missing).toEqual([{ field: "payload", why: "gthb removes it from every api answer" }])
+})
+
+it("--all on a search stops at GitHub's 1,000 results with has_more, and says the sign-in sees granted repositories", async () => {
+  withPermissions({ api: "allow" })
+  const pages: string[] = []
+  const service = faking({
+    "search/issues-and-pull-requests": (call) => {
+      pages.push(String(call.query.page ?? "1"))
+      const page = Number(call.query.page ?? 1)
+      const issue = sampleOf({ type: "ref", ref: "IssueSearchResultItem" }, definitions) as Record<string, unknown>
+      return {
+        body: {
+          ...(sampleOf({ type: "ref", ref: "SearchIssuesAndPullRequestsResponse" }, definitions) as object),
+          total_count: 4321,
+          items: Array.from({ length: 100 }, (_, at) => ({ ...issue, number: (page - 1) * 100 + at + 1 })),
+        },
+      }
+    },
+  })
+  const argv = ["api", ...pathOf("search/issues-and-pull-requests"), "--q", "is:issue login", "--per-page", "100"]
+  const ran = await runCli(["personal", ...argv, "--all", "--json=number"], { service })
+  expect(service.refusals).toEqual([])
+  expect(ran.code, ran.err).toBe(0)
+  expect(ran.json().items).toHaveLength(1000)
+  expect(pages).toEqual(["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"])
+  expect(ran.json().page).toMatchObject({ has_more: true })
+  // The sample hit's repository also loses its temp_clone_token, named under its own path.
+  const gaps = (answer: Record<string, unknown>) =>
+    (answer.missing as { field: string; why: string }[]).filter((one) => one.field === "items")
+  expect(gaps(ran.json())).toEqual([
+    {
+      field: "items",
+      why: "GitHub serves only the first 1,000 results, of 4,321 that match; narrow the query to read the rest",
+    },
+    { field: "items", why: expect.stringContaining("sees public repositories and the ones it was granted") },
+  ])
+  const one = await runCli(["personal", ...argv, "--json"], { service })
+  expect(gaps(one.json())).toEqual([
+    { field: "items", why: expect.stringContaining("sees public repositories and the ones it was granted") },
+  ])
+})
+
+it("a page past a search's 1,000 results says so and how to narrow it", async () => {
+  withPermissions({ api: "allow" })
+  const service = faking({
+    "search/issues-and-pull-requests": () => ({
+      status: 422,
+      body: {
+        message: "Only the first 1000 search results are available",
+        documentation_url: "https://docs.github.com",
+      },
+    }),
+  })
+  const argv = ["api", ...pathOf("search/issues-and-pull-requests"), "--q", "is:issue login", "--page", "11", "--json"]
+  const ran = await runCli(["personal", ...argv], { service })
+  expect(ran.code).not.toBe(0)
+  expect(ran.json().error).toMatchObject({
+    reason: "github.invalid",
+    message: expect.stringContaining("GitHub serves the first 1,000 results of a search"),
+  })
 })
 
 // Pinned here, not read from src/config.ts: a field dropped there must fail a test, not lose its own.

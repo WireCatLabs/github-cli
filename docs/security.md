@@ -80,8 +80,9 @@ The `api` group reaches GitHub's REST API live, one command per read operation. 
 issue and pull request writes go only through their own commands and keys. It leaves out every operation that returns code or a secret: file contents, git objects, archives, gists, logs, code
 search, webhooks, Actions variables, the README and LICENSE text, check-run annotations, CODEOWNERS errors and
 Copilot Space resources. From every other answer it removes diffs (`patch`, `diff_hunk`), a check run's report text,
-a deployment's or an event's `payload`, secrets, download links and download tokens, and a repository's
-`temp_clone_token`. Operations that redirect to a signed download, such as an artifact's archive, are left out too.
+a deployment's `payload`, secrets, download links and download tokens, and a repository's `temp_clone_token`. An
+event keeps its `payload`, which says what happened (the pull request, the ref and the commits before and after a
+push), without diffs. Each answer names what was removed, and where, under `missing`. Operations that redirect to a signed download, such as an artifact's archive, are left out too.
 `gthb work api show "<operation>"` says why an operation is left out.
 
 ## Text written by other people
