@@ -66,16 +66,16 @@ try {
     { encoding: "utf8", env: npmEnv, stdio: "pipe" },
   )
   const env = {
-    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(XDG_|GTHB_)/.test(key))),
+    ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(XDG_|WCGTHB_)/.test(key))),
     NODE_OPTIONS: "",
     HOME: temp,
     DBUS_SESSION_BUS_ADDRESS: "disabled:",
-    GTHB_CONFIG_DIR: join(temp, "config"),
-    GTHB_STATE_DIR: join(temp, "state"),
-    GTHB_CACHE_DIR: join(temp, "cache"),
+    WCGTHB_CONFIG_DIR: join(temp, "config"),
+    WCGTHB_STATE_DIR: join(temp, "state"),
+    WCGTHB_CACHE_DIR: join(temp, "cache"),
     WIRECAT_STATE_DIR: join(temp, "wirecat"),
     MESSAGING_STORE: join(temp, "never-owner.db"),
-    GTHB_NO_UPDATE_CHECK: "1",
+    WCGTHB_NO_UPDATE_CHECK: "1",
   }
   const bin = join(installed, "node_modules", name, "dist/bin/gthb.js")
   const run = (args: string[]) =>

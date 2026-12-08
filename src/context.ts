@@ -27,7 +27,7 @@ export interface ServiceEnvironment extends BaseEnvironment {
 // quarter, and a small burst keeps requests close to serial, as GitHub's best practices ask.
 export const PACE = { perMinute: 60, burst: 5 }
 
-/** The profile's `requests_per_minute` (`GTHB_REQUESTS_PER_MINUTE`), else PACE; 0 sends unpaced. */
+/** The profile's `requests_per_minute` (`WCGTHB_REQUESTS_PER_MINUTE`), else PACE; 0 sends unpaced. */
 export const perMinuteOf = (settings: { requestsPerMinute?: number }): number =>
   settings.requestsPerMinute ?? PACE.perMinute
 
@@ -73,7 +73,7 @@ export const fineGrained = (token: string): string => {
 export type SignInMethod = "app" | "token"
 
 /**
- * How the profile signed in: `GTHB_TOKEN` is always a token; otherwise the app's entry, then the token's. `session
+ * How the profile signed in: `WCGTHB_TOKEN` is always a token; otherwise the app's entry, then the token's. `session
  * start` of one method forgets the other's entry, so both are there only when a run left one behind.
  */
 export const methodOf = (command: Command): SignInMethod | undefined => {

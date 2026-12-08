@@ -10,8 +10,8 @@ import { FAKE_TOKEN } from "./testing/fake-github.js"
 import { runCli } from "./testing/harness.js"
 import { offeredOperations } from "./testing/offered.js"
 
-const configFile = join(process.env.GTHB_CONFIG_DIR ?? "", "config.json")
-const upload = join(process.env.GTHB_CONFIG_DIR ?? "", "..", "upload.bin")
+const configFile = join(process.env.WCGTHB_CONFIG_DIR ?? "", "config.json")
+const upload = join(process.env.WCGTHB_CONFIG_DIR ?? "", "..", "upload.bin")
 const withPermissions = (permissions: Record<string, string>) => {
   mkdirSync(join(configFile, ".."), { recursive: true })
   writeFileSync(configFile, JSON.stringify({ profiles: { personal: { permissions } } }))

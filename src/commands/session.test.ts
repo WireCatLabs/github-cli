@@ -99,12 +99,12 @@ it("session start refuses a classic or OAuth token before asking GitHub, and kee
   expect(status.json().item).toMatchObject({ state: "missing" })
 })
 
-it("a classic token in GTHB_TOKEN is refused before any request", async () => {
+it("a classic token in WCGTHB_TOKEN is refused before any request", async () => {
   const service = fakeGitHub()
   const refused = await runCli(["personal", "api", "repos", "get", "--owner", "octo-org", "--repo", "app", "--json"], {
     keyring: memoryKeyring(),
     service,
-    env: { GTHB_TOKEN: "ghp_fake0classic0token", GTHB_TOKEN_OWNER: "octo-org" },
+    env: { WCGTHB_TOKEN: "ghp_fake0classic0token", WCGTHB_TOKEN_OWNER: "octo-org" },
   })
   expect(refused.json()).toMatchObject({ error: { code: "validation_error", reason: "session.token-kind" } })
   expect(service.calls).toEqual([])

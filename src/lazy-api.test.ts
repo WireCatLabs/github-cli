@@ -42,7 +42,7 @@ const pathsOf = (command: Command, above: string[] = []): string[] => {
   return [path.join(" "), ...command.commands.flatMap((child) => pathsOf(child, path))]
 }
 
-const config = join(process.env.GTHB_CONFIG_DIR ?? "", "config.json")
+const config = join(process.env.WCGTHB_CONFIG_DIR ?? "", "config.json")
 const savePermissions = (permissions: Record<string, string>) => {
   mkdirSync(join(config, ".."), { recursive: true })
   writeFileSync(config, JSON.stringify({ profiles: { personal: { permissions } } }))

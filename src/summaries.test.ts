@@ -243,7 +243,7 @@ it("api graphql answers a read query and refuses a mutation, code and an oversiz
 
 it("a deny on api.graphql stops it before any request", async () => {
   const { github } = host()
-  const dir = process.env.GTHB_CONFIG_DIR ?? ""
+  const dir = process.env.WCGTHB_CONFIG_DIR ?? ""
   mkdirSync(dir, { recursive: true })
   writeFileSync(
     join(dir, "config.json"),

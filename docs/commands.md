@@ -5,7 +5,7 @@
 Every command, option and exit code, generated from the program itself. For the same list as JSON, run
 `gthb commands --json`.
 
-**The first word is the profile**, a name you choose: `gthb personal config show`. `GTHB_PROFILE`
+**The first word is the profile**, a name you choose: `gthb personal config show`. `WCGTHB_PROFILE`
 does the same for a whole shell session. No profile is assumed: a command that uses an account stops without one and
 lists the profiles on this computer.
 

@@ -45,7 +45,7 @@ Languages: en.
   `WRITE_DEFAULTS` (`src/config.ts`), named there because cli-core builds the pull request writes in at `deny`
   (`codeWriteDefaults`); `issues.assign-others` keeps cli-core's `deny`. A built-in `allow` never loosens the owner's
   broader level (WC-PERM-7), so `pulls: ask` or `issues: deny` covers every write under it. cli-core's switches
-  `config set writes off` and `writes.all off` (WC-PERM-24, cli-core 3.17.0) and `GTHB_READ_ONLY` stop every write
+  `config set writes off` and `writes.all off` (WC-PERM-24, cli-core 3.17.0) and `WCGTHB_READ_ONLY` stop every write
   with `permission.ceiling`. `session status` and `doctor --online` say whether the sign-in can write (`can_write`:
   the app installation's Issues and Pull requests permissions; `null` for a token, whose permissions GitHub does not
   expose, with `grant_write_at` its page) and whether WireCat writes are on (`writes`, from cli-core's
@@ -110,14 +110,14 @@ Languages: en.
   is cli-core's `oauthSessionCommand({ signIn: "device" })` with `devicePreset` on GitHub's device and token URLs, no
   scopes and `rotating: true` (GitHub rotates the refresh token; a run with moved folders then never refreshes,
   WC-SECR-24). The client id is public, `github.app.client_id` in `constants.json` (WC-ARCH-23), overridden by
-  `--client-id` or `GTHB_GITHUB_CLIENT_ID` (WC-SECR-25); no secret ships. User tokens expire after 8 h, refresh tokens
+  `--client-id` or `WCGTHB_GITHUB_CLIENT_ID` (WC-SECR-25); no secret ships. User tokens expire after 8 h, refresh tokens
   after 6 months; cli-core refreshes on the request path under its lock, and a refused refresh is `oauth.expired`
   (cli-core's reason, not a gthb `session.expired`). The keyring entry is `oauth:github:<profile>`.
   `session start token` is cli-core's `tokenSessionCommand` start, mounted under the device start
   (`enablePositionalOptions`, so `start token --owner x` gives `--owner` to the token's start). It and every request
-  refuse any token other than `github_pat_`, `GTHB_TOKEN` included (a classic or OAuth token can write to every
+  refuse any token other than `github_pat_`, `WCGTHB_TOKEN` included (a classic or OAuth token can write to every
   repository the user can), and read one page of the owner's repositories (`GET /orgs/{owner}/repos`), so an
-  organization's token policy refuses the token at sign-in. Starting one method forgets the other's entry; `GTHB_TOKEN`
+  organization's token policy refuses the token at sign-in. Starting one method forgets the other's entry; `WCGTHB_TOKEN`
   wins, then the app's entry, then the token's (`methodOf`). `session status`, `end` and `list` are gthb's own,
   since cli-core's each see one entry (lint override `reserved-shared-command`).
 - **The owner comes from the app's installations** (NEED-1 A). After the code, `verify` reads `GET /user` and
@@ -129,7 +129,7 @@ Languages: en.
   refusal carries it, since a second `open_url` would open two pages in Desktop.
 - **The account is the host, the GitHub user id and the owner** (plan, section 4): `github.com/<user id>/<owner>`,
   the same for both methods, so a profile that moves from a token to the app stays one account. The token keeps
-  `--owner` beside it (cli-core's `tokenSessionCommand({ owner })`; `GTHB_TOKEN` takes `GTHB_TOKEN_OWNER`); the app's
+  `--owner` beside it (cli-core's `tokenSessionCommand({ owner })`; `WCGTHB_TOKEN` takes `WCGTHB_TOKEN_OWNER`); the app's
   owner is read back from the remembered account, lower-cased. A profile reads one owner: `repos add` refuses a
   repository of another owner and names another profile. Two profiles on the same login with different owners are two
   accounts, and one's deletion pass never touches the other's issues.

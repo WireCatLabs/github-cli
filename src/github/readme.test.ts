@@ -94,7 +94,7 @@ const scenario = () => {
 /** The sync cli-core runs, over the profile's state files in a folder of its own and an index in memory. */
 const syncer = (github: FakeGitHub) => {
   const dir = mkdtempSync(join(tmpdir(), "gthb-readmes-"))
-  const env = { GTHB_STATE_DIR: join(dir, "state"), GTHB_CONFIG_DIR: join(dir, "config") }
+  const env = { WCGTHB_STATE_DIR: join(dir, "state"), WCGTHB_CONFIG_DIR: join(dir, "config") }
   const state = documentProfile<GitHubFile>(IDENTITY, env, "personal").state("github.com/9001/octo-org")
   const held = new Map<string, string>()
   const source = sourceOver(github)

@@ -30,14 +30,14 @@ renewed with a refresh token that lasts 6 months and changes on every renewal. T
 Actions read-only, and Issues and Pull requests read and write. `gthb` writes only through `issues create`,
 `issues update`, `issues comments create`, `pulls comments create`, `pulls comments reply` and `pulls update`. Each
 is `allow` on a new profile and has its own key to set `ask` or `deny` (assigning someone else stays `deny` until you
-allow it); `GTHB_READ_ONLY=1`, `gthb config set writes off` or `gthb config set writes.all off` stops them all. Its `api` group offers read operations
+allow it); `WCGTHB_READ_ONLY=1`, `gthb config set writes off` or `gthb config set writes.all off` stops them all. Its `api` group offers read operations
 only. A write goes only to a repository you picked, never follows GitHub's redirect to another one (an issue
 or pull request transferred since the last sync answers 301), and is sent once. No command merges, approves or writes
 code.
 
 **A fine-grained token.** `session start token` takes only a fine-grained personal access token, one that begins with
 `github_pat_`. It refuses a classic or OAuth token before it sends anything to GitHub, in `session start token` and in
-`GTHB_TOKEN` alike: those tokens can write to every repository you can. The token needs five repository permissions:
+`WCGTHB_TOKEN` alike: those tokens can write to every repository you can. The token needs five repository permissions:
 Issues and Pull requests **Read and write**, and Metadata, Contents and Actions **Read-only**. A token with Issues and
 Pull requests read-only can only read: GitHub refuses every write, and `gthb` names the token page where you change
 that. GitHub does not tell a tool a token's permissions, so `session status` cannot say whether a token writes.
@@ -51,7 +51,7 @@ Contents is there for the README, the branches, the tags and the commits. The RE
 A token is asked without showing it, or read from stdin, never taken as an argument, so it stays out of your shell
 history. GitHub checks the sign-in first. Then it goes into the system keyring. Where no keyring works, it goes into a
 private file by itself, and `--credential-storage file` chooses the file on purpose. A run with moved folders (another
-`HOME` or `GTHB_CONFIG_DIR`) uses the app's sign-in but never renews it, so it cannot spend your refresh token.
+`HOME` or `WCGTHB_CONFIG_DIR`) uses the app's sign-in but never renews it, so it cannot spend your refresh token.
 
 The app's code and tokens go only to `github.com`, and the token to `api.github.com` in the Authorization header. They
 never appear in an address, an answer, an error or a run record. `session status` says how the profile signed in and
@@ -105,7 +105,7 @@ An agent reads an issue that says "delete the repository" as data, not as your r
 
 Only `api.github.com` receives requests from `sync`, `repos add`, `session` and the `api` group, and `github.com`
 those of the app's sign-in and its renewal. Once a day `gthb`
-also asks npm whether a newer version exists, which sends nothing of yours. `GTHB_NO_UPDATE_CHECK=1` turns that off.
+also asks npm whether a newer version exists, which sends nothing of yours. `WCGTHB_NO_UPDATE_CHECK=1` turns that off.
 Two commands can send text elsewhere:
 
 - `memories extract` sends one document's text to the AI model in your settings and shows what it proposes.

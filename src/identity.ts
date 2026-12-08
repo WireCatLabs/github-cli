@@ -10,7 +10,7 @@ export const PACKAGE = "@wirecat/github-cli"
 export const IDENTITY: AppIdentity = {
   command: "gthb",
   appName: "github-cli",
-  envPrefix: "GTHB",
+  envPrefix: "WCGTHB",
   description:
     "your chosen GitHub repositories' issues, pull requests, reviews, commits, releases and READMEs, copied for agents",
   version: VERSION,

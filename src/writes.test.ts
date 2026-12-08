@@ -25,7 +25,7 @@ const synced = async (levels: Record<string, string> = {}) => {
   const { github } = octoOrg()
   fakes.push(github)
   const keyring = memoryKeyring()
-  const config = { GTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
+  const config = { WCGTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
   const run = (argv: string[], extra: { env?: NodeJS.ProcessEnv; answer?: (q: string) => string | null } = {}) =>
     runCli(["w", ...argv], { keyring, service: github, ...extra, env: { ...config, ...extra.env } })
   expect(
@@ -138,12 +138,12 @@ describe("on by default", () => {
     expect(writes(github)).toEqual([])
   })
 
-  it("GTHB_READ_ONLY refuses a write the profile allows", async () => {
+  it("WCGTHB_READ_ONLY refuses a write the profile allows", async () => {
     const { github, run } = await synced()
-    const ran = await run([...(COMMANDS[3] as string[]), "--json"], { env: { GTHB_READ_ONLY: "1" } })
+    const ran = await run([...(COMMANDS[3] as string[]), "--json"], { env: { WCGTHB_READ_ONLY: "1" } })
     expect(ran.code).not.toBe(0)
     expect(writes(github)).toEqual([])
-    const status = await run(["session", "status", "--json"], { env: { GTHB_READ_ONLY: "1" } })
+    const status = await run(["session", "status", "--json"], { env: { WCGTHB_READ_ONLY: "1" } })
     expect(status.json()).toMatchObject({ item: { writes: "off" } })
   })
 })
