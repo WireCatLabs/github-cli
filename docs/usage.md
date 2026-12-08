@@ -136,7 +136,8 @@ gthb work pulls show octo-org/app#431                  # or the ref a search hit
 ```
 
 `pulls list`, `commits list` and `releases list` list the copy newest first, narrowed by `field:value` terms, also
-with no request to GitHub:
+with no request to GitHub. `sync` walks the commits back from the head of every branch and tag, not only the default
+branch as `api repos list-commits` does:
 
 ```sh
 gthb work pulls list state:open author:octocat         # repo:, state:, author:, created:, updated:, merged:

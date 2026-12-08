@@ -29,7 +29,8 @@ import { IDENTITY, SERVICE } from "./identity.js"
  * whose entries name the organization's registry secrets and their key; no SBOM `generate-report`, a GET that starts
  * work on GitHub's side and answers with a download link. No answer keeps a diff
  * (`patch`, `diff_hunk`), a check run's `output.text` or `output.summary` (a linter's or a test's report, which can
- * quote code), a deployment's or an event's `payload` (whatever the deployer sent, keys included), a `secret`, a
+ * quote code), a deployment's `payload` (whatever the deployer sent, keys included; an event's is kept, see
+ * `ACTIVITY_EVENTS`), a `secret`, a
  * runner download's `temp_download_token`, a repository's `temp_clone_token` (a Git credential for a private
  * repository), or a link that may carry a token (`download_url`, `artifact_url`, `bundle_url`). The sync keeps only
  * the fields the wire files map, which hold none of them.
@@ -42,6 +43,29 @@ const fromPageOne = (operations: ReturnType<typeof serviceApiOperations>["offere
       ? { ...operation, pagination: { ...operation.pagination, start: 1 } }
       : operation,
   )
+
+/**
+ * The Events API's lists (https://docs.github.com/en/rest/using-the-rest-api/github-event-types): an event's `payload`
+ * is what happened (the pull request and its action, the ref and the commits before and after a push), so they keep
+ * it, less the `patch` and `diff_hunk` removed everywhere. A deployment's `payload` stays out: its deployer wrote it.
+ * Named one by one, so an operation GitHub adds later keeps nothing until it is read and listed here.
+ */
+export const ACTIVITY_EVENTS = [
+  "activity/list-public-events",
+  "activity/list-public-events-for-repo-network",
+  "activity/list-public-org-events",
+  "activity/list-repo-events",
+  "activity/list-events-for-authenticated-user",
+  "activity/list-org-events-for-authenticated-user",
+  "activity/list-public-events-for-user",
+  "activity/list-received-events-for-user",
+  "activity/list-received-public-events-for-user",
+]
+
+/** https://docs.github.com/en/rest/search/search#about-search: up to 1,000 results for each search. */
+export const SEARCHES = manifest.operations
+  .filter((operation) => operation.id.startsWith("search/"))
+  .map((operation) => operation.id)
 
 export const API = {
   manifest: { ...manifest, operations: fromPageOne(serviceApiOperations(manifest).offered) },
@@ -84,6 +108,8 @@ export const API = {
       "temp_download_token",
       "temp_clone_token",
     ],
+    keptFields: Object.fromEntries(ACTIVITY_EVENTS.map((id) => [id, ["payload"]])),
+    mostResults: Object.fromEntries(SEARCHES.map((id) => [id, 1000])),
   },
 } satisfies ServiceApiPermissionsInput & { service: string }
 

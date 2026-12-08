@@ -127,9 +127,17 @@ describe("READMEs as documents", () => {
 
   it("repos remove takes the repository's README folder out of the next sync", async () => {
     const { run } = await chosen("chosenfolders")
-    expect((await run("folders", "list")).json().items).toHaveLength(2)
+    const selected = async () =>
+      JSON.stringify((await run("status")).json()).match(/"selected_folders":\[[^\]]*\]/)?.[0]
+    expect(await selected()).toBe('"selected_folders":["repo-101","repo-102"]')
     expect((await run("repos", "remove", "octo-org/docs")).code).toBe(0)
-    expect((await run("folders", "list")).json().items).toEqual([expect.objectContaining({ id: "repo-101" })])
+    expect(await selected()).toBe('"selected_folders":["repo-101"]')
+  })
+
+  it("mounts no folders group: repos list lists the chosen repositories (gthb#35)", async () => {
+    const { run } = await chosen("nofolders")
+    expect((await run("folders", "list")).code).not.toBe(0)
+    expect((await run("repos", "list")).json().items).toHaveLength(2)
   })
 })
 

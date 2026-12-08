@@ -10394,26 +10394,6 @@ gthb people activity <login> [options]
 
 **Example:** `gthb work people activity octocat --json`, `gthb work people activity octocat --since 14d --json`
 
-## `gthb folders`
-
-the repositories whose README sync copies; repos add and repos remove choose them
-
-### `gthb folders list`
-
-list the folder ids sync imports
-
-```sh
-gthb folders list [query]
-```
-
-| Argument | | What it is |
-|---|---|---|
-| `query` | optional | field:value terms that narrow the list — the fields are below. |
-
-**Returns:** selected folder — id, name, path; every field: gthb commands info folders list
-
-**Example:** `gthb personal folders list`
-
 ## `gthb status`
 
 show the last sync, imported documents and pending work
@@ -11288,7 +11268,7 @@ gthb issues search <words> [options]
 
 ### `gthb issues assign`
 
-make an issue the owner's task, whoever it is assigned to: the task points at the issue and shows its key and title, which each sync keeps current; the same issue again answers its existing task
+make an issue the owner's task on this computer, whoever it is assigned to, without changing the tracker: the task points at the issue and shows its key and title, which each sync keeps current; the same issue again answers its existing task
 
 **Changes something on this computer only.**
 

@@ -35,7 +35,8 @@ it("pulls list, commits list and releases list read the copy by state, author, d
   expect(login.map((one) => one.title)).toEqual(["Merge pull request #1 from octo-org/login", "login-form"])
   const all = (await list("commits", "list", "repo:app")).map((one) => one.title)
   const recent = (await list("commits", "list", "repo:app", `date>=${at(0)}`)).map((one) => one.title)
-  expect(all).toEqual(expect.arrayContaining(["base", "config"]))
+  // `spike` and `idea` are branches with no pull request: the walk starts at every branch head, not the default one.
+  expect(all).toEqual(expect.arrayContaining(["base", "config", "spike-a", "spike-b", "idea"]))
   expect(recent).toContain("config")
   expect(recent).not.toContain("base")
   expect(await list("releases", "list", "repo:app")).toEqual([

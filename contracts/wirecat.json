@@ -7997,19 +7997,6 @@
     },
     {
       "path": [
-        "folders",
-        "list"
-      ],
-      "summary": "list the folder ids sync imports",
-      "effects": {
-        "remote": "none",
-        "local": "read"
-      },
-      "permission": "folders.list",
-      "entity": "selected_folder"
-    },
-    {
-      "path": [
         "status"
       ],
       "summary": "show the last sync, imported documents and pending work",
@@ -8571,7 +8558,7 @@
         "issues",
         "assign"
       ],
-      "summary": "make an issue the owner's task, whoever it is assigned to: the task points…",
+      "summary": "make an issue the owner's task on this computer, whoever it is assigned to,…",
       "effects": {
         "remote": "none",
         "local": "write"
@@ -9134,13 +9121,6 @@
       "fields": [
         "effect",
         "tag"
-      ]
-    },
-    "selected_folder": {
-      "fields": [
-        "id",
-        "name",
-        "path"
       ]
     },
     "document": {
