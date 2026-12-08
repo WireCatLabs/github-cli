@@ -176,11 +176,11 @@ describe("session start through WireCat App", () => {
     expect((await runCli(["personal", "session", "end", "--json"], { keyring })).code).toBe(0)
   })
 
-  it("GTHB_TOKEN wins over a kept app sign-in", async () => {
+  it("WCGTHB_TOKEN wins over a kept app sign-in", async () => {
     const { keyring } = await signIn([{ id: 11, owner: "octo-org" }])
     const status = await runCli(["personal", "session", "status", "--json"], {
       keyring,
-      env: { GTHB_TOKEN: FAKE_TOKEN, GTHB_TOKEN_OWNER: "octo-org" },
+      env: { WCGTHB_TOKEN: FAKE_TOKEN, WCGTHB_TOKEN_OWNER: "octo-org" },
     })
     expect(status.json().item).toMatchObject({ method: "token", token_from: "environment", owner: "octo-org" })
   })

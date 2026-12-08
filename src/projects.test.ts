@@ -41,7 +41,7 @@ const synced = async (options: { levels?: Record<string, string>; before?: (gith
   github.addProjectItem(project, "octo-org/app", 1, { Status: "opt-todo", Estimate: 3 })
   options.before?.(github)
   const keyring = memoryKeyring()
-  const config = { GTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
+  const config = { WCGTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
   const run = (argv: string[], extra: { env?: NodeJS.ProcessEnv; answer?: (q: string) => string | null } = {}) =>
     runCli(["w", ...argv], { keyring, service: github, ...extra, env: { ...config, ...extra.env } })
   const signed = await runCli(["w", "session", "start", "token", "--owner", "octo-org", "--json"], {
@@ -171,7 +171,7 @@ describe("projects sync and reads", () => {
     github.addRepo("octo-owner", "notes", 301).personal = true
     github.addIssue("octo-owner/notes", 1, { title: "Synthetic note" })
     const keyring = memoryKeyring()
-    const env = { GTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
+    const env = { WCGTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
     const run = (argv: string[]) => runCli(["me", ...argv], { keyring, service: github, env })
     const signed = await runCli(["me", "session", "start", "token", "--owner", "octo-owner", "--json"], {
       keyring,

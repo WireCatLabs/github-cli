@@ -31,7 +31,7 @@ const schema = v.object({
 
 const GITHUB_CONSTANTS = new URL("../constants.json", import.meta.url)
 
-/** WireCat App by default (WC-SECR-25): `--client-id`, then `GTHB_GITHUB_CLIENT_ID`, then the constants. */
+/** WireCat App by default (WC-SECR-25): `--client-id`, then `WCGTHB_GITHUB_CLIENT_ID`, then the constants. */
 export const githubApp = (env: NodeJS.ProcessEnv, clientId?: string) =>
   oauthApp({
     provider: APP_PROVIDER,
@@ -50,7 +50,7 @@ export const githubClientReport = (env: NodeJS.ProcessEnv) => oauthClientReport(
  */
 export const githubPreset = (env: NodeJS.ProcessEnv, clientId?: string) => {
   const app = githubApp(env, clientId)
-  if (!app) throw new CliError("configuration_error", "no GitHub App to sign in with; set GTHB_GITHUB_CLIENT_ID")
+  if (!app) throw new CliError("configuration_error", "no GitHub App to sign in with; set WCGTHB_GITHUB_CLIENT_ID")
   return devicePreset({
     id: APP_PROVIDER,
     name: "GitHub",

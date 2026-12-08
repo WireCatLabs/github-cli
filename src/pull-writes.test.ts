@@ -30,7 +30,7 @@ const synced = async (levels: Record<string, string> = {}) => {
   const start = github.reviewComment(APP, 3, { path: "theme.ts", body: "Synthetic: name the colour" })
   const keyring = memoryKeyring()
   // A config folder of its own, so a level never reaches the next test.
-  const env = { GTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
+  const env = { WCGTHB_CONFIG_DIR: mkdtempSync(join(tmpdir(), "gthb-config-")) }
   const run = (argv: string[], extra: { service?: FakeGitHub | { fetch: FakeGitHub["fetch"] } } = {}) =>
     runCli(["code", ...argv], { keyring, service: github, env, ...extra })
   const signed = await runCli(["code", "session", "start", "token", "--owner", "octo-org", "--json"], {

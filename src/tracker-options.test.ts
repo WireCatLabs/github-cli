@@ -119,7 +119,7 @@ it("marks issue and README text in a scheduled agent's run", async () => {
   const { run } = await chosen("marked")
   expect((await run(["sync"])).code).toBe(0)
   const MARK = "0123456789abcdef"
-  const locked = { GTHB_READ_ONLY: "1", GTHB_UNTRUSTED_MARK: MARK }
+  const locked = { WCGTHB_READ_ONLY: "1", WCGTHB_UNTRUSTED_MARK: MARK }
   const marked = (text: string) => new RegExp(`^⟦untrusted:${MARK} source=[^⟧]+⟧${text}⟦/untrusted:${MARK}⟧$`)
   const shown = (await run(["issues", "show", "octo-org/app#1"], locked)).json() as { item: { title: string } }
   expect(shown.item.title).toMatch(marked("Login fails after an hour"))

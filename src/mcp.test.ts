@@ -71,7 +71,7 @@ it("doctor --online answers even when npm cannot be reached", async () => {
 })
 
 it("a denied command is offered as unavailable and refused before any request (WC-PERM-23)", async () => {
-  const file = join(process.env.GTHB_CONFIG_DIR ?? "", "config.json")
+  const file = join(process.env.WCGTHB_CONFIG_DIR ?? "", "config.json")
   mkdirSync(join(file, ".."), { recursive: true })
   writeFileSync(file, JSON.stringify({ profiles: { personal: { permissions: { "api.list": "deny" } } } }))
   const service = fakeGitHub()
@@ -100,7 +100,7 @@ it("a denied command is offered as unavailable and refused before any request (W
 it("a profile's deny refuses an agent's GitHub write before any request", async () => {
   const service = fakeGitHub()
   const options: RunOptions & ServiceEnvironment = { tty: false, keyring: signedIn(), fetch: service.fetch }
-  const file = join(process.env.GTHB_CONFIG_DIR ?? "", "config.json")
+  const file = join(process.env.WCGTHB_CONFIG_DIR ?? "", "config.json")
   mkdirSync(join(file, ".."), { recursive: true })
   writeFileSync(file, JSON.stringify({ profiles: { personal: { permissions: { issues: "deny" } } } }))
   const mcp = await mcpOverStdio((streams) => run(["personal", "mcp", "serve"], { ...options, ...streams }))

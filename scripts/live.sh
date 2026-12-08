@@ -4,17 +4,17 @@
 # keyring is out of reach, so nothing touches the owner's store, keyring or settings.
 #   scripts/live.sh < token-file
 # Needs: a fine-grained read-only GitHub token for a test account, never one that matters
-# Needs: GTHB_LIVE_REPO set to owner/name, a repository that token reads, with at least one issue
+# Needs: WCGTHB_LIVE_REPO set to owner/name, a repository that token reads, with at least one issue
 set -euo pipefail
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-export GTHB_CONFIG_DIR="$work/config" GTHB_STATE_DIR="$work/state" GTHB_CACHE_DIR="$work/cache"
+export WCGTHB_CONFIG_DIR="$work/config" WCGTHB_STATE_DIR="$work/state" WCGTHB_CACHE_DIR="$work/cache"
 export MESSAGING_STORE="$work/wirecat.db"
 export DBUS_SESSION_BUS_ADDRESS="disabled:"
-unset GTHB_TOKEN
-repo=${GTHB_LIVE_REPO:?set GTHB_LIVE_REPO to the owner/name of a repository the test token reads}
+unset WCGTHB_TOKEN
+repo=${WCGTHB_LIVE_REPO:?set WCGTHB_LIVE_REPO to the owner/name of a repository the test token reads}
 cli=(node "$root/dist/bin/gthb.js")
 
 pnpm --dir "$root" -s build >/dev/null

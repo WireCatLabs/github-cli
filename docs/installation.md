@@ -131,7 +131,7 @@ The command asks for the token without showing it, or reads it from stdin, never
 token first. Then it goes into the system keyring. A classic token (it begins with `ghp_`) is refused, because it can
 write to every repository you can.
 
-A script or a CI job can give the token in `GTHB_TOKEN` instead, with the owner in `GTHB_TOKEN_OWNER` beside it.
+A script or a CI job can give the token in `WCGTHB_TOKEN` instead, with the owner in `WCGTHB_TOKEN_OWNER` beside it.
 
 A profile keeps one sign-in: signing in one way forgets the other on this computer.
 

@@ -33,7 +33,7 @@ Find what you see in the table, do what its row says, then run the command again
 | What you see | What to do |
 | --- | --- |
 | `gthb` is not found | Open a new terminal, and check that npm's global folder is on `PATH`. |
-| "name a profile" | Put the profile first, as in `gthb work issues list`, or set `GTHB_PROFILE=work`. A new profile starts with `gthb work session start`. |
+| "name a profile" | Put the profile first, as in `gthb work issues list`, or set `WCGTHB_PROFILE=work`. A new profile starts with `gthb work session start`. |
 | "no profile named work on this computer" | That profile has never signed in. Run `gthb work session start`, or use a profile from the list the error prints. |
 | "work is not signed in" | Run `gthb work session start` and enter the code it shows on GitHub's page. |
 | "WireCat App is not installed on …" (`github.app-not-installed`) | [Install the app](https://github.com/apps/wirecat-app/installations/new) on that account or organization, pick its repositories, then run `session start` again. `details.owners` lists where it is installed. |
