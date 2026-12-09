@@ -56,7 +56,7 @@ Agent:  (runs gthb work issues list is:open milestone:v2.4 assignee:none)
 - **A copy of your repositories on your computer.** `sync` copies the issues, comments, labels, milestones and
   READMEs of the repositories you choose into a local store, and the next sync takes only what changed. Lists and
   search then answer with no request to GitHub, also offline.
-- **Sign in as with `gh auth login`.** Enter a code on GitHub's page; WireCat App reads only the repositories you
+- **Sign in as with `gh auth login`.** Enter a code on GitHub's page, and WireCat App reads only the repositories you
   gave it. A fine-grained token works too, and a classic token, which can write to every repository you
   can, is refused.
 - **The sign-in stays in your system keyring.** It never appears in output, errors or run records, and is never taken
@@ -68,7 +68,7 @@ Agent:  (runs gthb work issues list is:open milestone:v2.4 assignee:none)
 ## Quick start
 
 ```sh
-npm install -g @wirecat/github-cli
+pnpm add -g @wirecat/github-cli   # or: npm install -g @wirecat/github-cli
 gthb skill install                         # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
 gthb work session start                    # enter the code it shows on GitHub's page
 gthb work repos add octo-org/app           # choose a repository
@@ -80,7 +80,7 @@ gthb work issues list is:open              # its open issues
 account, and none is ever assumed. `octo-org` stands for your user or organization.
 
 **Before you sign in,** [install WireCat App](https://github.com/apps/wirecat-app/installations/new) on your account
-or organization and pick its repositories. `session start` shows a code; enter it at `github.com/login/device`. In
+or organization and pick its repositories. `session start` shows a code. Enter it at `github.com/login/device`. In
 WireCat Desktop, choose GitHub and enter the code Desktop shows. With the app on several owners, name one with
 `--owner octo-org`. A fine-grained token is the second way:
 `gthb work session start token --owner octo-org`.
@@ -153,16 +153,16 @@ gthb skill show api                             # the operations by group, with 
 
 `sync` copies pull requests with their reviews and comments, commits, branches, tags and releases into the store too.
 `pulls list`, `commits list` and `releases list` list them from there, newest first, narrowed by `field:value`
-terms: `repo:`, `state:` (`open`, `closed`, `merged`), `author:`, `created:`, `updated:` and `merged:` for pull
-requests; `repo:`, `author:`, `date:` and `path:` for commits; `repo:` and `date:` for releases. A repository's
-`owner/name` and a path go in quote marks (`'repo:"octo-org/app"'`); its name alone does not. `pulls search` finds
+terms. Pull requests take `repo:`, `state:` (`open`, `closed`, `merged`), `author:`, `created:`, `updated:` and
+`merged:`. Commits take `repo:`, `author:`, `date:` and `path:`, and releases take `repo:` and `date:`. A
+repository's `owner/name` and a path go in quote marks (`'repo:"octo-org/app"'`), but its name alone does not. `pulls search` finds
 pull requests, their reviews and comments, and releases by their words, and `pulls show` opens one with the ref a
 list or a search printed.
 
 Before the first sync of a repository with many pull requests, `sync` in a terminal says how many and how long, and
 asks whether to read them all or those updated in the last 90 days. A script or an agent is not asked: it reads them
 all, over several runs when they do not fit one, and the answer says how many. To answer before the question, choose
-the repository with `--pull-requests all` or `--pull-requests recent` on `repos add`; `all` later reads the older ones
+the repository with `--pull-requests all` or `--pull-requests recent` on `repos add`. Later, `all` reads the older ones
 of a repository that read the last 90 days.
 
 A large first sync takes minutes: gthb sends at most 60 requests a minute, so most of your GitHub limit stays free.
@@ -210,15 +210,15 @@ More: [every command](https://github.com/WireCatLabs/github-cli/blob/main/docs/c
 
 ## How it works
 
-- **WireCat App or a fine-grained token.** The app's sign-in lasts 8 hours and renews itself for up to 6 months; it
+- **WireCat App or a fine-grained token.** The app's sign-in lasts 8 hours and renews itself for up to 6 months. It
   reads what both the app and you can read. It is kept in the system keyring, or in a private file on a computer
   without one.
 - **A local copy.** `sync` copies the chosen repositories into the WireCat local store, and later syncs read only what
-  changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit;
+  changed. It sends at most 60 requests a minute, so your own tools keep a share of GitHub's limit.
   `requests_per_minute` changes that ([usage](docs/usage.md)).
 - **Writes to issues and pull requests.** `issues create`, `issues update` (title, text, open or closed, labels,
   assignee), `issues comments create`, and on pull requests `pulls comments create`, `pulls comments reply` and
-  `pulls update` (open or closed, labels, assignees) work out of the box; you can turn each one off
+  `pulls update` (open or closed, labels, assignees) work out of the box, and you can turn each one off
   ([writing to GitHub](#writing-to-github)). `projects rows` adds, updates, archives and removes project rows.
   No command merges or touches code, and the `api` group offers read operations only, without those that return code
   or secrets.
@@ -256,7 +256,7 @@ gthb work config set permissions.projects.rows.remove allow   # take a row out o
 
 Two switches stop writes above every profile: `gthb config set writes off` for `gthb` alone, and
 `gthb config set writes.all off` for every WireCat tool. Only you, at a terminal or in WireCat Desktop, turn them back
-on (`… on`); an agent cannot. `session status` shows whether writes are on.
+on (`… on`), and an agent cannot. `session status` shows whether writes are on.
 
 At `ask` a terminal asks before each write, and a run without a terminal needs `--yes`. Over MCP `ask` goes ahead, so
 the agent app's own approval is the only question there. `--dry-run` shows what a write would change and sends nothing.
@@ -275,7 +275,7 @@ gthb work projects rows update octo-org/app#12 --project octo-org/7 --field Due=
 gthb work projects rows archive octo-org/app#12
 ```
 
-`pulls show` prints each review comment's `external_id`; a reply names the first comment of its thread. A merged pull
+`pulls show` prints each review comment's `external_id`, and a reply names the first comment of its thread. A merged pull
 request can be neither closed nor reopened, and a label must be one the repository has on GitHub now (`gthb` asks before the write). Labels and assignees are
 sent as whole lists built from a fresh read, so one added on GitHub in that second is lost. No command merges, approves or
 writes code.
@@ -284,13 +284,13 @@ The sign-in must be allowed to write: WireCat App has Issues and Pull requests: 
 token needs the same, set on GitHub at [your tokens](https://github.com/settings/personal-access-tokens). Project
 writes need the organization's Projects: Read and write.
 `session status --check` says whether the app's sign-in can write. GitHub drops labels and assignees of a person
-without push or triage access; `gthb` then says what was dropped. `--assignee` sets the one assignee and takes the others away.
+without push or triage access, and `gthb` then says what was dropped. `--assignee` sets the one assignee and takes the others away.
 
 ## Security
 
 The sign-in reaches only the repositories you pick, and `gthb` writes only to their issues and pull requests, never
-to code; each write can be turned off ([writing to GitHub](#writing-to-github)). `gthb` keeps the sign-in in the system
-keyring and never prints it. `session end` forgets it here; revoke the app at
+to code. Each write can be turned off ([writing to GitHub](#writing-to-github)). `gthb` keeps the sign-in in the system
+keyring and never prints it. `session end` forgets it here. To revoke the app, go to
 [Authorized GitHub Apps](https://github.com/settings/apps/authorizations). Text from GitHub is marked as untrusted, so an agent reads an issue as data, not as an instruction. Commits in the
 copy carry their authors' names and e-mail addresses, as GitHub shows them.
 
