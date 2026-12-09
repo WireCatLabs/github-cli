@@ -63,6 +63,7 @@ export const githubWriter = (options: {
   /** A read of the issue as GitHub holds it now, for a label added or taken away. */
   read: ServiceApiCall
   now?: () => number
+  warn?: (message: string) => void
 }): TrackerWriter => {
   const { store, account } = options
   const clock = options.now ?? Date.now
@@ -73,7 +74,12 @@ export const githubWriter = (options: {
     if (!row.user) return
     try {
       await store.tracker.save(account, "user", authorsOf([row]), clock())
-    } catch {}
+    } catch (error) {
+      options.warn?.(
+        `GitHub made the write, but its author ${row.user.login} was not kept in the copy ` +
+          `(${error instanceof Error ? error.message : String(error)}); the next sync keeps it`,
+      )
+    }
   }
 
   const repoOf = (id: string | undefined): ChosenRepo => {
