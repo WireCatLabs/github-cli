@@ -65,11 +65,16 @@ export const githubWriter = (options: {
   now?: () => number
 }): TrackerWriter => {
   const { store, account } = options
-  const now = options.now ?? Date.now
+  const clock = options.now ?? Date.now
 
-  // The signed-in user is a user of the copy only once assigned somewhere; the row it just wrote names it.
-  const keepAuthor = (row: { user: WireUser | null }) =>
-    row.user ? store.tracker.save(account, "user", authorsOf([row]), now()) : undefined
+  // GitHub has already written: a failed local save must not read as a failed write, which the owner would send
+  // again. The next sync keeps the author anyway.
+  const keepAuthor = async (row: { user: WireUser | null }) => {
+    if (!row.user) return
+    try {
+      await store.tracker.save(account, "user", authorsOf([row]), clock())
+    } catch {}
+  }
 
   const repoOf = (id: string | undefined): ChosenRepo => {
     const repo = options.repos.find((one) => String(one.id) === id)

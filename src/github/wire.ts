@@ -78,10 +78,7 @@ export const repoOf = (repo: WireRepo): TrackerTeam => ({
 
 export const userOf = (user: WireUser): TrackerUser => ({ externalId: String(user.id), name: user.login })
 
-/**
- * The people who wrote the rows, once each. GitHub lists only assignees as a repository's users, so an author who was
- * never assigned would be an id with no one behind it; a deleted account (GitHub's ghost) has no user and is left out.
- */
+/** The people who wrote the rows, once each; a row GitHub answers with no user names no one. */
 export const authorsOf = (rows: readonly { user: WireUser | null }[]): TrackerUser[] => [
   ...new Map(rows.flatMap((row) => (row.user ? [[row.user.id, userOf(row.user)] as const] : []))).values(),
 ]
