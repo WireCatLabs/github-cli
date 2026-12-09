@@ -22,6 +22,7 @@ import {
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { appSignedIn, githubClientReport } from "./app-sign-in.js"
+import { accountCommand } from "./commands/account.js"
 import { API_OPTIONS, apiCommand } from "./commands/api.js"
 import { graphqlCommand } from "./commands/graphql.js"
 import { peopleCommand } from "./commands/people.js"
@@ -99,6 +100,7 @@ export const definition = (): ProgramDefinition => ({
   commands: () => [
     commandsCommand(IDENTITY),
     sessionCommand(),
+    accountCommand(),
     // 598 commands, about 50 ms of every start: built only for a command line that names it, help and MCP.
     lazyCommand("api", {
       build: () => apiCommand().addCommand(graphqlCommand()),
