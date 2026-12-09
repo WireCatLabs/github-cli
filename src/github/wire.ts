@@ -78,6 +78,11 @@ export const repoOf = (repo: WireRepo): TrackerTeam => ({
 
 export const userOf = (user: WireUser): TrackerUser => ({ externalId: String(user.id), name: user.login })
 
+/** The people who wrote the rows, once each; a row GitHub answers with no user names no one. */
+export const authorsOf = (rows: readonly { user: WireUser | null }[]): TrackerUser[] => [
+  ...new Map(rows.flatMap((row) => (row.user ? [[row.user.id, userOf(row.user)] as const] : []))).values(),
+]
+
 /** GitHub has no workflow states: an issue is open, or closed as completed, as not planned or as a duplicate. */
 const STATES = [
   { key: "open", name: "Open", type: "unstarted" },

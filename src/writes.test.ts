@@ -164,6 +164,22 @@ describe("writing", () => {
     expect(shown.out).toContain("Synthetic note")
   })
 
+  it("keeps the author of a written issue and comment as a user, though no sync listed them", async () => {
+    const { github, run } = await synced(ON)
+    // An account the copy never met as an assignee: GitHub names it as the author of what it writes now.
+    Object.assign(github.user, { id: 9010, login: "octo-writer" })
+    const comment = await run([...(COMMANDS[3] as string[]), "--json"])
+    expect(comment.code, comment.err).toBe(0)
+    const created = await run([...(COMMANDS[0] as string[]), "--json"])
+    expect(created.code, created.err).toBe(0)
+    const comments = await run(["issues", "comments", "list", "octo-org/app#1", "--json"])
+    expect(comments.json().items).toContainEqual(expect.objectContaining({ author_name: "octo-writer" }))
+    const issues = await run(["issues", "list", "--json"])
+    expect(issues.json().items).toContainEqual(
+      expect.objectContaining({ title: "Synthetic: export fails", creator_name: "octo-writer" }),
+    )
+  })
+
   it("sends text as one JSON value, never read as flags or a command", async () => {
     const { github, run } = await synced(ON)
     const text = '--yes; rm -rf ~ $(whoami) `id` "quoted"\n--status Closed'
