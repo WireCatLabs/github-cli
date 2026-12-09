@@ -208,6 +208,7 @@ export const fakeGitHub = (options: { token?: string; now?: () => number; rateLi
       ...values,
       assignees: people,
       assignee: people[0] ?? null,
+      ...(values.user ? { user: sample("SimpleUser", values.user as Row) } : {}),
       milestone,
     })
     if (!pull) delete row.pull_request

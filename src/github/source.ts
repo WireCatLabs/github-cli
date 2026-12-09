@@ -6,10 +6,12 @@ import type {
   TrackerKind,
   TrackerRecords,
   TrackerSource,
+  TrackerUser,
 } from "@wirecat/cli-core"
 import type { ChosenRepo } from "./chosen.js"
 import { hasNext, OVERLAP_MS, PER_PAGE, PROVIDER, pageOf, refusedRepo, repoPath, roundStart } from "./http.js"
 import {
+  authorsOf,
   commentOf,
   isPull,
   isPullComment,
@@ -72,6 +74,8 @@ interface Walked {
   refused: boolean
   /** Rows GitHub answered on this page, pull requests included. */
   read: number
+  /** Who wrote the issues or comments of the page. */
+  authors: TrackerUser[]
 }
 
 /**
@@ -85,6 +89,11 @@ export const githubSource = (options: {
   repository?: (repo: ChosenRepo) => Promise<unknown>
   repos: readonly ChosenRepo[]
   now?: () => number
+  /**
+   * Keeps the authors of each page of issues or comments as users. The engine reads users before issues, and GitHub
+   * lists only assignees as users, so an author never assigned would otherwise have no user in the copy.
+   */
+  authors?: (users: TrackerUser[]) => Promise<unknown>
 }): TrackerSource => {
   const { call } = options
   const now = options.now ?? Date.now
@@ -103,6 +112,12 @@ export const githubSource = (options: {
     if (kind === "issue")
       return (rows as WireIssue[]).filter((issue) => !isPull(issue)).map((issue) => issueOf(repo.id, repo.name, issue))
     return (rows as WireComment[]).filter((one) => !isPullComment(one)).map((one) => commentOf(repo.id, one))
+  }
+
+  const writersOf = (kind: Listed, rows: unknown[]): TrackerUser[] => {
+    if (kind === "issue") return authorsOf((rows as WireIssue[]).filter((issue) => !isPull(issue)))
+    if (kind === "comment") return authorsOf((rows as WireComment[]).filter((one) => !isPullComment(one)))
+    return []
   }
 
   /**
@@ -130,7 +145,7 @@ export const githubSource = (options: {
     const onward = (t: string, refused: boolean): Walked => {
       const after = repos[index + 1]
       const next = after ? { id: after.id, p: 1, t, ...(refused ? { g: true as const } : {}) } : undefined
-      return { items: [], next, t, refused, read: 0 }
+      return { items: [], next, t, refused, read: 0, authors: [] }
     }
     if (!repo) return onward(at.t || new Date(now()).toISOString(), at.g === true)
     const feed = kind === "issue" || kind === "comment"
@@ -144,12 +159,10 @@ export const githubSource = (options: {
       const t = at.t || roundStart(headers, now)
       const seen = new Set(at.x ?? [])
       const answered = body as { id: number; updated_at?: string }[]
-      const items = rowsOf(
-        kind,
-        repo,
-        answered.filter((row) => !seen.has(row.id)),
-      )
-      if (!hasNext(headers)) return { ...onward(t, at.g === true), items, read: answered.length }
+      const unseen = answered.filter((row) => !seen.has(row.id))
+      const items = rowsOf(kind, repo, unseen)
+      const authors = writersOf(kind, unseen)
+      if (!hasNext(headers)) return { ...onward(t, at.g === true), items, read: answered.length, authors }
       const last = answered.at(-1)?.updated_at
       const ids = (stamp: string) => answered.filter((row) => row.updated_at === stamp).map((row) => row.id)
       const next =
@@ -165,6 +178,7 @@ export const githubSource = (options: {
         t,
         refused: at.g === true,
         read: answered.length,
+        authors,
       }
     } catch (error) {
       if (!refusedRepo(error)) throw error
@@ -225,7 +239,8 @@ export const githubSource = (options: {
       const after = feed && cursor ? Date.parse(cursor) : undefined
       if (after !== undefined && Number.isNaN(after)) return { reset: true }
       const since = after === undefined ? undefined : new Date(after - OVERLAP_MS).toISOString()
-      const { items, next, t, refused, read } = await walk(repos, listed, since, page, context)
+      const { items, next, t, refused, read, authors } = await walk(repos, listed, since, page, context)
+      if (authors.length > 0) await options.authors?.(authors)
       if (next) return { items: items as TrackerRecords[K][], hasMore: true, nextCursor: JSON.stringify(next) }
       // A refused repository keeps the cursor it had, so the next round reads what this one could not. So does a round
       // whose one page was empty: the next round then asks the same URL, and GitHub answers its ETag with a free 304

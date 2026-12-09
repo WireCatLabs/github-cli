@@ -13,7 +13,7 @@ import {
 } from "@wirecat/cli-core"
 import type { ChosenRepo } from "./chosen.js"
 import { PROVIDER, repoPath } from "./http.js"
-import { commentOf, issueOf, type WireComment, type WireIssue } from "./wire.js"
+import { authorsOf, commentOf, issueOf, type WireComment, type WireIssue, type WireUser } from "./wire.js"
 
 /** The issue writes gthb sends; each runs on a new profile, its level in src/config.ts. */
 export const GITHUB_WRITES: readonly TrackerWrite[] = ["create", "update", "comment"]
@@ -62,8 +62,14 @@ export const githubWriter = (options: {
   send: GitHubSend
   /** A read of the issue as GitHub holds it now, for a label added or taken away. */
   read: ServiceApiCall
+  now?: () => number
 }): TrackerWriter => {
   const { store, account } = options
+  const now = options.now ?? Date.now
+
+  // The signed-in user is a user of the copy only once assigned somewhere; the row it just wrote names it.
+  const keepAuthor = (row: { user: WireUser | null }) =>
+    row.user ? store.tracker.save(account, "user", authorsOf([row]), now()) : undefined
 
   const repoOf = (id: string | undefined): ChosenRepo => {
     const repo = options.repos.find((one) => String(one.id) === id)
@@ -118,11 +124,16 @@ export const githubWriter = (options: {
     )
   }
 
-  const issueAnswer = (answer: unknown, sent: Record<string, unknown>, repo: ChosenRepo): TrackerIssue => {
+  const issueAnswer = async (
+    answer: unknown,
+    sent: Record<string, unknown>,
+    repo: ChosenRepo,
+  ): Promise<TrackerIssue> => {
     const issue = answer as WireIssue
     if (!issue || typeof issue.number !== "number")
       throw new CliError("invalid_response", "GitHub's answer holds no issue", { sent: true })
     dropped(sent, issue, repo)
+    await keepAuthor(issue)
     return issueOf(repo.id, repo.name, issue)
   }
 
@@ -195,6 +206,7 @@ export const githubWriter = (options: {
       )) as WireComment
       if (!answer || typeof answer.id !== "number")
         throw new CliError("invalid_response", "GitHub's answer holds no comment", { sent: true })
+      await keepAuthor(answer)
       return commentOf(repo.id, answer)
     },
   }

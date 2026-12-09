@@ -363,6 +363,29 @@ describe("gthb through its own run()", () => {
     expect(titles).toEqual(["Dark theme", "Login fails after an hour"])
   })
 
+  it("keeps who wrote an issue or a comment as a user, though GitHub lists only assignees as users", async () => {
+    const { github, later } = scenario()
+    github.addIssue("octo-org/app", 4, { title: "Reported from outside", user: { id: 9003, login: "octo-reporter" } })
+    const keyring = await signIn("authors", github)
+    await runCli(["authors", "repos", "add", "octo-org/app", "--json"], { keyring, service: github })
+    const sync = (...extra: string[]) =>
+      runCli(["authors", "sync", "--max-pages", "50", ...extra, "--json"], { keyring, service: github })
+    expect((await sync()).code).toBe(0)
+    const read = async (...words: string[]) => {
+      const ran = await runCli(["authors", ...words, "--json"], { keyring })
+      expect(ran.code, `${words.join(" ")}: ${ran.err}`).toBe(0)
+      return ran.json()
+    }
+    expect((await read("issues", "show", "octo-org/app#4")).item).toMatchObject({ creator_name: "octo-reporter" })
+    const comments = await read("issues", "comments", "list", "octo-org/app#1")
+    expect(comments.items).toEqual([expect.objectContaining({ author_name: "octo-friend" })])
+    // Users are not read by repository, so no id pass takes the authors away again.
+    later()
+    expect((await sync("--rescan")).code).toBe(0)
+    const users = (await read("users", "list")).items as { name: string }[]
+    expect(users.map((one) => one.name)).toEqual(expect.arrayContaining(["octo-friend", "octo-reporter"]))
+  })
+
   it("the tracker's lists, show and search read the copy, a page at a time", async () => {
     const { github } = scenario()
     const keyring = await signIn("lists", github)
@@ -376,7 +399,10 @@ describe("gthb through its own run()", () => {
     }
     expect((await read("labels", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
     expect((await read("milestones", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
-    expect((await read("users", "list", "--limit", "5", "--page", "1")).items).toHaveLength(1)
+    // The assignee, and the author of the comment on issue 1, who is no assignee. Profiles of one sign-in share the
+    // store's account, so the users other tests saw are listed too.
+    const users = (await read("users", "list", "--limit", "5", "--page", "1")).items as { name: string }[]
+    expect(users.map((one) => one.name)).toEqual(expect.arrayContaining(["octo-friend", "octo-owner"]))
     expect((await read("states", "list", "--limit", "5", "--page", "1")).items).toHaveLength(4)
     expect((await read("projects", "list", "--limit", "5", "--page", "1")).items).toEqual([])
     const page = await read("issues", "list", "--limit", "1", "--page", "2")

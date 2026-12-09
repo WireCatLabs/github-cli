@@ -69,6 +69,7 @@ export const openTracker = async (
         call: reads.call.withHeaders,
         repository: reads.repository,
         now: nowOf(command),
+        authors: (users) => store.tracker.save(account, "user", users, nowOf(command)()),
       })
     },
     writes: (invoked) => ({
@@ -78,6 +79,7 @@ export const openTracker = async (
         account,
         send: githubSend(invoked),
         read: githubCall(invoked),
+        now: nowOf(invoked),
       }),
       ...levels(invoked),
     }),
