@@ -7,6 +7,7 @@ import {
   type MessageStore,
   openAppStore,
   openCrmStore,
+  outputFor,
   type TrackerRun,
 } from "@wirecat/cli-core"
 import { Command } from "commander"
@@ -80,6 +81,7 @@ export const openTracker = async (
         send: githubSend(invoked),
         read: githubCall(invoked),
         now: nowOf(invoked),
+        warn: outputFor(invoked).renderer.warn,
       }),
       ...levels(invoked),
     }),

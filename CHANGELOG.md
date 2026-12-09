@@ -2,6 +2,16 @@
 
 Notable changes to `@wirecat/github-cli`. One section per version, newest first.
 
+## 0.4.1 — 09.12.2026
+
+### Fixed
+
+- **The author of an issue or a comment is a user of the copy, assigned or not.** GitHub lists only assignees as a
+  repository's users, so an author never assigned had an id and no name: `creator_name` and `author_name` were empty,
+  and search could not say who wrote it. `sync` now keeps the authors of every issue and comment it reads, and
+  `issues create`, `issues update` and `issues comments create` keep the author GitHub names in its answer. When the
+  copy cannot keep that author, the write still counts as done and a warning on stderr says the next sync keeps it.
+
 ## 0.4.0 — 09.12.2026
 
 ### Added
