@@ -1,4 +1,4 @@
-import { CliError, isCliError } from "@wirecat/cli-base"
+import { CliError, CREDENTIALS_UNREACHABLE, isCliError } from "@wirecat/cli-base"
 import { annotate, overrideSharedContract } from "@wirecat/cli-base/commands"
 import {
   type EventSink,
@@ -43,7 +43,7 @@ import { githubCall, serviceFetch } from "./api.js"
 
 const CLI = IDENTITY.command
 
-const UNREADABLE = new Set(["keyring.unreachable", "oauth.not-saved", "oauth.invalid", "session.unreadable"])
+const UNREADABLE = new Set([CREDENTIALS_UNREACHABLE, "oauth.not-saved", "oauth.invalid", "session.unreadable"])
 
 const GUIDE = `## Make a GitHub token
 
