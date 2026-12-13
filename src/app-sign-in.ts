@@ -1,4 +1,12 @@
-import { CliError, isCliError, isMovedRun, type KeyringStore, resolvePaths, systemKeyring } from "@wirecat/cli-base"
+import {
+  CliError,
+  CREDENTIALS_UNREACHABLE,
+  isCliError,
+  isMovedRun,
+  type KeyringStore,
+  resolvePaths,
+  systemKeyring,
+} from "@wirecat/cli-base"
 import {
   constants,
   constantsSchema,
@@ -95,7 +103,7 @@ export const appSignedIn = (where: Where): boolean => {
   try {
     return appEntry(where).read() !== undefined
   } catch (error) {
-    if (isCliError(error) && error.details.reason === "keyring.unreachable") return false
+    if (isCliError(error) && error.details.reason === CREDENTIALS_UNREACHABLE) return false
     throw error
   }
 }
