@@ -134,8 +134,9 @@ export const codeProgress = (run: TrackerRun, plans: readonly CodePlan[], profil
       },
     watched: (source: CodeSource): CodeSource => {
       const after = async <T>(answer: T) => {
-        // The line is a courtesy: a store hiccup counting for it must not fail the read it follows.
-        await refresh().catch(() => undefined)
+        await refresh().catch(() => {
+          // The line is a courtesy: a store hiccup counting for it must not fail the read it follows.
+        })
         return answer
       }
       return {

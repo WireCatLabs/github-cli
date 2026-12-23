@@ -36,6 +36,16 @@ const OWN: [reason: string, code: string, message: string, details?: string[]][]
   ["graphql.refused", "provider_error", "GitHub refused the GraphQL query", ["errors"]],
   ["github.no-user", "not_found", "GitHub has no user with that login"],
   ["github.invalid", "validation_error", "GitHub refused the request's parameters (422)", ["status"]],
+  ["github.write-field", "validation_error", "a field or value GitHub does not take; nothing was sent"],
+  ["github.write-dropped", "permission_error", "GitHub made the write but left labels or assignees out", ["dropped"]],
+  ["github.write-refused", "permission_error", "the sign-in may not write issues or pull requests there", ["status"]],
+  ["github.projects-refused", "permission_error", "the sign-in may not write the organization's projects", ["status"]],
+  ["github.project", "validation_error", "a project is named as <organization>/<number>"],
+  [
+    "github.project-write",
+    "validation_error",
+    "a project write GitHub does not take as it was asked; nothing was sent",
+  ],
 ]
 
 export const REASONS = defineReasons(
