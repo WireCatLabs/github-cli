@@ -331,7 +331,9 @@ const endCommand = () =>
       const app = appSignedIn({ profile, env, keyring, warn: renderer.warn })
         ? (await appTokens(this).signOut()).removed
         : []
-      const removed = [...new Set([...app, ...tokens.remove(profile)])]
+      // With no app sign-in to forget, a keyring that does not answer may still hold the token, and `end` says so.
+      const token = app.length > 0 ? tokens.remove(profile) : tokens.end(profile)
+      const removed = [...new Set([...app, ...token])]
       answer(this, { profile, ended: removed.length > 0, removed, revoke_url: APP_AUTHORIZATIONS_URL })
     })
 

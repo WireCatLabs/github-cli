@@ -1,4 +1,6 @@
 import { existsSync, readFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { memoryKeyring } from "@wirecat/cli-base"
 import { storePath } from "@wirecat/cli-core"
 import { afterEach, expect, it } from "vitest"
@@ -139,13 +141,16 @@ it("a sync whose code part alone stops at its budget says what is left and how t
   const { github } = codeHost(Date.now() - 7 * 86_400_000)
   fakes.push(github)
   const keyring = memoryKeyring()
+  // Its own store: the tests above sync the same account, and what they saved in the same second is not read again.
+  const env = { MESSAGING_STORE: join(tmpdir(), "code-sync-budget.db") }
   await runCli(["budget", "session", "start", "token", "--owner", "octo-org", "--json"], {
     keyring,
     service: github,
     stdin: FAKE_TOKEN,
+    env,
   })
-  await runCli(["budget", "repos", "add", APP, "--json"], { keyring, service: github })
-  const ran = await runCli(["budget", "sync", "--max-pages", "20", "--json"], { keyring, service: github })
+  await runCli(["budget", "repos", "add", APP, "--json"], { keyring, service: github, env })
+  const ran = await runCli(["budget", "sync", "--max-pages", "20", "--json"], { keyring, service: github, env })
   expect(ran.code, ran.err).toBe(0)
   const answer = ran.json()
   const item = answer.item as { state: string; documents: { complete: boolean; code: Record<string, unknown> } }
@@ -162,8 +167,9 @@ it("a sync whose code part alone stops at its budget says what is left and how t
     /the code sync stopped at its request budget with \d+ queued reads? left .*; to go on, run gthb budget sync --max-pages 20$/m,
   )
 
-  const text = await runCli(["budget", "sync", "--max-pages", "4"], { keyring, service: github })
+  // Enough for the issues part and a few reads of the code: a code part that moved nothing offers no step.
+  const text = await runCli(["budget", "sync", "--max-pages", "10"], { keyring, service: github, env })
   expect(text.code, text.err).toBe(0)
   expect(text.err).toContain(`queued reads left (${APP} `)
-  expect(text.err).toContain("to go on, run gthb budget sync --max-pages 4\n")
+  expect(text.err).toContain("to go on, run gthb budget sync --max-pages 10\n")
 })
