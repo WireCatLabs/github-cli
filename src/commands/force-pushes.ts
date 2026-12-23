@@ -13,10 +13,12 @@ type Row = Record<string, unknown>
 
 const CLI = IDENTITY.command
 
-/** Commits read back from each side of a push: the dropped ones are the old head's until the first the new one has. */
+/** Commits read back from each side of a push: the dropped ones are those the old head reaches and the new one not. */
 const HISTORY = 100
 /** Dropped commits listed per push; `dropped_count` counts them all. */
 const LISTED = 20
+/** Parents read of each old commit; a merge of more leaves the count unknown. */
+const PARENTS = 10
 const SHA = /^[0-9a-f]{40}$/
 
 const DROPPED = v.strictObject({
@@ -61,11 +63,38 @@ const historiesQuery = (pushes: { before: string; after: string }[]) =>
     .map(
       ({ before, after }, at) =>
         `b${at}: object(oid: "${before}") { ... on Commit { history(first: ${HISTORY}) { nodes { oid ` +
-        "committedDate messageHeadline author { user { login } } } } } } " +
-        `a${at}: object(oid: "${after}") { ... on Commit { history(first: ${HISTORY}) { nodes { oid } } } } `,
+        `committedDate messageHeadline author { user { login } } parents(first: ${PARENTS}) { totalCount nodes { oid } } ` +
+        "} } } } " +
+        `a${at}: object(oid: "${after}") { ... on Commit { history(first: ${HISTORY}) { nodes { oid committedDate } } } } `,
     )
     .join("") +
   "} }"
+
+/**
+ * The commits the old head reaches and the new one does not, following parents: in date order a branch's own commits
+ * mix with those a merge brought in, so the first shared one ends nothing. `undefined` when the histories read do not
+ * reach where the two part: past the old one's last commit, or at one older than everything read of the new one.
+ */
+const lostOf = (before: Row[], after: Row[], head: string): Set<string> | undefined => {
+  const old = new Map(before.map((row) => [String(row.oid), row]))
+  const kept = new Set(after.map((row) => String(row.oid)))
+  const oldest =
+    after.length < HISTORY
+      ? Number.NEGATIVE_INFINITY
+      : after.reduce((least, row) => Math.min(least, time(row.committedDate)), Number.POSITIVE_INFINITY)
+  const lost = new Set<string>()
+  const queue = [head]
+  for (let sha = queue.pop(); sha !== undefined; sha = queue.pop()) {
+    if (kept.has(sha) || lost.has(sha)) continue
+    const row = old.get(sha)
+    const parents = row?.parents as { totalCount?: number; nodes?: Row[] } | undefined
+    const nodes = parents?.nodes ?? []
+    if (!row || parents?.totalCount !== nodes.length || time(row.committedDate) <= oldest) return undefined
+    lost.add(sha)
+    for (const one of nodes) queue.push(String(one.oid))
+  }
+  return lost
+}
 
 const pushOf = (
   push: { ref: string; at: string; actor: string | null; before: string; after: string },
@@ -75,18 +104,17 @@ const pushOf = (
   const base = { ...push, dropped_count: null, dropped_complete: false, dropped: [] }
   if (!old) return { ...base, why: "GitHub no longer has the old head; its commits cannot be read" }
   if (!now) return { ...base, why: "GitHub no longer has the new head" }
-  const kept = new Set(rowsOf((now as Row).history).map((row) => String(row.oid)))
   const before = rowsOf((old as Row).history)
-  const common = before.findIndex((row) => kept.has(String(row.oid)))
+  const dropping = lostOf(before, rowsOf((now as Row).history), push.before)
   // A rebase onto a default branch that moved far puts the shared commits past both reads: the count is unknown.
-  if (common === -1)
+  if (!dropping)
     return {
       ...base,
       why:
-        `the last ${HISTORY} commits of the old and the new head share none; ` +
+        `the last ${HISTORY} commits of the old and the new head do not show where they part; ` +
         "api repos compare-commits with basehead <after>...<before> counts them",
     }
-  const lost = before.slice(0, common)
+  const lost = before.filter((row) => dropping.has(String(row.oid)))
   const dropped = lost.slice(0, LISTED).map((row) => ({
     sha: String(row.oid),
     title: typeof row.messageHeadline === "string" ? row.messageHeadline : null,

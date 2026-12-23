@@ -265,6 +265,17 @@ describe("writing", () => {
     expect(ran.err).toContain("left the labels as they were")
   })
 
+  it("names the issue GitHub made when it drops the labels, so the owner does not make it twice", async () => {
+    const { github, run } = await synced(ON)
+    github.withoutPushAccess()
+    const made = ["issues", "create", "--team", "octo-org/app", "--title", "Synthetic", "--label", "bug", "--json"]
+    const ran = await run(made)
+    expect(ran.code).not.toBe(0)
+    const { error } = ran.json() as { error: { message: string; details: Record<string, unknown> } }
+    expect(error.details).toMatchObject({ sent: true })
+    expect(error.message).toMatch(/octo-org\/app#(\d+) \(https:\/\/github\.com\/octo-org\/app\/issues\/\1\)/)
+  })
+
   it("explains GitHub's 403 for a read-only token", async () => {
     const { github, run } = await synced(ON)
     github.issuesReadOnly()

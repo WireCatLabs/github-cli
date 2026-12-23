@@ -77,6 +77,52 @@ it("repos branches tells unmerged branches from merged ones in one GraphQL reque
   expect(none.item.branches).toEqual([])
 })
 
+it("repos force-pushes counts a dropped branch's commits past the ones a merge of main brought in", async () => {
+  const { github, later } = host()
+  github.branch(APP, "feat", "main")
+  const mine = [1, 2, 3].map((n) => {
+    later(5)
+    return github.commit(APP, { branch: "feat", message: `feat-${n}` })
+  })
+  later(5)
+  const onMain = github.commit(APP, { branch: "main", message: "main moves" })
+  later(5)
+  const merge = github.commit(APP, { parents: [mine[2] as string, onMain], message: "Merge main into feat" })
+  github.forcePush(APP, "feat", merge)
+  later(5)
+  const redo = github.commit(APP, { parents: [onMain], message: "feat in one" })
+  github.forcePush(APP, "feat", redo)
+
+  const pushes = (await item(github, "repos", "force-pushes", APP)).item.force_pushes as Record<string, unknown>[]
+  expect(pushes[0]).toMatchObject({
+    dropped_count: 4,
+    dropped_complete: true,
+    dropped: [{ title: "Merge main into feat" }, { title: "feat-3" }, { title: "feat-2" }, { title: "feat-1" }],
+  })
+})
+
+it("repos force-pushes does not count a commit the new head may hold past the history read of it", async () => {
+  const { github, later } = host()
+  github.branch(APP, "long", "main")
+  later(5)
+  const early = github.commit(APP, { branch: "long", message: "early" })
+  for (let n = 0; n < 120; n += 1) {
+    later(1)
+    github.commit(APP, { branch: "long", message: `long-${n}` })
+  }
+  later(5)
+  const side = github.commit(APP, { parents: [early], message: "side" })
+  github.branch(APP, "side", side)
+  later(5)
+  github.forcePush(APP, "side", github.commit(APP, { branch: "long", message: "last" }))
+
+  const answer = await item(github, "repos", "force-pushes", APP)
+  expect(answer.item.force_pushes).toMatchObject([
+    { dropped_count: null, dropped_complete: false, why: expect.stringContaining("where they part") },
+  ])
+  expect(answer.meta.complete).toBe(false)
+})
+
 it("repos force-pushes names the commits each force push dropped, in two requests (gthb#32)", async () => {
   const { github, spike, later } = host()
   const main = github.branch(APP, "redo", "main")

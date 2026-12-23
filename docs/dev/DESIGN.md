@@ -363,8 +363,8 @@ Languages: en.
     a page cap left out, with `meta.complete: false` and `truncated: true`; the commands declare `partial`, so that
     exits 0. Merged means the default branch has all of the branch's commits, or a pull request from it into the
     default branch merged after its last commit (a squash merge leaves the commits "ahead"); with neither known it is
-    `null`. A force push whose old and new head share none of their last 100 commits gets `dropped_count: null`, not
-    a guess. Commits in `people activity` are GitHub's contribution count: default-branch commits, over at most a
+    `null`. A force push's dropped commits are found by following parents from the old head to what the new one has;
+    where the last 100 commits of each do not reach that point it gets `dropped_count: null`, not a guess. Commits in `people activity` are GitHub's contribution count: default-branch commits, over at most a
     year, GitHub's limit; `not_visible.private_contributions` is what the sign-in cannot see.
   - The summaries take any `owner/name`, as the `api` group does: they read live and keep nothing, so the one owner
     rule of the store does not apply. `people activity` reads the profile's owner's repositories (`user:<owner>`).
@@ -391,7 +391,9 @@ Languages: en.
   lists project paths under the organization permission Projects only, and REST `/users/{user}/projectsV2` answered
   403 for both sign-ins on 2026-12-08. GraphQL hides what it cannot read (`totalCount` 0 or null nodes), so the sync
   reads REST and says why a project is missing. Archived items are read apart with `q=is:archived` (one more request
-  a project), so `rows list archived:true` shows those archived on GitHub too. The projects list and fields ride the
+  a project), so `rows list archived:true` shows those archived on GitHub too. A run whose request budget ends keeps
+  its place in the store (`github:projects-pass`), and the next sync goes on from it; what GitHub stopped listing is
+  marked deleted only at the end of each list. The projects list and fields ride the
   ETag cache; items do not, being many and often changed. A repository record kept before the owner was kept is asked
   for in full (`Keeper.holds`), and an owner whose type is unknown is skipped, never swept as a person.
   The commands call an item a row (`projects rows`, keys `projects.rows.*`): `items` is not in cli-base's vocabulary

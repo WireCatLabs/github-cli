@@ -66,6 +66,13 @@ it("session start without a working keyring keeps the token in a private file, a
   expect(new ProfileTokenStore({ app: IDENTITY, keyring }).signedIn("personal")).toBe(false)
 })
 
+it("session end with a locked keyring says so, not that nothing was signed in", async () => {
+  const { code, out, json } = await runCli(["personal", "session", "end", "--json"], { keyring: brokenKeyring() })
+  expect(code).not.toBe(0)
+  expect(out).toBe("")
+  expect(json()).toMatchObject({ error: { code: "provider_unavailable", reason: "credentials.unreachable" } })
+})
+
 it("session start refuses a storage it does not know, before asking for the token", async () => {
   const { code, err } = await runCli([
     "personal",

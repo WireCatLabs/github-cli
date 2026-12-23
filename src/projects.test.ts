@@ -196,6 +196,69 @@ describe("projects sync and reads", () => {
     expect(JSON.stringify(shown.json())).toContain("personal account")
   })
 
+  it("lists every row past 500 by --page, and finds each by its issue's key", async () => {
+    const { run } = await synced({
+      before: (github) => {
+        const big = github.addProject("octo-org", 6, "Backlog")
+        for (let number = 2; number <= 621; number += 1) {
+          github.addIssue("octo-org/app", number, { title: `Synthetic issue ${number}` })
+          const item = github.addProjectItem(big, "octo-org/app", number, { Estimate: number })
+          if (number > 581) item.archived_at = "2026-12-01T00:00:00Z"
+        }
+      },
+    })
+    const seen = new Set<unknown>()
+    const first = (await run(["projects", "rows", "list", "Backlog", "--json"])).json()
+    expect(first).toMatchObject({ page: { has_more: true, next_page: 2 } })
+    const [next] = first.next as { args: Record<string, unknown>; line: string }[]
+    expect(next?.args).toMatchObject({ project: "Backlog", page: 2, limit: 500 })
+    const second = (await run([...(next?.line ?? "").split(" ").slice(2), "--json"])).json()
+    expect(second).toMatchObject({ page: { has_more: false } })
+    for (const one of [...itemsOf(first), ...itemsOf(second)]) seen.add(one.key)
+    expect(seen.size).toBe(580)
+    const archived = (await run(["projects", "rows", "list", "Backlog", "archived:true", "--json"])).json()
+    expect(itemsOf(archived)).toHaveLength(40)
+    for (const number of [2, 300, 581, 621]) {
+      const planned = await run([
+        ...["projects", "rows", "update", `octo-org/app#${number}`],
+        ...["--field", "Estimate=1", "--dry-run", "--json"],
+      ])
+      expect(planned.code, planned.err).toBe(0)
+    }
+  }, 60_000)
+
+  it("goes on where its request budget stopped it, and finishes over several small runs", async () => {
+    const { github, run } = await synced()
+    const big = github.addProject("octo-org", 6, "Backlog")
+    for (let number = 2; number <= 421; number += 1) {
+      github.addIssue("octo-org/app", number, { title: `Synthetic issue ${number}` })
+      github.addProjectItem(big, "octo-org/app", number, { Estimate: number })
+    }
+    expect((await run(["sync", "--max-pages", "200", "--json"])).code).toBe(0)
+    for (const item of big.items) item.values.set([...item.values.keys()][0] as number, 7)
+    const gone = big.items.pop()
+    const reads = () => github.calls.filter((call) => call.operation?.startsWith("projects/")).length
+    github.calls.length = 0
+    await run(["sync", "--max-pages", "200", "--json"])
+    const whole = reads()
+    const others = github.calls.length - whole
+    const reportOf = (json: Json) => ((json.item as Json).documents as Json).projects as Json
+    github.calls.length = 0
+    let runs = 0
+    let report: Json = { stopped: "requests" }
+    while (report.stopped && runs < 20) {
+      runs += 1
+      report = reportOf((await run(["sync", "--max-pages", String(others + 2), "--json"])).json())
+    }
+    expect(runs).toBeGreaterThan(2)
+    expect(report).toMatchObject({ organizations: [{ projects: 2, items: 420 }] })
+    // Every list is read once however many runs it takes.
+    expect(reads()).toBe(whole)
+    const rows = itemsOf((await run(["projects", "rows", "list", "Backlog", "--json"])).json())
+    expect(rows).toHaveLength(419)
+    expect(rows.map((one) => one.external_id)).not.toContain(String(gone?.id))
+  }, 60_000)
+
   it("marks an item removed on GitHub deleted at the next sync", async () => {
     const { github, run, project, later } = await synced()
     project.items = []
