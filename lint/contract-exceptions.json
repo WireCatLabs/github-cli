@@ -1,0 +1,6 @@
+[
+  {
+    "contract": "trackerWriteContract",
+    "reason": "Its cases create an issue with a priority and a project. A GitHub issue has neither field, and src/github/writer.ts refuses them."
+  }
+]
