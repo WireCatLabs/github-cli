@@ -170,9 +170,13 @@ export const githubCodeWriter = (options: {
       if (lost.length)
         throw new CliError(
           "permission_error",
-          `GitHub made the write but left the ${lost.join(" and ")} as they were: this sign-in has no push or ` +
-            `triage access to ${repo.name}, or a login cannot be assigned there`,
-          { reason: "github.write-dropped", dropped: lost, sent: true },
+          `GitHub made the write to ${repo.name}#${answer.number} (${answer.html_url}) but left the ${lost.join(" and ")} as they were: ` +
+            `this sign-in has no push or triage access to ${repo.name}, or a login cannot be assigned there`,
+          {
+            reason: "github.write-dropped",
+            dropped: lost,
+            sent: true,
+          },
         )
       return {
         url: answer.html_url ?? null,

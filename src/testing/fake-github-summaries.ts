@@ -40,6 +40,7 @@ const ARGUMENTS: Record<string, { known: readonly string[]; acted: readonly stri
     known: ["after", "author", "before", "first", "last", "path", "since", "until"],
     acted: ["after", "first", "since"],
   },
+  parents: { known: ["after", "before", "first", "last"], acted: ["first"] },
   compare: { known: ["headRef"], acted: ["headRef"] },
   associatedPullRequests: {
     known: ["after", "baseRefName", "before", "first", "headRefName", "labels", "last", "orderBy", "states"],
@@ -176,6 +177,7 @@ export const summariesFake = (
           user: actor(commit.author.login ?? null),
           ...scalars({ name: commit.author.name }),
         }),
+      parents: (inner) => connection(inner, "CommitConnection", commit.parents, (one) => commitNode(repo, view, one)),
       statusCheckRollup: (inner) => {
         const state = checks.get(repo)?.get(sha)
         return state ? pick(inner.fields, "StatusCheckRollup", { state: (one) => leaf(one, state) }) : null

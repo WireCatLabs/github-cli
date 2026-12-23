@@ -12,11 +12,13 @@ import {
   outputFor,
   type PreviewPlan,
   plansPreview,
+  positiveCount,
   queryTerms,
   REMOTE_WRITE,
   renderAnswer,
   TRACKER_FIELD_TYPES,
   type TrackerField,
+  type TrackerKind,
   type TrackerProjectItem,
   type TrackerRun,
   withQuery,
@@ -79,6 +81,22 @@ const ROWS_QUERY = registry("github_project_row", v.strictObject({ archived: v.b
 const FIELD_UNTRUSTED = ["name", "options.*.name"]
 const ITEM_UNTRUSTED = ["title", "key", "values.*.field", "values.*.value"]
 
+type Filter = NonNullable<Parameters<TrackerRun["store"]["tracker"]["list"]>[2]>
+
+/** Every row of a kind that fits the filter: the store gives 500 at most a read. */
+const everyOf = async <K extends TrackerKind>(
+  run: TrackerRun,
+  kind: K,
+  filter: Omit<Filter, "limit" | "offset"> = {},
+) => {
+  const items: Awaited<ReturnType<typeof run.store.tracker.list<K>>>["items"] = []
+  for (;;) {
+    const page = await run.store.tracker.list(run.account, kind, { ...filter, limit: 500, offset: items.length })
+    for (const one of page.items) items.push(one)
+    if (!page.hasMore) return items
+  }
+}
+
 const notFound = (message: string) => new CliError("not_found", message, { reason: "item.not-found" })
 
 /**
@@ -88,7 +106,7 @@ const notFound = (message: string) => new CliError("not_found", message, { reaso
 const projectNamed = async (run: TrackerRun, given: string, profile: string) => {
   const direct = await run.store.tracker.get(run.account, "project", given)
   if (direct && direct.deletedAt === null) return direct.record
-  const all = (await run.store.tracker.list(run.account, "project", { limit: 1_000 })).items
+  const all = await everyOf(run, "project")
   const named = all.filter(
     (one) =>
       one.record.externalId.toLowerCase() === given.toLowerCase() ||
@@ -119,7 +137,7 @@ const projectNamed = async (run: TrackerRun, given: string, profile: string) => 
 }
 
 const fieldsOf = async (run: TrackerRun, project: string) =>
-  (await run.store.tracker.list(run.account, "field", { parent: project, limit: 1_000 })).items.map((one) => one.record)
+  (await everyOf(run, "field", { parent: project })).map((one) => one.record)
 
 const fieldView = (field: TrackerField) => ({
   kind: "field" as const,
@@ -170,11 +188,9 @@ const itemView = (item: TrackerProjectItem, fields: readonly TrackerField[], del
 const itemNamed = async (run: TrackerRun, given: string, project?: string): Promise<StoredItem> => {
   const direct = await run.store.tracker.get(run.account, "item", given)
   if (direct && direct.deletedAt === null && (!project || direct.record.project === project)) return direct
-  const all = (await run.store.tracker.list(run.account, "item", { limit: 10_000, archived: true })).items
+  const all = await everyOf(run, "item", { archived: true })
   // A project the sync no longer lists keeps its rows in the copy; a write there would reach nothing.
-  const live = new Set(
-    (await run.store.tracker.list(run.account, "project", { limit: 1_000 })).items.map((one) => one.record.externalId),
-  )
+  const live = new Set((await everyOf(run, "project")).map((one) => one.record.externalId))
   const found = all.filter(
     (one) =>
       live.has(one.record.project) &&
@@ -217,45 +233,59 @@ const listFields = (open: Open) =>
         const items = (await fieldsOf(run, project.externalId))
           .filter((one) => !type || one.type === type)
           .map(fieldView)
-        renderAnswer(this, outputFor(this), listOf("projects fields list", { items, limit: 1_000, has_more: false }))
+        renderAnswer(
+          this,
+          outputFor(this),
+          listOf("projects fields list", { items, limit: Math.max(items.length, 1), has_more: false }),
+        )
       } finally {
         await run.close?.()
       }
     })
   })
 
+/** Rows a page of `projects rows list` holds when `--limit` is not given. */
+const ROWS_SHOWN = 500
+
 const listRows = (open: Open) =>
   answerEntity(
     withQuery(
       annotate(new Command("list"), {
         effects: LOCAL_READ,
-        examples: [`${CLI} work projects rows list octo-org/5`, `${CLI} work projects rows list Roadmap archived:true`],
+        examples: [
+          `${CLI} work projects rows list octo-org/5`,
+          `${CLI} work projects rows list Roadmap archived:true --limit 50 --page 2`,
+        ],
       })
         .description("list a project's rows with their field values, from the copy")
-        .argument("<project>", "the project's id (octo-org/5) or title, as projects list names it"),
+        .argument("<project>", "the project's id (octo-org/5) or title, as projects list names it")
+        .option("--limit <n>", `how many rows, ${ROWS_SHOWN} unless given`, positiveCount("--limit"))
+        .option("--page <n>", "which page, starting at 1", positiveCount("--page")),
       ROWS_QUERY,
     ),
     ROWS_QUERY.entity,
     ITEM,
   ).action(function (this: Command, given: string, words: string[] = []) {
     return inCommandRun(this, async () => {
+      const { limit = ROWS_SHOWN, page = 1 } = this.opts<{ limit?: number; page?: number }>()
       const archived = queryTerms(words, ROWS_QUERY, "projects rows list").get("archived") === "true"
       const run = await open(this, { readOnly: true })
       try {
         const project = await projectNamed(run, given, contextOf(this).profile)
         const fields = await fieldsOf(run, project.externalId)
-        const found = await run.store.tracker.list(run.account, "item", {
-          parent: project.externalId,
-          limit: 1_000,
-          ...(archived ? { archived: true } : {}),
-        })
-        const items = found.items
-          .filter((one) => !archived || one.record.archivedAt)
-          .map((one) => itemView(one.record, fields))
+        const all = await everyOf(run, "item", { parent: project.externalId, ...(archived ? { archived } : {}) })
+        const found = archived ? all.filter((one) => one.record.archivedAt) : all
+        const items = found.slice((page - 1) * limit, page * limit).map((one) => itemView(one.record, fields))
         renderAnswer(
           this,
           outputFor(this),
-          listOf("projects rows list", { items, limit: 1_000, has_more: found.hasMore }),
+          listOf("projects rows list", {
+            items,
+            limit,
+            page,
+            has_more: found.length > page * limit,
+            args: { project: given, ...(words.length ? { query: words } : {}) },
+          }),
         )
       } finally {
         await run.close?.()
